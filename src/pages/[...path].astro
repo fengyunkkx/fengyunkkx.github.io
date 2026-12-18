@@ -1,109 +1,160 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import {
-  ArrowLeft,
-  ArrowRight,
-  ChevronDown,
-  Clock,
-  Link,
-  CircleCheck,
-  ChevronUp,
-} from '@gravity-ui/icons';
+import { ArrowLeft, ArrowRight, ChevronDown, Link, CircleCheck, ChevronUp } from '@gravity-ui/icons';
 import Layout from '../layouts/Layout.astro';
+import Masthead from '../components/Masthead.astro';
+import Art from '../components/Art.astro';
+import TitleText from '../components/TitleText.astro';
 import { posts, type Post } from '../lib/posts';
 import { formatDate, tagHref } from '../lib/format';
+
 export const getStaticPaths = (() =>
   posts.map((post, idx) => ({
     params: { path: post.url.slice(1, -1) },
     props: { post, idx },
   }))) satisfies GetStaticPaths;
+
 interface Props {
   post: Post;
   idx: number;
 }
 const { post, idx } = Astro.props;
-const newer = posts[idx - 1],
-  older = posts[idx + 1];
+const newer = posts[idx - 1];
+const older = posts[idx + 1];
 const contents = post.headings.filter((h) => h.depth <= 4);
+const number = String(posts.length - idx).padStart(3, '0');
+// Prefer a clause boundary for two-line titles. On narrower pages let the
+// browser balance whole words across as many lines as the text needs.
+const measure = (text: string) =>
+  Array.from(text).reduce(
+    (sum, glyph) => sum + (/\s/.test(glyph) ? 0.25 : /[ -~]/.test(glyph) ? 0.63 : 1),
+    0,
+  );
+
+const phrases = post.title.split(/(?<=[，：？！])(?=.)/u);
+const longer = Math.max(...phrases.map(measure));
+const paired = phrases.length === 2 && longer < 18 && Math.min(...phrases.map(measure)) > longer * 0.54;
+const headlineSize = Math.min(9, paired ? 99 / longer : 182 / measure(post.title)).toFixed(2) + 'cqi';
+const dropCap = /^<p>\p{Script=Han}[^<]{30}/u.test(post.html);
 ---
 
 <Layout title={post.title} published={post.date} description={post.excerpt} image={post.image}>
   <div class="progress" aria-hidden="true"></div>
-  <div class="wrap reading">
-    <article>
-      <header class="byline">
-        <a href="/" class="back">
+  <article class="wrap reading">
+    <header>
+      <div class="print-head">
+        <a href="/#stories" class="back">
           <ArrowLeft width={16} height={16} aria-hidden="true" />
-          全部文章
+          返回文章目录
         </a>
-        <h1 id={post.titleId}>{post.title}</h1>
-        {post.subtitle && <p>{post.subtitle}</p>}
-        <div class="credits">
-          <a href="/about/">{post.author}</a>
-          <time datetime={post.date}>{formatDate(post.date)}</time>
-          <span>
-            <Clock aria-hidden="true" width={15} height={15} />
-            {post.readingTime} 分钟
-          </span>
-          <button class="icon share" aria-label="复制文章链接" title="复制文章链接">
-            <Link aria-hidden="true" width={17} height={17} />
-            <CircleCheck aria-hidden="true" width={17} height={17} />
-          </button>
-          <span class="status" role="status"></span>
+        <div class="imprint">
+          <Masthead compact />
         </div>
-        <nav class="subjects" aria-label="文章标签">
-          {post.tags.map((tag) => (
-            <a href={tagHref(tag)}>#{tag}</a>
-          ))}
-        </nav>
-      </header>
-      {contents.length > 0 && (
-        <details class="outline">
-          <summary>
-            文章目录
-            <ChevronDown width={16} height={16} aria-hidden="true" />
-          </summary>
+      </div>
+      <div class="headline">
+        <div class="title">
+          <!-- prettier-ignore -->
+          <h1 id={post.titleId} class:list={['editorial', { paired, long: longer > 9 }]} style={{ '--size': headlineSize }}>{phrases.map(phrase => (
+            <span class="phrase"><TitleText text={phrase} /></span>
+          ))}</h1>
+          {post.subtitle && <p>{post.subtitle}</p>}
+        </div>
+        <dl class="credits">
+          <div>
+            <dt>编号</dt>
+            <dd>
+              <span>№ {number}</span>
+              <button class="icon share" type="button" aria-label="复制文章链接" title="复制文章链接">
+                <Link aria-hidden="true" width={16} height={16} />
+                <CircleCheck aria-hidden="true" width={16} height={16} />
+              </button>
+              <span class="status" role="status"></span>
+            </dd>
+          </div>
+          <div>
+            <dt>作者</dt>
+            <dd>
+              <a href="/about/">{post.author}</a>
+            </dd>
+          </div>
+          <div>
+            <dt>日期</dt>
+            <dd>
+              <time datetime={post.date}>{formatDate(post.date).replaceAll('.', ' · ')}</time>
+            </dd>
+          </div>
+          <div>
+            <dt>阅读</dt>
+            <dd>{post.readingTime} 分钟</dd>
+          </div>
+          <div>
+            <dt>标签</dt>
+            <dd class="subjects">
+              {post.tags.map((tag) => (
+                <a href={tagHref(tag)}>{tag}</a>
+              ))}
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <div class="body-grid">
+      <div class="measure">
+        {contents.length > 0 && (
+          <details class="article-index">
+            <summary>
+              文章目录
+              <ChevronDown width={16} height={16} aria-hidden="true" />
+            </summary>
+            {contents.map((h) => (
+              <a class:list={{ sub: h.depth > 2 }} href={'#' + h.slug}>
+                {h.text}
+              </a>
+            ))}
+          </details>
+        )}
+        <div class:list={['prose', { 'drop-cap': dropCap }]} data-post-content set:html={post.html} />
+      </div>
+      <aside>
+        <div class="plate">
+          <Art post={post} index={idx} />
+        </div>
+        <nav aria-label="本页目录">
+          {contents.length > 0 && <h2>文章目录</h2>}
           {contents.map((h) => (
-            <a href={'#' + h.slug}>{h.text}</a>
+            <a class:list={['anchor', { sub: h.depth > 2 }]} href={'#' + h.slug}>
+              {h.text}
+            </a>
           ))}
-        </details>
-      )}
-      <div class="prose" data-post-content set:html={post.html} />
-      <nav class="siblings" aria-label="相邻文章">
-        {older && (
-          <a href={older.url}>
-            <small>
-              <ArrowLeft width={16} height={16} aria-hidden="true" />
-              上一篇
-            </small>
-            {older.title}
+          <a href="#top" class="up">
+            回到顶部 <ChevronUp width={15} height={15} aria-hidden="true" />
           </a>
-        )}
-        {newer && (
-          <a class="right" href={newer.url}>
-            <small>
-              下一篇
-              <ArrowRight width={16} height={16} aria-hidden="true" />
-            </small>
-            {newer.title}
-          </a>
-        )}
-      </nav>
-    </article>
-    <aside>
-      <nav aria-label="本页目录">
-        {contents.length > 0 && <h2>文章目录</h2>}
-        {contents.map((h) => (
-          <a class:list={['anchor', { sub: h.depth > 2 }]} href={'#' + h.slug}>
-            {h.text}
-          </a>
-        ))}
-        <a href="#top" class="up">
-          回到顶部 <ChevronUp width={15} height={15} aria-hidden="true" />
+        </nav>
+      </aside>
+    </div>
+
+    <nav class="siblings" aria-label="相邻文章">
+      {older && (
+        <a href={older.url}>
+          <small>
+            <ArrowLeft width={16} height={16} aria-hidden="true" />
+            上一篇
+          </small>
+          {older.title}
         </a>
-      </nav>
-    </aside>
-  </div>
+      )}
+      {newer && (
+        <a class="right" href={newer.url}>
+          <small>
+            下一篇
+            <ArrowRight width={16} height={16} aria-hidden="true" />
+          </small>
+          {newer.title}
+        </a>
+      )}
+    </nav>
+  </article>
 </Layout>
 <script>
   const share = document.querySelector<HTMLButtonElement>('.share')!;
@@ -170,9 +221,7 @@ const contents = post.headings.filter((h) => h.depth <= 4);
 <style>
   .progress {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
+    inset: 0 0 auto;
     height: 3px;
     background: var(--accent);
     transform-origin: left;
@@ -180,58 +229,103 @@ const contents = post.headings.filter((h) => h.depth <= 4);
     z-index: 6;
   }
   .reading {
-    display: grid;
-    grid-template-columns: minmax(0, 46rem) minmax(0, 14rem);
-    justify-content: space-between;
-    gap: clamp(2rem, 6vw, 7rem);
-    padding: 3.5rem 0 5rem;
+    --margin-width: clamp(13rem, 19vw, 16rem);
+    --column-gap: clamp(3rem, 6vw, 5.5rem);
+    padding-block: clamp(2.5rem, 3vw, 3rem) 5rem;
   }
-  .byline {
-    padding-bottom: 2.25rem;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 2.5rem;
-  }
-  .back,
-  .credits,
-  .credits span,
-  .subjects,
-  .siblings small,
-  .up {
-    display: flex;
-    align-items: center;
-  }
+  .print-head,
   .back,
   .up,
-  .credits,
   .siblings small {
-    font-size: 0.875rem;
-    color: var(--muted);
+    display: flex;
+    align-items: center;
     gap: 0.5rem;
   }
+  .print-head {
+    justify-content: space-between;
+    align-items: end;
+    padding-bottom: 1rem;
+  }
+  .imprint {
+    width: var(--margin-width);
+  }
   .back {
-    width: fit-content;
-    margin-bottom: 2rem;
+    font-size: 0.9375rem;
+    min-height: 2rem;
+  }
+  .reading a:hover,
+  .anchor[aria-current] {
+    color: var(--accent);
+  }
+  .headline,
+  .body-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--margin-width);
+    column-gap: var(--column-gap);
+  }
+  .headline {
+    border-block: 1px solid var(--rule, var(--foreground));
+    padding-block: clamp(2rem, 3.25vw, 3rem);
+    align-items: center;
+  }
+  .title {
+    container-type: inline-size;
   }
   h1 {
-    font-size: clamp(1.8rem, 3.4vw, 2.875rem);
-    line-height: 1.38;
-    letter-spacing: -0.02em;
-    font-weight: 600;
-    text-wrap: balance;
+    font-size: clamp(3rem, var(--size), 4.875rem);
+    line-height: 1.21;
+    letter-spacing: -0.025em;
+    line-break: strict;
     overflow-wrap: anywhere;
   }
-  .byline p {
-    font-size: 1.25rem;
+
+  @container (min-width: 48rem) {
+    .paired.long .phrase {
+      display: block;
+    }
+  }
+  .title p {
     color: var(--muted);
+    font-size: 1.25rem;
     margin-top: 1rem;
   }
   .credits {
-    margin: 1.25rem 0 0.5rem;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
+    align-self: start;
+    font: 0.8125rem/1.5 var(--folio, var(--font-mono));
+    font-variant-numeric: tabular-nums;
   }
-  .credits span {
-    gap: 0.375rem;
+  .credits > div {
+    display: grid;
+    grid-template-columns: 30% 1fr;
+    padding-block: 0.375rem;
+  }
+  .credits > div + div {
+    border-top: 1px solid var(--border);
+  }
+  dt {
+    font: 0.75rem/1.65 var(--font-sans);
+    letter-spacing: 0.15em;
+    color: var(--muted);
+  }
+  dd {
+    display: flex;
+    position: relative;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  dd a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .share {
+    position: absolute;
+    right: -0.5rem;
+    width: 2rem;
+    min-width: 2rem;
+    height: 2rem;
   }
   .share svg + svg,
   .share[data-done] svg:first-child {
@@ -241,18 +335,44 @@ const contents = post.headings.filter((h) => h.depth <= 4);
     display: block;
     color: var(--success);
   }
-  .subjects {
-    flex-wrap: wrap;
-    gap: 1rem;
-    font-size: 0.875rem;
+  .status:not(:empty) {
+    position: absolute;
+    right: 2rem;
+    padding-inline: 0.5rem;
+    background: var(--background);
+    white-space: nowrap;
+    font-family: var(--font-sans);
   }
-  .subjects a,
-  .reading a:hover,
-  .anchor[aria-current] {
-    color: var(--accent);
+  .body-grid {
+    padding-top: clamp(2.5rem, 3.5vw, 3.5rem);
   }
-  .subjects a:hover {
-    text-decoration: underline;
+  .measure {
+    min-width: 0;
+    width: min(100%, 46rem);
+    justify-self: center;
+  }
+  .prose {
+    font-size: clamp(1.125rem, 1.4vw, 1.25rem);
+    line-height: 1.85;
+  }
+  .prose :global(:is(h2, h3)) {
+    font-family: var(--editorial);
+    letter-spacing: -0.01em;
+  }
+  .drop-cap > :global(p:first-child) {
+    max-width: 31em;
+  }
+  .drop-cap > :global(p:first-child)::first-letter {
+    float: left;
+    font: 600 3.35em/1 var(--editorial);
+    margin: 0.01em 0.12em 0 0;
+  }
+  .prose > :global(:first-child) {
+    margin-top: 0;
+  }
+  .plate {
+    aspect-ratio: 1.7;
+    margin-bottom: 2.5rem;
   }
   aside nav {
     position: sticky;
@@ -263,41 +383,50 @@ const contents = post.headings.filter((h) => h.depth <= 4);
     font-size: 0.875rem;
     line-height: 1.65;
   }
-  aside {
-    margin-top: 4rem;
+  aside h2,
+  .article-index summary {
+    font-size: 0.875rem;
+    letter-spacing: 0.1em;
+    font-weight: 500;
   }
   aside h2 {
-    font-weight: 600;
-    margin: 0 0 1rem;
+    border-bottom: 1px solid var(--rule, var(--foreground));
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.75rem;
   }
   .anchor {
     display: block;
-    padding: 0.375rem 1rem;
     color: var(--muted);
-    border-left: 2px solid var(--border);
     overflow-wrap: anywhere;
+    padding: 0.375rem 0.25rem 0.375rem 0;
   }
   .anchor[aria-current] {
-    border-color: var(--accent);
     font-weight: 500;
   }
-  .anchor.sub {
-    padding-left: 2rem;
+  .sub {
+    padding-left: 1rem;
     font-size: 0.8125rem;
   }
   .up {
-    margin: 1.75rem 0 0.5rem;
+    margin-top: 1.5rem;
+    color: var(--muted);
   }
   .siblings {
     margin-top: 4rem;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 2rem;
-    padding: 2rem 0;
-    border-top: 1px solid var(--border);
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule, var(--foreground));
+  }
+  .siblings a {
+    font: 600 1.25rem/1.6 var(--editorial);
+    text-wrap: pretty;
   }
   .siblings small {
-    margin-bottom: 0.625rem;
+    font: 400 0.875rem/1.5 var(--font-sans);
+    margin-bottom: 0.75rem;
+    color: var(--muted);
   }
   .right {
     grid-column: 2;
@@ -306,53 +435,96 @@ const contents = post.headings.filter((h) => h.depth <= 4);
   .right small {
     justify-content: end;
   }
-  .outline {
+  .article-index {
     display: none;
   }
-  @media (max-width: 55rem) {
+  @media (max-width: 60rem) {
     .reading {
+      padding-block: 2.5rem 4rem;
+    }
+    .body-grid {
       display: block;
-      padding: 2rem 0 3rem;
-      max-width: 42rem;
     }
-    .byline {
-      margin-bottom: 1.5rem;
-      padding-bottom: 1.25rem;
+    .measure {
+      margin-inline: auto;
     }
-    .credits {
-      gap: 0.25rem 0.75rem;
-      font-size: 0.8125rem;
-    }
-    .back {
-      margin-bottom: 1.5rem;
+    h1 {
+      font-size: clamp(2.5rem, var(--size), 4rem);
     }
     aside {
       display: none;
     }
-    .outline {
+    .article-index {
       display: block;
-      margin-bottom: 2rem;
+      margin-bottom: 1.5rem;
     }
-    .outline summary {
+    .article-index summary {
+      cursor: pointer;
       display: flex;
       align-items: center;
       gap: 0.625rem;
-      font-weight: 500;
+      width: fit-content;
+      padding-block: 0.5rem;
     }
-    .outline a {
+    .article-index a {
       display: block;
-      padding-top: 0.75rem;
+      padding-block: 0.5rem;
       color: var(--muted);
-      font-size: 0.9375rem;
     }
-    .outline[open] svg {
+    .article-index[open] svg {
       transform: rotate(180deg);
+    }
+  }
+  @media (max-width: 46rem) {
+    .reading {
+      padding-block: 1.75rem 3rem;
+    }
+    .imprint {
+      width: min(46vw, 14rem);
+    }
+    .back {
+      font-size: 0.875rem;
+    }
+    .print-head {
+      padding-bottom: 0.75rem;
+    }
+    .headline {
+      display: block;
+      padding-block: 1.75rem 1.25rem;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 9.75cqi, 3.25rem);
+      line-height: 1.25;
+    }
+    .paired .phrase {
+      display: block;
+    }
+    .title p {
+      font-size: 1rem;
+    }
+    .credits {
+      margin-top: 1.25rem;
+    }
+    dt {
+      font-size: 0.75rem;
+    }
+    .credits > div {
+      grid-template-columns: 5rem 1fr;
+    }
+    .body-grid {
+      padding-top: 1.5rem;
+    }
+    .article-index {
+      margin-bottom: 1rem;
     }
     .siblings {
       display: flex;
       flex-direction: column;
-      font-size: 0.9375rem;
-      gap: 1.5rem;
+      gap: 1.75rem;
+      margin-top: 2.5rem;
+    }
+    .siblings a {
+      font-size: 1.125rem;
     }
   }
 </style>

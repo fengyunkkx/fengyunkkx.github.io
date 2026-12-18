@@ -1,0 +1,166 @@
+---
+import { siteTitle } from '../lib/format';
+import Hills from './Hills.astro';
+
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+const Frame = compact ? 'a' : 'section';
+const Name = compact ? 'span' : 'h1';
+---
+
+<Frame
+  class:list={['nameplate', { compact }]}
+  href={compact ? '/' : undefined}
+  aria-label={compact ? siteTitle + ' 首页' : undefined}
+>
+  <div class="composition">
+    <div class="strap" aria-hidden="true">
+      <span>A Personal Journal</span>
+      <i></i>
+      <span>Est. 2017</span>
+    </div>
+    <!-- prettier-ignore -->
+    <Name class="name" aria-label={siteTitle}>{[siteTitle.slice(0,2), siteTitle[2], siteTitle.slice(3)].map(part => <span>{part}</span>)}</Name>
+    <div class="scene">
+      <Hills />
+    </div>
+    <div class="credit" aria-hidden="true">
+      Fengyun
+    </div>
+    <div class="motto">
+      探索和折腾，
+      <br />
+      记录技术、设计与日常生活。
+    </div>
+  </div>
+</Frame>
+
+<style>
+  @font-face {
+    font-family: 'Fox Nameplate';
+    font-weight: 900;
+    font-display: swap;
+    src: url('/fonts/masthead.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Fox Signature';
+    font-display: swap;
+    src: url('/fonts/signature.woff2') format('woff2');
+  }
+  .nameplate {
+    display: block;
+    container-type: inline-size;
+    width: 100%;
+    color: var(--foreground);
+    isolation: isolate;
+  }
+  .compact {
+    width: 16rem;
+    max-width: 100%;
+  }
+  .composition {
+    position: relative;
+    aspect-ratio: 100/36;
+    user-select: none;
+  }
+  .strap,
+  .name {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .strap {
+    gap: 2cqw;
+    font: 500 1.15cqw/1.1 var(--font-sans);
+    text-transform: uppercase;
+    letter-spacing: 0.34em;
+    position: absolute;
+    inset: 0 0.25% auto 0.5%;
+  }
+  .strap i {
+    flex: 1;
+    border-top: max(1px, 0.095cqw) solid var(--rule);
+  }
+  .name {
+    position: absolute;
+    inset: 9% 0.1% auto -0.5%;
+    font:
+      900 19.65cqw/1 'Fox Nameplate',
+      var(--editorial);
+    letter-spacing: -0.009em;
+    white-space: nowrap;
+  }
+  .name > span:last-child {
+    margin-right: -0.004em;
+  }
+  .name > span:nth-child(2) {
+    font-size: 10.1cqw;
+    transform: translate(-0.055em, -0.38em);
+  }
+  .scene {
+    position: absolute;
+    inset: auto auto 0 25.6%;
+    width: 46%;
+    pointer-events: none;
+  }
+  .credit {
+    position: absolute;
+    right: 2.1%;
+    top: 62%;
+    font:
+      400 9.3cqw/1 'Fox Signature',
+      cursive;
+    transform: rotate(-8deg);
+    color: var(--rufous);
+    pointer-events: none;
+  }
+  .motto {
+    position: absolute;
+    top: 71%;
+    left: 0.45%;
+    line-height: 1.75;
+    width: 20em;
+    font-size: max(0.8125rem, 1.4cqw);
+    letter-spacing: 0.055em;
+    text-wrap: balance;
+  }
+  @media (max-width: 54rem) {
+    .nameplate:not(.compact) .motto {
+      top: 102%;
+      font-size: clamp(0.75rem, 2.25cqw, 1rem);
+      width: 100%;
+      text-align: center;
+      letter-spacing: 0.065em;
+      left: 0;
+    }
+    .motto br {
+      display: none;
+    }
+    .nameplate:not(.compact) .strap {
+      font-size: max(1.35cqw, 0.55rem);
+    }
+    .nameplate:not(.compact) {
+      padding-bottom: 2.25rem;
+    }
+  }
+  .compact .strap,
+  .compact .motto {
+    display: none;
+  }
+  .scene :global(use[href='#flight']) {
+    translate: 70px -43px;
+  }
+  @media (max-width: 29rem) {
+    .nameplate:not(.compact) .name {
+      top: 13%;
+    }
+    .nameplate:not(.compact) .composition {
+      aspect-ratio: 100/39;
+    }
+    .nameplate:not(.compact) .credit {
+      top: 66%;
+    }
+  }
+</style>

@@ -1,6 +1,8 @@
 ---
 import { ChevronDown } from '@gravity-ui/icons';
 import Layout from '../layouts/Layout.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import TitleText from '../components/TitleText.astro';
 import { posts } from '../lib/posts';
 import { formatDate, tagId, tagHref } from '../lib/format';
 
@@ -21,10 +23,7 @@ const tags = [
   description={`按主题浏览沨沄的博客，共 ${counts.size} 个标签、${posts.length} 篇文章。`}
 >
   <div class="wrap subpage topics">
-    <header>
-      <h1 class="page-heading">标签</h1>
-      <span>共 {counts.size} 个标签</span>
-    </header>
+    <SectionTitle title="标签索引">共 {counts.size} 个标签</SectionTitle>
 
     <nav aria-label="按标签筛选文章">
       <button class="skip-link" type="button">
@@ -61,7 +60,9 @@ const tags = [
           <li data-tags={post.tags.map(tagId).join(' ')}>
             <a class="entry" href={post.url}>
               <time datetime={post.date.slice(0, 10)}>{formatDate(post.date)}</time>
-              <span>{post.title}</span>
+              <span>
+                <TitleText text={post.title} />
+              </span>
             </a>
             <div class="related">
               {post.tags.map((tag) => (
@@ -112,7 +113,7 @@ const tags = [
   picker.addEventListener('change', () => {
     location.hash = picker.value;
   });
-  topics.querySelector('button')!.addEventListener('click', () => heading.focus());
+  topics.querySelector('nav button')!.addEventListener('click', () => heading.focus());
   window.addEventListener('hashchange', filter);
   window.addEventListener('pageshow', filter);
   filter();
@@ -122,92 +123,85 @@ const tags = [
   .topics {
     font-variant-numeric: tabular-nums;
   }
-  header,
+  nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+    gap: 0.25rem 1rem;
+    padding-block: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  nav a {
+    display: inline-flex;
+    align-items: baseline;
+    justify-self: start;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-block: 0.5rem;
+    scroll-margin-top: 85vh;
+    line-height: 1.5;
+    font-size: 1rem;
+  }
+  nav small,
+  .results span,
+  time,
+  .related {
+    color: var(--muted);
+    font: 0.8125rem/1.5 var(--folio, var(--font-sans));
+  }
+  nav small {
+    position: relative;
+    top: -0.35em;
+    font-size: 0.75rem;
+  }
+  nav a[aria-current] {
+    color: var(--rufous);
+    font-weight: 600;
+  }
+  nav a[aria-current] span {
+    text-decoration: underline;
+    text-underline-offset: 0.5em;
+  }
+  nav a[aria-current] small {
+    color: inherit;
+  }
+  nav a:hover,
+  .related a:hover,
+  .entry:hover {
+    color: var(--accent);
+  }
   .results,
   li {
     display: flex;
     align-items: baseline;
     gap: 1rem;
   }
-  header {
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--border);
-  }
-  header span,
-  .results span,
-  time,
-  .related {
-    font-size: 0.875rem;
-    color: var(--muted);
-  }
-  nav {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 0.25rem 0.5rem;
-    margin: 1.5rem -0.75rem 2.5rem;
-  }
-  nav a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.625rem;
-    min-height: 2.75rem;
-    justify-self: start;
-    padding-inline: 0.75rem;
-    border-radius: var(--radius);
-    scroll-margin-top: 85vh;
-    font-size: 0.9375rem;
-  }
-  nav small {
-    color: var(--muted);
-    font-size: 0.8125rem;
-  }
-  nav a:hover {
-    background: var(--default);
-  }
-  nav a[aria-current] {
-    color: var(--accent-soft-foreground);
-    background: var(--accent-soft);
-    font-weight: 600;
-  }
-  nav a[aria-current] small {
-    color: inherit;
-  }
-  .picker {
-    display: none;
-  }
-  .results::after {
-    content: '';
-    align-self: center;
-    flex: 1;
-    border-top: 1px solid var(--separator);
+  .results {
+    padding-bottom: 0.875rem;
+    border-bottom: 1px solid var(--rule, var(--foreground));
   }
   h2 {
-    font-size: 1.375rem;
-    font-weight: 600;
-    line-height: 1.5;
+    font: 600 clamp(1.75rem, 2.6vw, 2.25rem)/1.35 var(--editorial);
   }
-  ul {
-    margin-top: 0.75rem;
+  li {
+    border-bottom: 1px solid var(--border);
   }
   .entry {
-    flex: 1;
     display: grid;
+    flex: 1;
+    min-width: 0;
     align-items: baseline;
-    gap: 0.25rem;
-    padding-block: 0.75rem;
-    text-wrap: pretty;
+    gap: 0.35rem;
+    padding-block: 1rem;
   }
+  .entry span {
+    font: 600 clamp(1.0625rem, 1.6vw, 1.375rem)/1.6 var(--editorial);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .picker,
   .related {
     display: none;
   }
-  li a:hover {
-    color: var(--accent);
-  }
-
   @media (width < 48rem) {
-    nav {
-      grid-template-columns: repeat(auto-fit, minmax(7.25rem, 1fr));
-    }
     nav:has(+ .picker:not([hidden])) {
       display: none;
     }
@@ -215,21 +209,23 @@ const tags = [
       display: flex;
       position: relative;
       align-items: center;
-      margin-block: 1.5rem 0.5rem;
     }
     select {
       width: 100%;
       appearance: none;
-      min-height: 2.75rem;
-      padding: 0.5rem 2rem 0.5rem 0.75rem;
-      color: var(--field-foreground);
-      background: var(--field-background);
-      border: var(--field-border-width) solid var(--field-border);
-      border-radius: var(--field-radius);
+      min-height: 4.25rem;
+      padding: 0.625rem 2rem 0.625rem 0;
+      color: var(--rufous);
+      font-weight: 600;
+      background: var(--background);
+      border-bottom: 1px solid var(--rule, var(--foreground));
+    }
+    option {
+      color: var(--foreground);
     }
     .picker :global(svg) {
       position: absolute;
-      right: 0.75rem;
+      right: 0.25rem;
       pointer-events: none;
     }
     .results {
@@ -239,20 +235,13 @@ const tags = [
       overflow: hidden;
       clip-path: inset(50%);
     }
-    li:has(~ li:not([hidden])) {
-      border-bottom: 1px solid var(--separator);
-    }
   }
   @media (min-width: 48rem) {
-    header {
-      padding-bottom: 2rem;
-    }
-    h2 {
-      font-size: 1.625rem;
+    nav {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
     }
     .entry {
-      font-size: 1.0625rem;
-      grid-template-columns: 8rem 1fr;
+      grid-template-columns: clamp(7rem, 10vw, 9rem) 1fr;
     }
   }
   @media (min-width: 61rem) {
