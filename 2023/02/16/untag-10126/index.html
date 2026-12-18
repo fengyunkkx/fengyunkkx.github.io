@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="zh-CN" class="light" data-theme="light"> <head><meta charset="UTF-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="/_astro/dm-sans-latin-wght-normal.Xz1IZZA0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/noto-serif-sc-titles.woff2" as="font" type="font/woff2" crossorigin><title>用可视化的方式，自由生成和转换 HTML 表格 · 沨沄的博客</title><meta name="description" content="我曾经在工作中遇到一个与表格转换有关的问题——制作一份用于打印的 HTML 模板。"><meta name="author" content="沨沄极客"><link rel="canonical" href="https://ifoxfactory.com/2023/02/16/untag-10126/"><link rel="alternate" type="application/rss+xml" href="/feed.xml" title="沨沄的博客"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#F5F1E6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0B1224" media="(prefers-color-scheme: dark)"><meta property="og:type" content="article"><meta property="og:url" content="https://ifoxfactory.com/2023/02/16/untag-10126/"><meta property="og:title" content="用可视化的方式，自由生成和转换 HTML 表格 · 沨沄的博客"><meta property="og:description" content="我曾经在工作中遇到一个与表格转换有关的问题——制作一份用于打印的 HTML 模板。"><meta property="og:image" content="https://ifoxfactory.com/img/in-post/untag/10126/banner.webp"><meta property="article:published_time" content="2023-02-16T03:40:00.000Z"><script>(function(){const colors = ["#F5F1E6","#0B1224"];
+
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        const prefers = matchMedia('(prefers-color-scheme: dark)');
+        function apply() {
+          let theme;
+          try {
+            theme = localStorage.getItem('fox-theme');
+          } catch {}
+          const dark = (theme || (prefers.matches ? 'dark' : 'light')) === 'dark';
+          root.dataset.theme = dark ? 'dark' : 'light';
+          root.classList.toggle('dark', dark);
+          root.classList.toggle('light', !dark);
+          document
+            .querySelectorAll('meta[name=theme-color]')
+            .forEach((el) => (el.content = colors[dark ? 1 : 0]));
+        }
+        apply();
+        prefers.addEventListener('change', apply);
+        window.addEventListener('storage', apply);
+        window.addEventListener('pageshow', apply);
+      })();
+    })();</script><noscript><style is:global>
+        .topbar .tools {
+          display: none;
+        }
+        .mast .topbar nav {
+          display: flex;
+          position: static;
+          border: 0;
+          gap: 1rem;
+        }
+        .mast .topbar {
+          height: auto;
+          min-height: 4rem;
+          flex-wrap: wrap;
+          padding-block: 0.5rem;
+        }
+      </style></noscript><link rel="stylesheet" href="/_astro/Hills.5xVACFb3.css"><style>svg[data-astro-cid-vzfs6dvf],img[data-astro-cid-vzfs6dvf]{display:block;width:100%;height:100%;object-fit:cover}svg[data-astro-cid-vzfs6dvf]{--paper: var(--color-paper);--base: var(--color-sage-200);--light: var(--color-sage-100);--mid: var(--color-sage-500);--dark: var(--color-ink);--gold: var(--color-gold-400)}.flight[data-astro-cid-vzfs6dvf],.phone[data-astro-cid-vzfs6dvf],.bolt[data-astro-cid-vzfs6dvf]{--base: var(--color-slate-200);--light: var(--color-slate-300);--mid: var(--color-slate-500);--dark: var(--color-slate-800);--gold: var(--color-gold-200)}.code[data-astro-cid-vzfs6dvf],.film[data-astro-cid-vzfs6dvf],.folder[data-astro-cid-vzfs6dvf]{--base: var(--color-stone-200);--light: var(--color-stone-100);--mid: var(--color-slate-600);--dark: var(--color-slate-800);--gold: var(--color-rufous-400)}.photo[data-astro-cid-vzfs6dvf]{--base: var(--color-rufous-100);--light: var(--color-rufous-200);--mid: var(--color-sage-400);--gold: var(--color-gold-200)}.dark svg[data-astro-cid-vzfs6dvf]{filter:brightness(.88)}
+span[data-astro-cid-n7lyrcop]{white-space:nowrap}
+</style><link rel="stylesheet" href="/_astro/Masthead.C9nE8-S2.css"><link rel="stylesheet" href="/_astro/_..JW4LBGDz.css"></head> <body id="top"> <a href="#main" class="skip-link">
+跳到正文
+</a> <header class="mast"> <div class="wrap topbar"> <a class="brand" href="/" aria-label="沨沄的博客 首页"> <svg width="40" height="40" viewBox="212 212 600 600" style="color: var(--rufous)" aria-hidden="true" focusable="false">
+  <path transform="translate(218 218) scale(6)" fill="currentColor" fill-rule="evenodd" d="M2 27 17 24Q20 19 24 17L23 2 36 13 52 1Q53 13 49 24C51 40 69 47 60 69Q79 55 79 22C105 43 100 79 79 91Q68 97 48 97H12Q13 90 21 88L22 68 15 72Q17 54 33 38Q9 39 2 27Z
+       M20 26Q25 20 33 20Q30 32 20 26Z
+       M31 73 30 89H44Q36 82 39 72 41 66 51 59 33 60 31 73Z" />
+</svg> <span>沨沄的博客</span> </a> <nav id="navigation" aria-label="主导航"> <a href="/" aria-current="location"> 文章 </a><a href="/tags/"> 标签 </a><a href="/about/"> 关于 </a> </nav> <div class="tools"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var g=Object.defineProperty;var w=(c,s,d)=>s in c?g(c,s,{enumerable:!0,configurable:!0,writable:!0,value:d}):c[s]=d;var l=(c,s,d)=>w(c,typeof s!="symbol"?s+"":s,d);var E=new Set(["__proto__","constructor","prototype"]);{let c={0:t=>y(t),1:t=>d(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(d(t)),5:t=>new Set(d(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>Number.POSITIVE_INFINITY*t},s=t=>{let[p,e]=t;return p in c?c[p](e):void 0},d=t=>t.map(s),y=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([p,e])=>[p,s(e)]));class f extends HTMLElement{constructor(){super(...arguments);l(this,"Component");l(this,"hydrator");l(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let n=this.querySelectorAll("astro-slot"),r={},i=this.querySelectorAll("template[data-astro-template]");for(let o of i){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("data-astro-template")||"default"]=o.innerHTML,o.remove())}for(let o of n){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("name")||"default"]=o.innerHTML)}let u;try{u=this.hasAttribute("props")?y(JSON.parse(this.getAttribute("props"))):{}}catch(o){let a=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(a+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${a}`,this.getAttribute("props"),o),o}let h;await this.hydrator(this)(this.Component,u,r,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});l(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),n.disconnect(),this.childrenConnectedCallback()},n=new MutationObserver(()=>{var r;((r=this.lastChild)==null?void 0:r.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});n.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}getRetryImportUrl(e){let n=new URL(e,document.baseURI),r=`astro-retry=${Date.now()}`,i=n.hash.replace(/^#/,"");return n.hash=i?`${i}&${r}`:r,n.toString()}async importWithRetry(e){try{return await import(e)}catch(n){return await new Promise(r=>setTimeout(r,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let n=this.getAttribute("component-url"),r=new CustomEvent("astro:hydration-error",{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:n}});this.dispatchEvent(r)&&console.error(`[astro-island] Error hydrating ${n}`,e)}async start(){let e=JSON.parse(this.getAttribute("opts")),n=this.getAttribute("client");if(Astro[n]===void 0){window.addEventListener(`astro:${n}`,()=>this.start(),{once:!0});return}try{await Astro[n](async()=>{let r=this.getAttribute("renderer-url");try{let[i,{default:u}]=await Promise.all([this.importWithRetry(this.getAttribute("component-url")),r?this.importWithRetry(r):Promise.resolve({default:()=>()=>{}})]),h=this.getAttribute("component-export")||"default";if(h.includes(".")){this.Component=i;for(let m of h.split(".")){if(E.has(m)||!this.Component||typeof this.Component!="object"&&typeof this.Component!="function"||!Object.hasOwn(this.Component,m))throw new Error(`Invalid component export path: ${h}`);this.Component=this.Component[m]}}else{if(E.has(h))throw new Error(`Invalid component export path: ${h}`);this.Component=i[h]}return this.hydrator=u,this.hydrate}catch(i){return this.handleHydrationError(i),()=>{}}},e,this)}catch(r){this.handleHydrationError(r)}}attributeChangedCallback(){this.hydrate()}}l(f,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",f)}})();</script><astro-island uid="Z16j5r4" prefix="r19" component-url="/_astro/Controls.BAW9q9ad.js" component-export="default" renderer-url="/_astro/client.CCOBmp9K.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;Controls&quot;,&quot;value&quot;:true}" await-children><div class="header-controls"><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="搜索文章" id="react-aria-_r19R_d_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0m-.82 4.74a6 6 0 1 1 1.06-1.06l2.79 2.79a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd"></path></svg></button><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="切换到深色模式" id="react-aria-_r19R_e_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="day" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 3a.75.75 0 0 1-.75-.75V.75a.75.75 0 0 1 1.5 0v1.5A.75.75 0 0 1 8 3m0 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8m-.75 3.25a.75.75 0 0 0 1.5 0v-1.5a.75.75 0 0 0-1.5 0zM13 8a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5A.75.75 0 0 1 13 8M.75 7.25a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 0-1.5zm10.786-2.786a.75.75 0 0 1 0-1.06l1.06-1.06a.75.75 0 0 1 1.06 1.06l-1.06 1.06a.75.75 0 0 1-1.06 0m-9.193 8.132a.75.75 0 0 0 1.06 1.06l1.062-1.06a.75.75 0 0 0-1.061-1.06zm9.193-1.06a.75.75 0 0 1 1.06 0l1.06 1.06a.75.75 0 0 1-1.06 1.06l-1.06-1.06a.75.75 0 0 1 0-1.06M3.404 2.343a.75.75 0 0 0-1.06 1.06l1.06 1.061a.75.75 0 1 0 1.06-1.06z" clip-rule="evenodd"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="night" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 13.5a5.5 5.5 0 0 0 2.263-10.514 5.5 5.5 0 0 1-7.278 7.278A5.5 5.5 0 0 0 8 13.5M1.045 8.795a7.001 7.001 0 1 0 7.75-7.75l-.028-.003A7 7 0 0 0 8 1c-.527 0-.59.842-.185 1.18a4 4 0 0 1 .342.322A4 4 0 1 1 2.18 7.814C1.842 7.41 1 7.474 1 8a7 7 0 0 0 .045.794" clip-rule="evenodd"></path></svg></button></div><!--astro:end--></astro-island> <button class="icon menu" aria-label="打开导航" aria-controls="navigation" aria-expanded="false"> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 3.25A.75.75 0 0 1 2 2.5h12A.75.75 0 0 1 14 4H2a.75.75 0 0 1-.75-.75m0 4.75A.75.75 0 0 1 2 7.25h12a.75.75 0 0 1 0 1.5H2A.75.75 0 0 1 1.25 8M2 12a.75.75 0 0 0 0 1.5h12a.75.75 0 0 0 0-1.5z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 3.47a.75.75 0 0 1 1.06 0L8 6.94l3.47-3.47a.75.75 0 1 1 1.06 1.06L9.06 8l3.47 3.47a.75.75 0 1 1-1.06 1.06L8 9.06l-3.47 3.47a.75.75 0 0 1-1.06-1.06L6.94 8 3.47 4.53a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </button> </div> </div> </header> <main id="main">  <div class="progress" aria-hidden="true" data-astro-cid-iwstzw75></div> <article class="wrap reading" data-astro-cid-iwstzw75> <a href="/#stories" class="back" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+返回文章目录
+</a> <header class="headline" data-astro-cid-iwstzw75> <div class="title" data-astro-cid-iwstzw75> <!-- prettier-ignore --> <h1 id="用可视化的方式自由生成和转换-html-表格" class="editorial" data-astro-cid-iwstzw75>用可视化的<span data-astro-cid-n7lyrcop>方式</span>，<span data-astro-cid-n7lyrcop>自由</span><span data-astro-cid-n7lyrcop>生成</span>和<span data-astro-cid-n7lyrcop>转换</span> HTML <span data-astro-cid-n7lyrcop>表格</span></h1>  <div class="credits" data-astro-cid-iwstzw75> <a href="/about/" rel="author" data-astro-cid-iwstzw75> 沨沄极客 </a> <time datetime="2023-02-16T03:40:00.000Z" data-astro-cid-iwstzw75>2023.02.16</time> <span class="reading-time" data-astro-cid-iwstzw75>约 6 分钟</span>  <button class="icon share" type="button" aria-label="复制文章链接" title="复制文章链接" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 6.53a.75.75 0 0 1 1.06 1.061l-.727.727a2.743 2.743 0 0 0 3.879 3.879l.727-.727a.75.75 0 0 1 1.06 1.06l-.726.727a4.243 4.243 0 0 1-6-6zm8 1.879a.75.75 0 0 0 1.06 1.06l.727-.726a4.243 4.243 0 0 0-6-6l-.727.727a.75.75 0 0 0 1.061 1.06l.727-.727a2.743 2.743 0 0 1 3.879 3.879zm-.94-1.879a.75.75 0 1 0-1.06-1.06l-4 4a.75.75 0 1 0 1.06 1.06z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.5 8a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0M15 8A7 7 0 1 1 1 8a7 7 0 0 1 14 0m-3.9-1.55a.75.75 0 1 0-1.2-.9L7.419 8.858 6.03 7.47a.75.75 0 0 0-1.06 1.06l2 2a.75.75 0 0 0 1.13-.08z" clip-rule="evenodd"></path></svg> </button> <span class="status" role="status" data-astro-cid-iwstzw75></span> </div> </div> <a href="/img/in-post/untag/10126/banner.webp" class="plate banner" aria-label="查看完整题图" data-astro-cid-iwstzw75> <img src="/img/in-post/untag/10126/banner.webp" width="400" height="240" loading="lazy" decoding="async" alt="" data-astro-cid-vzfs6dvf> </a> </header> <div class="body-grid" data-astro-cid-iwstzw75> <div class="measure" data-astro-cid-iwstzw75> <details class="article-index" data-astro-cid-iwstzw75> <summary data-astro-cid-iwstzw75>
+文章目录
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M2.97 5.47a.75.75 0 0 1 1.06 0L8 9.44l3.97-3.97a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </summary> <a href="#可视化表格转-html-工具tables-generator" data-astro-cid-iwstzw75> 可视化表格转 HTML 工具：Tables Generator </a><a href="#在线表格转换工具tbaleconvert" data-astro-cid-iwstzw75> 在线表格转换工具：TbaleConvert </a><a href="#小结" data-astro-cid-iwstzw75> 小结 </a> </details> <div class="prose" data-post-content data-astro-cid-iwstzw75><p>我曾经在工作中遇到一个与表格转换有关的问题——制作一份用于打印的 HTML 模板。</p>
+<p>底稿往往是一份 Word，内容则是一些“不规则”的表格。这些表格并不是用于统计数字的规整表格，而是结合手写填表，大量运用了合并单元格操作诞生的结果。</p>
+<p>为什么需要用 HTML 而不是直接用 Excel 或 Word 进行打印呢？因为当时开发的是一个网页端的在线系统，需要用代码实现在表格中填写数据，并进行打印。因此最好的方式就是通过 HTML 来生成一份 Excel 文档进行填写。</p>
+<p>比如下面这份个人简历就是一个典型的例子。</p>
+<p><img src="/img/in-post/untag/10126/01.png" alt="经典的手填表格" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>经典的手填表格</em></p>
+<p>熟悉前端开发的朋友知道，想用 HTML 手写出一份这样的表格是非常困难的，因为在 HTML 中，一份表格得用无数的 <code>&lt;tr&gt;</code> 和 <code>&lt;td&gt;</code> 分别表示行和列。</p>
+<p>比如我想做一个宽 3 高 2 的空白表格，如果只能手写，就得写成下面这样——</p>
+<pre><code class="language-html">&amp;lt;table&amp;gt;
+	&amp;lt;thead&amp;gt;
+		&amp;lt;tr&amp;gt;
+		    &amp;lt;th&amp;gt;&amp;lt;/th&amp;gt;
+		    &amp;lt;th&amp;gt;&amp;lt;/th&amp;gt;
+		    &amp;lt;th&amp;gt;&amp;lt;/th&amp;gt;
+		&amp;lt;/tr&amp;gt;
+	&amp;lt;/thead&amp;gt;
+	&amp;lt;tbody&amp;gt;
+		&amp;lt;tr&amp;gt;
+		    &amp;lt;td&amp;gt;&amp;lt;/td&amp;gt;
+		    &amp;lt;td&amp;gt;&amp;lt;/td&amp;gt;
+		    &amp;lt;td&amp;gt;&amp;lt;/td&amp;gt;
+		&amp;lt;/tr&amp;gt;
+	&amp;lt;/tbody&amp;gt;
+&amp;lt;tbody&amp;gt;
+</code></pre>
+<p>这样的代码是不是看起来还算规整？但如果是更复杂的，带合并单元格的表格就麻烦了。比如我想把第三列的两格合并起来，你就得写成这样——上下的合并单元格，完全没有规律可循，非常容易多写或者少写。</p>
+<pre><code class="language-html">&amp;lt;table&amp;gt;
+&amp;lt;thead&amp;gt;
+  &amp;lt;tr&amp;gt;
+    &amp;lt;td&amp;gt;&amp;lt;/td&amp;gt;
+    &amp;lt;td&amp;gt;&amp;lt;/td&amp;gt;
+    &amp;lt;td rowspan=&amp;quot;2&amp;quot;&amp;gt;&amp;lt;/td&amp;gt;
+  &amp;lt;/tr&amp;gt;
+  &amp;lt;tr&amp;gt;
+    &amp;lt;td&amp;gt;&amp;lt;/td&amp;gt;
+    &amp;lt;td&amp;gt;&amp;lt;/td&amp;gt;
+  &amp;lt;/tr&amp;gt;
+&amp;lt;/thead&amp;gt;
+&amp;lt;/table&amp;gt;
+</code></pre>
+<p>为了避免自虐式地手写 HTML。我尝试过一些方法，比如利用 Excel 自带的保存为 HTML 格式。但是通过这种方式导出的结果依然很不理想。</p>
+<p><img src="/img/in-post/untag/10126/02.png" alt="Excel 导出为 HTML" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>Excel 导出为 HTML</em></p>
+<p>Excel 保存得到的 HTML 文件中，包含了大量的 CSS 样式信息和无意义的类。</p>
+<p>还是以这份简历模板为例，光是第一行就被插入了无数不必要的信息，表格样子是有了，但是从格式到样式的写法，都是非常机械化地生成出来的。比如你不小心挪动了一下行高，导出后的代码中全都多了一项 <code>height:13.8pt</code> 。</p>
+<p>这些代码可以理解为仅对 Excel 有意义的代码，正常的开发者是不会这么写 HTML 的，这未来维护起来可是个大麻烦。</p>
+<p>而如果导出为另一个 MHT 格式，你会发现很多地方用了额外的 MHTML 标记，不能算是标准的 HTML 格式，就算想办法去除了多余的类和样式，这种方法的效果依然很糟糕。</p>
+<pre><code class="language-html"> &amp;lt;tr height=3D18 style=3D&amp;#039;height:13.8pt&amp;#039;&amp;gt;
+  &amp;lt;td height=3D18 class=3Dxl67 style=3D&amp;#039;height:13.8pt&amp;#039;&amp;gt;姓名&amp;lt;/td&amp;gt;
+  &amp;lt;td class=3Dxl67 style=3D&amp;#039;border-left:none&amp;#039;&amp;gt;　&amp;lt;/td&amp;gt;
+  &amp;lt;td class=3Dxl67 style=3D&amp;#039;border-left:none&amp;#039;&amp;gt;性别&amp;lt;/td&amp;gt;
+  &amp;lt;td class=3Dxl67 style=3D&amp;#039;border-left:none&amp;#039;&amp;gt;　&amp;lt;/td&amp;gt;
+  &amp;lt;td class=3Dxl67 style=3D&amp;#039;border-left:none&amp;#039;&amp;gt;出生年月&amp;lt;/td&amp;gt;
+  &amp;lt;td class=3Dxl67 style=3D&amp;#039;border-left:none&amp;#039;&amp;gt;　&amp;lt;/td&amp;gt;
+  &amp;lt;td colspan=3D2 rowspan=3D5 class=3Dxl68 style=3D&amp;#039;border-right:.5pt solid=
+ black; border-bottom:.5pt solid black&amp;#039;&amp;gt;　&amp;lt;/td&amp;gt;
+ &amp;lt;/tr&amp;gt;
+</code></pre>
+<p>那么有什么办法完成这项工作呢？</p>
+<p>接下来就要讲到这个在线工具了：Tables Generator。</p>
+<h2 id="可视化表格转-html-工具tables-generator">可视化表格转 HTML 工具：Tables Generator</h2>
+<p><a href="https://tablesgenerator.com/html_tables">? TablesGenerator.com</a></p>
+<p>这款工具解决了我的两个问题：不能可视化编辑、会产生多余的样式。</p>
+<p>这款工具允许你直接在网页上的编辑区域内编辑表格内容。并实时生成对应的 HTML。</p>
+<p>想实现上面的“3 列 2 行的合并单元格”表格，也变得异常简单。只需要拉一个表格，然后在网页上合并单元格，就可以直接拿到源码了。</p>
+<p>如果你不需要它生成过多的样式，勾选上 <code>Do not generate CSS</code> 的选项，方便你进行二次编辑。</p>
+<p><img src="/img/in-post/untag/10126/03.png" alt="合并单元格的 HTML" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>合并单元格的 HTML</em></p>
+<p>如果已经有了一份现成的 Excel，也可以直接把 Excel 中的内容复制粘贴进去，就可以生成一份样式美观的表格。</p>
+<p>如果你的表格样式比较复杂，像什么斑马纹、部分单元格没有边框之类的。Tables Generator 也会按照最小原则，自动生成有限的 class ，对应不同的 CSS，来覆盖整张表格的样式。这可比 Excel 的做法聪明多了。</p>
+<p><img src="/img/in-post/untag/10126/04.png" alt="将简历表格转换为HTML" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>将简历表格转换为HTML</em></p>
+<p>除了方便开发者的 HTML 表格生成功能，Tables Generator 也提供了 LaTeX 和 Markdown 格式的表格生成功能。</p>
+<p>尤其是 Markdown 的表格功能，是出了名的难用，但 Tables Generator 依然能给你生成一份合格的表格。只是 Markdown 本就不支持“合并单元格”之类的特性，所以只能做普通的表格。</p>
+<p>总之，对于我生成 HTML 打印模板的需求来说，Tables Generator 已经算是完美解决了我的问题。</p>
+<h2 id="在线表格转换工具tbaleconvert">在线表格转换工具：TbaleConvert</h2>
+<p>讲完了 Tables Generator，接下来要讲的这个工具应该更受非开发者群体的欢迎。</p>
+<p><a href="https://tableconvert.com/zh-cn/">? TbaleConvert</a></p>
+<p>这款在线工具，可以完成更复杂的表格转换工作。</p>
+<p>在我的日常使用中，这款工具起到的效果是和上面的工具是反过来的。也就是用来输入 HTML，将其转成其他格式，如 Excel 和 Markdown。</p>
+<p><img src="/img/in-post/untag/10126/05.png" alt="TbaleConvert" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>TbaleConvert</em></p>
+<p>在很多网站上直接复制表格时，有时候会因为一两个空白的格子，导致复制到 Excel 里发生错行。但是如果直接复制 HTML 源码则更不容易出错。</p>
+<p><img src="/img/in-post/untag/10126/06.png" alt="从网页上直接抓取表格的 HTML 源码" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>从网页上直接抓取表格的 HTML 源码</em></p>
+<p>所以我经常在网站上复制表格的 HTML 代码，放在 TbaleConvert 中转为 Markdown 格式，再保存进 Obsidian 的笔记中。</p>
+<p><img src="/img/in-post/untag/10126/07.png" alt="转换出的 Markdown 表格效果" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>转换出的 Markdown 表格效果</em></p>
+<p>在其他支持的格式中，SQL、JSON 和 CSV 也是开发者常常会用到的格式，尤其是 SQL 语句的转换效果着实不错，配合 <a href="https://generatedata.com/">generatedata.com</a> 生成出来的 CSV 格式的假数据，很容易就能转换成批量写入的 SQL 语句。</p>
+<p><img src="/img/in-post/untag/10126/08.png" alt="表格转为 SQL 语句" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>表格转为 SQL 语句</em></p>
+<p>可能有人会说，这款工具已经支持了 Excel 转换为 HTML，是不是没必要再推荐上面的 TbaleConvert 了？</p>
+<p>在我实际体验中发现，尽管 TbaleConvert 也可以从 Excel 生成出 HTML，但是效果差了不少了，一方面不会保留 Excel 的样式，颜色、边框等都不会保留；另一方面不支持合并单元格，无法处理我遇到最多的场景。还是 Tables Generator 更适合开发者，用来生成 HTML 着实是最佳选择。</p>
+<h2 id="小结">小结</h2>
+<p>关于表格的转换，一直是一个大难题。因为不同格式之间其实是有损转换，比如你想把 HTML 转为天生功能不全的 Markdown 表格，必然会损失大量信息。</p>
+<p>因为 Excel 是最常用的表格工具，样式也最灵活多变。HTML 则适合用于网页展示，根据 Excel 无损编写的难度却不低。理论上两者勉强可以做到无损转换，只是往往需要付出不少工作才能完成。</p>
+<p>有了这两款工具之后，基本上不存在无法转换的表格了。</p>
+<hr>
+<p><a href="https://utgd.net/article/10126/">在 UNTAG 阅读原文</a></p>
+</div>  <footer class="endnote" data-astro-cid-iwstzw75> <div class="subjects" data-astro-cid-iwstzw75> <a href="/tags/#%E7%BD%91%E7%AB%99%E5%BC%80%E5%8F%91" data-astro-cid-iwstzw75>#网站开发</a> </div> <div class="signature" data-astro-cid-iwstzw75> <a class="sign small" href="/" aria-label="沨沄的博客 首页" data-astro-cid-r6zpem2t>
+Fengyun
+</a> </div> </footer> </div> <aside data-astro-cid-iwstzw75> <nav aria-label="本页目录" data-astro-cid-iwstzw75> <h2 data-astro-cid-iwstzw75>文章目录</h2> <a class="anchor" href="#可视化表格转-html-工具tables-generator" data-astro-cid-iwstzw75> 可视化表格转 HTML 工具：Tables Generator </a><a class="anchor" href="#在线表格转换工具tbaleconvert" data-astro-cid-iwstzw75> 在线表格转换工具：TbaleConvert </a><a class="anchor" href="#小结" data-astro-cid-iwstzw75> 小结 </a> <a href="#top" class="up" data-astro-cid-iwstzw75>
+回到顶部 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.03 10.53a.75.75 0 0 1-1.06 0L8 6.56l-3.97 3.97a.75.75 0 1 1-1.06-1.06l4.5-4.5a.75.75 0 0 1 1.06 0l4.5 4.5a.75.75 0 0 1 0 1.06" clip-rule="evenodd"></path></svg> </a> </nav> </aside> </div> <nav class="siblings" aria-label="相邻文章" data-astro-cid-iwstzw75> <a href="/2023/01/13/untag-9835/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+上一篇
+</small>  如何通过 Docker 搭建一个轻量 Git 服务端，并讲讲 Docker 的配置逻辑 </a> <a class="right" href="/2023/02/24/untag-10167/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75>
+下一篇
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 8A.75.75 0 0 1 2 7.25h10.19L9.47 4.53a.75.75 0 0 1 1.06-1.06l4 4a.75.75 0 0 1 0 1.06l-4 4a.75.75 0 1 1-1.06-1.06l2.72-2.72H2A.75.75 0 0 1 1.25 8" clip-rule="evenodd"></path></svg> </small>  Bing Chat 从惊艳到阉割 </a> </nav> </article>  </main> <footer class="wrap colophon"> <div class="signature">© 2017–2026 沨沄极客</div> <nav aria-label="页脚"> <a href="/myindex/">My Index</a> <a href="/navigation/">网页导航</a> <a href="/feed.xml">RSS</a> <a href="https://github.com/fengyunkkx/">
+GitHub <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.728 2.521a.75.75 0 0 1 .75.75v5.657a.751.751 0 0 1-1.5 0V5.083l-8.176 8.176a.75.75 0 0 1-1.061-1.06l8.176-8.177H7.07a.75.75 0 0 1 .001-1.5z"></path></svg> </a> </nav> <a class="icon" href="#top" aria-label="返回顶部" title="返回顶部"> <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 14.75a.75.75 0 0 1-.75-.75V3.81L4.53 6.53a.75.75 0 0 1-1.06-1.06l4-4a.75.75 0 0 1 1.06 0l4 4a.75.75 0 0 1-1.06 1.06L8.75 3.81V14a.75.75 0 0 1-.75.75" clip-rule="evenodd"></path></svg> </a> </footer> <script type="module">const n=document.querySelector(".menu"),t=document.querySelector(".mast");function a(e){n.setAttribute("aria-expanded",String(e)),n.setAttribute("aria-label",e?"收起导航":"打开导航"),t.toggleAttribute("data-open",e)}n.addEventListener("click",()=>a(!t.hasAttribute("data-open")));document.addEventListener("keydown",e=>{e.key==="Escape"&&t.hasAttribute("data-open")&&(a(!1),n.focus())});document.addEventListener("pointerdown",e=>{t.contains(e.target)||a(!1)});document.addEventListener("focusin",e=>{t.contains(e.target)||a(!1)});</script> <script>
+  if (
+    'serviceWorker' in navigator &&
+    ['https://ifoxfactory.com', 'https://www.ifoxfactory.com', 'https://fengyunkkx.github.io'].includes(
+      location.origin,
+    )
+  ) {
+    window.addEventListener(
+      'load',
+      async () => {
+        try {
+          const firstVisit = !navigator.serviceWorker.controller;
+          await navigator.serviceWorker.register('/sw.js');
+          if (firstVisit) {
+            const worker = (await navigator.serviceWorker.ready).active;
+            // The first page and its assets loaded before registration.
+            const assets = performance
+              .getEntriesByType('resource')
+              .map((entry) => entry.name)
+              .filter((url) => url.startsWith(location.origin + '/'));
+            worker?.postMessage({ type: 'foxgeeker-initial-page', assets });
+          }
+        } catch (error) {
+          console.warn('离线阅读暂不可用', error);
+        }
+      },
+      { once: true },
+    );
+  }
+</script> </body> </html> <script type="module">const c=document.querySelector(".share"),s=document.querySelector(".credits .status");c.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href.split("#")[0]),c.dataset.done="true",s.textContent="链接已复制",window.setTimeout(()=>{delete c.dataset.done,s.textContent=""},1800)}catch{s.textContent="请复制浏览器地址栏中的链接"}});document.querySelectorAll("[data-post-content] img").forEach(t=>{const n=()=>{if(!t.isConnected)return;const o=t.closest("a"),e=document.createElement(o?"span":"a");e instanceof HTMLAnchorElement&&(e.href=t.src,e.rel="noopener noreferrer",e.target="_blank"),e.className="missing-image",e.textContent=(t.alt&&!/\.(jpg|png|gif|jpeg|webp)$/i.test(t.alt)?t.alt+" · ":"")+"图片未能载入，打开原图 ↗",t.replaceWith(e)};t.addEventListener("error",n,{once:!0}),t.complete&&!t.naturalWidth&&n()});const r=Array.from(document.querySelectorAll("aside .anchor")),l=r.map(t=>document.getElementById(decodeURIComponent(t.hash.slice(1)))),d=document.querySelector(".progress"),u=document.documentElement;let i=-2;function a(){d.style.transform="scaleX("+Math.min(1,scrollY/Math.max(1,u.scrollHeight-innerHeight))+")";let t=l.length-1;for(;t>=0&&(l[t]?.getBoundingClientRect().top??1/0)>=innerHeight*.25;)t--;if(t!==i){if(r[i]?.removeAttribute("aria-current"),r[t]?.setAttribute("aria-current","location"),t>=0){const n=r[t].parentElement,o=r[t].getBoundingClientRect(),e=n.getBoundingClientRect();(o.bottom>e.bottom||o.top<e.top)&&(n.scrollTop+=o.top-e.top-e.height*.35)}i=t}}window.addEventListener("scroll",a,{passive:!0});window.addEventListener("resize",a);window.addEventListener("load",a);a();</script>

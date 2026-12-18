@@ -1,0 +1,194 @@
+<!DOCTYPE html><html lang="zh-CN" class="light" data-theme="light"> <head><meta charset="UTF-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="/_astro/dm-sans-latin-wght-normal.Xz1IZZA0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/noto-serif-sc-titles.woff2" as="font" type="font/woff2" crossorigin><title>2025 年 NAS 公网访问的好方案，配置 IPv6 DDNS 详解 · 沨沄的博客</title><meta name="description" content="由于各种各样的原因，各地都在缩紧 IPv4 公网地址。新开的宽带已经很难拿到 IPv4 公网地址。原本已经开通的 IPv4 公网地址也有可能因为各种原因（近期主要是 PCDN）被运营商收回。V2EX…"><meta name="author" content="沨沄极客"><link rel="canonical" href="https://ifoxfactory.com/2025/01/09/untag-21030/"><link rel="alternate" type="application/rss+xml" href="/feed.xml" title="沨沄的博客"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#F5F1E6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0B1224" media="(prefers-color-scheme: dark)"><meta property="og:type" content="article"><meta property="og:url" content="https://ifoxfactory.com/2025/01/09/untag-21030/"><meta property="og:title" content="2025 年 NAS 公网访问的好方案，配置 IPv6 DDNS 详解 · 沨沄的博客"><meta property="og:description" content="由于各种各样的原因，各地都在缩紧 IPv4 公网地址。新开的宽带已经很难拿到 IPv4 公网地址。原本已经开通的 IPv4 公网地址也有可能因为各种原因（近期主要是 PCDN）被运营商收回。V2EX…"><meta property="og:image" content="https://ifoxfactory.com/img/in-post/untag/21030/banner.webp"><meta property="article:published_time" content="2025-01-09T18:00:00.000Z"><script>(function(){const colors = ["#F5F1E6","#0B1224"];
+
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        const prefers = matchMedia('(prefers-color-scheme: dark)');
+        function apply() {
+          let theme;
+          try {
+            theme = localStorage.getItem('fox-theme');
+          } catch {}
+          const dark = (theme || (prefers.matches ? 'dark' : 'light')) === 'dark';
+          root.dataset.theme = dark ? 'dark' : 'light';
+          root.classList.toggle('dark', dark);
+          root.classList.toggle('light', !dark);
+          document
+            .querySelectorAll('meta[name=theme-color]')
+            .forEach((el) => (el.content = colors[dark ? 1 : 0]));
+        }
+        apply();
+        prefers.addEventListener('change', apply);
+        window.addEventListener('storage', apply);
+        window.addEventListener('pageshow', apply);
+      })();
+    })();</script><noscript><style is:global>
+        .topbar .tools {
+          display: none;
+        }
+        .mast .topbar nav {
+          display: flex;
+          position: static;
+          border: 0;
+          gap: 1rem;
+        }
+        .mast .topbar {
+          height: auto;
+          min-height: 4rem;
+          flex-wrap: wrap;
+          padding-block: 0.5rem;
+        }
+      </style></noscript><link rel="stylesheet" href="/_astro/Hills.5xVACFb3.css"><style>svg[data-astro-cid-vzfs6dvf],img[data-astro-cid-vzfs6dvf]{display:block;width:100%;height:100%;object-fit:cover}svg[data-astro-cid-vzfs6dvf]{--paper: var(--color-paper);--base: var(--color-sage-200);--light: var(--color-sage-100);--mid: var(--color-sage-500);--dark: var(--color-ink);--gold: var(--color-gold-400)}.flight[data-astro-cid-vzfs6dvf],.phone[data-astro-cid-vzfs6dvf],.bolt[data-astro-cid-vzfs6dvf]{--base: var(--color-slate-200);--light: var(--color-slate-300);--mid: var(--color-slate-500);--dark: var(--color-slate-800);--gold: var(--color-gold-200)}.code[data-astro-cid-vzfs6dvf],.film[data-astro-cid-vzfs6dvf],.folder[data-astro-cid-vzfs6dvf]{--base: var(--color-stone-200);--light: var(--color-stone-100);--mid: var(--color-slate-600);--dark: var(--color-slate-800);--gold: var(--color-rufous-400)}.photo[data-astro-cid-vzfs6dvf]{--base: var(--color-rufous-100);--light: var(--color-rufous-200);--mid: var(--color-sage-400);--gold: var(--color-gold-200)}.dark svg[data-astro-cid-vzfs6dvf]{filter:brightness(.88)}
+span[data-astro-cid-n7lyrcop]{white-space:nowrap}
+</style><link rel="stylesheet" href="/_astro/Masthead.C9nE8-S2.css"><link rel="stylesheet" href="/_astro/_..JW4LBGDz.css"></head> <body id="top"> <a href="#main" class="skip-link">
+跳到正文
+</a> <header class="mast"> <div class="wrap topbar"> <a class="brand" href="/" aria-label="沨沄的博客 首页"> <svg width="40" height="40" viewBox="212 212 600 600" style="color: var(--rufous)" aria-hidden="true" focusable="false">
+  <path transform="translate(218 218) scale(6)" fill="currentColor" fill-rule="evenodd" d="M2 27 17 24Q20 19 24 17L23 2 36 13 52 1Q53 13 49 24C51 40 69 47 60 69Q79 55 79 22C105 43 100 79 79 91Q68 97 48 97H12Q13 90 21 88L22 68 15 72Q17 54 33 38Q9 39 2 27Z
+       M20 26Q25 20 33 20Q30 32 20 26Z
+       M31 73 30 89H44Q36 82 39 72 41 66 51 59 33 60 31 73Z" />
+</svg> <span>沨沄的博客</span> </a> <nav id="navigation" aria-label="主导航"> <a href="/" aria-current="location"> 文章 </a><a href="/tags/"> 标签 </a><a href="/about/"> 关于 </a> </nav> <div class="tools"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var g=Object.defineProperty;var w=(c,s,d)=>s in c?g(c,s,{enumerable:!0,configurable:!0,writable:!0,value:d}):c[s]=d;var l=(c,s,d)=>w(c,typeof s!="symbol"?s+"":s,d);var E=new Set(["__proto__","constructor","prototype"]);{let c={0:t=>y(t),1:t=>d(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(d(t)),5:t=>new Set(d(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>Number.POSITIVE_INFINITY*t},s=t=>{let[p,e]=t;return p in c?c[p](e):void 0},d=t=>t.map(s),y=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([p,e])=>[p,s(e)]));class f extends HTMLElement{constructor(){super(...arguments);l(this,"Component");l(this,"hydrator");l(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let n=this.querySelectorAll("astro-slot"),r={},i=this.querySelectorAll("template[data-astro-template]");for(let o of i){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("data-astro-template")||"default"]=o.innerHTML,o.remove())}for(let o of n){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("name")||"default"]=o.innerHTML)}let u;try{u=this.hasAttribute("props")?y(JSON.parse(this.getAttribute("props"))):{}}catch(o){let a=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(a+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${a}`,this.getAttribute("props"),o),o}let h;await this.hydrator(this)(this.Component,u,r,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});l(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),n.disconnect(),this.childrenConnectedCallback()},n=new MutationObserver(()=>{var r;((r=this.lastChild)==null?void 0:r.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});n.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}getRetryImportUrl(e){let n=new URL(e,document.baseURI),r=`astro-retry=${Date.now()}`,i=n.hash.replace(/^#/,"");return n.hash=i?`${i}&${r}`:r,n.toString()}async importWithRetry(e){try{return await import(e)}catch(n){return await new Promise(r=>setTimeout(r,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let n=this.getAttribute("component-url"),r=new CustomEvent("astro:hydration-error",{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:n}});this.dispatchEvent(r)&&console.error(`[astro-island] Error hydrating ${n}`,e)}async start(){let e=JSON.parse(this.getAttribute("opts")),n=this.getAttribute("client");if(Astro[n]===void 0){window.addEventListener(`astro:${n}`,()=>this.start(),{once:!0});return}try{await Astro[n](async()=>{let r=this.getAttribute("renderer-url");try{let[i,{default:u}]=await Promise.all([this.importWithRetry(this.getAttribute("component-url")),r?this.importWithRetry(r):Promise.resolve({default:()=>()=>{}})]),h=this.getAttribute("component-export")||"default";if(h.includes(".")){this.Component=i;for(let m of h.split(".")){if(E.has(m)||!this.Component||typeof this.Component!="object"&&typeof this.Component!="function"||!Object.hasOwn(this.Component,m))throw new Error(`Invalid component export path: ${h}`);this.Component=this.Component[m]}}else{if(E.has(h))throw new Error(`Invalid component export path: ${h}`);this.Component=i[h]}return this.hydrator=u,this.hydrate}catch(i){return this.handleHydrationError(i),()=>{}}},e,this)}catch(r){this.handleHydrationError(r)}}attributeChangedCallback(){this.hydrate()}}l(f,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",f)}})();</script><astro-island uid="ZGVI1y" prefix="r23" component-url="/_astro/Controls.BAW9q9ad.js" component-export="default" renderer-url="/_astro/client.CCOBmp9K.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;Controls&quot;,&quot;value&quot;:true}" await-children><div class="header-controls"><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="搜索文章" id="react-aria-_r23R_d_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0m-.82 4.74a6 6 0 1 1 1.06-1.06l2.79 2.79a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd"></path></svg></button><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="切换到深色模式" id="react-aria-_r23R_e_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="day" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 3a.75.75 0 0 1-.75-.75V.75a.75.75 0 0 1 1.5 0v1.5A.75.75 0 0 1 8 3m0 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8m-.75 3.25a.75.75 0 0 0 1.5 0v-1.5a.75.75 0 0 0-1.5 0zM13 8a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5A.75.75 0 0 1 13 8M.75 7.25a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 0-1.5zm10.786-2.786a.75.75 0 0 1 0-1.06l1.06-1.06a.75.75 0 0 1 1.06 1.06l-1.06 1.06a.75.75 0 0 1-1.06 0m-9.193 8.132a.75.75 0 0 0 1.06 1.06l1.062-1.06a.75.75 0 0 0-1.061-1.06zm9.193-1.06a.75.75 0 0 1 1.06 0l1.06 1.06a.75.75 0 0 1-1.06 1.06l-1.06-1.06a.75.75 0 0 1 0-1.06M3.404 2.343a.75.75 0 0 0-1.06 1.06l1.06 1.061a.75.75 0 1 0 1.06-1.06z" clip-rule="evenodd"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="night" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 13.5a5.5 5.5 0 0 0 2.263-10.514 5.5 5.5 0 0 1-7.278 7.278A5.5 5.5 0 0 0 8 13.5M1.045 8.795a7.001 7.001 0 1 0 7.75-7.75l-.028-.003A7 7 0 0 0 8 1c-.527 0-.59.842-.185 1.18a4 4 0 0 1 .342.322A4 4 0 1 1 2.18 7.814C1.842 7.41 1 7.474 1 8a7 7 0 0 0 .045.794" clip-rule="evenodd"></path></svg></button></div><!--astro:end--></astro-island> <button class="icon menu" aria-label="打开导航" aria-controls="navigation" aria-expanded="false"> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 3.25A.75.75 0 0 1 2 2.5h12A.75.75 0 0 1 14 4H2a.75.75 0 0 1-.75-.75m0 4.75A.75.75 0 0 1 2 7.25h12a.75.75 0 0 1 0 1.5H2A.75.75 0 0 1 1.25 8M2 12a.75.75 0 0 0 0 1.5h12a.75.75 0 0 0 0-1.5z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 3.47a.75.75 0 0 1 1.06 0L8 6.94l3.47-3.47a.75.75 0 1 1 1.06 1.06L9.06 8l3.47 3.47a.75.75 0 1 1-1.06 1.06L8 9.06l-3.47 3.47a.75.75 0 0 1-1.06-1.06L6.94 8 3.47 4.53a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </button> </div> </div> </header> <main id="main">  <div class="progress" aria-hidden="true" data-astro-cid-iwstzw75></div> <article class="wrap reading" data-astro-cid-iwstzw75> <a href="/#stories" class="back" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+返回文章目录
+</a> <header class="headline" data-astro-cid-iwstzw75> <div class="title" data-astro-cid-iwstzw75> <!-- prettier-ignore --> <h1 id="2025-年-nas-公网访问的好方案配置-ipv6-ddns-详解" class="editorial" data-astro-cid-iwstzw75>2025 年 NAS 公网<span data-astro-cid-n7lyrcop>访问</span>的好<span data-astro-cid-n7lyrcop>方案</span>，<span data-astro-cid-n7lyrcop>配置</span> IPv6 DDNS 详解</h1>  <div class="credits" data-astro-cid-iwstzw75> <a href="/about/" rel="author" data-astro-cid-iwstzw75> 沨沄极客 </a> <time datetime="2025-01-09T18:00:00.000Z" data-astro-cid-iwstzw75>2025.01.09</time> <span class="reading-time" data-astro-cid-iwstzw75>约 8 分钟</span>  <button class="icon share" type="button" aria-label="复制文章链接" title="复制文章链接" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 6.53a.75.75 0 0 1 1.06 1.061l-.727.727a2.743 2.743 0 0 0 3.879 3.879l.727-.727a.75.75 0 0 1 1.06 1.06l-.726.727a4.243 4.243 0 0 1-6-6zm8 1.879a.75.75 0 0 0 1.06 1.06l.727-.726a4.243 4.243 0 0 0-6-6l-.727.727a.75.75 0 0 0 1.061 1.06l.727-.727a2.743 2.743 0 0 1 3.879 3.879zm-.94-1.879a.75.75 0 1 0-1.06-1.06l-4 4a.75.75 0 1 0 1.06 1.06z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.5 8a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0M15 8A7 7 0 1 1 1 8a7 7 0 0 1 14 0m-3.9-1.55a.75.75 0 1 0-1.2-.9L7.419 8.858 6.03 7.47a.75.75 0 0 0-1.06 1.06l2 2a.75.75 0 0 0 1.13-.08z" clip-rule="evenodd"></path></svg> </button> <span class="status" role="status" data-astro-cid-iwstzw75></span> </div> </div> <a href="/img/in-post/untag/21030/banner.webp" class="plate banner" aria-label="查看完整题图" data-astro-cid-iwstzw75> <img src="/img/in-post/untag/21030/banner.webp" width="400" height="240" loading="lazy" decoding="async" alt="" data-astro-cid-vzfs6dvf> </a> </header> <div class="body-grid" data-astro-cid-iwstzw75> <div class="measure" data-astro-cid-iwstzw75> <details class="article-index" data-astro-cid-iwstzw75> <summary data-astro-cid-iwstzw75>
+文章目录
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M2.97 5.47a.75.75 0 0 1 1.06 0L8 9.44l3.97-3.97a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </summary> <a href="#如何理解公网-ip-的作用" data-astro-cid-iwstzw75> 如何理解公网 IP 的作用？ </a><a href="#准备工作" data-astro-cid-iwstzw75> 准备工作 </a><a href="#验证能否直连-ipv6-地址" data-astro-cid-iwstzw75> 验证能否直连 IPv6 地址 </a><a href="#方案一直接使用-synology-的-ddns-服务" data-astro-cid-iwstzw75> 方案一：直接使用 Synology 的 DDNS 服务 </a><a href="#方案二使用-docker-部署一个-ddns-go-服务" data-astro-cid-iwstzw75> 方案二：使用 Docker 部署一个 DDNS-GO 服务 </a><a href="#qa" data-astro-cid-iwstzw75> Q&amp;A </a><a class="sub" href="#qfrp-方案会受影响吗" data-astro-cid-iwstzw75> Q：FRP 方案会受影响吗？ </a><a class="sub" href="#q我还需要在路由器上做端口映射吗" data-astro-cid-iwstzw75> Q：我还需要在路由器上做端口映射吗？ </a><a class="sub" href="#q路由器中有一个-nat66-选项需要打开吗" data-astro-cid-iwstzw75> Q：路由器中有一个 NAT66 选项需要打开吗？ </a><a class="sub" href="#q其他品牌的-nas-是否可以部署-ddns-go" data-astro-cid-iwstzw75> Q：其他品牌的 NAS 是否可以部署 DDNS-GO？ </a> </details> <div class="prose" data-post-content data-astro-cid-iwstzw75><p>由于各种各样的原因，各地都在缩紧 IPv4 公网地址。新开的宽带已经很难拿到 IPv4 公网地址。原本已经开通的 IPv4 公网地址也有可能因为各种原因（近期主要是 PCDN）被运营商收回。V2EX 的<a href="https://www.v2ex.com/go/bb">宽带症候群频道</a>一直都有<a href="https://www.v2ex.com/t/1091911">这类帖子</a> 在讨论收回。</p>
+<p>而 IPv4 地址收回这个问题会影响远程访问自己家中的 NAS、监控等设备。尤其是在通过 DDNS 解析的方案中，公网 IP 地址是一个必备的环节。</p>
+<p>好在本次收回的只是 IPv4 地址，IPv6 地址仍然是国家鼓励的。本文就来讲讲如何改用 IPv6 实现远程访问。</p>
+<h2 id="如何理解公网-ip-的作用">如何理解公网 IP 的作用？</h2>
+<p>首先，我们需要简单了解下公网 IP 起到的作用。</p>
+<p>DDNS 其实就是动态 DNS。DNS 本身只是起到“解析”的作用。</p>
+<p>当你购买了一个域名，通过 DNS 解析到一个 IP 时。你就可以通过域名访问这个 IP 代表的设备了。</p>
+<p>同样的，当你购买了一个域名，通过 DNS 解析到自己家里的 IP，你就可以通过这个域名访问到家里路由器了。然后由于家里的 IP 通常是动态的，你需要在自己的 NAS 上配置个服务，每当 IP 变化的时候告诉域名提供商，我的 IP 变化了。这就是 DDNS 的本质。</p>
+<p>我画了一张简单的示意图：</p>
+<p><img src="/img/in-post/untag/21030/01.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p>现在 IPv4 的公网 IP 被收回，这就意味着直接访问 IP 地址也无法访问到设备了，域名即便启用了 DDNS，也是指向了一个错误的 IP，自然就访问不到自己家里的设备了。</p>
+<p>好在目前 IPv6 的成熟度也足够高，手机 4G、公司网络通常也都是默认分配 IPv6 地址的，那么就可以考虑改用基于 IPv6 的 DDNS 服务来实现。</p>
+<p>现在回到开头。由于目前运营商只是收回 IPv4 的 IP，IPv6 的 IP 仍然可用，所以正确配置 IPv6 的 DDNS 就可以恢复访问了。</p>
+<p>那么，如何判断自己是否可能受此影响呢？</p>
+<p>最简单的判断方法是，如果你是通过 NAS 中“外部访问 - DDNS”这里进行配置的，那么这一定会影响你的正常使用。</p>
+<p><img src="/img/in-post/untag/21030/02.png" alt="DDNS 界面" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>DDNS 界面</em></p>
+<h2 id="准备工作">准备工作</h2>
+<p>第一步，你需要确认你有 IPv6 公网 IP。</p>
+<p>最简单的方法就是，进入路由器，在路由器中启用 IPv6。</p>
+<p>然后在 NAS - 控制面板 - 网络 - 网络界面，展开“局域网 1”，查看是否有 IPv6 地址。一般来说这里会有 3 个地址。</p>
+<p>如果没有，请先联系你的电信运营商，要求开通 IPv6 的公网访问。一个常见的理由是“家中有监控，需要从外部访问”。等开通完毕后，才能做后续的操作。</p>
+<p><img src="/img/in-post/untag/21030/03.png" alt="此处应该有一排地址" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>此处应该有一排地址</em></p>
+<p>这里需要稍微补充一点关于 IPv6 的知识，这些地址最后有一个 <code>/64</code> 和 <code>/128</code>，代表“子网前缀。</p>
+<ul>
+<li><code>/64</code>：IPv6 地址的前 64 位用于表示网络部分，后 64 位表示主机部分。这意味着你可以在这个子网范围内分配很多不同的主机地址。</li>
+<li><code>/128</code>：IPv6 地址的全部 128 位都是网络前缀，表示这是一个单一的、唯一的地址，无法再进一步分配子地址。</li>
+</ul>
+<p>假设你看到了下面这一串地址，你应该使用的是 <code>/128</code> 的 <code>2401:821d:2e21:2bdc::103e</code> 来访问你的 NAS。</p>
+<p>而如果只有 <code>fe80:</code> 开头的 IPv6 地址，那是不行的，因为 <code>fe80</code> 是类似于 IPv4 的 <code>127.0.0.1</code> 中的 <code>127</code> ，也就是说，这是一个局域网内网的地址。</p>
+<pre><code>2401:821d:2e21:2bdc:211:42fa:fec1:32db/64
+2401:821d:2e21:2bdc::103e/128
+fe80::211:32fe:fee5:35db/64
+</code></pre>
+<h2 id="验证能否直连-ipv6-地址">验证能否直连 IPv6 地址</h2>
+<p>所以，你现在需要验证一下，这台 NAS 能否被外网访问了。</p>
+<p>验证的方法是两步：</p>
+<ul>
+<li>验证内网通了：在 PC/手机上使用内网，浏览器访问 NAS 的内网地址 <code>http://[fe80::211:32fe:fee5:35db]:5000</code>（DSM 的管理界面），如果 OK，说明内网的 IPv6 没问题。</li>
+<li>验证外网通了：在手机上使用 5G 网络，模拟外部访问。浏览器访问 NAS 的外网地址 <code>http://[2401:821d:2e21:2bdc::103e]:5000</code> ，如果 OK，说明外网的 IPv6 没问题。</li>
+</ul>
+<p>注意，IPv6 直接访问时必须在地址前后加上中括号 <code>[]</code>。然后浏览器必须完整输入 <code>http://</code> 和端口号，才能正确访问 IPv6 地址。</p>
+<p><strong>只有直连 IPv6 没问题了，才能继续后面的 DDNS 配置工作。</strong> 否则连直连 IPv6 都连不上的话，无论后面怎么配置，都会是无用功。</p>
+<p>接下来有两种方案来配置 DDNS。</p>
+<h2 id="方案一直接使用-synology-的-ddns-服务">方案一：直接使用 Synology 的 DDNS 服务</h2>
+<p>如果你用的是群晖官方提供的 Synology DDNS 服务。那么只需要在 NAS 中“外部访问 - DDNS”这里，简单修改一下 IPv6 地址，使其支持 IPv6 。配置就结束了。</p>
+<p><img src="/img/in-post/untag/21030/04.png" alt="配置 DDNS" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>配置 DDNS</em></p>
+<p>这里只要把外部地址（IPv6）这里修改到一个可用的地址即可。然后如果你没有可公网访问的 IPv4 地址，最好把 IPv4 停用。</p>
+<p>然后尝试访问你配置的域名，如果可以正常访问，就没问题了。</p>
+<p>如果发现无法访问，首先检查你自己的设备是否具备 IPv6 的 IP 地址。因为 IPv6 设备之间才能互相访问，如果外部的设备只有 IPv4 的 IP ，也是不能正常访问“只有 IPv6”的域名和服务的。</p>
+<p>最简单的方法就是用手机 5G 网络进行访问，5G 会默认分配 IPv6 的地址。</p>
+<h2 id="方案二使用-docker-部署一个-ddns-go-服务">方案二：使用 Docker 部署一个 DDNS-GO 服务</h2>
+<p>如果你有自己的域名，原本也可以用群晖自带的 DDNS 来实现 IPv4 地址自动解析。现在 IPv4 不能用了，群晖又不提供 IPv6 的 DDNS 解析服务，那我们就需要自己找一个支持 IPv6 的 DDNS 解析服务了。</p>
+<p>首先，你需要在 DNS 运营商那里配置一个 AAAA 记录，比如你的域名是 xxx.com，你需要在 DNS 那里配置一个 cloud.xxx.com 的 AAAA 记录。记录值可以随便填写一个符合 IPv6 格式的，比如 <code>2400:da00::dbf:0:100</code> 。</p>
+<p><img src="/img/in-post/untag/21030/05.png" alt="配置 AAAA 记录" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>配置 AAAA 记录</em></p>
+<p>接下来在 NAS 上操作。</p>
+<p>你需要用 Docker 部署一个 DDNS-GO 服务。这个服务像群晖 DDNS 一样，也提供了很多国内外运营商的自动化 DDNS 解析功能。</p>
+<p>Docker 部署 DDNS-GO 只需要在群晖的 Container Manger - 注册表中搜索 DDNS-GO，选择第一个。</p>
+<p><img src="/img/in-post/untag/21030/06.png" alt="下载 ddns-go 镜像" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>下载 ddns-go 镜像</em></p>
+<p>如果下载困难，可以参考此文：</p>
+<p><a href="https://utgd.net/article/20798">Docker 镜像源下线，Image 越来越难以拉取？试试下载后离线转移到线上环境</a></p>
+<p>然后创建容器，勾选“启用自动重新启动”。</p>
+<p><img src="/img/in-post/untag/21030/07.png" alt="勾选“启用自动重新启动”" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>勾选“启用自动重新启动”</em></p>
+<p>这里选择 host ，也就是直接使用宿主机的网络，这样才能正确获取 NAS 的 IP 地址。</p>
+<p><img src="/img/in-post/untag/21030/08.png" alt="选择 host" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>选择 host</em></p>
+<p>存储空间这里配置一个目录，映射到容器内的 <code>/root/</code> 目录下。DDNS-GO 会把配置文件存储在这个目录。</p>
+<p><img src="/img/in-post/untag/21030/09.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p>完成后，你就可以直接访问 <code>【NAS IP 地址】:9876</code> ，然后配置一个用户名密码，就可以进入到 DDNS 的配置界面了。</p>
+<p>这里支持一系列国内外的 DDNS 解析服务，你在哪个对应的平台购买了域名，就按哪个平台的 API Key 文档获取 Key。</p>
+<p><img src="/img/in-post/untag/21030/10.png" alt="DDNS GO" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>DDNS GO</em></p>
+<p>然后启用 IPv6 的解析。这里选择通过网卡获取。然后 Domains 里写你的域名。比如 <code>cloud.xxx.com</code> 。</p>
+<p><img src="/img/in-post/untag/21030/11.png" alt="在这里配置域名" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>在这里配置域名</em></p>
+<p>完成后，就可以尝试访问 <code>http://cloud.xxx.com:5000</code> 看到 NAS 的管理页面了，此时已经实现了通过 IPv6 访问了。</p>
+<h2 id="qa">Q&amp;A</h2>
+<h3 id="qfrp-方案会受影响吗">Q：FRP 方案会受影响吗？</h3>
+<p>而收回公网 IP 不会影响 FRP 方案（Fast Reverse Proxy）实现公网访问的用户。</p>
+<p>因为 FRP 方案不需要公网 IP，FRP 主要是通过反向代理技术将内网设备的服务暴露到外网，而无需设备直接暴露在公网中。通过隧道就不涉及到公网 IP。</p>
+<p><img src="/img/in-post/untag/21030/12.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p>为什么在这两个方案中我更喜欢 DDNS 呢？因为 FRP 会受限于服务器的上下行带宽，服务器本身也需要费用。所以我总是将其作为备选方案。</p>
+<h3 id="q我还需要在路由器上做端口映射吗">Q：我还需要在路由器上做端口映射吗？</h3>
+<p>你会注意到，以往的方案中还有一步“路由器端口映射到 NAS”，暴露出去的是路由器的公网 IP。而现在通过 DDNS-GO 操作后，就变成了“直接访问 NAS 的 IPv6 地址”。即为 IPv6 中端到端直连。因此不再需要通过路由器转发。</p>
+<p>但如果你局域网中还有其他的设备需要映射出去（比如除了 NAS 之外还有监控 NVR），那么就需要考虑在路由器上配置一个 IPv6 DDNS 服务，让路由器做端口转发了。</p>
+<h3 id="q路由器中有一个-nat66-选项需要打开吗">Q：路由器中有一个 NAT66 选项需要打开吗？</h3>
+<p>一般来说，不需要 NAT66，因为 IPv6 本身就能提供端到端的直接连接。</p>
+<p><strong>常规建议</strong>：如果外网通过 IPv6 可以直接访问 NAS，则关闭 NAT66。</p>
+<p>例外情况是，如果你的网络架构要求必须使用 NAT66（例如需要把内网地址重新映射到公网地址），才需要启用。</p>
+<h3 id="q其他品牌的-nas-是否可以部署-ddns-go">Q：其他品牌的 NAS 是否可以部署 DDNS-GO？</h3>
+<p>当然可以！</p>
+<p>使用群晖的图形界面配置 Docker 只是很大程度上避免命令行操作，让配置更简单易懂，不容易出错。</p>
+<p>只要是支持 Docker、能够开启终端的 NAS、Linux、Windows、Mac 设备，都可以安装和配置 DDNS-GO 服务。路由器本身也可以部署。</p>
+<p><a href="https://github.com/jeessy2/ddns-go">🔗 GitHub - jeessy2/ddns-go</a></p>
+<p>如果你具备使用命令行的能力，你可以自行了解官方文档，文档也都是中文的。本文就不做进一步展开了。</p>
+<p>如果你想了解更多有关 NAS 相关的知识，欢迎购买本站的《<a href="https://utgd.net/product/2">家用 NAS 入门指南</a>》。</p>
+<p><a href="https://utgd.net/product/2"><img src="/img/in-post/untag/21030/13.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a></p>
+<hr>
+<p><a href="https://utgd.net/article/21030/">在 UNTAG 阅读原文</a></p>
+</div>  <footer class="endnote" data-astro-cid-iwstzw75> <div class="subjects" data-astro-cid-iwstzw75> <a href="/tags/#nas" data-astro-cid-iwstzw75>#NAS</a><a href="/tags/#%E7%BD%91%E7%BB%9C" data-astro-cid-iwstzw75>#网络</a> </div> <div class="signature" data-astro-cid-iwstzw75> <a class="sign small" href="/" aria-label="沨沄的博客 首页" data-astro-cid-r6zpem2t>
+Fengyun
+</a> </div> </footer> </div> <aside data-astro-cid-iwstzw75> <nav aria-label="本页目录" data-astro-cid-iwstzw75> <h2 data-astro-cid-iwstzw75>文章目录</h2> <a class="anchor" href="#如何理解公网-ip-的作用" data-astro-cid-iwstzw75> 如何理解公网 IP 的作用？ </a><a class="anchor" href="#准备工作" data-astro-cid-iwstzw75> 准备工作 </a><a class="anchor" href="#验证能否直连-ipv6-地址" data-astro-cid-iwstzw75> 验证能否直连 IPv6 地址 </a><a class="anchor" href="#方案一直接使用-synology-的-ddns-服务" data-astro-cid-iwstzw75> 方案一：直接使用 Synology 的 DDNS 服务 </a><a class="anchor" href="#方案二使用-docker-部署一个-ddns-go-服务" data-astro-cid-iwstzw75> 方案二：使用 Docker 部署一个 DDNS-GO 服务 </a><a class="anchor" href="#qa" data-astro-cid-iwstzw75> Q&amp;A </a><a class="anchor sub" href="#qfrp-方案会受影响吗" data-astro-cid-iwstzw75> Q：FRP 方案会受影响吗？ </a><a class="anchor sub" href="#q我还需要在路由器上做端口映射吗" data-astro-cid-iwstzw75> Q：我还需要在路由器上做端口映射吗？ </a><a class="anchor sub" href="#q路由器中有一个-nat66-选项需要打开吗" data-astro-cid-iwstzw75> Q：路由器中有一个 NAT66 选项需要打开吗？ </a><a class="anchor sub" href="#q其他品牌的-nas-是否可以部署-ddns-go" data-astro-cid-iwstzw75> Q：其他品牌的 NAS 是否可以部署 DDNS-GO？ </a> <a href="#top" class="up" data-astro-cid-iwstzw75>
+回到顶部 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.03 10.53a.75.75 0 0 1-1.06 0L8 6.56l-3.97 3.97a.75.75 0 1 1-1.06-1.06l4.5-4.5a.75.75 0 0 1 1.06 0l4.5 4.5a.75.75 0 0 1 0 1.06" clip-rule="evenodd"></path></svg> </a> </nav> </aside> </div> <nav class="siblings" aria-label="相邻文章" data-astro-cid-iwstzw75> <a href="/2025/01/07/untag-21031/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+上一篇
+</small> <span class="access-label"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1a4 4 0 0 1 4 4v1l.154.004A3 3 0 0 1 15 9v3a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V9a3 3 0 0 1 2.846-2.996L4 6V5a4 4 0 0 1 4-4m0 7.75a.75.75 0 0 0-.75.75v2a.75.75 0 0 0 1.5 0v-2A.75.75 0 0 0 8 8.75M8 2.5A2.5 2.5 0 0 0 5.5 5v1h5V5A2.5 2.5 0 0 0 8 2.5" clip-rule="evenodd"></path></svg>试读</span> 有趣的在线小工具：RSS.Beauty，让 RSS 也能赏心悦目 </a> <a class="right" href="/2025/01/16/untag-21035/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75>
+下一篇
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 8A.75.75 0 0 1 2 7.25h10.19L9.47 4.53a.75.75 0 0 1 1.06-1.06l4 4a.75.75 0 0 1 0 1.06l-4 4a.75.75 0 1 1-1.06-1.06l2.72-2.72H2A.75.75 0 0 1 1.25 8" clip-rule="evenodd"></path></svg> </small> <span class="access-label"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1a4 4 0 0 1 4 4v1l.154.004A3 3 0 0 1 15 9v3a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V9a3 3 0 0 1 2.846-2.996L4 6V5a4 4 0 0 1 4-4m0 7.75a.75.75 0 0 0-.75.75v2a.75.75 0 0 0 1.5 0v-2A.75.75 0 0 0 8 8.75M8 2.5A2.5 2.5 0 0 0 5.5 5v1h5V5A2.5 2.5 0 0 0 8 2.5" clip-rule="evenodd"></path></svg>试读</span> 本地部署 Ntfy 服务，实现一套类 Webhook 推送服务 </a> </nav> </article>  </main> <footer class="wrap colophon"> <div class="signature">© 2017–2026 沨沄极客</div> <nav aria-label="页脚"> <a href="/myindex/">My Index</a> <a href="/navigation/">网页导航</a> <a href="/feed.xml">RSS</a> <a href="https://github.com/fengyunkkx/">
+GitHub <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.728 2.521a.75.75 0 0 1 .75.75v5.657a.751.751 0 0 1-1.5 0V5.083l-8.176 8.176a.75.75 0 0 1-1.061-1.06l8.176-8.177H7.07a.75.75 0 0 1 .001-1.5z"></path></svg> </a> </nav> <a class="icon" href="#top" aria-label="返回顶部" title="返回顶部"> <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 14.75a.75.75 0 0 1-.75-.75V3.81L4.53 6.53a.75.75 0 0 1-1.06-1.06l4-4a.75.75 0 0 1 1.06 0l4 4a.75.75 0 0 1-1.06 1.06L8.75 3.81V14a.75.75 0 0 1-.75.75" clip-rule="evenodd"></path></svg> </a> </footer> <script type="module">const n=document.querySelector(".menu"),t=document.querySelector(".mast");function a(e){n.setAttribute("aria-expanded",String(e)),n.setAttribute("aria-label",e?"收起导航":"打开导航"),t.toggleAttribute("data-open",e)}n.addEventListener("click",()=>a(!t.hasAttribute("data-open")));document.addEventListener("keydown",e=>{e.key==="Escape"&&t.hasAttribute("data-open")&&(a(!1),n.focus())});document.addEventListener("pointerdown",e=>{t.contains(e.target)||a(!1)});document.addEventListener("focusin",e=>{t.contains(e.target)||a(!1)});</script> <script>
+  if (
+    'serviceWorker' in navigator &&
+    ['https://ifoxfactory.com', 'https://www.ifoxfactory.com', 'https://fengyunkkx.github.io'].includes(
+      location.origin,
+    )
+  ) {
+    window.addEventListener(
+      'load',
+      async () => {
+        try {
+          const firstVisit = !navigator.serviceWorker.controller;
+          await navigator.serviceWorker.register('/sw.js');
+          if (firstVisit) {
+            const worker = (await navigator.serviceWorker.ready).active;
+            // The first page and its assets loaded before registration.
+            const assets = performance
+              .getEntriesByType('resource')
+              .map((entry) => entry.name)
+              .filter((url) => url.startsWith(location.origin + '/'));
+            worker?.postMessage({ type: 'foxgeeker-initial-page', assets });
+          }
+        } catch (error) {
+          console.warn('离线阅读暂不可用', error);
+        }
+      },
+      { once: true },
+    );
+  }
+</script> </body> </html> <script type="module">const c=document.querySelector(".share"),s=document.querySelector(".credits .status");c.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href.split("#")[0]),c.dataset.done="true",s.textContent="链接已复制",window.setTimeout(()=>{delete c.dataset.done,s.textContent=""},1800)}catch{s.textContent="请复制浏览器地址栏中的链接"}});document.querySelectorAll("[data-post-content] img").forEach(t=>{const n=()=>{if(!t.isConnected)return;const o=t.closest("a"),e=document.createElement(o?"span":"a");e instanceof HTMLAnchorElement&&(e.href=t.src,e.rel="noopener noreferrer",e.target="_blank"),e.className="missing-image",e.textContent=(t.alt&&!/\.(jpg|png|gif|jpeg|webp)$/i.test(t.alt)?t.alt+" · ":"")+"图片未能载入，打开原图 ↗",t.replaceWith(e)};t.addEventListener("error",n,{once:!0}),t.complete&&!t.naturalWidth&&n()});const r=Array.from(document.querySelectorAll("aside .anchor")),l=r.map(t=>document.getElementById(decodeURIComponent(t.hash.slice(1)))),d=document.querySelector(".progress"),u=document.documentElement;let i=-2;function a(){d.style.transform="scaleX("+Math.min(1,scrollY/Math.max(1,u.scrollHeight-innerHeight))+")";let t=l.length-1;for(;t>=0&&(l[t]?.getBoundingClientRect().top??1/0)>=innerHeight*.25;)t--;if(t!==i){if(r[i]?.removeAttribute("aria-current"),r[t]?.setAttribute("aria-current","location"),t>=0){const n=r[t].parentElement,o=r[t].getBoundingClientRect(),e=n.getBoundingClientRect();(o.bottom>e.bottom||o.top<e.top)&&(n.scrollTop+=o.top-e.top-e.height*.35)}i=t}}window.addEventListener("scroll",a,{passive:!0});window.addEventListener("resize",a);window.addEventListener("load",a);a();</script>

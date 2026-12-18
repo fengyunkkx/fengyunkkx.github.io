@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="zh-CN" class="light" data-theme="light"> <head><meta charset="UTF-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="/_astro/dm-sans-latin-wght-normal.Xz1IZZA0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/noto-serif-sc-titles.woff2" as="font" type="font/woff2" crossorigin><title>如何零基础本地部署 DeepSeek R1，包括接入外部服务的方法 · 沨沄的博客</title><meta name="description" content="DeepSeek 掀起了一阵本地部署的热潮，越来越多的人开始关注如何将强大的语言模型直接部署到自己的电脑上。"><meta name="author" content="沨沄极客"><link rel="canonical" href="https://ifoxfactory.com/2025/02/19/untag-21063/"><link rel="alternate" type="application/rss+xml" href="/feed.xml" title="沨沄的博客"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#F5F1E6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0B1224" media="(prefers-color-scheme: dark)"><meta property="og:type" content="article"><meta property="og:url" content="https://ifoxfactory.com/2025/02/19/untag-21063/"><meta property="og:title" content="如何零基础本地部署 DeepSeek R1，包括接入外部服务的方法 · 沨沄的博客"><meta property="og:description" content="DeepSeek 掀起了一阵本地部署的热潮，越来越多的人开始关注如何将强大的语言模型直接部署到自己的电脑上。"><meta property="og:image" content="https://ifoxfactory.com/img/in-post/untag/21063/banner.webp"><meta property="article:published_time" content="2025-02-19T18:00:00.000Z"><script>(function(){const colors = ["#F5F1E6","#0B1224"];
+
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        const prefers = matchMedia('(prefers-color-scheme: dark)');
+        function apply() {
+          let theme;
+          try {
+            theme = localStorage.getItem('fox-theme');
+          } catch {}
+          const dark = (theme || (prefers.matches ? 'dark' : 'light')) === 'dark';
+          root.dataset.theme = dark ? 'dark' : 'light';
+          root.classList.toggle('dark', dark);
+          root.classList.toggle('light', !dark);
+          document
+            .querySelectorAll('meta[name=theme-color]')
+            .forEach((el) => (el.content = colors[dark ? 1 : 0]));
+        }
+        apply();
+        prefers.addEventListener('change', apply);
+        window.addEventListener('storage', apply);
+        window.addEventListener('pageshow', apply);
+      })();
+    })();</script><noscript><style is:global>
+        .topbar .tools {
+          display: none;
+        }
+        .mast .topbar nav {
+          display: flex;
+          position: static;
+          border: 0;
+          gap: 1rem;
+        }
+        .mast .topbar {
+          height: auto;
+          min-height: 4rem;
+          flex-wrap: wrap;
+          padding-block: 0.5rem;
+        }
+      </style></noscript><link rel="stylesheet" href="/_astro/Hills.5xVACFb3.css"><style>svg[data-astro-cid-vzfs6dvf],img[data-astro-cid-vzfs6dvf]{display:block;width:100%;height:100%;object-fit:cover}svg[data-astro-cid-vzfs6dvf]{--paper: var(--color-paper);--base: var(--color-sage-200);--light: var(--color-sage-100);--mid: var(--color-sage-500);--dark: var(--color-ink);--gold: var(--color-gold-400)}.flight[data-astro-cid-vzfs6dvf],.phone[data-astro-cid-vzfs6dvf],.bolt[data-astro-cid-vzfs6dvf]{--base: var(--color-slate-200);--light: var(--color-slate-300);--mid: var(--color-slate-500);--dark: var(--color-slate-800);--gold: var(--color-gold-200)}.code[data-astro-cid-vzfs6dvf],.film[data-astro-cid-vzfs6dvf],.folder[data-astro-cid-vzfs6dvf]{--base: var(--color-stone-200);--light: var(--color-stone-100);--mid: var(--color-slate-600);--dark: var(--color-slate-800);--gold: var(--color-rufous-400)}.photo[data-astro-cid-vzfs6dvf]{--base: var(--color-rufous-100);--light: var(--color-rufous-200);--mid: var(--color-sage-400);--gold: var(--color-gold-200)}.dark svg[data-astro-cid-vzfs6dvf]{filter:brightness(.88)}
+span[data-astro-cid-n7lyrcop]{white-space:nowrap}
+</style><link rel="stylesheet" href="/_astro/Masthead.C9nE8-S2.css"><link rel="stylesheet" href="/_astro/_..JW4LBGDz.css"></head> <body id="top"> <a href="#main" class="skip-link">
+跳到正文
+</a> <header class="mast"> <div class="wrap topbar"> <a class="brand" href="/" aria-label="沨沄的博客 首页"> <svg width="40" height="40" viewBox="212 212 600 600" style="color: var(--rufous)" aria-hidden="true" focusable="false">
+  <path transform="translate(218 218) scale(6)" fill="currentColor" fill-rule="evenodd" d="M2 27 17 24Q20 19 24 17L23 2 36 13 52 1Q53 13 49 24C51 40 69 47 60 69Q79 55 79 22C105 43 100 79 79 91Q68 97 48 97H12Q13 90 21 88L22 68 15 72Q17 54 33 38Q9 39 2 27Z
+       M20 26Q25 20 33 20Q30 32 20 26Z
+       M31 73 30 89H44Q36 82 39 72 41 66 51 59 33 60 31 73Z" />
+</svg> <span>沨沄的博客</span> </a> <nav id="navigation" aria-label="主导航"> <a href="/" aria-current="location"> 文章 </a><a href="/tags/"> 标签 </a><a href="/about/"> 关于 </a> </nav> <div class="tools"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var g=Object.defineProperty;var w=(c,s,d)=>s in c?g(c,s,{enumerable:!0,configurable:!0,writable:!0,value:d}):c[s]=d;var l=(c,s,d)=>w(c,typeof s!="symbol"?s+"":s,d);var E=new Set(["__proto__","constructor","prototype"]);{let c={0:t=>y(t),1:t=>d(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(d(t)),5:t=>new Set(d(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>Number.POSITIVE_INFINITY*t},s=t=>{let[p,e]=t;return p in c?c[p](e):void 0},d=t=>t.map(s),y=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([p,e])=>[p,s(e)]));class f extends HTMLElement{constructor(){super(...arguments);l(this,"Component");l(this,"hydrator");l(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let n=this.querySelectorAll("astro-slot"),r={},i=this.querySelectorAll("template[data-astro-template]");for(let o of i){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("data-astro-template")||"default"]=o.innerHTML,o.remove())}for(let o of n){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("name")||"default"]=o.innerHTML)}let u;try{u=this.hasAttribute("props")?y(JSON.parse(this.getAttribute("props"))):{}}catch(o){let a=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(a+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${a}`,this.getAttribute("props"),o),o}let h;await this.hydrator(this)(this.Component,u,r,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});l(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),n.disconnect(),this.childrenConnectedCallback()},n=new MutationObserver(()=>{var r;((r=this.lastChild)==null?void 0:r.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});n.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}getRetryImportUrl(e){let n=new URL(e,document.baseURI),r=`astro-retry=${Date.now()}`,i=n.hash.replace(/^#/,"");return n.hash=i?`${i}&${r}`:r,n.toString()}async importWithRetry(e){try{return await import(e)}catch(n){return await new Promise(r=>setTimeout(r,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let n=this.getAttribute("component-url"),r=new CustomEvent("astro:hydration-error",{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:n}});this.dispatchEvent(r)&&console.error(`[astro-island] Error hydrating ${n}`,e)}async start(){let e=JSON.parse(this.getAttribute("opts")),n=this.getAttribute("client");if(Astro[n]===void 0){window.addEventListener(`astro:${n}`,()=>this.start(),{once:!0});return}try{await Astro[n](async()=>{let r=this.getAttribute("renderer-url");try{let[i,{default:u}]=await Promise.all([this.importWithRetry(this.getAttribute("component-url")),r?this.importWithRetry(r):Promise.resolve({default:()=>()=>{}})]),h=this.getAttribute("component-export")||"default";if(h.includes(".")){this.Component=i;for(let m of h.split(".")){if(E.has(m)||!this.Component||typeof this.Component!="object"&&typeof this.Component!="function"||!Object.hasOwn(this.Component,m))throw new Error(`Invalid component export path: ${h}`);this.Component=this.Component[m]}}else{if(E.has(h))throw new Error(`Invalid component export path: ${h}`);this.Component=i[h]}return this.hydrator=u,this.hydrate}catch(i){return this.handleHydrationError(i),()=>{}}},e,this)}catch(r){this.handleHydrationError(r)}}attributeChangedCallback(){this.hydrate()}}l(f,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",f)}})();</script><astro-island uid="SmrKx" prefix="r21" component-url="/_astro/Controls.BAW9q9ad.js" component-export="default" renderer-url="/_astro/client.CCOBmp9K.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;Controls&quot;,&quot;value&quot;:true}" await-children><div class="header-controls"><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="搜索文章" id="react-aria-_r21R_d_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0m-.82 4.74a6 6 0 1 1 1.06-1.06l2.79 2.79a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd"></path></svg></button><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="切换到深色模式" id="react-aria-_r21R_e_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="day" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 3a.75.75 0 0 1-.75-.75V.75a.75.75 0 0 1 1.5 0v1.5A.75.75 0 0 1 8 3m0 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8m-.75 3.25a.75.75 0 0 0 1.5 0v-1.5a.75.75 0 0 0-1.5 0zM13 8a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5A.75.75 0 0 1 13 8M.75 7.25a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 0-1.5zm10.786-2.786a.75.75 0 0 1 0-1.06l1.06-1.06a.75.75 0 0 1 1.06 1.06l-1.06 1.06a.75.75 0 0 1-1.06 0m-9.193 8.132a.75.75 0 0 0 1.06 1.06l1.062-1.06a.75.75 0 0 0-1.061-1.06zm9.193-1.06a.75.75 0 0 1 1.06 0l1.06 1.06a.75.75 0 0 1-1.06 1.06l-1.06-1.06a.75.75 0 0 1 0-1.06M3.404 2.343a.75.75 0 0 0-1.06 1.06l1.06 1.061a.75.75 0 1 0 1.06-1.06z" clip-rule="evenodd"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="night" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 13.5a5.5 5.5 0 0 0 2.263-10.514 5.5 5.5 0 0 1-7.278 7.278A5.5 5.5 0 0 0 8 13.5M1.045 8.795a7.001 7.001 0 1 0 7.75-7.75l-.028-.003A7 7 0 0 0 8 1c-.527 0-.59.842-.185 1.18a4 4 0 0 1 .342.322A4 4 0 1 1 2.18 7.814C1.842 7.41 1 7.474 1 8a7 7 0 0 0 .045.794" clip-rule="evenodd"></path></svg></button></div><!--astro:end--></astro-island> <button class="icon menu" aria-label="打开导航" aria-controls="navigation" aria-expanded="false"> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 3.25A.75.75 0 0 1 2 2.5h12A.75.75 0 0 1 14 4H2a.75.75 0 0 1-.75-.75m0 4.75A.75.75 0 0 1 2 7.25h12a.75.75 0 0 1 0 1.5H2A.75.75 0 0 1 1.25 8M2 12a.75.75 0 0 0 0 1.5h12a.75.75 0 0 0 0-1.5z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 3.47a.75.75 0 0 1 1.06 0L8 6.94l3.47-3.47a.75.75 0 1 1 1.06 1.06L9.06 8l3.47 3.47a.75.75 0 1 1-1.06 1.06L8 9.06l-3.47 3.47a.75.75 0 0 1-1.06-1.06L6.94 8 3.47 4.53a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </button> </div> </div> </header> <main id="main">  <div class="progress" aria-hidden="true" data-astro-cid-iwstzw75></div> <article class="wrap reading" data-astro-cid-iwstzw75> <a href="/#stories" class="back" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+返回文章目录
+</a> <header class="headline" data-astro-cid-iwstzw75> <div class="title" data-astro-cid-iwstzw75> <!-- prettier-ignore --> <h1 id="如何零基础本地部署-deepseek-r1包括接入外部服务的方法" class="editorial" data-astro-cid-iwstzw75><span data-astro-cid-n7lyrcop>如何</span>零<span data-astro-cid-n7lyrcop>基础</span><span data-astro-cid-n7lyrcop>本地</span><span data-astro-cid-n7lyrcop>部署</span> DeepSeek R1，<span data-astro-cid-n7lyrcop>包括</span><span data-astro-cid-n7lyrcop>接入</span><span data-astro-cid-n7lyrcop>外部</span><span data-astro-cid-n7lyrcop>服务</span>的<span data-astro-cid-n7lyrcop>方法</span></h1>  <div class="credits" data-astro-cid-iwstzw75> <a href="/about/" rel="author" data-astro-cid-iwstzw75> 沨沄极客 </a> <time datetime="2025-02-19T18:00:00.000Z" data-astro-cid-iwstzw75>2025.02.19</time> <span class="reading-time" data-astro-cid-iwstzw75>约 6 分钟</span>  <button class="icon share" type="button" aria-label="复制文章链接" title="复制文章链接" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 6.53a.75.75 0 0 1 1.06 1.061l-.727.727a2.743 2.743 0 0 0 3.879 3.879l.727-.727a.75.75 0 0 1 1.06 1.06l-.726.727a4.243 4.243 0 0 1-6-6zm8 1.879a.75.75 0 0 0 1.06 1.06l.727-.726a4.243 4.243 0 0 0-6-6l-.727.727a.75.75 0 0 0 1.061 1.06l.727-.727a2.743 2.743 0 0 1 3.879 3.879zm-.94-1.879a.75.75 0 1 0-1.06-1.06l-4 4a.75.75 0 1 0 1.06 1.06z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.5 8a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0M15 8A7 7 0 1 1 1 8a7 7 0 0 1 14 0m-3.9-1.55a.75.75 0 1 0-1.2-.9L7.419 8.858 6.03 7.47a.75.75 0 0 0-1.06 1.06l2 2a.75.75 0 0 0 1.13-.08z" clip-rule="evenodd"></path></svg> </button> <span class="status" role="status" data-astro-cid-iwstzw75></span> </div> </div> <a href="/img/in-post/untag/21063/banner.webp" class="plate banner" aria-label="查看完整题图" data-astro-cid-iwstzw75> <img src="/img/in-post/untag/21063/banner.webp" width="400" height="240" loading="lazy" decoding="async" alt="" data-astro-cid-vzfs6dvf> </a> </header> <div class="body-grid" data-astro-cid-iwstzw75> <div class="measure" data-astro-cid-iwstzw75> <details class="article-index" data-astro-cid-iwstzw75> <summary data-astro-cid-iwstzw75>
+文章目录
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M2.97 5.47a.75.75 0 0 1 1.06 0L8 9.44l3.97-3.97a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </summary> <a href="#通过-lm-studio-部署和使用-r1-模型" data-astro-cid-iwstzw75> 通过 LM Studio 部署和使用 R1 模型 </a><a href="#关于模型参数量和精度等级" data-astro-cid-iwstzw75> 关于模型参数量和精度等级 </a><a href="#进阶操作开放-api-进行第三方集成" data-astro-cid-iwstzw75> 进阶操作：开放 API 进行第三方集成 </a><a href="#案例使用-docker-部署-lobechat-来接入本地模型" data-astro-cid-iwstzw75> 案例：使用 Docker 部署 LobeChat 来接入本地模型 </a><a href="#更多用途" data-astro-cid-iwstzw75> 更多用途 </a><a href="#小结" data-astro-cid-iwstzw75> 小结 </a> </details> <div class="prose" data-post-content data-astro-cid-iwstzw75><p>DeepSeek 掀起了一阵本地部署的热潮，越来越多的人开始关注如何将强大的语言模型直接部署到自己的电脑上。</p>
+<p>对于程序员来说，使用 Ollama 通过命令行部署模型并不难，但对大多数人来说，命令行的复杂配置和繁琐的操作可能让人望而却步。好在现在有了 LM Studio 这样的图形化工具，普通用户也能轻松搞定模型的本地部署。</p>
+<p>通过 LM Studio，不需要任何编程基础，你就能在自己电脑上运行 DeepSeek R1 模型，随时随地和它对话，甚至可以将它集成到自己的应用中。</p>
+<p>本文就以 LM Studio + Lobe Chat 为例，完全在本地实现一套实用又美观的 DeepSeek 方案。</p>
+<p><img src="/img/in-post/untag/21063/01.png" alt="最终效果展示" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>最终效果展示</em></p>
+<h2 id="通过-lm-studio-部署和使用-r1-模型">通过 LM Studio 部署和使用 R1 模型</h2>
+<p>先了解一下 LM Studio，这是一款图形化界面的应用，专为简化本地部署和使用大型语言模型而设计。它自动检测你的电脑硬件，并根据配置推荐适合的模型，极大地降低了技术门槛。</p>
+<p><a href="https://lmstudio.ai">🔗 LM Studio 官网</a></p>
+<p><strong>安装 LM Studio</strong>：首先，你需要从 <a href="https://lmstudio.ai">LM Studio 官网下载</a>并安装该应用。安装过程非常简单，按照提示完成即可。</p>
+<p><strong>选择和下载模型</strong>：启动 LM Studio 后，点击左侧的“搜索”图标。在这个界面里搜索“DeepSeek R1”，可以看到结果中出现了 <code>DeepSeek R1 Distill (Qwen 7B)</code> 和 <code>DeepSeek R1 Distill (Llama 8B)</code> 这两个版本（Distill 的意思是蒸馏版）。</p>
+<p>LM Studio 会根据你的电脑配置自动推荐适合的模型。以我使用的 Mac mini M4 为例，它会推荐适合该硬件的 Llama 蒸馏版 8B 模型。所以你只需要点击右下角的 Download 即可（这里我已经下载了显示的是 Use in New Chat）。</p>
+<p><img src="/img/in-post/untag/21063/02.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><strong>启动模型</strong>：下载完成后，点击 LM Studio 顶部的下拉框，选择刚刚下载好的模型，然后点击“加载模型”即可，LM Studio 会自动为你部署模型。</p>
+<p><img src="/img/in-post/untag/21063/03.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p>完成后，就可以点击左侧的聊天图标，进入对话界面了。LM Studio 提供了一个对话界面，你可以直接与 DeepSeek 对话。</p>
+<p><img src="/img/in-post/untag/21063/04.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<h2 id="关于模型参数量和精度等级">关于模型参数量和精度等级</h2>
+<p>这里需要补充一些小知识，大语言模型的表现与模型的参数息息相关，7B 中的 B 就是 Billion，即 70 亿参数量。</p>
+<p>模型下载列表中显示的 Q3_K_L 和 Q4_K_M 这些信息，是指 gguf 格式的模型量化时的精度等级，Q3_K_L 表示将权重量化为 3 位精度，而 Q4_K_M 则表示量化为 4 位精度。这个指标通常用于减少模型大小和加速推理速度。</p>
+<ul>
+<li>你可以在这里了解更多精度等级的相关知识：<a href="https://gist.github.com/Artefact2/b5f810600771265fc1e39442288e8ec9">GGUF quantizations overview · GitHub</a></li>
+</ul>
+<p>我们在一台个人电脑上能用的模型通常在 1.5B ~ 70B 之间，而官网提供的是高达 671B 参数量的满血版本。因此两者的表现是一定会有差异的。</p>
+<p>所以，我们在网上看到的各种“部署什么规格的模型需要什么显卡配置的表格”版本非常多，且极有可能是 AI 生成。因为你的电脑可能跑不起 14B 的 Q8 但可以跑得动 70B 的 Q2，这都是有可能的。</p>
+<p><img src="/img/in-post/untag/21063/05.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p>LM Studio 在这方面给了充分的参考，告诉你应该下载哪个版本的模型。我的建议是根据它提供的建议进行选择。即使你能勉强跑的动“过大”的模型，也可能会出现输出过慢之类的问题。</p>
+<h2 id="进阶操作开放-api-进行第三方集成">进阶操作：开放 API 进行第三方集成</h2>
+<p>如果你希望将 DeepSeek R1 的功能应用到其他软件或服务中，LM Studio 也提供了 API 支持，可以将模型作为 API 开放出来。这样，你就可以通过接口与本地部署的模型进行交互了。</p>
+<p><strong>启用 API 服务</strong>：在 LM Studio 中，点击左侧的“终端”图标，点击 Status 开关，就可以启用 API 服务。系统会自动为你生成一个 RESTful API 服务。通常开放在 <a href="http://xn--IP-214cy05o:1234">http://内网IP:1234</a> 上（显示在右侧）。</p>
+<p><img src="/img/in-post/untag/21063/06.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<h2 id="案例使用-docker-部署-lobechat-来接入本地模型">案例：使用 Docker 部署 LobeChat 来接入本地模型</h2>
+<p>如果你希望进一步增强本地环境的功能，或是需要更强大的聊天平台，可以通过 Docker 部署 LobeChat。</p>
+<p><a href="https://lobechat.com">LobeChat</a> 是一个开放源代码的 AI 对话平台，它支持与多种语言模型集成，提供更多的插件和功能。可以去这里了解更多：<a href="https://github.com/lobehub/lobe-chat/blob/main/README.zh-CN.md">🔗 Lobe Chat 中文介绍</a>。</p>
+<p><img src="/img/in-post/untag/21063/07.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p>本文这里主要介绍如何本地部署 LobeChat 来接入刚刚部署好的 DeepSeek。</p>
+<p>部署这个需要用到 Docker，如果你在自己的 Windows、macOS 设备上部署，可以先到  <a href="https://www.docker.com">Docker 官网</a> 下载 Docker Desktop 并按照要求安装。</p>
+<p>安装完毕后，打开一个终端，运行以下命令来自动拉取和运行 Lobe Chat。</p>
+<pre><code>docker run -d -p 3210:3210 lobehub/lobe-chat:latest
+</code></pre>
+<p>完成后你就可以进入 <a href="http://127.0.0.1:3210">http://127.0.0.1:3210</a> 看到对话界面了。</p>
+<p><img src="/img/in-post/untag/21063/08.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p>接下来，你需要在设置中配置一个 OpenAI 语言模型，具体配置如下——</p>
+<ul>
+<li><strong>API Key</strong>：无，任意填写即可</li>
+<li><strong>API 代理地址</strong>：<a href="http://host.docker.internal:1234/v1">http://host.docker.internal:1234/v1</a></li>
+<li><strong>使用客户端请求模式</strong>：关闭</li>
+<li><strong>模型列表</strong>：输入 deepseek-r1-distill-llama-8b 后手动添加</li>
+</ul>
+<p>最后检查一下是否可以正确连接。</p>
+<p><img src="/img/in-post/untag/21063/09.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p>LM Studio 采用了 OpenAI 兼容接口，所以只要是“允许自定义 API 代理地址”+“自定义模型名称”的服务，都可以借用 OpenAI 连接器来实现连接，无需找单独的 LM Studio 接口。</p>
+<p>这样你就实现了用外部服务去连接本地模型的功能，不过 DeepSeek R1 模型目前暂时不支持 Function Calling，导致无法使用 LobeChat 中的插件功能。</p>
+<p>Lobe Chat 在 2025 年 1 月 15 日的 <a href="https://github.com/lobehub/lobe-chat/pull/4483">PR 中正式添加了对 LM Studio 的支持</a>，不过目前暂时没有正式上线，具体原因可以查看<a href="https://github.com/lobehub/lobe-chat/discussions/5865#discussioncomment-12096728">开发者的回复</a>，大意是这是一个 Breaking Change，还需要一些时间。</p>
+<h2 id="更多用途">更多用途</h2>
+<p>此外，你也可以在 VSCode + Continue 的组合中配置 DeepSeek，来实现本地模型的问答。</p>
+<ul>
+<li>相关阅读：<a href="https://utgd.net/article/20938">支持直连本地模型！不花一分钱的 AI 代码助手插件：Continue 详细教程 | #UNTAG</a></li>
+</ul>
+<p>你也可以通过部署一个 DDNS-GO、FRP 等服务，来实现公网映射，这样就可以把自己的模型暴露到公网，通过公网的服务直接使用。</p>
+<ul>
+<li>相关阅读：<a href="https://utgd.net/article/21030">2025 年 NAS 公网访问的好方案，配置 IPv6 DDNS 详解 | #UNTAG</a></li>
+</ul>
+<h2 id="小结">小结</h2>
+<p>使用 LM Studio 部署和使用 DeepSeek R1 模型非常简单，即便是零基础的用户也可以通过图形化界面快速上手。你可以直接与模型进行对话，或者通过 API 将其集成到其他应用中。不再被“服务器繁忙，请稍后再试”所困扰。</p>
+<hr>
+<p><a href="https://utgd.net/article/21063/">在 UNTAG 阅读原文</a></p>
+</div>  <footer class="endnote" data-astro-cid-iwstzw75> <div class="subjects" data-astro-cid-iwstzw75> <a href="/tags/#ai" data-astro-cid-iwstzw75>#AI</a><a href="/tags/#%E8%87%AA%E6%89%98%E7%AE%A1" data-astro-cid-iwstzw75>#自托管</a> </div> <div class="signature" data-astro-cid-iwstzw75> <a class="sign small" href="/" aria-label="沨沄的博客 首页" data-astro-cid-r6zpem2t>
+Fengyun
+</a> </div> </footer> </div> <aside data-astro-cid-iwstzw75> <nav aria-label="本页目录" data-astro-cid-iwstzw75> <h2 data-astro-cid-iwstzw75>文章目录</h2> <a class="anchor" href="#通过-lm-studio-部署和使用-r1-模型" data-astro-cid-iwstzw75> 通过 LM Studio 部署和使用 R1 模型 </a><a class="anchor" href="#关于模型参数量和精度等级" data-astro-cid-iwstzw75> 关于模型参数量和精度等级 </a><a class="anchor" href="#进阶操作开放-api-进行第三方集成" data-astro-cid-iwstzw75> 进阶操作：开放 API 进行第三方集成 </a><a class="anchor" href="#案例使用-docker-部署-lobechat-来接入本地模型" data-astro-cid-iwstzw75> 案例：使用 Docker 部署 LobeChat 来接入本地模型 </a><a class="anchor" href="#更多用途" data-astro-cid-iwstzw75> 更多用途 </a><a class="anchor" href="#小结" data-astro-cid-iwstzw75> 小结 </a> <a href="#top" class="up" data-astro-cid-iwstzw75>
+回到顶部 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.03 10.53a.75.75 0 0 1-1.06 0L8 6.56l-3.97 3.97a.75.75 0 1 1-1.06-1.06l4.5-4.5a.75.75 0 0 1 1.06 0l4.5 4.5a.75.75 0 0 1 0 1.06" clip-rule="evenodd"></path></svg> </a> </nav> </aside> </div> <nav class="siblings" aria-label="相邻文章" data-astro-cid-iwstzw75> <a href="/2025/02/13/untag-21056/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+上一篇
+</small>  别再买 AI 提示词课了，DeepSeek 官方就有 Prompt 示例库 </a> <a class="right" href="/2025/02/27/untag-21075/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75>
+下一篇
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 8A.75.75 0 0 1 2 7.25h10.19L9.47 4.53a.75.75 0 0 1 1.06-1.06l4 4a.75.75 0 0 1 0 1.06l-4 4a.75.75 0 1 1-1.06-1.06l2.72-2.72H2A.75.75 0 0 1 1.25 8" clip-rule="evenodd"></path></svg> </small> <span class="access-label"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1a4 4 0 0 1 4 4v1l.154.004A3 3 0 0 1 15 9v3a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V9a3 3 0 0 1 2.846-2.996L4 6V5a4 4 0 0 1 4-4m0 7.75a.75.75 0 0 0-.75.75v2a.75.75 0 0 0 1.5 0v-2A.75.75 0 0 0 8 8.75M8 2.5A2.5 2.5 0 0 0 5.5 5v1h5V5A2.5 2.5 0 0 0 8 2.5" clip-rule="evenodd"></path></svg>试读</span> AI 提示词为什么不是越长越好？ </a> </nav> </article>  </main> <footer class="wrap colophon"> <div class="signature">© 2017–2026 沨沄极客</div> <nav aria-label="页脚"> <a href="/myindex/">My Index</a> <a href="/navigation/">网页导航</a> <a href="/feed.xml">RSS</a> <a href="https://github.com/fengyunkkx/">
+GitHub <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.728 2.521a.75.75 0 0 1 .75.75v5.657a.751.751 0 0 1-1.5 0V5.083l-8.176 8.176a.75.75 0 0 1-1.061-1.06l8.176-8.177H7.07a.75.75 0 0 1 .001-1.5z"></path></svg> </a> </nav> <a class="icon" href="#top" aria-label="返回顶部" title="返回顶部"> <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 14.75a.75.75 0 0 1-.75-.75V3.81L4.53 6.53a.75.75 0 0 1-1.06-1.06l4-4a.75.75 0 0 1 1.06 0l4 4a.75.75 0 0 1-1.06 1.06L8.75 3.81V14a.75.75 0 0 1-.75.75" clip-rule="evenodd"></path></svg> </a> </footer> <script type="module">const n=document.querySelector(".menu"),t=document.querySelector(".mast");function a(e){n.setAttribute("aria-expanded",String(e)),n.setAttribute("aria-label",e?"收起导航":"打开导航"),t.toggleAttribute("data-open",e)}n.addEventListener("click",()=>a(!t.hasAttribute("data-open")));document.addEventListener("keydown",e=>{e.key==="Escape"&&t.hasAttribute("data-open")&&(a(!1),n.focus())});document.addEventListener("pointerdown",e=>{t.contains(e.target)||a(!1)});document.addEventListener("focusin",e=>{t.contains(e.target)||a(!1)});</script> <script>
+  if (
+    'serviceWorker' in navigator &&
+    ['https://ifoxfactory.com', 'https://www.ifoxfactory.com', 'https://fengyunkkx.github.io'].includes(
+      location.origin,
+    )
+  ) {
+    window.addEventListener(
+      'load',
+      async () => {
+        try {
+          const firstVisit = !navigator.serviceWorker.controller;
+          await navigator.serviceWorker.register('/sw.js');
+          if (firstVisit) {
+            const worker = (await navigator.serviceWorker.ready).active;
+            // The first page and its assets loaded before registration.
+            const assets = performance
+              .getEntriesByType('resource')
+              .map((entry) => entry.name)
+              .filter((url) => url.startsWith(location.origin + '/'));
+            worker?.postMessage({ type: 'foxgeeker-initial-page', assets });
+          }
+        } catch (error) {
+          console.warn('离线阅读暂不可用', error);
+        }
+      },
+      { once: true },
+    );
+  }
+</script> </body> </html> <script type="module">const c=document.querySelector(".share"),s=document.querySelector(".credits .status");c.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href.split("#")[0]),c.dataset.done="true",s.textContent="链接已复制",window.setTimeout(()=>{delete c.dataset.done,s.textContent=""},1800)}catch{s.textContent="请复制浏览器地址栏中的链接"}});document.querySelectorAll("[data-post-content] img").forEach(t=>{const n=()=>{if(!t.isConnected)return;const o=t.closest("a"),e=document.createElement(o?"span":"a");e instanceof HTMLAnchorElement&&(e.href=t.src,e.rel="noopener noreferrer",e.target="_blank"),e.className="missing-image",e.textContent=(t.alt&&!/\.(jpg|png|gif|jpeg|webp)$/i.test(t.alt)?t.alt+" · ":"")+"图片未能载入，打开原图 ↗",t.replaceWith(e)};t.addEventListener("error",n,{once:!0}),t.complete&&!t.naturalWidth&&n()});const r=Array.from(document.querySelectorAll("aside .anchor")),l=r.map(t=>document.getElementById(decodeURIComponent(t.hash.slice(1)))),d=document.querySelector(".progress"),u=document.documentElement;let i=-2;function a(){d.style.transform="scaleX("+Math.min(1,scrollY/Math.max(1,u.scrollHeight-innerHeight))+")";let t=l.length-1;for(;t>=0&&(l[t]?.getBoundingClientRect().top??1/0)>=innerHeight*.25;)t--;if(t!==i){if(r[i]?.removeAttribute("aria-current"),r[t]?.setAttribute("aria-current","location"),t>=0){const n=r[t].parentElement,o=r[t].getBoundingClientRect(),e=n.getBoundingClientRect();(o.bottom>e.bottom||o.top<e.top)&&(n.scrollTop+=o.top-e.top-e.height*.35)}i=t}}window.addEventListener("scroll",a,{passive:!0});window.addEventListener("resize",a);window.addEventListener("load",a);a();</script>

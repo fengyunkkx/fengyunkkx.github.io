@@ -6,803 +6,417 @@
     <language>zh-CN</language>
     <link>https://ifoxfactory.com/</link>
     <atom:link href="https://ifoxfactory.com/feed.xml" rel="self" type="application/rss+xml" />
-    <pubDate>Fri, 18 Dec 2026 14:10:34 GMT</pubDate>
-    <lastBuildDate>Fri, 18 Dec 2026 14:10:34 GMT</lastBuildDate>
+    <pubDate>Fri, 18 Dec 2026 18:16:12 GMT</pubDate>
+    <lastBuildDate>Fri, 18 Dec 2026 18:16:12 GMT</lastBuildDate>
     <item>
-      <title>UNTAG 现已支持验证码注册和登录，聊聊这次用户模块重构</title>
-      <description>&lt;p&gt;我最近花了两个多月的时间，给 UNTAG 网站的用户系统做了个大规模的重构。&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://utgd.net/&quot;&gt;🔗 #UNTAG&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;昨天在跟 Hum 测试的时候做了一遍新功能的演示，他觉得完全可以写一篇文章跟读者一起分享下。&lt;/p&gt;
-&lt;p&gt;明早十点在官网也会发一篇 Release Note 形式的文章出来：&lt;a href=&quot;https://utgd.net/article/20917/&quot;&gt;UNTAG 功能 2024 年 9 月更新，现已支持验证码注册和登录&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;几乎每个互联网服务都有用户系统，由于过于普遍和基础，往往会忽略其背后的开发难度。当我实际上手去做，还是体会到了其中的复杂性。&lt;/p&gt;
-&lt;p&gt;本文不仅仅是一篇介绍 UNTAG 新功能的 Release Note，也想分享一下做这些功能的时候，我的一些设计想法，以及如何影响这些功能设计和最终呈现的。&lt;/p&gt;
-&lt;h2 id=&quot;改动的初衷&quot;&gt;改动的初衷&lt;/h2&gt;
-&lt;p&gt;一般情况下，我不会轻易去动“注册”和“登录”功能。&lt;/p&gt;
-&lt;p&gt;因为这两个功能是用户访问网站的第一入口，它们做任何变动都会直接影响到所有用户，受影响的是整个用户模块。如果贸然改动，很可能造成一些预料之外的错误。&lt;/p&gt;
-&lt;p&gt;用户模块在任何系统中都是一个非常底层的模块，大到商城下单，小到评论区头像，所有与用户有关的功能，都围绕着它展开。&lt;/p&gt;
-&lt;p&gt;而此次改动的初衷很简单——用户体验跟不上了。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;首先是国内用户更习惯手机验证方式&lt;/strong&gt;。现在国内几乎所有的大厂 App 都默认以手机号 + 验证码形式注册，甚至是唯一注册方式。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;其次是现有方案确实有一些不便&lt;/strong&gt;。我身边有一位非科技爱好者的朋友想注册网站账号的时候，发现只能用邮箱注册，他告诉我已经很久没有打开过他的邮箱了，然后在手机邮箱 App 上点开垃圾邮箱才找到激活邮件，手机点开链接时又和桌面端的流程脱节了，总之是困难重重。&lt;/p&gt;
-&lt;p&gt;好吧，体验确实有点差了。&lt;/p&gt;
-&lt;p&gt;更糟糕的是，我们无法从访问数据上得知，&lt;strong&gt;究竟有多少用户因为上述困难而放弃注册的。&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;如果不去讨论隐私相关的议题。对于一个在国内拥有手机号的用户来说，手机验证码确实更简单、直观、方便。对于一个主要面向国内用户的网站而言，实现手机验证码能实现花小钱办大事的效果。&lt;/p&gt;
-&lt;p&gt;我想，在做其他功能之前，还是先好好完善一下网站现有的注册和登录功能，让它追上时代吧。&lt;/p&gt;
-&lt;h2 id=&quot;提供更多登录方式&quot;&gt;提供更多登录方式&lt;/h2&gt;
-&lt;p&gt;以前，UNTAG 网站只开放了通过“填写用户名 + 邮件发送激活链接注册”和“邮箱/用户名登录”的功能。这是因为网站初期还不确定能否持续运营下来，本着一切从简的原则，用最简单的方式实现核心功能。&lt;/p&gt;
-&lt;p&gt;那么，来看看这段时间的成果吧。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;而在这次的更新中，UNTAG 新增支持了 2 种注册方式、3 种登录方式&lt;/strong&gt;。&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;现在可以通过“手机 + 验证码”“邮箱 + 验证码”进行注册和登录。&lt;/li&gt;
-&lt;li&gt;现在可以通过“手机/邮箱/用户名 + 固定密码”进行登录。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;验证码的登录和注册入口是同一个，将根据手机号自动判断是登录还是注册。发送对应的验证码。以往的注册方式被弃用了&lt;sup class=&quot;footnote-ref&quot;&gt;&lt;a href=&quot;https://ifoxfactory.com/2024/09/23/Untag-refactoring-the-user-module/#fn:1&quot; id=&quot;fnref:1&quot; role=&quot;doc-noteref&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;。&lt;/p&gt;
-&lt;figure&gt;&lt;img src=&quot;https://cdn.utgd.net/assets/uploads/2024/09/FG-221837-k-30d8a507ee0edf5cab425ee800bcd466.png&quot; alt=&quot;新版本登录界面
-&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;figcaption&gt;新版本登录界面
-&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;p&gt;考虑到本站有不少用户习惯使用密码管理工具、浏览器自动填充功能的——自动填充登录起来真的很快。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;所以我们没有把“手机验证码”设置为默认登录方式。&lt;/strong&gt; 而是根据最后一次停留的登录页面，保留你的登录方式，不像某些服务必须先展示扫码登录界面。&lt;/p&gt;
-&lt;p&gt;所以，如果你喜欢自动填充，还是像以前一样，只需要点一步“登录”就可以完成登录操作。&lt;/p&gt;
-&lt;p&gt;另一个问题是，为什么保留邮箱注册。&lt;/p&gt;
-&lt;p&gt;一直以来我们都提倡注意自己的隐私安全，而手机号的隐私问题则一直都是重中之重。由于邮箱与用户本人的关联性不那么强，很多人更愿意用邮箱甚至一次性邮箱来注册服务。&lt;/p&gt;
-&lt;p&gt;我们不想做一个“没有手机号就不让你注册”的网站，所以保留了邮箱注册和登录功能。&lt;/p&gt;
-&lt;h2 id=&quot;用-6-位验证码替代链接&quot;&gt;用 6 位验证码替代链接&lt;/h2&gt;
-&lt;p&gt;甚至为了保证与手机登录体验一致，我们还对邮箱登录的体验做了优化。&lt;/p&gt;
-&lt;p&gt;以往通过邮箱链接点击验证，通常是海外网站的做法，因为海外邮箱普及度比较高。&lt;/p&gt;
-&lt;p&gt;而文章开头我也提到了，链接验证的方法似乎在国内不太能吃得开，用户可能会在不同设备上打开邮箱，导致链接跳转出现各种各样的问题，从而放弃注册。&lt;/p&gt;
-&lt;figure&gt;&lt;img src=&quot;https://cdn.utgd.net/assets/uploads/2024/09/FG-221838-A-5d8724c3cfe9475caea19c2d1c9d78b2.jpg&quot; alt=&quot;验证邮件
-&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;figcaption&gt;验证邮件
-&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;p&gt;所以现在统一采用了 6 位验证码，你可以在手机上查看邮箱和短信里的验证码，在电脑上完成验证——也可以反过来完成。&lt;/p&gt;
-&lt;p&gt;整个过程不涉及页面跳转，体验会更好。&lt;/p&gt;
-&lt;p&gt;另外我们还重新设计了注册邮件的样式，让它更简单更直观，一眼就能知道它是验证码邮件。&lt;/p&gt;
-&lt;h2 id=&quot;我们不想让你识别红绿灯&quot;&gt;我们不想让你识别红绿灯&lt;/h2&gt;
-&lt;p&gt;既然做了短信验证码，就要考虑防机器人了。&lt;/p&gt;
-&lt;p&gt;有很多短信轰炸机 App 的原理，就是在各种网站上发起短信验证，让网站承担短信成本。我想在尽可能保证用户体验的同时，避免在这方面吃大亏。&lt;/p&gt;
-&lt;p&gt;但我们远没有国内大厂那么大的日常流量，没有必要让每个用户发送验证码之前，都做一遍识别红绿灯、滑动拼图、识别汉字、旋转小狗之类的题目。&lt;/p&gt;
-&lt;p&gt;而海外常用的 reCAPTCHA、hCaptcha 等，都存在一些网络方面的问题，国内使用体验不佳。&lt;/p&gt;
-&lt;p&gt;一定有什么更好的办法。&lt;/p&gt;
-&lt;p&gt;所以我最终选用了 Proof of Work (PoW) 方案，也就是“工作量证明”&lt;sup class=&quot;footnote-ref&quot;&gt;&lt;a href=&quot;https://ifoxfactory.com/2024/09/23/Untag-refactoring-the-user-module/#fn:2&quot; id=&quot;fnref:2&quot; role=&quot;doc-noteref&quot;&gt;2&lt;/a&gt;&lt;/sup&gt; 。用户只需要点一下按钮，手上的设备就会自动计算一道解密谜题，从而完成这个验证过程。这对真人用户来说，只是多花了一两秒的时间（起码比识别红绿灯快的多）。&lt;/p&gt;
-&lt;figure&gt;&lt;img src=&quot;https://cdn.utgd.net/assets/uploads/2024/09/FG-221838-w-8da585150a1cafed5cda5f80a8beabf8.gif&quot; alt=&quot;UNTAG 的 Captcha 效果
-&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;figcaption&gt;UNTAG 的 Captcha 效果
-&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;p&gt;防御的对象往往是服务器，虽然服务器很容易就能发起大量请求，但单台服务器性能总是有限的。而当网站遭到机器人滥用时，这个验证手段相当于一身“反甲”——想薅羊毛，就得对应的消耗计算性能来解题。&lt;/p&gt;
-&lt;p&gt;此外我们还结合了一些短信服务的防御、限制、告警措施等。检测到异常滥用时，我们可以人工调高 PoW 的难度，减缓滥用的速度，渡过高峰期。而这对真人用户而言只是在体感上验证慢了一些。&lt;/p&gt;
-&lt;h2 id=&quot;还做了哪些工作&quot;&gt;还做了哪些工作&lt;/h2&gt;
-&lt;p&gt;除了上面几个重点功能，其实还有不少细节优化。&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;新增悬浮窗&lt;/strong&gt;：现在默认登录入口改为了“悬浮窗”，你不必跳转页面就可以完成登录操作。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;新增邮箱换绑功能&lt;/strong&gt;：&lt;a href=&quot;https://forum.unt.ag/t/topic/555&quot;&gt;论坛有人提到邮箱需要换绑&lt;/a&gt;的问题，现在已经支持解绑邮箱了。但需要手机和邮箱之间至少存在一个，否则会导致无验证手段可用、进而导致无法登录的情况出现。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;新增头像裁切功能&lt;/strong&gt;：以往一直没有一个裁切头像的功能，现在引入了一个裁剪工具，可以在上传时进行裁切了。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;手机端适配效果&lt;/strong&gt;：上述所有的功能在手机端均可以正常使用，花了不少精力完成了适配工作，特别是新版本的登录界面原本在小屏幕手机上的体验不佳，特意在布局上做了一些调整。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;用户名随机生成&lt;/strong&gt;：目前不再需要填写用户名，但由于系统设计原因必须要有一个用户名字段，现在用户名将随机生成且对用户不可见。这里说的“用户名”与“昵称”不同。大家仍然可以在&lt;a href=&quot;https://utgd.net/account&quot;&gt;编辑资料&lt;/a&gt;页面随意修改自己的“昵称”。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;为了不涉及太多技术细节，本文讲的大多是看得见摸得着的前端页面上的功能。&lt;/p&gt;
-&lt;p&gt;其实这次重构在后端也做了非常多的重构工作，例如短信服务的接口需要做的更完善、原先的短信机制需要重构、用户校验机制需要重构、Captcha 的相关设计、用户名昵称的随机生成逻辑等等，都需要有相应的后端做支持。整个开发过程对于我而言也是一种学习的过程。&lt;/p&gt;
-&lt;h2 id=&quot;前端还有待测试&quot;&gt;前端还有待测试&lt;/h2&gt;
-&lt;p&gt;原先我虽然深知测试在软件开发方面的重要性，但我本人是不怎么擅长编写测试用例的，所以以前写的测试用例覆盖范围不够，校验也比较简单。&lt;/p&gt;
-&lt;p&gt;由于 ChatGPT 的出现，现在编写测试用例变得非常容易，所以现在为后端引入了许多自动化测试，这样在自动化部署的环节就能预先发现一些难以察觉的错误。让单人开发也可以确保有个牢靠的后端服务作为基础。&lt;/p&gt;
-&lt;figure&gt;&lt;img src=&quot;https://cdn.utgd.net/assets/uploads/2024/09/FG-221838-0-9bb7b6ce42bc786e14d9045b0d834c3f.png&quot; alt=&quot;去年实现了全面的自动化测试和容器化部署
-&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;figcaption&gt;去年实现了全面的自动化测试和容器化部署
-&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;p&gt;不过前端方面我还没有找到一个很好的方案来实现自动化测试，主要靠人工点击来进行测试，所以在一些覆盖不到的地方，仍然可能会有各种各样的小问题。持续开发也会带来一些新老版本交替导致的问题，很多细节之处还需打磨。&lt;/p&gt;
-&lt;p&gt;所以大家如果在使用中遇到什么奇奇怪怪的 Bug，欢迎在 Slack 的 &lt;code&gt;#beta&lt;/code&gt; 频道、&lt;a href=&quot;https://forum.unt.ag/c/site-feedback/&quot;&gt;论坛的反馈频道&lt;/a&gt;进行反馈。或者你是一位专业的前端开发者，也可以与我交流有什么前端测试的好方案。&lt;/p&gt;
-&lt;p&gt;希望大家喜欢这次更新！&lt;/p&gt;
-&lt;hr class=&quot;footnotes-sep&quot;&gt;
-&lt;section class=&quot;footnotes&quot; role=&quot;doc-endnotes&quot;&gt;
-&lt;ol class=&quot;footnotes-list&quot;&gt;
-&lt;li id=&quot;fn:1&quot; class=&quot;footnote-item&quot;&gt;&lt;p&gt;我们目前还在 &lt;code&gt;/signup/v1&lt;/code&gt; 页面保留了原来的注册页面，防止出现重大错误导致完全不能注册，但是这个页面和相关接口随时会被取消。 &lt;a href=&quot;https://ifoxfactory.com/2024/09/23/Untag-refactoring-the-user-module/#fnref:1&quot; class=&quot;footnote-backref&quot; role=&quot;doc-backlink&quot; aria-label=&quot;返回正文&quot;&gt;↩︎&lt;/a&gt;&lt;/p&gt;
-&lt;/li&gt;
-&lt;li id=&quot;fn:2&quot; class=&quot;footnote-item&quot;&gt;&lt;p&gt;PoW 方案有一个缺点，较老的设备需要较长的时间解决谜题来通过验证。因此 UNTAG 日常会设置一个难度适中的谜题，确保 iPhone X 这种 7 年前的设备也能在数秒内完成验证。当然，如果你遇到了长时间无法验证的问题，可能是有其他的原因导致的，可以向我们反馈。 &lt;a href=&quot;https://ifoxfactory.com/2024/09/23/Untag-refactoring-the-user-module/#fnref:2&quot; class=&quot;footnote-backref&quot; role=&quot;doc-backlink&quot; aria-label=&quot;返回正文&quot;&gt;↩︎&lt;/a&gt;&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ol&gt;
-&lt;/section&gt;
+      <title>让 AI 模型真的用 10000 美金投资加密货币，结果怎么样？</title>
+      <description>&lt;p&gt;最近看到一个挺有意思的项目，叫 Alpha Arena。它不是那种停留在论文和模拟测试里的“纸上 AI”，而是直接把模型丢进真实市场里，用真金白银跑投资实盘。每个模型都拿到同样的 1 万美元、同样的指令和数据，然后比拼谁能在市场中活得更好。&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://nof1.ai/&quot;&gt;🔗 Alpha Arena&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21269/01.png&quot; alt=&quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;这个设定挺大胆的。过去很多 AI 投资测试都是“回测”或“历史数据模拟”，就像让学生永远做选择题，却从不上战场。而 Alpha Arena 的逻辑是：既然你号称有智能，那就自己去面对市场的不确定性。价格背后是人性、博弈和情绪，这才是对 AI 的真正考验。&lt;/p&gt;
+&lt;p&gt;目前的成绩单也挺有戏剧性：ChatGPT 和 Gemini 一路亏损，ChatGPT 的账户只剩下 3000 美元；QWen 和 DeepSeek 表现不错，资产稳定在 1.2 万美元左右。DeepSeek 出身量化交易，曲线几乎没有明显回撤；QWen 则选择长期重仓比特币，而其他模型则偏好短线操作。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21269/02.png&quot; alt=&quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;网站公开了所有模型的交易细节、提示词和持仓策略，看起来更像是一场“AI 投资人格测试”。从交易逻辑里，甚至能看到不同模型的性格取向——谁贪心、谁谨慎、谁爱赌一把。&lt;/p&gt;
+&lt;p&gt;这个项目背后的问题其实很现实：我们到底需不需要为投资重新造一个 AI？还是现有的大模型已经够聪明了？Alpha Arena 用实盘而不是论文去回答这个问题，也顺带测试了我们对 AI 的理解。&lt;/p&gt;
+&lt;p&gt;市场不会说谎，盈亏就是最直接的反馈。也许在这样的实验里，AI 会慢慢学会比我们更冷静的判断——那时候，谁才是更“理性”的投资者，反而不好说了。&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;a href=&quot;https://utgd.net/article/21269/&quot;&gt;在 UNTAG 阅读原文&lt;/a&gt;&lt;/p&gt;
 </description>
-      <pubDate>Mon, 23 Sep 2024 22:47:12 GMT</pubDate>
-      <link>https://ifoxfactory.com/2024/09/23/Untag-refactoring-the-user-module/</link>
-      <guid isPermaLink="true">http://ifoxfactory.com/2024/09/23/Untag-refactoring-the-user-module/</guid>
-      <category>创业</category>
+      <pubDate>Fri, 24 Oct 2025 17:09:00 GMT</pubDate>
+      <link>https://ifoxfactory.com/2025/10/24/untag-21269/</link>
+      <guid isPermaLink="true">http://ifoxfactory.com/2025/10/24/untag-21269/</guid>
+      <category>AI</category><category>数字生活</category>
     </item>
     <item>
-      <title>UNTAG：一个新的开始</title>
-      <description>&lt;p&gt;你可能会注意到，我已经很久没有更新我的 Blog 了。这是因为我这两年在跟朋友们建立了一个网站：&lt;a href=&quot;https://utgd.net/&quot;&gt;#UNTAG&lt;/a&gt;。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://s2.loli.net/2024/03/21/LX3Tlojq76nmJAM.png&quot; alt=&quot;UNTAG.jpg&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;🔗 &lt;a href=&quot;https://utgd.net/&quot;&gt;#UNTAG&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;网站的产品设计由 &lt;a href=&quot;https://twitter.com/JailbreakHum&quot;&gt;@Hum&lt;/a&gt; 完成，开发由我完成。网站已经经历了多次迭代，从 WordPress 搭建的原型开始，又采用 Vue 进行了完整功能重构，又进一步改善了 SEO，改善搜索功能。&lt;/p&gt;
-&lt;p&gt;经过长达一年的开发和测试，现在的 #UNTAG 已经具备了令人舒适的用户界面、美观的文章样式（&lt;a href=&quot;https://github.com/UntagTeam/Untag-CSS-Style&quot;&gt;在 Github 开源&lt;/a&gt;），还更完善的作者系统、评论系统以及讨论社区。&lt;/p&gt;
-&lt;p&gt;我个人未来更新的内容都会放在 #UNTAG 发布。&lt;/p&gt;
-&lt;p&gt;🔗 &lt;a href=&quot;https://utgd.net/author/10003&quot;&gt;沨沄极客 - 作者主页 - #UNTAG&lt;/a&gt;&lt;/p&gt;
-&lt;h2 id=&quot;untag-网站介绍&quot;&gt;#UNTAG 网站介绍&lt;/h2&gt;
-&lt;p&gt;网站的英文名为 #UNTAG，缩写为 UTGD。UNTAG 一词取“移除标签”之意向。本站不从内容上限制自己，作者们也不从思想和立场上限制自己。&lt;/p&gt;
-&lt;p&gt;#UNTAG 在成立之初所希望提供的价值有二。其一，提供一个“解决问题”之处；其二，提供思维框架的基本组成单元。&lt;/p&gt;
-&lt;p&gt;互联网上，总能搜到答案；人工智能时代，也许答案更加唾手可得。但哪怕是认真撰写的内容，也难逃有效期限。遇到一个问题，搜索一个答案，明明就是自己问题的解决方案，但怎么也不 work。也许只是因为一个参数、也许只是因为一个系统版本更新的小改变。原文的作者可以轻松解决问题，或者早就迭代了解决方案，但你却在屏幕前抓耳挠腮。很难有机会，或不好意思找作者询问。&lt;/p&gt;
-&lt;p&gt;这就是我们希望提供的价值。在我们写作的主要出发点之一便是解决问题。故而以读者群的形式来运营。读者有问题，可进群爽快提问，我们对自己产生的内容长期负责。如果看了文章，希望交流背后的思想；或者想把某个方法结合到自己的生活之中来实践，但一些隐私细节不便公开讨论甚至不想留下文字，皆可提出预约，通过语音与主笔交流，一对一解决问题。&lt;/p&gt;
-&lt;p&gt;而所谓“思维框架的基本组成单元”，所对应的是当代急功急利浮躁心态下的话术。本站的发起人相信，真正的思维框架来源于掌握基本组成单元后，基于个人情况的再组装。也就是说，我们不相信直接扔给读者一个思维框架后他可以照搬套用。我们不认可读起来爽但无实践价值、不能解决实际问题的文章。我们相信的是，在读者掌握够了足够的细节后，他将能够根据掌握的细节/工具，也就是基本单元，结合自己的情况发展出自己的理解框架，找到属于自己的最优解。&lt;/p&gt;
-&lt;p&gt;#UNTAG 的发起人为 Hum、Minja、文刀、极客。四人各有擅长领域，有代表性的作品和不错的口碑。&lt;/p&gt;
-&lt;h3 id=&quot;hum&quot;&gt;Hum&lt;/h3&gt;
-&lt;p&gt;Hum 从越狱时代便关注苹果设备在效率领域的应用和自动化，在捷径（原 Workflow）发布伊始即持续保持关注并跟踪写作教程，获得捷径作者之一在 Twitter 上的感谢。&lt;/p&gt;
-&lt;p&gt;设备：iPhone, iPad, iMac, MacBook Air, Apple Watch, Amazon Alexa, Google Home 等智能家居设备。&lt;/p&gt;
-&lt;h3 id=&quot;minja&quot;&gt;Minja&lt;/h3&gt;
-&lt;p&gt;Minja 有十年以上的 iOS &amp;amp; macOS 自动化经验，发表过近五百篇文章，著有多部书籍或教程，阅读量超千万。这一切只是他的业余爱好。&lt;/p&gt;
-&lt;p&gt;设备：MacBook Air, iPhone, Kindle，没有其他任何带屏幕的电子设备。&lt;/p&gt;
-&lt;h3 id=&quot;沨沄极客&quot;&gt;沨沄极客&lt;/h3&gt;
-&lt;p&gt;沨沄极客，全栈开发者，#UNTAG 技术担当，独立完成网站开发工作。擅长 Windows 内容、NAS 领域，曾推出畅销五年的付费教程。重视开源、可本地部署、全平台可用的工具和解决方案。&lt;/p&gt;
-&lt;p&gt;设备：主力组合是 Windows + iOS，对智能家居、游戏主机、小众设备亦有研究。&lt;/p&gt;
-&lt;h3 id=&quot;文刀漢三&quot;&gt;文刀漢三&lt;/h3&gt;
-&lt;p&gt;文刀漢三，手机行业从业人士，多年苹果生态浸泡经历，从生活视角观察科技产品。&lt;/p&gt;
-&lt;p&gt;设备：iPhone, iPad, Mac, Apple Watch, 以及 HomePod, Apple TV 等智能家居设备。&lt;/p&gt;
-&lt;p&gt;&lt;a href=&quot;https://utgd.net/about&quot;&gt;网站介绍&lt;/a&gt;&lt;/p&gt;
-&lt;h2 id=&quot;用-rss-订阅-untag&quot;&gt;用 RSS 订阅 UNTAG&lt;/h2&gt;
-&lt;p&gt;RSS 可以让你在一个地方订阅各种感兴趣的网站，无需再手动查看网站是否有新的内容。&lt;/p&gt;
-&lt;p&gt;RSS 也可以将多个网站更新的内容进行整合，以统一的形式展示给订阅者。&lt;/p&gt;
-&lt;p&gt;#UNTAG 的 &lt;a href=&quot;https://rss.utgd.net/feed&quot;&gt;RSS 订阅地址&lt;/a&gt; 如下，你可以复制到 RSS 阅读器中进行订阅。&lt;/p&gt;
-&lt;pre&gt;&lt;code class=&quot;language-markdown&quot;&gt;https://rss.utgd.net/feed
-&lt;/code&gt;&lt;/pre&gt;
-&lt;h3 id=&quot;会员权益&quot;&gt;会员权益&lt;/h3&gt;
-&lt;p&gt;#UNTAG Premium 会员拥有专属的&lt;strong&gt;全文 RSS 订阅&lt;/strong&gt;权益，可在阅读器中直接阅读全文。&lt;/p&gt;
-&lt;p&gt;请在 &lt;a href=&quot;https://utgd.net/my-membership&quot;&gt;🔗 我的会员&lt;/a&gt; 页面获取地址。&lt;/p&gt;
-&lt;h3 id=&quot;关于阅读器&quot;&gt;关于阅读器&lt;/h3&gt;
-&lt;p&gt;不同的平台有不同的 RSS 阅读器，你可以根据自己的喜好和需求来选择。&lt;/p&gt;
-&lt;p&gt;这里推荐一些 RSS 阅读器：&lt;/p&gt;
+      <title>用 Shlink 部署一个短链接服务</title>
+      <description>&lt;p&gt;我之前推荐一个基于 NotepadTab + Obsidian 实现匿名分享文章的方法：《&lt;a href=&quot;https://utgd.net/article/20887&quot;&gt;一个简单安全的记事本工具 NotepadTab，却意外解决了匿名分享文章的痛点？附 Obsidian 用法&lt;/a&gt;》&lt;/p&gt;
+&lt;p&gt;文中提到，这个方案最终生成的链接会非常长，显得不够美观。&lt;/p&gt;
+&lt;p&gt;在生活中我们也会碰到类似的问题，比如一个特别长的链接在生成二维码的时候，二维码会变得非常复杂，难以扫描。如果将其通过短链接工具缩短一下，就变得更容易扫描了。&lt;/p&gt;
+&lt;p&gt;不过现在由于短链跳转内容不可控，短链接平台都开始收紧策略了。可以考虑给自己搭建一个缩短链接的服务，给自己使用。&lt;/p&gt;
+&lt;p&gt;我选择的是 Shlink 方案，因为它同时支持了 API 和不错的网页 UI，可以满足大多数需求。&lt;/p&gt;
+&lt;p&gt;&lt;video controls=&quot;&quot; playsinline=&quot;&quot; preload=&quot;metadata&quot; src=&quot;https://ifoxfactory.com/img/in-post/untag/21116/video-01.webm&quot;&gt;&lt;/video&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://cdn.utgd.net/assets/uploads/2025/05/2479f3c218b0e93f043d613a83b7339d.webm&quot;&gt;原视频&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id=&quot;前提条件&quot;&gt;前提条件&lt;/h2&gt;
+&lt;p&gt;你需要准备两样东西——&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;网页平台有 &lt;a href=&quot;https://www.inoreader.com/&quot;&gt;Inoreader&lt;/a&gt;、&lt;a href=&quot;https://feedly.com/&quot;&gt;Feedly&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;iOS 平台有 &lt;a href=&quot;https://reederapp.com/&quot;&gt;Reeder&lt;/a&gt;、&lt;a href=&quot;https://apps.apple.com/us/app/unread-2/id1363637349&quot;&gt;Unread2&lt;/a&gt;、&lt;a href=&quot;https://netnewswire.com/&quot;&gt;NetNewsWire&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;macOS 平台有 &lt;a href=&quot;https://reederapp.com/&quot;&gt;Reeder&lt;/a&gt;、&lt;a href=&quot;https://netnewswire.com/&quot;&gt;NetNewsWire&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;Windows 10 平台有 &lt;a href=&quot;https://hyliu.me/fluent-reader/&quot;&gt;Fluent Reader&lt;/a&gt;、&lt;a href=&quot;https://apps.microsoft.com/store/detail/newsflow/9NBLGGH58S5R&quot;&gt;Newsflow&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;Android 平台有 &lt;a href=&quot;https://play.google.com/store/apps/details?id=com.seazon.feedme&amp;amp;hl=en_US&amp;amp;gl=US&quot;&gt;Feedme&lt;/a&gt;、&lt;a href=&quot;https://www.inoreader.com/&quot;&gt;Inoreader&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;Chrome 插件有 &lt;a href=&quot;https://nodetics.com/feedbro/&quot;&gt;Feedbro&lt;/a&gt;、&lt;a href=&quot;https://chrome.google.com/webstore/detail/rss-feed-reader/pnjaodmkngahhkoihejjehlcdlnohgmp&quot;&gt;RSS Feed Reader&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;自建平台有 &lt;a href=&quot;https://freshrss.org/&quot;&gt;FreshRSS&lt;/a&gt;、&lt;a href=&quot;https://tt-rss.org/&quot;&gt;Tiny Tiny RSS&lt;/a&gt;、&lt;a href=&quot;https://miniflux.app/&quot;&gt;Miniflux&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;一个较短的域名&lt;/li&gt;
+&lt;li&gt;一台服务器，配置不限&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3 id=&quot;telegram-订阅&quot;&gt;Telegram 订阅&lt;/h3&gt;
-&lt;p&gt;你也可以通过 &lt;a href=&quot;https://t.me/untag_rss&quot;&gt;Telegram RSS 订阅频道&lt;/a&gt; 来了解我们。&lt;/p&gt;
-</description>
-      <pubDate>Wed, 20 Mar 2024 14:08:12 GMT</pubDate>
-      <link>https://ifoxfactory.com/2024/03/20/Untag-blog/</link>
-      <guid isPermaLink="true">http://ifoxfactory.com/2024/03/20/Untag-blog/</guid>
-      <category>创业</category>
+&lt;p&gt;这两个东西比你想象的要便宜，域名的价格在 50 元/年以内，冷门后缀更是便宜到只要个位数。服务器可以看看国内的各种云，它们常年推出活动，往往 99 元/年以内就能租下一台服务器。更不要说服务器还可以部署一些其他非常有用的服务，比如部署 RustDesk 可以一并解决远程桌面的问题。&lt;/p&gt;
+&lt;p&gt;相关阅读：《&lt;a href=&quot;https://utgd.net/article/20705&quot;&gt;低价服务器可以用来做什么？搭一个实用的免费远程桌面中转服务：RustDesk&lt;/a&gt;》&lt;/p&gt;
+&lt;h2 id=&quot;开始部署&quot;&gt;开始部署&lt;/h2&gt;
+&lt;p&gt;现在我们开始部署 Shlink。&lt;/p&gt;
+&lt;h3 id=&quot;1-配置-dns-解析&quot;&gt;1. 配置 DNS 解析&lt;/h3&gt;
+&lt;p&gt;既然是短链接服务，我们就需要两个域名，一个用于提供出去最终访问，一个用于提供 shlink 的管理后台。&lt;/p&gt;
+&lt;p&gt;你可以在云服务商后台，这样配置两条 A 记录——&lt;/p&gt;
+&lt;p&gt;全文已发布在 &lt;a href=&quot;https://utgd.net/article/21116/&quot;&gt;UNTAG Premium&lt;/a&gt;&lt;/p&gt;</description>
+      <pubDate>Sun, 27 Apr 2025 18:00:00 GMT</pubDate>
+      <link>https://ifoxfactory.com/2025/04/27/untag-21116/</link>
+      <guid isPermaLink="true">http://ifoxfactory.com/2025/04/27/untag-21116/</guid>
+      <category>自托管</category><category>网站开发</category>
     </item>
     <item>
-      <title>Python Django 如何接入支付宝和微信支付</title>
-      <description>&lt;p&gt;这两天在研究 Django-Oscar 这个商城框架，基于这套框架，已经可以完成大部分商城需要的功能。配合 Django-Oscar-API 这个包就可以实现前后端分离了。&lt;/p&gt;
-&lt;p&gt;接下来的一个大难题就是 Django-Oscar 的支付模块。&lt;/p&gt;
-&lt;h2 id=&quot;django-oscar-支付问题&quot;&gt;Django-Oscar 支付问题&lt;/h2&gt;
-&lt;p&gt;在 &lt;a href=&quot;https://django-oscar.readthedocs.io/en/stable/topics/key_questions.html#payment&quot;&gt;Django-Oscar 的官方文档&lt;/a&gt;中，支付模块可以说是语焉不详。官方举了一个 &lt;a href=&quot;https://django-oscar-paypal.readthedocs.io/en/latest/express.html&quot;&gt;Paypal 的例子&lt;/a&gt;，但是具体去看源码，想着仿写一个模块出来，处理了半天又觉得云里雾里。哪些是需要与 Django-Oscar 对接的，哪些又是需要和 Paypal 对接的，并没有分的很清楚。&lt;/p&gt;
-&lt;p&gt;在我研究了一整个下午后，我看到 Youtube 上一个 &lt;a href=&quot;https://www.youtube.com/watch?v=KCDo-XcubFo&amp;amp;t=9s&quot;&gt;关于 Django Oscar 接入 Paypal 网关的视频&lt;/a&gt; ，它最终的实现效果也不是与 Django-Oscar 做深度集成，也是通过自定义了一个按钮在支付页面上，点击后跳转到 Paypal 做支付的。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://s2.loli.net/2022/10/06/ObtscqWGKzoxr1w.png&quot; alt=&quot;示例实现的效果.png&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;图中就是它最终实现的效果，Django-Oscar 自带的支付界面是右下角的蓝色按钮。而它的官方 Paypal 插件实现的是左下角添加了一个支付按钮。&lt;/p&gt;
-&lt;p&gt;我这才意识到，实际上 Django-Oscar 根本没有提供所谓的支付界面，也不需要单独去做什么支付功能的深度集成，因此在支付框架的选择上不必执着于选择 Django-Oscar、Django 相关的框架。&lt;/p&gt;
-&lt;p&gt;国内的支付宝和微信接入已经有成熟的第三方包实现了，可以节省大量的时间，不需要自己造轮子。我最终选择了两个 star 数量比较高的 Python 包，很快实现了相关的功能。&lt;/p&gt;
-&lt;h2 id=&quot;支付宝支付接口&quot;&gt;支付宝支付接口&lt;/h2&gt;
-&lt;p&gt;支付宝提供了第一方的 SDK，但并未提供配套的文档，在尝试调用时仍然遇到了一些困难。&lt;/p&gt;
-&lt;p&gt;实际上可以选择集成度更高一些的第三方包。这里我选择了 &lt;a href=&quot;https://github.com/fzlee/alipay&quot;&gt;fzlee/alipay - Github&lt;/a&gt; 这个第三方实现的 Python 支付宝接口。它的 &lt;a href=&quot;https://github.com/fzlee/alipay/blob/master/README.zh-hans.md&quot;&gt;文档&lt;/a&gt; 清晰易懂。&lt;/p&gt;
-&lt;h3 id=&quot;具体操作流程&quot;&gt;具体操作流程&lt;/h3&gt;
-&lt;ol&gt;
-&lt;li&gt;安装 python-alipay-sdk&lt;/li&gt;
-&lt;/ol&gt;
-&lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;pip install python-alipay-sdk --upgrade
-&lt;/code&gt;&lt;/pre&gt;
-&lt;ol start=&quot;2&quot;&gt;
-&lt;li&gt;创建一个支付应用，例如名为 &lt;code&gt;unipayment&lt;/code&gt;&lt;/li&gt;
-&lt;/ol&gt;
-&lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;python manage.py startapp unipayment
-&lt;/code&gt;&lt;/pre&gt;
-&lt;ol start=&quot;3&quot;&gt;
-&lt;li&gt;在应用的 &lt;code&gt;settings.py&lt;/code&gt; 中配置支付宝的基本信息。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;pre&gt;&lt;code class=&quot;language-python&quot;&gt;# 支付宝设置
-# 支付宝 APP_ID
-ALIPAY_APP_ID = '2021000121666666'
-# 支付宝网关，基本固定
-ALIPAY_SERVER_URL = 'https://openapi.alipaydev.com/gateway.do'
-# 支付宝证书
-APP_PRIVATE_KEY_STRING = open(os.path.join(BASE_DIR,&quot;keys/rsa_private_key.pem&quot;), 'r').read()
-ALIPAY_PUBLIC_KEY_STRING = open(os.path.join(BASE_DIR,&quot;keys/ali_public_key.pem&quot;), 'r').read()
-# 支付宝回调地址
-ALIPAY_RETURN_URL = 'http://xxxx.com/pay_success.html'
-
-ALIPAY_DEBUG = True
-&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;其中需要准备好支付宝的两个证书（应用私钥、支付宝公钥），放在项目根目录下的 &lt;code&gt;/keys&lt;/code&gt; 文件夹中，名称以这两个命名即可。&lt;/p&gt;
-&lt;ol start=&quot;4&quot;&gt;
-&lt;li&gt;在 &lt;code&gt;unipayment/views.py&lt;/code&gt; 文件中定义一个 &lt;code&gt;alipay&lt;/code&gt; 函数。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;这个函数中需要实现三个功能：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;构建客户端（从&lt;a href=&quot;https://github.com/fzlee/alipay/blob/master/docs/apis.zh-hans.md&quot;&gt;文档&lt;/a&gt;中复制 &lt;code&gt;Alipay(...)&lt;/code&gt; 这部分内容，赋值给 alipay_client）&lt;/li&gt;
-&lt;li&gt;发起支付请求（从&lt;a href=&quot;https://github.com/fzlee/alipay/blob/master/docs/apis.zh-hans.md&quot;&gt;文档&lt;/a&gt;中复制 &lt;code&gt;client_api(...)&lt;/code&gt; 这部分内容，赋值给 order_string）&lt;/li&gt;
-&lt;li&gt;跳转到支付界面，链接格式基本固定，&lt;a href=&quot;https://github.com/fzlee/alipay/blob/master/docs/apis.zh-hans.md&quot;&gt;文档&lt;/a&gt;中也写的很清楚。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;pre&gt;&lt;code class=&quot;language-python&quot;&gt;# 支付宝
-from alipay import AliPay
-from alipay.utils import AliPayConfig
-
-def alipay(request):
-    # 文档 https://github.com/fzlee/alipay
-
-    # 构建支付的客户端 alipay_client
-    alipay_client = AliPay(
-        appid=settings.ALIPAY_APP_ID,
-        app_notify_url=None,  # 默认回调 url
-        app_private_key_string=settings.APP_PRIVATE_KEY_STRING,
-        # 支付宝的公钥，验证支付宝回传消息使用，不是你自己的公钥,
-        alipay_public_key_string=settings.ALIPAY_PUBLIC_KEY_STRING,
-        sign_type=&quot;RSA&quot;,  # RSA 或者 RSA2
-        debug=False,  # 默认 False
-        verbose=False,  # 输出调试数据
-        config=AliPayConfig(timeout=15)  # 可选，请求超时时间
-    )
-
-    # 使用 Alipay 进行支付请求的发起
-    subject = &quot;测试订单&quot;
-    # 电脑网站支付，需要跳转到：https://openapi.alipay.com/gateway.do? + order_string
-    order_string = alipay_client.client_api(
-        &quot;alipay.trade.page.pay&quot;,
-        biz_content={
-            &quot;out_trade_no&quot;: &quot;20161112&quot;,
-            &quot;total_amount&quot;: 0.01,
-            &quot;subject&quot;: subject
-        },
-        return_url=settings.ALIPAY_RETURN_URL,  # this is optional
-    )
-    
-    # 测试接口：http://127.0.0.1:8000/shop/alipay/
-    return redirect(settings.ALIPAY_SERVER_URL + '?' + order_string)
-&lt;/code&gt;&lt;/pre&gt;
-&lt;ol start=&quot;5&quot;&gt;
-&lt;li&gt;最后在应用的 urls.py 中添加链接&lt;/li&gt;
-&lt;/ol&gt;
-&lt;pre&gt;&lt;code class=&quot;language-python&quot;&gt;from untag_payment import views as untag_payment_views
-
-re_path(r'^shop/alipay/', untag_payment_views.alipay, name='alipay'),
-&lt;/code&gt;&lt;/pre&gt;
-&lt;ol start=&quot;6&quot;&gt;
-&lt;li&gt;运行 runserver&lt;/li&gt;
-&lt;/ol&gt;
-&lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;python manage.py runserver
-&lt;/code&gt;&lt;/pre&gt;
-&lt;ol start=&quot;7&quot;&gt;
-&lt;li&gt;打开浏览器，访问 &lt;code&gt;http://127.0.0.1:8000/shop/alipay/&lt;/code&gt; 这个地址。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;正常来说，它会跳转到支付宝的扫码支付页面中。&lt;/p&gt;
-&lt;h2 id=&quot;微信支付接口&quot;&gt;微信支付接口&lt;/h2&gt;
-&lt;p&gt;搞懂了支付宝的接口，微信的接口就大同小异了。&lt;/p&gt;
-&lt;p&gt;我选择了第三方实现的 Python 微信支付接口 &lt;a href=&quot;https://github.com/minibear2021/wechatpayv3&quot;&gt;minibear2021/wechatpayv3 - Github&lt;/a&gt;，也有比较完善的 &lt;a href=&quot;https://github.com/minibear2021/wechatpayv3&quot;&gt;文档&lt;/a&gt; 。&lt;/p&gt;
-&lt;h3 id=&quot;操作流程&quot;&gt;操作流程&lt;/h3&gt;
-&lt;ol&gt;
-&lt;li&gt;安装 wechatpayv3&lt;/li&gt;
-&lt;/ol&gt;
-&lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;pip install wechatpayv3
-&lt;/code&gt;&lt;/pre&gt;
-&lt;ol start=&quot;2&quot;&gt;
-&lt;li&gt;创建一个支付应用，例如名为 &lt;code&gt;unipayment&lt;/code&gt;，如果上面建过了，则不用再次建立。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;python manage.py startapp unipayment
-&lt;/code&gt;&lt;/pre&gt;
-&lt;ol start=&quot;3&quot;&gt;
-&lt;li&gt;在应用的 &lt;code&gt;settings.py&lt;/code&gt; 中配置微信的基本信息。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;pre&gt;&lt;code class=&quot;language-python&quot;&gt;# 微信支付设置（沙箱测试）
-
-# 微信支付商户号，服务商模式下为服务商户号，即官方文档中的sp_mchid。
-MCHID = ''
-# 商户证书私钥，此文件不要放置在下面设置的CERT_DIR目录里。
-PRIVATE_KEY = open(os.path.join(BASE_DIR,&quot;keys/apiclient_key.pem&quot;), 'r').read()
-# 商户证书序列号
-CERT_SERIAL_NO = ''
-# API v3密钥， https://pay.weixin.qq.com/wiki/doc/apiv3/wechatpay/wechatpay3_2.shtml
-APIV3_KEY = ''
-# APPID，应用ID，服务商模式下为服务商应用ID，即官方文档中的sp_appid，也可以在调用接口的时候覆盖。
-APPID = ''
-# 回调地址，也可以在调用接口的时候覆盖。
-NOTIFY_URL = 'https://www.xxxx.com/notify'
-# 微信支付平台证书缓存目录，初始调试的时候可以设为None，首次使用确保此目录为空目录。
-CERT_DIR = './cert'
-# 日志记录器，记录web请求和回调细节，便于调试排错。
-logging.basicConfig(filename=os.path.join(os.getcwd(), 'demo.log'), level=logging.DEBUG, filemode='a', format='%(asctime)s - %(process)s - %(levelname)s: %(message)s')
-LOGGER = logging.getLogger(&quot;demo&quot;)
-# 接入模式：False=直连商户模式，True=服务商模式。
-PARTNER_MODE = False
-# 代理设置，None或者{&quot;https&quot;: &quot;http://10.10.1.10:1080&quot;}，详细格式参见https://docs.python-requests.org/zh_CN/latest/user/advanced.html
-PROXY = None
-
-&lt;/code&gt;&lt;/pre&gt;
-&lt;ol start=&quot;4&quot;&gt;
-&lt;li&gt;在 &lt;code&gt;unipayment/views.py&lt;/code&gt; 文件中定义一个 &lt;code&gt;wechatpay&lt;/code&gt; 函数。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;这个函数中需要实现的功能和支付宝一样：&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;构建客户端&lt;/li&gt;
-&lt;li&gt;发起支付请求&lt;/li&gt;
-&lt;li&gt;跳转到支付界面&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;基本上也是到 &lt;a href=&quot;https://github.com/minibear2021/wechatpayv3&quot;&gt;文档&lt;/a&gt; 里复制相应的代码，缺什么包补一下引用就结束了。&lt;/p&gt;
-&lt;pre&gt;&lt;code class=&quot;language-python&quot;&gt;# 微信
-from wechatpayv3 import WeChatPay, WeChatPayType
-from random import sample
-from string import ascii_letters, digits
-import json
-
-def wechatpay(request):
-    # 文档 https://github.com/minibear2021/wechatpayv3
-
-    # 构建支付的客户端 wechatpay_client
-    wechatpay_client = WeChatPay(
-        wechatpay_type=WeChatPayType.NATIVE,
-        mchid=settings.MCHID,
-        private_key=settings.PRIVATE_KEY,
-        cert_serial_no=settings.CERT_SERIAL_NO,
-        apiv3_key=settings.APIV3_KEY,
-        appid=settings.APPID,
-        notify_url=settings.NOTIFY_URL,
-        cert_dir=settings.CERT_DIR,
-        logger=settings.LOGGER,
-        partner_mode=settings.PARTNER_MODE,
-        proxy=settings.PROXY
-    )
-    
-    # 以native下单为例，下单成功后即可获取到'code_url'，将'code_url'转换为二维码，并用微信扫码即可进行支付测试。
-    out_trade_no=''.join(sample(ascii_letters + digits, 8))
-    description='demo-description'
-    amount=1
-    code, message=wechatpay_client.pay(
-        description=description,
-        out_trade_no=out_trade_no,
-        amount={'total': amount},
-        pay_type=WeChatPayType.NATIVE
-    )
-    
-    # 测试接口： http://127.0.0.1:8000/shop/wechatpay/
-    return json.dumps({'code': code, 'message': message})
-
-&lt;/code&gt;&lt;/pre&gt;
-&lt;ol start=&quot;5&quot;&gt;
-&lt;li&gt;在应用的 urls.py 中添加链接&lt;/li&gt;
-&lt;/ol&gt;
-&lt;pre&gt;&lt;code class=&quot;language-python&quot;&gt;from untag_payment import views as untag_payment_views
-
-re_path(r'^shop/wechatpay/', untag_payment_views.wechatpay, name='wechatpay'),
-&lt;/code&gt;&lt;/pre&gt;
-&lt;ol start=&quot;6&quot;&gt;
-&lt;li&gt;运行 runserver&lt;/li&gt;
-&lt;/ol&gt;
-&lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;python manage.py runserver
-&lt;/code&gt;&lt;/pre&gt;
-&lt;ol start=&quot;7&quot;&gt;
-&lt;li&gt;打开浏览器，访问 &lt;code&gt;http://127.0.0.1:8000/shop/wechatpay/&lt;/code&gt; 这个地址。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;正常来说，它会返回一个微信的 Json，还需要转一下二维码，就可以生成一个支付二维码让用户扫码支付了。&lt;/p&gt;
-&lt;h2 id=&quot;下一步工作&quot;&gt;下一步工作&lt;/h2&gt;
-&lt;p&gt;本文主要讲解了 Django 接入支付宝和微信支付的实操步骤，主要是针对网页支付相关的，如果你要做的是 App 支付，根据上面提到的文档链接自己去查找就可以，千万不能照搬照抄。&lt;/p&gt;
-&lt;p&gt;除此之外，其实还缺少一些前后步骤。&lt;/p&gt;
-&lt;p&gt;进行操作之前：需要准备支付宝的认证（需要公司营业执照等）和微信的认证（同样需要公司营业执照和 300 元企业认证费用），并且完整获取代码内所需的信息。这个建议参考两家大厂的官方文档，因为经常会有变化。&lt;/p&gt;
-&lt;p&gt;进行操作之后：这里主要实现了与支付平台的接口，还需要在订单内补充“主题、描述、数量、金额”等等信息。在完成支付操作后，还需要实现判断是否付款、退款等功能。这些功能才是完成或未完成支付后的重点。&lt;/p&gt;
-&lt;h2 id=&quot;小结一些感想&quot;&gt;小结：一些感想&lt;/h2&gt;
-&lt;p&gt;个人认为，在尚未完全了解需要做什么、怎么做的情况下。讲解实操步骤是非常有必要的。其实在我完成接入后回顾整个流程，其实非常清晰，需要什么，就去文档里复制什么。&lt;/p&gt;
-&lt;p&gt;而最困难的那一步往往是没有人带你上手，没有方向。&lt;/p&gt;
-&lt;p&gt;我花了半天的时间去尝试、找方向，才把支付宝接口调通，搞懂了思路。接着半小时不到就完成了微信的接口。&lt;/p&gt;
-&lt;p&gt;在整个过程中，我觉得很神奇的一点是，其实整个接入流程清晰易懂。只要简单说明就可以讲明白整件事，为什么在中文互联网上几乎没有人提到过。明明 Django 也不算特别小众的框架，Django-Oscar 又是 Django 框架下比较有限的商城选择之一，却完全没人提到过这件事。&lt;/p&gt;
-&lt;p&gt;我中途还看了不少的实现方法，比如以 Django-Oscar 开头的 &lt;a href=&quot;https://github.com/amyhoo/django-oscar-alipay&quot;&gt;amyhoo/django-oscar-alipay&lt;/a&gt; ，已经七年没有更新了。官方示例 &lt;a href=&quot;https://github.com/django-oscar/django-oscar-paypal&quot;&gt;django-oscar/django-oscar-paypal&lt;/a&gt; 也并没有起到很好的指导作用。还有很多库连最基本的文档都没有，非常难以使用。&lt;/p&gt;
-&lt;p&gt;这个时候只要有哪怕一篇文章能把整件事讲清楚，最好能把思路说明白。那就基本上是把最困难的那部分解决了。希望未来中国开发者也能把每一篇面向其他开发者的文档写的清晰易懂。&lt;/p&gt;
+      <title>Notion 官方推出 Notion 风格头像编辑器</title>
+      <description>&lt;p&gt;我们曾经介绍过几款第三方的 Notion 风格头像编辑器——《&lt;a href=&quot;https://utgd.net/article/20425&quot;&gt;三款在线工具，快速设计 Notion 风格的头像&lt;/a&gt;》&lt;/p&gt;
+&lt;p&gt;如今 Notion 官方推出了一个头像编辑器 Notion 脸谱，提供了非常丰富的选项和组合，且保持了较高的审美。&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://www.notion.com/faces&quot;&gt;🔗 Notion 脸谱 | 头像编辑器&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;如果懒得组合，也可以不断地点击随机按钮找一个合适的。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21092/01.png&quot; alt=&quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;在我试用后发现，其他选项尤其是头发的选项非常多，可以决定整个头像的风格。就是脸型只有一种圆脸且不能调整。&lt;/p&gt;
+&lt;p&gt;这一点从 Notion 提供的示例中也可以看出来，我猜测，也许是因为加入其他脸型不能完美适配那么多的其他元素。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21092/02.png&quot; alt=&quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;官方编辑器在风格一致性上保持了高度统一。如果你不断点击“随机”按钮，也许会出现一些搞怪的五官组合，但在设计上不会让人觉得“丑”。这是难能可贵的。&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;a href=&quot;https://utgd.net/article/21092/&quot;&gt;在 UNTAG 阅读原文&lt;/a&gt;&lt;/p&gt;
 </description>
-      <pubDate>Wed, 05 Oct 2022 01:02:05 GMT</pubDate>
-      <link>https://ifoxfactory.com/2022/10/05/Python-Django-Alipay-Wechatpay/</link>
-      <guid isPermaLink="true">http://ifoxfactory.com/2022/10/05/Python-Django-Alipay-Wechatpay/</guid>
-      <category>开发</category><category>Python</category>
+      <pubDate>Thu, 20 Mar 2025 18:00:00 GMT</pubDate>
+      <link>https://ifoxfactory.com/2025/03/20/untag-21092/</link>
+      <guid isPermaLink="true">http://ifoxfactory.com/2025/03/20/untag-21092/</guid>
+      <category>Notion</category><category>图像处理</category>
     </item>
     <item>
-      <title>如何导出 Google Photos 的照片</title>
-      <description>
-&lt;p&gt;最近 Google Photos 更新了它的新政策，从 2021 年 6 月 1 日起，用户不再享受「无限上传高质量照片」的业务。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2020/11/14/g38Ba1rFenMdimo.png&quot; alt=&quot;01-GooglePhotos 新政策.png&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;尽管功能调整后的 Google Photos 实用性大不如从前，不付费的 15 GB 空间甚至比不上国内的一些网盘，非常可惜。看来「免费的东西才是最贵的」这句话一点都不假。&lt;/p&gt;
-&lt;p&gt;消息来得突然，不过还好尚有大半年的时间留给用户调整，并且 Google 承诺老照片不会被删除，因此当务之急是另寻一个备份照片和视频的场所，以及导出历史的照片数据。&lt;/p&gt;
-&lt;h2 id=&quot;关于新的备份空间&quot;&gt;关于新的备份空间&lt;/h2&gt;
-&lt;p&gt;新的场所其实很好选（也可以说基本没多少选择），你可以准备一个移动硬盘来存这些照片和视频，这些数据永远都是你自己的，以后想放哪里备份放哪里备份。&lt;/p&gt;
-&lt;p&gt;如果数据量大的，还想享受 Google Photos 级别的自动分类的用户，我建议可以准备一台 NAS，NAS 的优势显而易见，备份速度超快，容量灵活调整，隐私安全性高。除了成本稍贵，几乎没有什么明显的缺点。&lt;/p&gt;
-&lt;p&gt;为什么我完全不推荐国内网盘或相册服务？动脑子想想，连 Google Photos 都在做战略性调整，再转去国内所谓免费 + 无限容量的一刻相册（某度的，我只是听说），或者其他同类型公有云网盘。或许现在信誓旦旦，但在不久的将来，是不是也会重蹈覆辙？是不是情况只会更糟？——尽管我还没试用过，但我相信国内公有云相册的导出之路一定漫长而艰辛，个人隐私更是个笑话。&lt;/p&gt;
-&lt;h2 id=&quot;关于导出数据&quot;&gt;关于导出数据&lt;/h2&gt;
-&lt;p&gt;Google 系列的大部分产品都可以导出数据，而且数据非常完整。&lt;/p&gt;
-&lt;p&gt;废话不说太多，导出步骤如下：&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;进入 &lt;a href=&quot;https://takeout.google.com/settings/takeout&quot;&gt;Google 导出&lt;/a&gt; 的界面，需要登录 Google 账号。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2020/11/14/QNRHAlZmJGkLbWC.png&quot; alt=&quot;02-导出第一步.png&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;ol start=&quot;2&quot;&gt;
-&lt;li&gt;勾选「Google 相册」，点击底部的「下一步」。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2020/11/14/x6Wul7pMwBQYr25.png&quot; alt=&quot;03-导出第二步.png&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;ol start=&quot;3&quot;&gt;
-&lt;li&gt;选择文件类型、频率和目标位置这里，提供方式选择「通过电子邮件发送下载链接」，频率选择「导出一次」。文件类型选 .tgz 的话能够选择单文件 50 GB，但考虑到下载速度可能并不理想，经常有可能中断连接导致前功尽弃。你可以选择 .zip 格式的 2 GB 大小单文件进行导出。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2020/11/14/9UadV2DypJlmbPZ.png&quot; alt=&quot;04-导出第三步.png&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;ol start=&quot;4&quot;&gt;
-&lt;li&gt;然后创建导出作业，就可以静待导出作业完成，然后去邮箱接收邮件并到相应地址下载文件。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;Google Photos 原有的无限容量只允许「高质量照片」使用，也就是在不损失太多画质的情况下，将原始质量的照片进行一定的压缩。所以导出的照片文件大小可能会比拍摄时更小。&lt;/p&gt;
-&lt;p&gt;整个导出流程并不复杂，困难的反而是如何将这些压缩包稳定地下载到本地。挂上高速的代理能够大大减少下载时间。&lt;/p&gt;
+      <title>AI 提示词为什么不是越长越好？</title>
+      <description>&lt;p&gt;你是否有过这样的经历？为了让 AI 画出 “阳光透过梧桐叶洒在石板路” 的意境，写了三百字描述，结果它却交出一张梧桐树照片；但当你只说 “法式梧桐斑驳光影”，生成质量反而提升。&lt;/p&gt;
+&lt;p&gt;这个现象其实在大语言模型和 AI 绘图方面都有体现。网上有些教程会给一大段玄而又玄的 Prompt，但效果未必比一句简短的“人话”输出结果更好。甚至稍微多问几次就完全不按照要求执行了。&lt;/p&gt;
+&lt;p&gt;所以本文想用尽量通俗的语言聊聊“AI 提示词为什么不是越长越好？”这个话题。&lt;/p&gt;
+&lt;h3 id=&quot;注意力蛋糕理论&quot;&gt;注意力蛋糕理论&lt;/h3&gt;
+&lt;p&gt;想象 AI 大脑里有一块固定大小的蛋糕，每个字都在瓜分这块蛋糕。当我们输入 “请用幽默的口吻，以三个分论点，对比分析新能源汽车和燃油车的优缺点，控制在 800 字以内” 时，“幽默”“三个分论点”“对比分析”“800 字” 这些关键词都在争夺蛋糕 —— 最终每个词分到的注意力可能不足 20%。&lt;/p&gt;
+&lt;p&gt;最新研究显示，当提示词包含超过 5 个非核心要素时，AI 对主任务的关注度会骤降 37%。这就像同时给厨师下达 “做川菜”“少放盐”“用青花瓷盘装”“摆成心形”“五分钟完成” 等等细节指令，甚至写一篇小作文细化所有细节，反而容易得到一盘四不像的菜品。&lt;/p&gt;
+&lt;p&gt;而“做一份微辣的麻婆豆腐”这样的明确指令，反而可以让厨师（AI）有更明确的目标，用户也能获得更符合预期的效果。&lt;/p&gt;
+&lt;h3 id=&quot;上下文窗口限制&quot;&gt;上下文窗口限制&lt;/h3&gt;
+&lt;p&gt;你可能听说过 AI 有 “上下文窗口”，通俗的讲，上下文窗口就像哆啦 A 梦的记忆面包（只要把内容印在面包上，再吃下去，就能记住内容）。但这块面包的容量是有限的：当前最先进的模型能记住约 30 万汉字（128K Token），不过面包的新鲜度会从第一口开始递减。&lt;/p&gt;
+&lt;p&gt;全文已发布在 &lt;a href=&quot;https://utgd.net/article/21075/&quot;&gt;UNTAG Premium&lt;/a&gt;&lt;/p&gt;</description>
+      <pubDate>Thu, 27 Feb 2025 18:00:00 GMT</pubDate>
+      <link>https://ifoxfactory.com/2025/02/27/untag-21075/</link>
+      <guid isPermaLink="true">http://ifoxfactory.com/2025/02/27/untag-21075/</guid>
+      <category>AI</category>
+    </item>
+    <item>
+      <title>如何零基础本地部署 DeepSeek R1，包括接入外部服务的方法</title>
+      <description>&lt;p&gt;DeepSeek 掀起了一阵本地部署的热潮，越来越多的人开始关注如何将强大的语言模型直接部署到自己的电脑上。&lt;/p&gt;
+&lt;p&gt;对于程序员来说，使用 Ollama 通过命令行部署模型并不难，但对大多数人来说，命令行的复杂配置和繁琐的操作可能让人望而却步。好在现在有了 LM Studio 这样的图形化工具，普通用户也能轻松搞定模型的本地部署。&lt;/p&gt;
+&lt;p&gt;通过 LM Studio，不需要任何编程基础，你就能在自己电脑上运行 DeepSeek R1 模型，随时随地和它对话，甚至可以将它集成到自己的应用中。&lt;/p&gt;
+&lt;p&gt;本文就以 LM Studio + Lobe Chat 为例，完全在本地实现一套实用又美观的 DeepSeek 方案。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21063/01.png&quot; alt=&quot;最终效果展示&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;最终效果展示&lt;/em&gt;&lt;/p&gt;
+&lt;h2 id=&quot;通过-lm-studio-部署和使用-r1-模型&quot;&gt;通过 LM Studio 部署和使用 R1 模型&lt;/h2&gt;
+&lt;p&gt;先了解一下 LM Studio，这是一款图形化界面的应用，专为简化本地部署和使用大型语言模型而设计。它自动检测你的电脑硬件，并根据配置推荐适合的模型，极大地降低了技术门槛。&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://lmstudio.ai/&quot;&gt;🔗 LM Studio 官网&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;安装 LM Studio&lt;/strong&gt;：首先，你需要从 &lt;a href=&quot;https://lmstudio.ai/&quot;&gt;LM Studio 官网下载&lt;/a&gt;并安装该应用。安装过程非常简单，按照提示完成即可。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;选择和下载模型&lt;/strong&gt;：启动 LM Studio 后，点击左侧的“搜索”图标。在这个界面里搜索“DeepSeek R1”，可以看到结果中出现了 &lt;code&gt;DeepSeek R1 Distill (Qwen 7B)&lt;/code&gt; 和 &lt;code&gt;DeepSeek R1 Distill (Llama 8B)&lt;/code&gt; 这两个版本（Distill 的意思是蒸馏版）。&lt;/p&gt;
+&lt;p&gt;LM Studio 会根据你的电脑配置自动推荐适合的模型。以我使用的 Mac mini M4 为例，它会推荐适合该硬件的 Llama 蒸馏版 8B 模型。所以你只需要点击右下角的 Download 即可（这里我已经下载了显示的是 Use in New Chat）。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21063/02.png&quot; alt=&quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;启动模型&lt;/strong&gt;：下载完成后，点击 LM Studio 顶部的下拉框，选择刚刚下载好的模型，然后点击“加载模型”即可，LM Studio 会自动为你部署模型。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21063/03.png&quot; alt=&quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;完成后，就可以点击左侧的聊天图标，进入对话界面了。LM Studio 提供了一个对话界面，你可以直接与 DeepSeek 对话。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21063/04.png&quot; alt=&quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;h2 id=&quot;关于模型参数量和精度等级&quot;&gt;关于模型参数量和精度等级&lt;/h2&gt;
+&lt;p&gt;这里需要补充一些小知识，大语言模型的表现与模型的参数息息相关，7B 中的 B 就是 Billion，即 70 亿参数量。&lt;/p&gt;
+&lt;p&gt;模型下载列表中显示的 Q3_K_L 和 Q4_K_M 这些信息，是指 gguf 格式的模型量化时的精度等级，Q3_K_L 表示将权重量化为 3 位精度，而 Q4_K_M 则表示量化为 4 位精度。这个指标通常用于减少模型大小和加速推理速度。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;你可以在这里了解更多精度等级的相关知识：&lt;a href=&quot;https://gist.github.com/Artefact2/b5f810600771265fc1e39442288e8ec9&quot;&gt;GGUF quantizations overview · GitHub&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;我们在一台个人电脑上能用的模型通常在 1.5B ~ 70B 之间，而官网提供的是高达 671B 参数量的满血版本。因此两者的表现是一定会有差异的。&lt;/p&gt;
+&lt;p&gt;所以，我们在网上看到的各种“部署什么规格的模型需要什么显卡配置的表格”版本非常多，且极有可能是 AI 生成。因为你的电脑可能跑不起 14B 的 Q8 但可以跑得动 70B 的 Q2，这都是有可能的。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21063/05.png&quot; alt=&quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;LM Studio 在这方面给了充分的参考，告诉你应该下载哪个版本的模型。我的建议是根据它提供的建议进行选择。即使你能勉强跑的动“过大”的模型，也可能会出现输出过慢之类的问题。&lt;/p&gt;
+&lt;h2 id=&quot;进阶操作开放-api-进行第三方集成&quot;&gt;进阶操作：开放 API 进行第三方集成&lt;/h2&gt;
+&lt;p&gt;如果你希望将 DeepSeek R1 的功能应用到其他软件或服务中，LM Studio 也提供了 API 支持，可以将模型作为 API 开放出来。这样，你就可以通过接口与本地部署的模型进行交互了。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;启用 API 服务&lt;/strong&gt;：在 LM Studio 中，点击左侧的“终端”图标，点击 Status 开关，就可以启用 API 服务。系统会自动为你生成一个 RESTful API 服务。通常开放在 &lt;a href=&quot;http://xn--ip-214cy05o:1234/&quot;&gt;http://内网IP:1234&lt;/a&gt; 上（显示在右侧）。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21063/06.png&quot; alt=&quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;h2 id=&quot;案例使用-docker-部署-lobechat-来接入本地模型&quot;&gt;案例：使用 Docker 部署 LobeChat 来接入本地模型&lt;/h2&gt;
+&lt;p&gt;如果你希望进一步增强本地环境的功能，或是需要更强大的聊天平台，可以通过 Docker 部署 LobeChat。&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://lobechat.com/&quot;&gt;LobeChat&lt;/a&gt; 是一个开放源代码的 AI 对话平台，它支持与多种语言模型集成，提供更多的插件和功能。可以去这里了解更多：&lt;a href=&quot;https://github.com/lobehub/lobe-chat/blob/main/README.zh-CN.md&quot;&gt;🔗 Lobe Chat 中文介绍&lt;/a&gt;。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21063/07.png&quot; alt=&quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;本文这里主要介绍如何本地部署 LobeChat 来接入刚刚部署好的 DeepSeek。&lt;/p&gt;
+&lt;p&gt;部署这个需要用到 Docker，如果你在自己的 Windows、macOS 设备上部署，可以先到  &lt;a href=&quot;https://www.docker.com/&quot;&gt;Docker 官网&lt;/a&gt; 下载 Docker Desktop 并按照要求安装。&lt;/p&gt;
+&lt;p&gt;安装完毕后，打开一个终端，运行以下命令来自动拉取和运行 Lobe Chat。&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;docker run -d -p 3210:3210 lobehub/lobe-chat:latest
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;完成后你就可以进入 &lt;a href=&quot;http://127.0.0.1:3210/&quot;&gt;http://127.0.0.1:3210&lt;/a&gt; 看到对话界面了。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21063/08.png&quot; alt=&quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;接下来，你需要在设置中配置一个 OpenAI 语言模型，具体配置如下——&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;API Key&lt;/strong&gt;：无，任意填写即可&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;API 代理地址&lt;/strong&gt;：&lt;a href=&quot;http://host.docker.internal:1234/v1&quot;&gt;http://host.docker.internal:1234/v1&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;使用客户端请求模式&lt;/strong&gt;：关闭&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;模型列表&lt;/strong&gt;：输入 deepseek-r1-distill-llama-8b 后手动添加&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;最后检查一下是否可以正确连接。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21063/09.png&quot; alt=&quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;LM Studio 采用了 OpenAI 兼容接口，所以只要是“允许自定义 API 代理地址”+“自定义模型名称”的服务，都可以借用 OpenAI 连接器来实现连接，无需找单独的 LM Studio 接口。&lt;/p&gt;
+&lt;p&gt;这样你就实现了用外部服务去连接本地模型的功能，不过 DeepSeek R1 模型目前暂时不支持 Function Calling，导致无法使用 LobeChat 中的插件功能。&lt;/p&gt;
+&lt;p&gt;Lobe Chat 在 2025 年 1 月 15 日的 &lt;a href=&quot;https://github.com/lobehub/lobe-chat/pull/4483&quot;&gt;PR 中正式添加了对 LM Studio 的支持&lt;/a&gt;，不过目前暂时没有正式上线，具体原因可以查看&lt;a href=&quot;https://github.com/lobehub/lobe-chat/discussions/5865#discussioncomment-12096728&quot;&gt;开发者的回复&lt;/a&gt;，大意是这是一个 Breaking Change，还需要一些时间。&lt;/p&gt;
+&lt;h2 id=&quot;更多用途&quot;&gt;更多用途&lt;/h2&gt;
+&lt;p&gt;此外，你也可以在 VSCode + Continue 的组合中配置 DeepSeek，来实现本地模型的问答。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;相关阅读：&lt;a href=&quot;https://utgd.net/article/20938&quot;&gt;支持直连本地模型！不花一分钱的 AI 代码助手插件：Continue 详细教程 | #UNTAG&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;你也可以通过部署一个 DDNS-GO、FRP 等服务，来实现公网映射，这样就可以把自己的模型暴露到公网，通过公网的服务直接使用。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;相关阅读：&lt;a href=&quot;https://utgd.net/article/21030&quot;&gt;2025 年 NAS 公网访问的好方案，配置 IPv6 DDNS 详解 | #UNTAG&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
 &lt;h2 id=&quot;小结&quot;&gt;小结&lt;/h2&gt;
-&lt;p&gt;在导出过程中，我们可以发现不仅仅是 Google Photos，Google 系列的其他产品，如 Chrome、Google Drive、Gmail 等知名或不知名的产品，都能够以多种文件格式进行导出，方便用户转移到其他平台。从不挟数据以令用户，我从前以为这是天经地义，现在反而成了大厂才有的担当。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2020/11/14/dzM4NvJ8EG95sOR.png&quot; alt=&quot;05-各种格式均可导出.png&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;Google Photos 的调整固然让用户不爽，但毕竟是从 2015 年运行至今的纯免费服务，并且没有动用户的历史数据，没有对用户下载数据进行限制，没有在应用内植入广告（请注意，这些都是纯烧钱行为）。&lt;/p&gt;
-&lt;p&gt;像我这样用了四五年的 Google Photos 用户，仅有的代价是给 Google 提供了持续且大量的图像识别算法数据，以及现在产生的一些导出转移成本，这笔买卖对我个人而言并不亏。&lt;strong&gt;用户自愿使用免费服务并承担可能产生的转移成本，我认为尚属于合理的范围。&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;回头看看国内某网盘平台，丝毫不考虑用户意见，公然将「永久免费 10 TB」限制到 100GB，再限制到 10 GB。并对用户限制下载速度、超期则冻结账户的行为，我看不到丝毫对用户的尊重。孰高孰低，高下立判。&lt;/p&gt;
+&lt;p&gt;使用 LM Studio 部署和使用 DeepSeek R1 模型非常简单，即便是零基础的用户也可以通过图形化界面快速上手。你可以直接与模型进行对话，或者通过 API 将其集成到其他应用中。不再被“服务器繁忙，请稍后再试”所困扰。&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;a href=&quot;https://utgd.net/article/21063/&quot;&gt;在 UNTAG 阅读原文&lt;/a&gt;&lt;/p&gt;
 </description>
-      <pubDate>Sat, 14 Nov 2020 22:12:04 GMT</pubDate>
-      <link>https://ifoxfactory.com/2020/11/14/How-to-export-photos-from-Google-Photos/</link>
-      <guid isPermaLink="true">http://ifoxfactory.com/2020/11/14/How-to-export-photos-from-Google-Photos/</guid>
-      <category>技巧</category>
+      <pubDate>Wed, 19 Feb 2025 18:00:00 GMT</pubDate>
+      <link>https://ifoxfactory.com/2025/02/19/untag-21063/</link>
+      <guid isPermaLink="true">http://ifoxfactory.com/2025/02/19/untag-21063/</guid>
+      <category>AI</category><category>自托管</category>
     </item>
     <item>
-      <title>与 Windows 互传照片、投屏与控制 iPhone 的新方法 - Dell Mobile Connect</title>
-      <description>
-&lt;p&gt;早在两年前，戴尔就推出了这款能够连接 iPhone 和 Windows 的软件：&lt;a href=&quot;https://www.dell.com/en-us/shop/dell-mobile-connect/ab/dell-mobile-connect&quot;&gt;Dell Mobile Connect&lt;/a&gt;。它能够让用户在 PC 上接打 iPhone 的电话、发送短信、接收通知、关闭通知等。&lt;/p&gt;
-&lt;p&gt;如今戴尔又放了一个大招，通过 Dell Mobile Connect 实现了两个新功能——&lt;strong&gt;图片视频传输&lt;/strong&gt;、&lt;strong&gt;PC 镜像控制 iPhone&lt;/strong&gt;。&lt;/p&gt;
-&lt;h2 id=&quot;图片视频传输&quot;&gt;图片视频传输&lt;/h2&gt;
-&lt;p&gt;Dell Mobile Connect 实现的照片传输体验很新颖，适合用来传输少量照片或视频。&lt;strong&gt;能够从 PC 端快速下载手机上的近期照片&lt;/strong&gt;。&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;需要保持手机端 App 在后台静默运行。&lt;/li&gt;
-&lt;li&gt;PC 端刷新一次能显示最近拍摄的 15 张照片预览图。&lt;/li&gt;
-&lt;li&gt;点击照片后，照片会被传输到 PC 端。&lt;/li&gt;
-&lt;li&gt;PC 端再点击一次「就绪」的照片，就可以看到图片原图了。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2020/03/26/pXB2zHnkr9qQlTV.png&quot; alt=&quot;图片传输&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;视频也是一样，一次能够加载 15 个视频。点击后传输到 PC 端。可惜的是，&lt;strong&gt;一次只能传输一张照片或一个视频&lt;/strong&gt;。&lt;/p&gt;
-&lt;p&gt;Dell Mobile Connect 还支持&lt;strong&gt;从 PC 端传输照片到手机&lt;/strong&gt;。在右上角的「...」中选择「复制到手机」，然后选择本地的图片文件，就可以把图片传输到手机上了。当然，一次也只能传输一张照片。&lt;/p&gt;
-&lt;p&gt;除了 iOS 版可以传输照片和视频，Android 版还支持音乐和文档传输，同样是一次一份。&lt;/p&gt;
-&lt;p&gt;总之，这项功能并不能用于批量传输照片视频。而是非常适合快速浏览手机中的近期照片、传输刚刚拍摄的照片。&lt;/p&gt;
-&lt;h2 id=&quot;pc-镜像控制-iphone&quot;&gt;PC 镜像控制 iPhone&lt;/h2&gt;
-&lt;p&gt;Dell Mobile Connect 这次实现了&lt;strong&gt;在电脑上镜像显示手机屏幕&lt;/strong&gt;。还能用电脑的鼠标键盘，&lt;strong&gt;对 iPhone 进行实时操作&lt;/strong&gt;。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2020/03/26/hYOlIraDqWQEtyi.png&quot; alt=&quot;投屏&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;在初次使用时，需要先让 iPhone 与 PC 连接到相同的局域网，然后在 iPhone 上允许 Dell Mobile Connect 使用蓝牙和录制屏幕。并按照要求到设置中启用「辅助触控」功能。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2020/03/26/sNDjBKzqTIlu8LE.jpg&quot; alt=&quot;iPhone 端设置&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2020/03/26/UvzFAnQPCD8OwsX.png&quot; alt=&quot;电脑端设置&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;以往市面上有不少工具推出了投屏功能，但一直以来提供的都是 iPhone 显示到 PC 端的单向传输。并没有 PC 控制 iPhone 的能力。&lt;/p&gt;
-&lt;p&gt;而这次 Dell Mobile Connect 另辟蹊径地采用了 iOS 中自带的「辅助触控」功能，实现了用 PC 的鼠标键盘直接对 iPhone 进行操作。这在以往的投屏方案中都是看不到的。&lt;/p&gt;
-&lt;video id=&quot;my-video&quot; class=&quot;video-js&quot; controls=&quot;&quot; preload=&quot;metadata&quot; style=&quot;width:100%&quot; poster=&quot;&quot; data-setup=&quot;{}&quot;&gt;
-&amp;nbsp; &amp;nbsp; &lt;source src=&quot;https://ifoxfactory.com/img/in-post/2020-03-26-Dell-Mobile-Connect/Dell-Mobile-Video.mp4&quot; type=&quot;video/mp4&quot;&gt;
-&lt;/video&gt;
-&lt;p&gt;经过测试，在控制 iPhone 期间，用键盘快捷键都可以正常使用，且 Command 对应的都是 Windows 键盘上的 Ctrl 键，体验相当不错。&lt;/p&gt;
-&lt;p&gt;我还做了一些尝试，比如在 iPad 上安装 Dell Mobile Connect，不过目前并不提供 iPad 版本，也无法安装，只能等待进一步的更新了。这款工具也没有 macOS 版本。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2020/03/26/ADValOkYsxoBGJc.png&quot; alt=&quot;iPad 版本无法下载&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;Android 手机也能通过 Dell Mobile Connect 进镜像和控制。PC 端还专门做了一个「微信」的按钮，用于接受手机微信的信息。&lt;/p&gt;
-&lt;h2 id=&quot;除了办公游戏玩家也可以期待更新&quot;&gt;除了办公，游戏玩家也可以期待更新&lt;/h2&gt;
-&lt;p&gt;除了尝鲜和办公之外，对这项功能最感兴趣的一定是 iOS 游戏玩家了。&lt;/p&gt;
-&lt;p&gt;由于目前在电脑端游玩的手游基本上都是通过 Android 模拟器实现的，而 iOS 并没有相应的模拟器，或只能投屏无法控制，游玩还是只能在手机上游玩。有了 Dell Mobile Connect 后，是否可以在 PC 上玩到 iOS 游戏呢？&lt;/p&gt;
-&lt;p&gt;我尝试了 Time Locker 这款轻量的竖屏小游戏，除了鼠标操作不太习惯，画面的轻微延迟还是可以接受的。但在电脑端投屏游戏时，会在初次进入界面时产生断连的情况。看来在连接的稳定性方面还需要产生优化。&lt;/p&gt;
-&lt;p&gt;不过目前依然存在一些问题：&lt;strong&gt;无法正常游玩横屏的游戏&lt;/strong&gt;。最严重的是两个问题：横屏游戏仍以竖屏模式显示、鼠标拖拽方向错误（比如向下滑鼠标在手机端则为向右滑），这让我根本无法正常进行游戏。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2020/03/26/5G3fmYiMTtk6jBv.png&quot; alt=&quot;游戏试玩&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;所以目前来看，投屏和控制的基础功能已经做好了，接下来只需等 Dell 在体验上再做优化了。&lt;/p&gt;
-&lt;h2 id=&quot;下载链接&quot;&gt;下载链接&lt;/h2&gt;
-&lt;ul&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;a href=&quot;https://www.microsoft.com/zh-cn/p/dell-mobile-connect/9nx51w9gbs5t?rtc=1&quot;&gt;Windows 下载链接&lt;/a&gt;&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;a href=&quot;https://itunes.apple.com/app/dell-mobile-connect/id1241903676&quot;&gt;iOS 版 App Store 下载链接&lt;/a&gt;&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;a href=&quot;https://play.google.com/store/apps/details?id=com.screenovate.dell.mobileconnect&quot;&gt;Android 版 Google Play 下载链接&lt;/a&gt;&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;系统要求是移动端在 iOS 11 以上，Android 6 以上就能用。Windows 10 要求 2018 年以及更新的系统就可以了，硬件需要有蓝牙。对机器没有特别的要求，非戴尔机型也能使用。&lt;/p&gt;
+      <title>别再买 AI 提示词课了，DeepSeek 官方就有 Prompt 示例库</title>
+      <description>&lt;p&gt;最近看到个&lt;a href=&quot;https://mp.weixin.qq.com/s/nunvI4BIrWUX7_yg8912sA&quot;&gt;新闻&lt;/a&gt;，提到随着 DeepSeek 的爆火，出现了很多“AI 培训课”。如果是教你如何部署本地模型，那还有一些技术门槛。偏偏有些课做的非常基础，仅仅是提供一些描述词，就要收取不低的费用。&lt;/p&gt;
+&lt;p&gt;而实际上，描述词本身已经很贴近自然语言，使用简洁明了的描述词往往也可以获得不错的效果。没有必要专门购买课程去学习。&lt;/p&gt;
+&lt;p&gt;别再购买那些“AI 提示词课”了，不如来看看 DeepSeek 官方提供的提示词库——&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://api-docs.deepseek.com/zh-cn/prompt-library&quot;&gt;🔗 Prompt Library - DeepSeek API Docs&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21056/01.png&quot; alt=&quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;这个提示词库是归属在 DeepSeek API 文档下的，因此这几个提示词的使用场景比较广泛，而且质量也比较高。&lt;/p&gt;
+&lt;p&gt;简单一些的角色扮演 Prompt 只有一句话。输出的效果就已经很不错了。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21056/01.png&quot; alt=&quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;复杂一些的会提供 SYSTEM 和 USER 的内容，这是 LLM 的运作模式，比如“结构化输出”中的示例是这样的——&lt;/p&gt;
+&lt;p&gt;SYSTEM&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;用户将提供给你一段新闻内容，请你分析新闻内容，并提取其中的关键信息，以 JSON 的形式输出，输出的 JSON 需遵守以下的格式：
+
+{
+  &quot;entiry&quot;: &amp;lt;新闻实体&amp;gt;,
+  &quot;time&quot;: &amp;lt;新闻时间，格式为 YYYY-mm-dd HH:MM:SS，没有请填 null&amp;gt;,
+  &quot;summary&quot;: &amp;lt;新闻内容总结&amp;gt;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;USER&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;8月31日，一枚猎鹰9号运载火箭于美国东部时间凌晨3时43分从美国佛罗里达州卡纳维拉尔角发射升空，将21颗星链卫星（Starlink）送入轨道。紧接着，在当天美国东部时间凌晨4时48分，另一枚猎鹰9号运载火箭从美国加利福尼亚州范登堡太空基地发射升空，同样将21颗星链卫星成功送入轨道。两次发射间隔65分钟创猎鹰9号运载火箭最短发射间隔纪录。
+
+美国联邦航空管理局于8月30日表示，尽管对太空探索技术公司的调查仍在进行，但已允许其猎鹰9号运载火箭恢复发射。目前，双方并未透露8月28日助推器着陆失败事故的详细信息。尽管发射已恢复，但原计划进行五天太空活动的“北极星黎明”（Polaris Dawn）任务却被推迟。美国太空探索技术公司为该任务正在积极筹备，等待美国联邦航空管理局的最终批准后尽快进行发射。
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;样例输出&lt;/p&gt;
+&lt;pre&gt;&lt;code class=&quot;language-json&quot;&gt;{
+  &quot;entity&quot;: &quot;猎鹰9号运载火箭&quot;,
+  &quot;time&quot;: &quot;2023-08-31 03:43:00&quot;,
+  &quot;summary&quot;: &quot;8月31日，猎鹰9号运载火箭两次成功发射，将42颗星链卫星送入轨道，创下了最短发射间隔纪录。尽管美国联邦航空管理局允许恢复发射，但原计划的“北极星黎明”任务被推迟，等待最终批准。&quot;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;可以看到，内容通过 LLM 处理后变成了 JSON 格式，更适合用后续的步骤进行进一步处理。&lt;/p&gt;
+&lt;p&gt;如果你是 Python 开发者，下方也提供了示例代码可以直接使用，接入 DeepSeek 进行开发。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21056/02.png&quot; alt=&quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;在此基础上就可以扩展出更多的用法。&lt;/p&gt;
+&lt;p&gt;同样的，除了 DeepSeek 官方的提示词库，Github 上还有非常多的中文提示词库——&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/langgptai/wonderful-prompts&quot;&gt;🔗 GitHub - langgptai/wonderful-prompts&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/PlexPt/awesome-chatgpt-prompts-zh&quot;&gt;🔗 GitHub - PlexPt/awesome-chatgpt-prompts-zh&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;实在没有必要再去花钱购买提示词课程了。&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;a href=&quot;https://utgd.net/article/21056/&quot;&gt;在 UNTAG 阅读原文&lt;/a&gt;&lt;/p&gt;
 </description>
-      <pubDate>Thu, 26 Mar 2020 16:57:23 GMT</pubDate>
-      <link>https://ifoxfactory.com/2020/03/26/Dell-Mobile-Connect/</link>
-      <guid isPermaLink="true">http://ifoxfactory.com/2020/03/26/Dell-Mobile-Connect/</guid>
-      <category>工具</category><category>Windows</category><category>iOS</category>
+      <pubDate>Thu, 13 Feb 2025 18:00:00 GMT</pubDate>
+      <link>https://ifoxfactory.com/2025/02/13/untag-21056/</link>
+      <guid isPermaLink="true">http://ifoxfactory.com/2025/02/13/untag-21056/</guid>
+      <category>AI</category>
     </item>
     <item>
-      <title>为英文视频自动制作中文字幕使用流程</title>
-      <description>
-&lt;p&gt;&lt;strong&gt;思路&lt;/strong&gt;：利用 YouTube 的自动生成字幕功能、Google Translate 的自动翻译功能，实现自动为英文视频制作中文字幕。&lt;/p&gt;
-&lt;h3 id=&quot;序言&quot;&gt;序言&lt;/h3&gt;
-&lt;p&gt;国内现有的&lt;a href=&quot;https://sspai.com/post/55219&quot;&gt;视频转文字方案&lt;/a&gt;有点贵，而且对英文识别未必好：&lt;/p&gt;
-&lt;p&gt;今天想了一个流程，能给录制下来的英文视频自动加上中文字幕。需要用到&amp;nbsp;YouTube&amp;nbsp;和&amp;nbsp;Google&amp;nbsp;Translate，大家有空可以试一下。&lt;/p&gt;
-&lt;p&gt;先看一看最终效果：&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2020/01/23/gQ5SlkaxB7ZEhUp.png&quot; alt=&quot;Chinese Subtitle.png&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;第一步：上传视频&lt;/strong&gt;&lt;/p&gt;
+      <title>一键导出 PC 微信聊天记录的工具</title>
+      <description>&lt;p&gt;现在打开你的手机看看，微信占用了多少存储空间？&lt;/p&gt;
+&lt;p&gt;其实最简单的方案就是把时间太久的聊天内容、图片、视频都转移到电脑上，然后清理手机上不再需要的内容即可。&lt;/p&gt;
+&lt;p&gt;不过说起来简单，但以往用来备份微信聊天记录的工具，在使用时都有些复杂。&lt;/p&gt;
+&lt;p&gt;比如 &lt;a href=&quot;https://github.com/LC044/WeChatMsg&quot;&gt;WeChatMsg&lt;/a&gt; 方案需要手动配置手机号、微信 wxid、设置微信路径等等一系列的步骤，最后才能获取到数据。&lt;/p&gt;
+&lt;p&gt;再比如 &lt;a href=&quot;https://github.com/BlueMatthew/WechatExporter&quot;&gt;WechatExporter&lt;/a&gt; 项目的方案是通过 iTunes 备份手机微信，然后再从 iTunes 备份中提取微信的聊天记录。&lt;/p&gt;
+&lt;p&gt;而今天要介绍的这款 wechatDataBackup 则非常简单易用，值得拿出来推荐给大家了。&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/git-jiadong/wechatDataBackup&quot;&gt;🔗 wechatDataBackup - Github&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21039/01.png&quot; alt=&quot;大部分操作都是自动处理&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;大部分操作都是自动处理&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;整个软件的体验做的非常无缝，操作方面非常简单：&lt;/p&gt;
 &lt;ol&gt;
-&lt;li&gt;将视频上传到 YouTube。&lt;/li&gt;
-&lt;li&gt;上传完毕后，等待 YouTube 生成自动字幕，通常在 1~2 小时左右。&lt;/li&gt;
-&lt;li&gt;如考虑到视频的版权问题，可先设置为「私享」即不公开。等需要下载字幕时一定要将权限设置为「不公开列出」，否则必然无法下载。&lt;/li&gt;
+&lt;li&gt;下载 &lt;a href=&quot;https://github.com/git-jiadong/wechatDataBackup/releases&quot;&gt;wechatDataBackup&lt;/a&gt;。&lt;/li&gt;
+&lt;li&gt;在 Windows 电脑上登录微信。&lt;/li&gt;
+&lt;li&gt;打开 wechatDataBackup ，它可以自动识别已登录的微信账户。&lt;/li&gt;
+&lt;li&gt;可以在“增量导出（快速）”“全量导出（慢速）”之间进行选择。&lt;/li&gt;
+&lt;li&gt;等待导出完成。&lt;/li&gt;
+&lt;li&gt;在 wechatDataBackup 中就可以用类似微信的界面直接查看所有备份出来的聊天记录。&lt;/li&gt;
 &lt;/ol&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2020/01/23/DCqcXOuFaKRkYmT.png&quot; alt=&quot;Chinese Subtitle 1.png&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;第二步：安装油猴插件&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21039/02.png&quot; alt=&quot;回看记录界面&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;回看记录界面&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;这款工具是 2024 年 8 月才开始开源的工具，至今已经拿下了 2.7k 的 Star，足以说明需求的广泛。而且体验做到了足够简单易用，推荐给有相同困扰的各位。&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;a href=&quot;https://utgd.net/article/21039/&quot;&gt;在 UNTAG 阅读原文&lt;/a&gt;&lt;/p&gt;
+</description>
+      <pubDate>Thu, 23 Jan 2025 18:00:00 GMT</pubDate>
+      <link>https://ifoxfactory.com/2025/01/23/untag-21039/</link>
+      <guid isPermaLink="true">http://ifoxfactory.com/2025/01/23/untag-21039/</guid>
+      <category>微信</category><category>数据备份</category>
+    </item>
+    <item>
+      <title>本地部署 Ntfy 服务，实现一套类 Webhook 推送服务</title>
+      <description>&lt;p&gt;我们知道钉钉、飞书、企业微信这些办公聊天软件都有一个 Webhook 机器人的功能。可以通过特定的格式往群内推送消息，起到告警、提醒作用。&lt;/p&gt;
+&lt;p&gt;但如果我们只需要一个“及时告警”的功能，而不需要整套聊天工具，有什么好方案吗？&lt;/p&gt;
+&lt;p&gt;本文要介绍的 Ntfy 就是这样一个超轻量的通知推送工具，可以通过简单的 HTTP API，把消息推送到你的手机、电脑，甚至是其他服务。你可以用它来：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;监控服务器运行状态，异常时立即通知你。&lt;/li&gt;
+&lt;li&gt;在脚本跑完任务后提醒你。&lt;/li&gt;
+&lt;li&gt;自动化工作流的状态更新。&lt;/li&gt;
+&lt;li&gt;通过 Webhook 实现事件触发的消息推送。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;总之，只要是需要“发个消息通知一下”的场景，Ntfy 都能轻松胜任。&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://ntfy.sh/&quot;&gt;🏠 ntfy.sh 官网&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id=&quot;快速上手官方-ntfy-服务app-配置&quot;&gt;快速上手官方 Ntfy 服务（App 配置）&lt;/h2&gt;
+&lt;p&gt;如果你只是想快速体验一下 Ntfy ，可以先直接用官方的 Ntfy 服务：&lt;/p&gt;
 &lt;ol&gt;
-&lt;li&gt;下载油猴 Chrome 插件。
-&lt;ul&gt;
-&lt;li&gt;&lt;a href=&quot;https://chrome.google.com/webstore/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo&quot;&gt;官方下载渠道&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;a href=&quot;https://www.extfans.com/productivity/dhdgffkkebhmkfjojejmpbldmpobfkfo/&quot;&gt;第三方下载渠道&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;安装 Ntfy App&lt;/strong&gt;：在手机或电脑上下载 Ntfy App。&lt;/li&gt;
 &lt;/ol&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;注&lt;/strong&gt;：&lt;a href=&quot;https://www.extfans.com/articles/489/&quot;&gt;油猴脚本基础使用方法&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
+&lt;p&gt;&lt;a href=&quot;https://apps.apple.com/us/app/ntfy/id1625396347&quot;&gt;🔗 ntfy - App&amp;nbsp;Store&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://play.google.com/store/apps/details?id=io.heckel.ntfy&amp;amp;hl=zh&quot;&gt;🔗 ntfy - Google Play&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;官网还有其他下载方式，比如通过 &lt;a href=&quot;https://f-droid.org/en/packages/io.heckel.ntfy/&quot;&gt;F-Droid 下载&lt;/a&gt; Android 版本。&lt;/p&gt;
 &lt;ol start=&quot;2&quot;&gt;
 &lt;li&gt;
-&lt;p&gt;在油猴插件市场 Greasyfork 下载字幕下载工具，感谢开发者 guokrfans@gmail.com。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;订阅一个主题&lt;/strong&gt;：在 App 里输入一个自定义的主题名称，比如 &lt;code&gt;mytopic&lt;/code&gt;。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;发送测试消息&lt;/strong&gt;：最简单的方法是在电脑的终端里输入：&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;pre&gt;&lt;code class=&quot;language-bash&quot;&gt;curl -d &quot;Backup successful 😀&quot; ntfy.sh/mytopic
+&lt;/code&gt;&lt;/pre&gt;
+&lt;ol start=&quot;4&quot;&gt;
+&lt;li&gt;&lt;strong&gt;接收通知&lt;/strong&gt;：打开 App，你会看到一条来自 Ntfy 的消息。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21035/01.png&quot; alt=&quot;通知示范&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;通知示范&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;这种方式简单方便，如果用量少，直接使用官方服务即可。&lt;/p&gt;
+&lt;p&gt;但如果你对数据隐私比较在意，或者希望更多自定义功能，那自建一个 Ntfy 服务会更合适。&lt;/p&gt;
+&lt;h2 id=&quot;自建-ntfy-服务&quot;&gt;自建 Ntfy 服务&lt;/h2&gt;
+&lt;p&gt;要在自己的服务器上部署 Ntfy 服务，只需要几步：&lt;/p&gt;
+&lt;p&gt;全文已发布在 &lt;a href=&quot;https://utgd.net/article/21035/&quot;&gt;UNTAG Premium&lt;/a&gt;&lt;/p&gt;</description>
+      <pubDate>Thu, 16 Jan 2025 18:00:00 GMT</pubDate>
+      <link>https://ifoxfactory.com/2025/01/16/untag-21035/</link>
+      <guid isPermaLink="true">http://ifoxfactory.com/2025/01/16/untag-21035/</guid>
+      <category>自托管</category><category>自动化</category>
+    </item>
+    <item>
+      <title>2025 年 NAS 公网访问的好方案，配置 IPv6 DDNS 详解</title>
+      <description>&lt;p&gt;由于各种各样的原因，各地都在缩紧 IPv4 公网地址。新开的宽带已经很难拿到 IPv4 公网地址。原本已经开通的 IPv4 公网地址也有可能因为各种原因（近期主要是 PCDN）被运营商收回。V2EX 的&lt;a href=&quot;https://www.v2ex.com/go/bb&quot;&gt;宽带症候群频道&lt;/a&gt;一直都有&lt;a href=&quot;https://www.v2ex.com/t/1091911&quot;&gt;这类帖子&lt;/a&gt; 在讨论收回。&lt;/p&gt;
+&lt;p&gt;而 IPv4 地址收回这个问题会影响远程访问自己家中的 NAS、监控等设备。尤其是在通过 DDNS 解析的方案中，公网 IP 地址是一个必备的环节。&lt;/p&gt;
+&lt;p&gt;好在本次收回的只是 IPv4 地址，IPv6 地址仍然是国家鼓励的。本文就来讲讲如何改用 IPv6 实现远程访问。&lt;/p&gt;
+&lt;h2 id=&quot;如何理解公网-ip-的作用&quot;&gt;如何理解公网 IP 的作用？&lt;/h2&gt;
+&lt;p&gt;首先，我们需要简单了解下公网 IP 起到的作用。&lt;/p&gt;
+&lt;p&gt;DDNS 其实就是动态 DNS。DNS 本身只是起到“解析”的作用。&lt;/p&gt;
+&lt;p&gt;当你购买了一个域名，通过 DNS 解析到一个 IP 时。你就可以通过域名访问这个 IP 代表的设备了。&lt;/p&gt;
+&lt;p&gt;同样的，当你购买了一个域名，通过 DNS 解析到自己家里的 IP，你就可以通过这个域名访问到家里路由器了。然后由于家里的 IP 通常是动态的，你需要在自己的 NAS 上配置个服务，每当 IP 变化的时候告诉域名提供商，我的 IP 变化了。这就是 DDNS 的本质。&lt;/p&gt;
+&lt;p&gt;我画了一张简单的示意图：&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21030/01.png&quot; alt=&quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;现在 IPv4 的公网 IP 被收回，这就意味着直接访问 IP 地址也无法访问到设备了，域名即便启用了 DDNS，也是指向了一个错误的 IP，自然就访问不到自己家里的设备了。&lt;/p&gt;
+&lt;p&gt;好在目前 IPv6 的成熟度也足够高，手机 4G、公司网络通常也都是默认分配 IPv6 地址的，那么就可以考虑改用基于 IPv6 的 DDNS 服务来实现。&lt;/p&gt;
+&lt;p&gt;现在回到开头。由于目前运营商只是收回 IPv4 的 IP，IPv6 的 IP 仍然可用，所以正确配置 IPv6 的 DDNS 就可以恢复访问了。&lt;/p&gt;
+&lt;p&gt;那么，如何判断自己是否可能受此影响呢？&lt;/p&gt;
+&lt;p&gt;最简单的判断方法是，如果你是通过 NAS 中“外部访问 - DDNS”这里进行配置的，那么这一定会影响你的正常使用。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21030/02.png&quot; alt=&quot;DDNS 界面&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;DDNS 界面&lt;/em&gt;&lt;/p&gt;
+&lt;h2 id=&quot;准备工作&quot;&gt;准备工作&lt;/h2&gt;
+&lt;p&gt;第一步，你需要确认你有 IPv6 公网 IP。&lt;/p&gt;
+&lt;p&gt;最简单的方法就是，进入路由器，在路由器中启用 IPv6。&lt;/p&gt;
+&lt;p&gt;然后在 NAS - 控制面板 - 网络 - 网络界面，展开“局域网 1”，查看是否有 IPv6 地址。一般来说这里会有 3 个地址。&lt;/p&gt;
+&lt;p&gt;如果没有，请先联系你的电信运营商，要求开通 IPv6 的公网访问。一个常见的理由是“家中有监控，需要从外部访问”。等开通完毕后，才能做后续的操作。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21030/03.png&quot; alt=&quot;此处应该有一排地址&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;此处应该有一排地址&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;这里需要稍微补充一点关于 IPv6 的知识，这些地址最后有一个 &lt;code&gt;/64&lt;/code&gt; 和 &lt;code&gt;/128&lt;/code&gt;，代表“子网前缀。&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;a href=&quot;https://greasyfork.org/zh-CN/scripts/39188-youtube-%E8%87%AA%E5%8A%A8%E5%AD%97%E5%B9%95%E7%BF%BB%E8%AF%91%E6%88%90%E4%B8%AD%E6%96%87%E5%90%8E%E7%9A%84%E5%AD%97%E5%B9%95%E4%B8%8B%E8%BD%BD&quot;&gt;自动字幕翻译成中文后的字幕下载插件&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;/64&lt;/code&gt;：IPv6 地址的前 64 位用于表示网络部分，后 64 位表示主机部分。这意味着你可以在这个子网范围内分配很多不同的主机地址。&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;/128&lt;/code&gt;：IPv6 地址的全部 128 位都是网络前缀，表示这是一个单一的、唯一的地址，无法再进一步分配子地址。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2020/01/23/ItERYcGjVuLkUxm.png&quot; alt=&quot;Snipaste_2020-01-23_02-23-19.png&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;ol start=&quot;3&quot;&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;strong&gt;可选步骤&lt;/strong&gt;：自动切换中文字幕的油猴插件。&lt;/p&gt;
+&lt;p&gt;假设你看到了下面这一串地址，你应该使用的是 &lt;code&gt;/128&lt;/code&gt; 的 &lt;code&gt;2401:821d:2e21:2bdc::103e&lt;/code&gt; 来访问你的 NAS。&lt;/p&gt;
+&lt;p&gt;而如果只有 &lt;code&gt;fe80:&lt;/code&gt; 开头的 IPv6 地址，那是不行的，因为 &lt;code&gt;fe80&lt;/code&gt; 是类似于 IPv4 的 &lt;code&gt;127.0.0.1&lt;/code&gt; 中的 &lt;code&gt;127&lt;/code&gt; ，也就是说，这是一个局域网内网的地址。&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;2401:821d:2e21:2bdc:211:42fa:fec1:32db/64
+2401:821d:2e21:2bdc::103e/128
+fe80::211:32fe:fee5:35db/64
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h2 id=&quot;验证能否直连-ipv6-地址&quot;&gt;验证能否直连 IPv6 地址&lt;/h2&gt;
+&lt;p&gt;所以，你现在需要验证一下，这台 NAS 能否被外网访问了。&lt;/p&gt;
+&lt;p&gt;验证的方法是两步：&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;a href=&quot;https://greasyfork.org/zh-CN/scripts/382426-youtube%E8%87%AA%E5%8A%A8%E5%88%87%E6%8D%A2%E4%B8%AD%E6%96%87%E5%AD%97%E5%B9%95&quot;&gt;Youtube自动切换中文字幕&lt;/a&gt;&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;&lt;a href=&quot;https://greasyfork.org/zh-CN/scripts/5368-youtube-subtitle-downloader-v20&quot;&gt;Youtube Subtitle Downloader v20&lt;/a&gt;&lt;/p&gt;
-&lt;/li&gt;
+&lt;li&gt;验证内网通了：在 PC/手机上使用内网，浏览器访问 NAS 的内网地址 &lt;code&gt;http://[fe80::211:32fe:fee5:35db]:5000&lt;/code&gt;（DSM 的管理界面），如果 OK，说明内网的 IPv6 没问题。&lt;/li&gt;
+&lt;li&gt;验证外网通了：在手机上使用 5G 网络，模拟外部访问。浏览器访问 NAS 的外网地址 &lt;code&gt;http://[2401:821d:2e21:2bdc::103e]:5000&lt;/code&gt; ，如果 OK，说明外网的 IPv6 没问题。&lt;/li&gt;
 &lt;/ul&gt;
-&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;&lt;strong&gt;第三步：下载字幕&lt;/strong&gt;&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;
-&lt;p&gt;回到视频，点击下载字幕即可。此处下载的是「自动生成的英文字幕被自动翻译后生成的&lt;strong&gt;中文字幕&lt;/strong&gt;」。即可完成目标。&lt;/p&gt;
-&lt;/li&gt;
-&lt;li&gt;
-&lt;p&gt;如显示「没有自动字幕，无法下载」，说明获取不到该视频的字幕链接，需要检查视频是否半公开，&lt;strong&gt;私有视频是无法获取字幕的&lt;/strong&gt;。&lt;/p&gt;
-&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;再不行就需要在后台手动下载 SBV 英文字幕了。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2020/01/23/rMmXORCoBehW94A.png&quot; alt=&quot;Chinese Subtitle 2.png&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;ol start=&quot;3&quot;&gt;
-&lt;li&gt;如果视频自己上传的，可以进入后台，找到该视频自动生成的 SBV 格式字幕。下载完毕后，需要找工具将其转换为 SRT 格式的普通字幕。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;&lt;strong&gt;注：格式转换&lt;/strong&gt;&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;如何转格式就不再赘述了，搜索一下有很多工具。比如：&lt;a href=&quot;https://www.3playmedia.com/solutions/features/tools/captions-format-converter/&quot;&gt;3playmedia 的字幕格式转换&lt;/a&gt;。&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2020/01/23/Zx9HOdPuzsQKMBV.png&quot; alt=&quot;Chinese Subtitle 3.png&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2020/01/23/jF1OYsTNJ3ouWbR.png&quot; alt=&quot;Chinese Subtitle 4.png&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;第四步：使用字幕&lt;/strong&gt;&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;下载到本地后，将文件名和视频名保持一致，SRT 格式的字幕即可正常使用。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2020/01/23/gQ5SlkaxB7ZEhUp.png&quot; alt=&quot;Chinese Subtitle.png&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;注意，IPv6 直接访问时必须在地址前后加上中括号 &lt;code&gt;[]&lt;/code&gt;。然后浏览器必须完整输入 &lt;code&gt;http://&lt;/code&gt; 和端口号，才能正确访问 IPv6 地址。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;只有直连 IPv6 没问题了，才能继续后面的 DDNS 配置工作。&lt;/strong&gt; 否则连直连 IPv6 都连不上的话，无论后面怎么配置，都会是无用功。&lt;/p&gt;
+&lt;p&gt;接下来有两种方案来配置 DDNS。&lt;/p&gt;
+&lt;h2 id=&quot;方案一直接使用-synology-的-ddns-服务&quot;&gt;方案一：直接使用 Synology 的 DDNS 服务&lt;/h2&gt;
+&lt;p&gt;如果你用的是群晖官方提供的 Synology DDNS 服务。那么只需要在 NAS 中“外部访问 - DDNS”这里，简单修改一下 IPv6 地址，使其支持 IPv6 。配置就结束了。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21030/04.png&quot; alt=&quot;配置 DDNS&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;配置 DDNS&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;这里只要把外部地址（IPv6）这里修改到一个可用的地址即可。然后如果你没有可公网访问的 IPv4 地址，最好把 IPv4 停用。&lt;/p&gt;
+&lt;p&gt;然后尝试访问你配置的域名，如果可以正常访问，就没问题了。&lt;/p&gt;
+&lt;p&gt;如果发现无法访问，首先检查你自己的设备是否具备 IPv6 的 IP 地址。因为 IPv6 设备之间才能互相访问，如果外部的设备只有 IPv4 的 IP ，也是不能正常访问“只有 IPv6”的域名和服务的。&lt;/p&gt;
+&lt;p&gt;最简单的方法就是用手机 5G 网络进行访问，5G 会默认分配 IPv6 的地址。&lt;/p&gt;
+&lt;h2 id=&quot;方案二使用-docker-部署一个-ddns-go-服务&quot;&gt;方案二：使用 Docker 部署一个 DDNS-GO 服务&lt;/h2&gt;
+&lt;p&gt;如果你有自己的域名，原本也可以用群晖自带的 DDNS 来实现 IPv4 地址自动解析。现在 IPv4 不能用了，群晖又不提供 IPv6 的 DDNS 解析服务，那我们就需要自己找一个支持 IPv6 的 DDNS 解析服务了。&lt;/p&gt;
+&lt;p&gt;首先，你需要在 DNS 运营商那里配置一个 AAAA 记录，比如你的域名是 xxx.com，你需要在 DNS 那里配置一个 cloud.xxx.com 的 AAAA 记录。记录值可以随便填写一个符合 IPv6 格式的，比如 &lt;code&gt;2400:da00::dbf:0:100&lt;/code&gt; 。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21030/05.png&quot; alt=&quot;配置 AAAA 记录&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;配置 AAAA 记录&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;接下来在 NAS 上操作。&lt;/p&gt;
+&lt;p&gt;你需要用 Docker 部署一个 DDNS-GO 服务。这个服务像群晖 DDNS 一样，也提供了很多国内外运营商的自动化 DDNS 解析功能。&lt;/p&gt;
+&lt;p&gt;Docker 部署 DDNS-GO 只需要在群晖的 Container Manger - 注册表中搜索 DDNS-GO，选择第一个。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21030/06.png&quot; alt=&quot;下载 ddns-go 镜像&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;下载 ddns-go 镜像&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;如果下载困难，可以参考此文：&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://utgd.net/article/20798&quot;&gt;Docker 镜像源下线，Image 越来越难以拉取？试试下载后离线转移到线上环境&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;然后创建容器，勾选“启用自动重新启动”。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21030/07.png&quot; alt=&quot;勾选“启用自动重新启动”&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;勾选“启用自动重新启动”&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;这里选择 host ，也就是直接使用宿主机的网络，这样才能正确获取 NAS 的 IP 地址。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21030/08.png&quot; alt=&quot;选择 host&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;选择 host&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;存储空间这里配置一个目录，映射到容器内的 &lt;code&gt;/root/&lt;/code&gt; 目录下。DDNS-GO 会把配置文件存储在这个目录。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21030/09.png&quot; alt=&quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;完成后，你就可以直接访问 &lt;code&gt;【NAS IP 地址】:9876&lt;/code&gt; ，然后配置一个用户名密码，就可以进入到 DDNS 的配置界面了。&lt;/p&gt;
+&lt;p&gt;这里支持一系列国内外的 DDNS 解析服务，你在哪个对应的平台购买了域名，就按哪个平台的 API Key 文档获取 Key。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21030/10.png&quot; alt=&quot;DDNS GO&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;DDNS GO&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;然后启用 IPv6 的解析。这里选择通过网卡获取。然后 Domains 里写你的域名。比如 &lt;code&gt;cloud.xxx.com&lt;/code&gt; 。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21030/11.png&quot; alt=&quot;在这里配置域名&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;在这里配置域名&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;完成后，就可以尝试访问 &lt;code&gt;http://cloud.xxx.com:5000&lt;/code&gt; 看到 NAS 的管理页面了，此时已经实现了通过 IPv6 访问了。&lt;/p&gt;
+&lt;h2 id=&quot;qa&quot;&gt;Q&amp;amp;A&lt;/h2&gt;
+&lt;h3 id=&quot;qfrp-方案会受影响吗&quot;&gt;Q：FRP 方案会受影响吗？&lt;/h3&gt;
+&lt;p&gt;而收回公网 IP 不会影响 FRP 方案（Fast Reverse Proxy）实现公网访问的用户。&lt;/p&gt;
+&lt;p&gt;因为 FRP 方案不需要公网 IP，FRP 主要是通过反向代理技术将内网设备的服务暴露到外网，而无需设备直接暴露在公网中。通过隧道就不涉及到公网 IP。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21030/12.png&quot; alt=&quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;为什么在这两个方案中我更喜欢 DDNS 呢？因为 FRP 会受限于服务器的上下行带宽，服务器本身也需要费用。所以我总是将其作为备选方案。&lt;/p&gt;
+&lt;h3 id=&quot;q我还需要在路由器上做端口映射吗&quot;&gt;Q：我还需要在路由器上做端口映射吗？&lt;/h3&gt;
+&lt;p&gt;你会注意到，以往的方案中还有一步“路由器端口映射到 NAS”，暴露出去的是路由器的公网 IP。而现在通过 DDNS-GO 操作后，就变成了“直接访问 NAS 的 IPv6 地址”。即为 IPv6 中端到端直连。因此不再需要通过路由器转发。&lt;/p&gt;
+&lt;p&gt;但如果你局域网中还有其他的设备需要映射出去（比如除了 NAS 之外还有监控 NVR），那么就需要考虑在路由器上配置一个 IPv6 DDNS 服务，让路由器做端口转发了。&lt;/p&gt;
+&lt;h3 id=&quot;q路由器中有一个-nat66-选项需要打开吗&quot;&gt;Q：路由器中有一个 NAT66 选项需要打开吗？&lt;/h3&gt;
+&lt;p&gt;一般来说，不需要 NAT66，因为 IPv6 本身就能提供端到端的直接连接。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;常规建议&lt;/strong&gt;：如果外网通过 IPv6 可以直接访问 NAS，则关闭 NAT66。&lt;/p&gt;
+&lt;p&gt;例外情况是，如果你的网络架构要求必须使用 NAT66（例如需要把内网地址重新映射到公网地址），才需要启用。&lt;/p&gt;
+&lt;h3 id=&quot;q其他品牌的-nas-是否可以部署-ddns-go&quot;&gt;Q：其他品牌的 NAS 是否可以部署 DDNS-GO？&lt;/h3&gt;
+&lt;p&gt;当然可以！&lt;/p&gt;
+&lt;p&gt;使用群晖的图形界面配置 Docker 只是很大程度上避免命令行操作，让配置更简单易懂，不容易出错。&lt;/p&gt;
+&lt;p&gt;只要是支持 Docker、能够开启终端的 NAS、Linux、Windows、Mac 设备，都可以安装和配置 DDNS-GO 服务。路由器本身也可以部署。&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/jeessy2/ddns-go&quot;&gt;🔗 GitHub - jeessy2/ddns-go&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;如果你具备使用命令行的能力，你可以自行了解官方文档，文档也都是中文的。本文就不做进一步展开了。&lt;/p&gt;
+&lt;p&gt;如果你想了解更多有关 NAS 相关的知识，欢迎购买本站的《&lt;a href=&quot;https://utgd.net/product/2&quot;&gt;家用 NAS 入门指南&lt;/a&gt;》。&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://utgd.net/product/2&quot;&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21030/13.png&quot; alt=&quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;a href=&quot;https://utgd.net/article/21030/&quot;&gt;在 UNTAG 阅读原文&lt;/a&gt;&lt;/p&gt;
 </description>
-      <pubDate>Wed, 22 Jan 2020 23:11:23 GMT</pubDate>
-      <link>https://ifoxfactory.com/2020/01/22/Automatically-Chinese-subtitles-for-English-videos/</link>
-      <guid isPermaLink="true">http://ifoxfactory.com/2020/01/22/Automatically-Chinese-subtitles-for-English-videos/</guid>
-      <category>技巧</category>
+      <pubDate>Thu, 09 Jan 2025 18:00:00 GMT</pubDate>
+      <link>https://ifoxfactory.com/2025/01/09/untag-21030/</link>
+      <guid isPermaLink="true">http://ifoxfactory.com/2025/01/09/untag-21030/</guid>
+      <category>NAS</category><category>网络</category>
     </item>
     <item>
-      <title>最软的一次发布会，2019 的苹果发布会都有哪些亮点？</title>
-      <description>&lt;p&gt;其实这次发布会苹果都没打算给国内用户看，从官网就可以看出来——&lt;/p&gt;
-&lt;p&gt;苹果的美国官网早就更新成四个新服务了：&lt;a href=&quot;https://www.apple.com/&quot;&gt;https://www.apple.com/&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;中国官网毫无动静：&lt;a href=&quot;https://www.apple.com/cn/&quot;&gt;https://www.apple.com/cn/&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;先讲讲跟我们关系最大的 &lt;a href=&quot;https://www.apple.com/apple-arcade/&quot;&gt;Apple Arcade&lt;/a&gt;，跟之前想的不太一样，本质是全平台的多游戏订阅服务，有点像游戏方面的 SetApp，而且不准备掺和主机游戏和 PC 游戏，苹果在手游领域都没有能打的对手。但发布会上说的很模糊，连价格也没有公布。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2019/03/26/5c99a52706d57.png&quot; alt=&quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;只透露出两个信息，不做云游戏（Play Offline），要做全平台（Jump from iPhone to iPad, Mac, and Apple TV.），将来会在 WWDC 上发布开发解决方案。&lt;/p&gt;
-&lt;p&gt;但是这样一来，四种平台会有三种操作方式，作为玩家不得不考虑操作方式，这是它的难点。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2019/03/26/5c99a484a6947.png&quot; alt=&quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;如果没有确实好玩的大作，玩家不一定买账（玩家：为什么要每月花钱买一堆小游戏）。苹果又要考虑三种平台的操作，这决定了大作的操作也不能很复杂。我觉得苹果只能以 iOS 为主阵地，macOS 和 TV 将来即使有游戏也会被边缘化。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2019/03/26/5c99a485689d2.png&quot; alt=&quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;News+ 和 TV+ 都没什么好说的，无缘国内用户……杂志的样式很漂亮，如果有 3 本以上喜欢的外文杂志就可以订阅了。TV+ 部分又臭又长，后半场几乎都是业内名人演讲，有牌面但是无聊，到最后也没说清楚具体是个什么东西。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2019/03/26/5c99a48501736.png&quot; alt=&quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;Apple Card 我感觉更像支付宝而不是信用卡，发布会上说的也都是 Cash 而非 Balance。&lt;/p&gt;
-&lt;p&gt;它作为信用卡的费用比普通信用卡要少（免年费，免逾期罚款），它指的 no fee 是指没有服务费，不还账单应该还是会有大额利息的。&lt;/p&gt;
-&lt;p&gt;那张实体卡片也只是让它变得更像「Card」，Apple Card 的本质应该是虚拟支付方式为主，实体卡片为辅。​​​&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2019/03/26/5c99a484e45a5.png&quot; alt=&quot;&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-</description>
-      <pubDate>Tue, 26 Mar 2019 08:31:53 GMT</pubDate>
-      <link>https://ifoxfactory.com/2019/03/26/Apple-Conference-2019-3/</link>
-      <guid isPermaLink="true">http://ifoxfactory.com/2019/03/26/Apple-Conference-2019-3/</guid>
-      <category>观点</category>
-    </item>
-    <item>
-      <title>文件归档、日记模板、代码格式化，各种高效率操作一次完成 | Quicker Lab 第 1 期</title>
-      <description>
-&lt;p&gt;最近发现这款 Quicker 之后，由于它提供了类似 Shortcuts 的动作组合功能。准备更新一个新坑——每天推荐一个 Quicker 动作。&lt;/p&gt;
-&lt;p&gt;我会在我的微博、Twitter 同步更新动作的详细信息，更新频率为每天一次。博客则汇总这些更新，同时详细讲解动作制作中遇到的问题、方法、技巧等（尽量保证一周有五个动作推荐）。&lt;/p&gt;
-&lt;p&gt;各位可以按需关注&lt;a href=&quot;http://weibo.com/FoxGeeker&quot;&gt;我的微博&lt;/a&gt;、&lt;a href=&quot;https://twitter.com/fengyunkkx&quot;&gt;Twitter&lt;/a&gt;，或者订阅&lt;a href=&quot;https://ifoxfactory.com/feed.xml&quot;&gt;本博客的 RSS&lt;/a&gt;。&lt;/p&gt;
-&lt;h2 id=&quot;日记模板---原创--2019-02-18&quot;&gt;日记模板 - 原创 | 2019-02-18&lt;/h2&gt;
-&lt;p&gt;开篇动作是日记模板，这个动作参考了 @文刀漢三 的 Day One 每日总结 Shortcuts。&lt;/p&gt;
-&lt;p&gt;模板作用是每天问自己几个问题，然后把 Markdown 格式的日记复制到剪贴板。配合 Chrome 的 Day One 扩展一起使用，效果更佳。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/2019-02-28-Quicker-Lab-001/diary-template.gif&quot; alt=&quot;&quot; width=&quot;861&quot; height=&quot;498&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;👉 &lt;a href=&quot;https://getquicker.net/sharedaction?code=9640dc6a-d637-4c24-2a60-08d69553d63a&quot;&gt;「日记模板」动作链接&lt;/a&gt;&lt;/p&gt;
-&lt;h2 id=&quot;文件快速归档---原创--2019-02-19&quot;&gt;文件快速归档 - 原创 | 2019-02-19&lt;/h2&gt;
-&lt;p&gt;每次都要手动整理文件太糟心？你已经有了一个成熟的文件管理器了，它应该学会自己整理文件了。&lt;/p&gt;
-&lt;p&gt;这次的动作是「文件快速归档」系列，按不同的效果分为三个动作，可以把文件按照不同类型，直接放进文件夹。免除手动整理文件的烦恼。&lt;/p&gt;
-&lt;p&gt;同类文档归类是我最推荐的动作，可以把许多文件按照文件类型进行分类。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/2019-02-28-Quicker-Lab-001/archive-by-type.gif&quot; alt=&quot;&quot; width=&quot;840&quot; height=&quot;494&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;👉&lt;a href=&quot;https://getquicker.net/Sharedaction?code=06e1bd16-6be0-4f27-05d5-08d6960a88e5&quot;&gt;「同类文件归档」动作链接&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;如果你想给每个文件建立文件夹，用下面这个动作更合适。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/2019-02-28-Quicker-Lab-001/archive-individually.gif&quot; alt=&quot;&quot; width=&quot;840&quot; height=&quot;494&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;👉 &lt;a href=&quot;https://getquicker.net/Sharedaction?code=afa673ae-78db-4bea-05d4-08d6960a88e5&quot;&gt;「每个文件归档」动作链接&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;最后是把一堆文件放进同一个文件夹，那么这个动作可以满足你的需求。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/2019-02-28-Quicker-Lab-001/archive-together.gif&quot; alt=&quot;&quot; width=&quot;840&quot; height=&quot;494&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;👉 &lt;a href=&quot;https://getquicker.net/Sharedaction?code=db19e33e-9bfc-46d1-05d6-08d6960a88e5&quot;&gt;「所有文件归档」动作链接：&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;这些动作采用了类似的步骤来写，思路是获取选中的文件夹名称，对名称和目录进行重新组合，再将文件移动到相应的文件夹中。适合进行更多的改写。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/2019-02-28-Quicker-Lab-001/archive-steps.png&quot; alt=&quot;&quot; width=&quot;1035&quot; height=&quot;653&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;h2 id=&quot;ios-应用搜索---原创--2019-02-20&quot;&gt;iOS 应用搜索 - 原创 | 2019-02-20&lt;/h2&gt;
-&lt;p&gt;由于苹果没有开放 App Store 的网页版，iTunes 也取消了 App 板块。所以如何在 PC 上检索想要的 iOS 应用信息变成了一个问题，我们可以借助 fnd.io 这个网站来搜索 iOS 的应用信息。&lt;/p&gt;
-&lt;p&gt;通过这个动作，你可以选中应用名称，或者复制应用名称来实现快速搜索 iOS 应用。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/2019-02-28-Quicker-Lab-001/ios-app-search.gif&quot; alt=&quot;&quot; width=&quot;1102&quot; height=&quot;576&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;👉 &lt;a href=&quot;https://getquicker.net/sharedaction?code=45aef7b3-afd8-4b46-3b77-08d696eeec88&quot;&gt;「iOS 应用搜索」动作链接&lt;/a&gt;&lt;/p&gt;
-&lt;h2 id=&quot;解散文件夹---原创--2019-02-21&quot;&gt;解散文件夹 - 原创 | 2019-02-21&lt;/h2&gt;
-&lt;p&gt;想把 20 个文件夹中的所有文件提取出来需要几步？&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/2019-02-28-Quicker-Lab-001/dissolve-folder.gif&quot; alt=&quot;&quot; width=&quot;961&quot; height=&quot;610&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;一步就够了！今天给大家介绍的「解散文件夹」动作，可以给文件夹做一次大扫除，将多个文件夹一次性解散。配合前几天推荐的一系列归档动作一起使用效果更佳~&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/2019-02-28-Quicker-Lab-001/dissolve-many-folders.gif&quot; alt=&quot;&quot; width=&quot;961&quot; height=&quot;610&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;👉 &lt;a href=&quot;https://getquicker.net/sharedaction?code=6aaceddc-6917-41cf-721a-08d697a27161&quot;&gt;「解散文件夹」动作链接&lt;/a&gt;&lt;/p&gt;
-&lt;h2 id=&quot;代码在线格式化---原创--2019-02-22&quot;&gt;代码在线格式化 - 原创 | 2019-02-22&lt;/h2&gt;
-&lt;p&gt;今日份的动作是「代码在线格式化」。&lt;/p&gt;
-&lt;p&gt;我们通常可以用 IDE 和代码编辑器来对代码进行格式化，不过一旦遇到不支持的代码类型，一些在线服务也是很好用的。脚本之家提供了多种语言的格式化服务，我们可以通过这些服务快速美化代码。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/2019-02-28-Quicker-Lab-001/format-code.gif&quot; alt=&quot;&quot; width=&quot;961&quot; height=&quot;610&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;👉 &lt;a href=&quot;https://getquicker.net/Sharedaction?code=a6dcb026-f0f5-4422-d64d-08d69892fb0c&amp;amp;fromMyShare=True&quot;&gt;「代码在线格式化」动作链接&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;本周的 Quicker Lab 就到这里了~&lt;/p&gt;
-&lt;p&gt;❓ 如果你还不知道 Quicker 是啥，可以先看一下这篇介绍文章：&lt;a href=&quot;https://ifoxfactory.com/2019/02/16/This-new-Windows-software-may-be-your-favorite-weapon-Quicker/&quot;&gt;这款新出的 Windows 软件，或许能成为你最爱的「利器」：Quicker&lt;/a&gt;&lt;/p&gt;
-</description>
-      <pubDate>Sun, 24 Feb 2019 16:12:15 GMT</pubDate>
-      <link>https://ifoxfactory.com/2019/02/24/Quicker-Lab-001/</link>
-      <guid isPermaLink="true">http://ifoxfactory.com/2019/02/24/Quicker-Lab-001/</guid>
-      <category>Quicker</category><category>QuickerLab</category><category>效率</category><category>Windows</category>
-    </item>
-    <item>
-      <title>这款新出的 Windows 软件，或许能成为你最爱的「利器」：Quicker</title>
-      <description>
-&lt;p&gt;在 2018 年，Windows 平台悄然诞生了一款功能强大的效率工具：&lt;a href=&quot;https://getquicker.net/&quot;&gt;Quicker&lt;/a&gt;。你可以把常用操作组合成一个快捷动作，实现原本复杂的操作，从而有效提高效率。&lt;/p&gt;
-&lt;figure tabindex=&quot;0&quot; draggable=&quot;false&quot; class=&quot;ss-img-wrapper&quot; contenteditable=&quot;false&quot;&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/2019-02-16-Quicker/panel.png&quot; alt=&quot;&quot; width=&quot;1216&quot; height=&quot;852&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;
-&lt;figcaption class=&quot;ss-image-caption&quot;&gt;Quicker 主界面&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;p&gt;单从外观来看，Quicker 的主界面只是一个悬浮窗口和一些图标。在 Windows 下的效率工具、启动器软件有不少，为什么单单称这款名不见经传的软件为年度软件？因为那些软件大同小异，&lt;strong&gt;只有 Quicker 在动作的使用、制作、分享上独树一帜&lt;/strong&gt;。&lt;/p&gt;
-&lt;figure tabindex=&quot;0&quot; draggable=&quot;false&quot; class=&quot;ss-img-wrapper&quot; contenteditable=&quot;false&quot;&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/2019-02-16-Quicker/chrome-app-mode.gif&quot; alt=&quot;&quot; width=&quot;1342&quot; height=&quot;855&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;
-&lt;figcaption class=&quot;ss-image-caption&quot;&gt;一键开启 Chrome 的 App 模式&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;p&gt;Quicker 能帮我们做哪些事情呢？就我自己而言，使用最频繁的动作应该是一个官方动作「&lt;a href=&quot;https://getquicker.net/sharedaction?code=951f82b9-5ea8-4fb2-803a-08d63c1b2c18&quot;&gt;一键开启 Chrome 的 App 模式&lt;/a&gt;」。由于 Chrome 没有内置一键进入 App 模式，如果手动操作需要在应用快捷方式后加上参数：&lt;code&gt;--app={context} --start-maximized&lt;/code&gt; ，显得有些麻烦了。在 Quicker 中，这个动作可以被分解为三步：&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;用 Alt + D 定位到地址栏&lt;/li&gt;
-&lt;li&gt;获取当前网页链接&lt;/li&gt;
-&lt;li&gt;给 Chrome 加上运行参数 &lt;code&gt;--app={context} --start-maximized&lt;/code&gt; 后打开。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;figure tabindex=&quot;0&quot; draggable=&quot;false&quot; class=&quot;ss-img-wrapper&quot; contenteditable=&quot;false&quot;&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/2019-02-16-Quicker/chrome-action.png&quot; alt=&quot;&quot; width=&quot;717&quot; height=&quot;451&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;
-&lt;figcaption class=&quot;ss-image-caption&quot;&gt;Chrome 的 App 模式动作组成&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;p&gt;这样就可以通过 Quicker 一键进入当前网页的 App 模式了。&lt;/p&gt;
-&lt;h3 id=&quot;兼顾鼠标键盘的使用体验&quot;&gt;兼顾鼠标键盘的使用体验&lt;/h3&gt;
-&lt;p&gt;使用方面，Quicker 面板分为 12 个全局按钮和 16 个应用按钮（上下文按钮），前者可以在任何场景下使用，后者则自动在不同的应用中切换。比如打开 Word，应用按钮面板会自动变成 Word 相关的快捷按键。&lt;/p&gt;
-&lt;p&gt;Quicker 的使用方式也充分考虑到了用户的习惯，单是「激活面板」这个操作就提供了多达五种方式：「鼠标中键、长按右键、滚轮左击、Ctrl + 中键、Ctrl + 右键」，也允许自定义键盘快捷键来激活面板。&lt;/p&gt;
-&lt;p&gt;激活主面板之后，可以为每个按钮自定义一个触发按键，解决了以往「纯快捷键不够直观的问题」，&lt;strong&gt;即使你不喜欢鼠标操作，也可以用纯键盘操作使用 Quicker。&lt;/strong&gt; 可以说是兼顾了鼠标党和键盘党的感受。&lt;/p&gt;
-&lt;figure tabindex=&quot;0&quot; draggable=&quot;false&quot; class=&quot;ss-img-wrapper&quot; contenteditable=&quot;false&quot;&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/2019-02-16-Quicker/hotkeys.png&quot; alt=&quot;&quot; width=&quot;1242&quot; height=&quot;828&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;
-&lt;figcaption class=&quot;ss-image-caption&quot;&gt;自定义动作键位&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;h3 id=&quot;自己做一个组合动作&quot;&gt;自己做一个组合动作&lt;/h3&gt;
-&lt;p&gt;&lt;strong&gt;Quicker 最强大的地方在于自制动作&lt;/strong&gt;。自制动作有 4 种基础动作类型「键盘输入、运行程序、打开网址、键入文本」，以及 2 种高级动作类型「执行脚本、组合动作」、还有 2 个切换面板动作。我们来看看基础和高级动作类型。&lt;/p&gt;
-&lt;figure tabindex=&quot;0&quot; draggable=&quot;false&quot; class=&quot;ss-img-wrapper&quot; contenteditable=&quot;false&quot;&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/2019-02-16-Quicker/action-types.png&quot; alt=&quot;&quot; width=&quot;717&quot; height=&quot;376&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;
-&lt;figcaption class=&quot;ss-image-caption&quot;&gt;组合动作列表&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;h4 id=&quot;4-种基础动作类型&quot;&gt;4 种基础动作类型&lt;/h4&gt;
-&lt;p&gt;基础动作「键盘输入、运行程序、打开网址、键入文本」。可以实现「打开一个软件」「打开一个网站」「按下一个快捷键」之类的简单操作。如果只是把 Quicker 当成简单的启动器来用，只要直接用这几个动作就能实现，几乎没有门槛。&lt;/p&gt;
-&lt;p&gt;如果仔细研究，还会发现不仅可以实现单一的快捷键，还能按顺序连续输入多个快捷键来实现稍复杂的操作。比如「&lt;a href=&quot;https://getquicker.net/sharedaction?code=7169a8c3-f38b-4d6a-44e4-08d690b5076c&quot;&gt;短时间查看 TIM 信息&lt;/a&gt;」这个动作，就是简单的 Ctrl + Alt + Z 调用 TIM 窗口，5 秒后再按一次隐藏 TIM 窗口。来降低社交软件对工作的干扰。这样的简单动作人人都能自己制作。&lt;/p&gt;
-&lt;h4 id=&quot;2-种高级动作类型&quot;&gt;2 种高级动作类型&lt;/h4&gt;
-&lt;p&gt;&lt;strong&gt;Quicker 内置了一个「组合动作编辑器」&lt;/strong&gt;，左侧内置了丰富的快捷动作，从字数统计到执行脚本，还有「循环、判断」等逻辑动作，右侧则可以自定义一些需要用到的变量。把这些快捷动作拖到中间，组成特定的步骤就可以做出属于自己的动作了。&lt;/p&gt;
-&lt;p&gt;这和 macOS 的 Automator、iOS 的 Shortcuts 有相似之处。如果对它们已经有所了解，再上手 Quicker 就容易的多。&lt;/p&gt;
-&lt;figure tabindex=&quot;0&quot; draggable=&quot;false&quot; class=&quot;ss-img-wrapper&quot; contenteditable=&quot;false&quot;&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/2019-02-16-Quicker/action-editor.png&quot; alt=&quot;&quot; width=&quot;1295&quot; height=&quot;817&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;
-&lt;figcaption class=&quot;ss-image-caption&quot;&gt;组合动作&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;p&gt;&lt;strong&gt;Quicker 的另一个高级动作是「执行脚本」&lt;/strong&gt;，支持 CMD 命令、CMD 批处理、BAT 批处理、PowerShell 脚本，以及 AutoHotkey 脚本，允许直接通过管理员身份运行。所以「清理图标缓存」「定时关机」等常用的批处理命令都可以直接交给 Quicker 来运行。&lt;/p&gt;
-&lt;figure tabindex=&quot;0&quot; draggable=&quot;false&quot; class=&quot;ss-img-wrapper&quot; contenteditable=&quot;false&quot;&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/2019-02-16-Quicker/run-script.png&quot; alt=&quot;&quot; width=&quot;717&quot; height=&quot;500&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;
-&lt;figcaption class=&quot;ss-image-caption&quot;&gt;执行脚本&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;h3 id=&quot;官方的动作分享平台&quot;&gt;官方的动作分享平台&lt;/h3&gt;
-&lt;p&gt;全靠自己做动作难免有些麻烦，Quicker 为此提供了一个官方的动作共享库。每个人都可以把自己做的动作分享到共享库中。&lt;/p&gt;
-&lt;p&gt;Shortcuts 的官方库都由苹果钦定，Automator 也没有统一的分享库，想要分享自己做的动作，只能依靠分享链接，或是通过第三方分享平台分享。相比之下 Quicker 的动作共享库可谓百花齐放。&lt;/p&gt;
-&lt;p&gt;Quicker 的分享库由「通用动作」和「应用动作」组成。通用动作在任何环境下都可以使用，应用动作则仅限于在应用内使用。&lt;/p&gt;
-&lt;figure tabindex=&quot;0&quot; draggable=&quot;false&quot; class=&quot;ss-img-wrapper&quot; contenteditable=&quot;false&quot;&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/2019-02-16-Quicker/share-action.png&quot; alt=&quot;&quot; width=&quot;507&quot; height=&quot;592&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;
-&lt;figcaption class=&quot;ss-image-caption&quot;&gt;分享动作&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;p&gt;分享方式可以分为「公开分享」和「临时分享」，分享后会同时生成一个链接和一个网页。将链接粘贴到主面板中就会自动变成动作。&lt;/p&gt;
-&lt;p&gt;分享时可以自定义动作图标、用途、备注、分类等。分享时需要通过审核，保证分享的动作中不包含恶意代码和危险动作。如果你的动作中出现了问题需要更新，可以在原动作上修改，更新会同步到这个页面。（原动作一旦删除，便无法更新）。当你从分享库中下载动作，并在它的基础上进行修改后二次分享时会显示「此动作从已分享的动作创建，点击查看来源信息」，有效保证了原作者的权利。&lt;/p&gt;
-&lt;figure tabindex=&quot;0&quot; draggable=&quot;false&quot; class=&quot;ss-img-wrapper&quot; contenteditable=&quot;false&quot;&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/2019-02-16-Quicker/action-library.png&quot; alt=&quot;&quot; width=&quot;1632&quot; height=&quot;1206&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;
-&lt;figcaption class=&quot;ss-image-caption&quot;&gt;网页版共享库&lt;/figcaption&gt;&lt;/figure&gt;
-&lt;h3 id=&quot;找对门路的效率软件&quot;&gt;找对门路的效率软件&lt;/h3&gt;
-&lt;p&gt;我们讨论效率工具时，通常是为了给自己节省重复劳动的时间。我很少使用那些启动器软件的原因之一就是「打开应用」这件事本身就不算浪费时间，所谓的「启动器软件」无非是「从桌面、从开始界面打开软件」变成了「从启动器中打开软件」而已。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;真正的效率工具应当是尽可能实现「简单地完成复杂操作」&lt;/strong&gt;。Quicker 的设计让每个人都能按照自己的需求去定制动作，而且兼顾了简单功能和复杂动作，让每个人都能找到适合自己的用法。&lt;/p&gt;
-&lt;p&gt;最后值得一提的是，Quicker 的开发者凭一己之力完成了 Windows、Android、iOS（测试版）的开发，还搭建了 Web 版的共享库，是一位相当有实力的独立开发者。同时他每天都会在用户群内解答疑问，并根据用户的意见改进产品，效率极高。目前仍然处于快速开发状态，免费使用，未来可能会收费。你可以在 &lt;a href=&quot;https://getquicker.net/&quot;&gt;Quicker 官网&lt;/a&gt; 免费下载。&lt;/p&gt;
-&lt;p&gt;注：由于 Quicker 需要实现的许多功能会无法避免用到钩子，可能被 360 等杀毒软件误报有病毒，也有人出现了添加白名单仍无法使用的情况，建议彻底退出或卸载 360 解决问题。&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;本文由我撰写，节选自 少数派 Power+ 付费栏目。订阅 Power+，你将可以获得每周 4 篇深度文章，会员群服务，以及每个月都有的 Pi Store 福利产品和各种优惠券。最近正在热卖的少数派 2019 定制周边，Power+ 会员也同样可以享受到折扣价格。&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/2019-02-16-Quicker/power-plus.png&quot; alt=&quot;&quot; width=&quot;1080&quot; height=&quot;574&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-</description>
-      <pubDate>Sat, 16 Feb 2019 22:16:10 GMT</pubDate>
-      <link>https://ifoxfactory.com/2019/02/16/This-new-Windows-software-may-be-your-favorite-weapon-Quicker/</link>
-      <guid isPermaLink="true">http://ifoxfactory.com/2019/02/16/This-new-Windows-software-may-be-your-favorite-weapon-Quicker/</guid>
-      <category>Quicker</category><category>QuickerLab</category><category>效率</category><category>Windows</category>
-    </item>
-    <item>
-      <title>温哥华游学之旅感想 - 推荐篇</title>
-      <description>
-&lt;p&gt;有段时间没有更新了，一方面是生活上事务繁忙，另一方面自然是上个月去了趟国外。&lt;/p&gt;
-&lt;p&gt;去年的 12 月，我报名参加了 UBC 的暑期项目。在国际部老师的帮助下完成了一系列的准备工作之后。我有幸来到了温哥华，参加加拿大的不列颠哥伦比亚大学（下简称 UBC）的 VSP 暑期游学项目。&lt;/p&gt;
-&lt;p&gt;这次是我第一次跨越大半个地球，来到西方国家交流学习。在这一个月里，我参加了 UBC 安排的暑期学习课程，游览了这里的风景名胜，在温哥华感受了异国风情，这让我产生不少感悟。这就以“推荐”的形式给其他感兴趣的朋友做一些介绍。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2018/08/20/5b7a9cdfab873.jpg&quot; alt=&quot;001.jpg&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;文中提到的内容，仅代表我个人的所见所闻，如果有失偏颇欢迎指正。&lt;/p&gt;
-&lt;h2 id=&quot;准备&quot;&gt;准备&lt;/h2&gt;
-&lt;p&gt;去加拿大之前的一些准备。签证之类的流程按旅行社给的要求去办就好。基本不会出太大问题。但是要尽快去办，越早越好，以免出现意外。&lt;/p&gt;
-&lt;p&gt;诸如衣物、鞋子、洗漱用品、充电线等旅行必备的物品，就不再赘述了。这里主要讲讲一些需要携带、又很容易忘记的物品（到了温哥华之后，我才发现它们必不可少）。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2018/08/20/5b7a9cddc52e6.jpg&quot; alt=&quot;002.jpg&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;除了常规的旅行物品，温哥华的气候是温带海洋性气候，夏季的白天阳光强烈，晚上很清凉不用开空调。一天内的温差最高会达到十几度，所以建议带上一件冲锋衣或稍厚的外套，防风保暖，必备良品。如果遇到较冷的天气，也不用因为没有厚衣服受冻了。同时考虑到中午的太阳并不比国内的弱，也可以记着备好防晒霜。&lt;/p&gt;
-&lt;p&gt;外国人没有用脸盆的习惯，我在很多便利店和超市都没有找到脸盆。最后在一家华人商店才找到了脸盆……如果出发时旅行箱还有空间，可以考虑带一个小脸盆，无论是洗漱还是洗衣服，都会比较方便。&lt;/p&gt;
-&lt;p&gt;除了这些，还可以考虑带上几桶方便面，在那吃不惯西餐的漫漫长夜里，一桶熟悉的方便面无疑是你最好的慰藉（顺带一提，国外的方便面是不带叉子的哦）。&lt;/p&gt;
-&lt;p&gt;最后还建议携带少量必要的药品，比如预防发烧感冒的药物、胃药、创可贴等。由于不一定会用到，可以跟同伴商量好各带一盒，也足够应付一个月了。值得注意的是，有些药品成分是违禁品，不能带上飞机，提前查好，防止耽误了行程。&lt;/p&gt;
-&lt;h2 id=&quot;食物&quot;&gt;食物&lt;/h2&gt;
-&lt;p&gt;很多人会关心国外的饭菜是否能吃得惯。&lt;/p&gt;
-&lt;p&gt;这里就要讲一个笑话了：&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;一个英国人问中国人：“中国的饺子很有名，你们中国人是不是每顿都吃饺子？”
-“并不是这样的。打个比方，英国的土豆也很有名，难道你们顿顿都吃土豆吗？”
-“对啊”
-“……”
-“顿顿都吃”&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;外国人似乎没有“好好吃顿饭”的概念，温哥华本地人日常会吃快餐类主食，像是面包、肉类、土豆的组合，形式包括但不限于汉堡、肉卷、披萨；蔬菜也多是生菜、玉米、西兰花，配上沙拉直接吃。想象中的牛排似乎只有正经餐厅才会提供，价格也相对较高。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2018/08/20/5b7a9ce10706f.jpg&quot; alt=&quot;003.jpg&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;国外的饮食给我的感觉是高热量和高饱腹度，快餐多以吃饱为第一目的，一个汉堡下去基本就饱了。部分快餐的菜单上会标明卡路里含量，供平时有健身习惯的朋友参考。&lt;/p&gt;
-&lt;p&gt;我们吃了十几二十年的中餐，而外国人的口味总是有些不一样的，吃不惯是很正常的事情。不过这里有很多亚洲餐厅，像是中餐、日料、韩国料理等通常都是本国人开的店，所以味道不会特别奇怪。学校的 &lt;a href=&quot;https://www.google.com/maps/place/University+Village/@49.2670877,-123.2475569,16.48z/data=!4m12!1m6!3m5!1s0x548672cc2fd41e03:0xc79dd4e7732aa2f3!2z5LiN5YiX6aKg5ZOl5Lym5q-U5Lqa5aSn5a2m!8m2!3d49.2606052!4d-123.2459938!3m4!1s0x548672c7f747ae8b:0x991e4c3e7e3580d1!8m2!3d49.2663768!4d-123.2434212&quot;&gt;University Village&lt;/a&gt; 就有很多。不习惯顿顿吃汉堡的同学在温哥华也能每天换着花样吃。&lt;/p&gt;
-&lt;p&gt;总之，别人我不太清楚，反正我不太能接受每天汉堡薯条的生活……所以在吃了几天的西餐之后，我毅然决然地找了一家中餐快餐店，解决了大部分的温饱问题（嗯，酸菜鱼配米饭真香）。&lt;/p&gt;
-&lt;p&gt;学校宿舍提供厨房，炉子烤箱厨具餐具一应俱全，厨艺好的小伙伴可以大显身手，不会做菜也可以选择方便食品，在学校附近的 Save on foods 食品商店里就能买到各种微波炉食品、泡面等方便食品。图中是我和我的舍友煮泡面和煎培根现场。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2018/08/20/5b7a9ce085bb8.jpg&quot; alt=&quot;004.jpg&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;我还试着买了一份生披萨，放进烤箱 21-23 分钟就可以烤至脆皮。味道居然意外的不错，价格比快餐便宜不少，还可以分给舍友一起吃。&lt;/p&gt;
-&lt;h2 id=&quot;学习&quot;&gt;学习&lt;/h2&gt;
-&lt;p&gt;既然是游学，学习自然是主要任务。&lt;/p&gt;
-&lt;p&gt;在 UBC 体验了将近一个月的学习生活之后，我发现国外的课堂环境跟国内区别非常大。&lt;/p&gt;
-&lt;p&gt;UBC 提供了丰富的课程供我们选择，我选择了 ARTS 类的 Package G 课程，内容是（英文）自然语言处理与机器学习。包含两门课程，分别是语言学和机器学习。&lt;/p&gt;
-&lt;p&gt;虽然暑期学习的时间短，但是课程质量一点不低。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2018/08/20/5b7a9ce0bb8e9.jpg&quot; alt=&quot;005.jpg&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;在课程的整体安排上看，VSP 的所有 Package 都进行两门课程的组合学习，上午下午各 3 小时，期间两门课程各有一次期中考试，三次小测验，周末作业，我们最后的期末考试是一次团队答辩和现场编写代码，课程安排可谓非常紧凑。&lt;/p&gt;
-&lt;p&gt;我所选择的机器学习课程，仅用了一周的时间就讲完了 Python 基础，第二周就开始学习语言处理相关的 NLTK 库了，进度之快令人咋舌。这还仅仅是一个月的暑期课程，最后的成绩评定不会非常严格。如果在 UBC 正式学习的话，一学期最多可以选五门课程，想要在每一门课程上都获得好成绩，仅靠上课时间学习是远远不够的，一定要在课余时间进行自习和预习，不懂的地方及时询问教授，才能完全跟上教授的讲课节奏。这也从侧面反映了在保证教学质量的同时，学生本身一定要有很强的自我学习能力。图中是我们上课的教室，同学正在问教授问题。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2018/08/20/5b7a9ce106e72.jpg&quot; alt=&quot;006.jpg&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;如果要做个对比，国内的大学课堂以老师讲解为主，学生只负责听老师讲课，在课堂参与度方面非常低，上课效率也值得怀疑。&lt;/p&gt;
-&lt;p&gt;而在 UBC 的课堂上，教授更注重与学生的互动，以学生能否听懂为标准进行讲解。如果学生在上课期间提出问题，也会尽可能的及时解答。除了正常的上课内容以外，我们的教授还建议我们可以在课前买一些咖啡，闲暇时也会聊一些生活上的话题，交流语言学相关的心得。&lt;/p&gt;
-&lt;p&gt;我的一位朋友在课上反映语速太快，教授在课后专门发了邮件鼓励她；班里一大半都是中国人，教授就结合中文进行讲解和授课；还有一次因为教室热，教授提议我们到户外进行实践学习……能够做到这些，一方面得益于班级人数较少，一方面也得益于国外以人为本的教育理念，课堂的结构不再是以老师为中心，而是一种平等的关系，氛围也因此变得更为轻松。&lt;/p&gt;
-&lt;p&gt;经历了这次亲身体验，我才意识到为什么说国外的高等教育水平高，因为只有打破“单方面传授知识”的屏障，才更有利于学生在课堂上活跃思路，在课后自我思考，从而实现共同进步。&lt;/p&gt;
-&lt;p&gt;当然，这并不是非要比出个高低，也不是说国外的教育一定比国内更好。但在高等教育方面，我认为国外的课程设计、授课节奏、课堂氛围都要比国内好得多。&lt;/p&gt;
-&lt;p&gt;再来一张学校里到处都是的自习室。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2018/08/20/5b7a9ce121dc0.jpg&quot; alt=&quot;007.jpg&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;h2 id=&quot;语言&quot;&gt;语言&lt;/h2&gt;
-&lt;p&gt;语言问题是我的老大难，在报名参加 UBC 项目之前，我还因为自己的英语不过关而惴惴不安，担心会不会因为英语太差而出现尴尬。&lt;/p&gt;
-&lt;p&gt;实际情况是，英语不好的人完全可以在这里正常地生活。日常英语交流和课堂上的英语听力不一样。我们和人交流，不单单依靠话语，还可以用表情、肢体动作表达自己的意思，再结合环境和语境，猜都能猜个八九不离十。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2018/08/20/5b7a9ce15e704.jpg&quot; alt=&quot;008.jpg&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;再加上国外服务业发达，无论是学校还是市区，商店还是餐厅，服务员的态度都非常好。如果因为语速或者口音问题没听清，完全可以请对方复述一遍。再结合环境，一般都能听懂。就我个人感觉，高中毕业的英语水平足以应对日常生活中的大部分对话（更不用提不少商店里会有华人 Waiter），不必担心生活上的交流有太大问题。&lt;/p&gt;
-&lt;p&gt;但是在课堂上，对语言的要求就要高很多。教授不会因为少部分人重新讲一遍，如果想要完全弄明白课上的内容，最好结合 PPT，抓住教授话中的关键词，尽可能去理解他想表达的意思。这还仅仅是理解课堂内容，如果想和教授交流感想，口语表达能力也是必不可少的，这也是锻炼口语的大好机会。&lt;/p&gt;
-&lt;p&gt;所以如果真的遇到问题，还是要及时和教授沟通，请他放慢语速，尽量减少因为语言产生的学习问题。当然，如果你实在听不懂，也不必勉强，发挥一下社交能力，去找几个英文好的朋友帮你简单翻译一下吧。&lt;/p&gt;
-&lt;h2 id=&quot;社交&quot;&gt;社交&lt;/h2&gt;
-&lt;p&gt;与人交流是一件非常重要的事情，尤其是在国外，社交就显得愈发重要。&lt;/p&gt;
-&lt;p&gt;UBC 的每个学院都会有“文化大使”，这些“文化大使”其实是 UBC 本校的志愿者们组成的团队，他们会带领我们参加各式各样的活动，包括每晚一次的 Field Trip。如刚到 UBC 时人生地不熟，报一些喜欢的 Field Trip 可以很快认识不少朋友。像是我所在的 Arts 学院，他们提供的 Field Trip 就非常丰富，这些自由选择的活动中有沙滩旅行这种组织集体出去玩的项目，有参观博物馆这类了解各地文化的项目，也有迷你高尔夫、采蓝莓等以娱乐为主的项目。不仅可以感受不一样的文化，还能认识许多朋友。&lt;/p&gt;
-&lt;p&gt;图中是“文化大使”们组织大家在沙滩上做游戏。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2018/08/20/5b7a9ce13e84e.jpg&quot; alt=&quot;009.jpg&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;如果你不太擅长英语、也没有关系很好的朋友，孤身一人在国外，该如何掌握与自己有关的第一手资讯呢？那也不用担心，网络上也能获得许多资讯。&lt;/p&gt;
-&lt;p&gt;在国内的新浪微博上可以看到许多 UBC 的学生和曾经参加过 VSP 的留学生给出的攻略，不少建议很有建设性。你也可以在国外的社交平台 Facebook 中加入 VSP 的 Group，或是在 Instagram 上关注学校的账号。“文化大使”们也会把第一手消息发布到 Facebook Group 里，同样不会让自己掉队。&lt;/p&gt;
-&lt;p&gt;再加上加拿大是一个移民国家，在温哥华的街头随便走走，就能看到不同肤色的人。参加 VSP 的人里中国人占了大多数，身在国外时我们都会下意识地互帮互助，热心人还会倡议大家建立 VSP 微信群，完全不愁找不到朋友。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2018/08/20/5b7a9ce116430.jpg&quot; alt=&quot;010.jpg&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;（我们抵达温哥华的第二天早上，正好是世界杯决赛，大家在宿舍底楼大厅看球。）&lt;/p&gt;
-&lt;h2 id=&quot;旅行&quot;&gt;旅行&lt;/h2&gt;
-&lt;p&gt;讲完了各种严肃的话题，自然要谈一谈这里的课余生活，比如旅行。&lt;/p&gt;
-&lt;p&gt;温哥华作为全球最为宜居的城市之一，周围的景点和娱乐活动也非常丰富。除了上面提到的 Field Trip，每周末还有两天自由安排的时间，我利用这些时间报名参加了维多利亚小镇，自己去了吊桥公园，最后一周报名了学校的落基山脉旅行。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2018/08/20/5b7a9d3096d91.jpg&quot; alt=&quot;011.jpg&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;国外的景点大多没有进行过度开发，都是原生态的景色，除了公路、缆车、必要的围栏以外，你可以在这些地方看到真正的大自然美景。落基山脉让我这个从未去过山区的人第一次领略到了山脉的巍峨。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2018/08/20/5b7a9d305f33e.jpg&quot; alt=&quot;012.jpg&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;此外，如果愿意自己做攻略 + 能找到同行的朋友，也可以进行自由行。国外对学生也是有不少优惠的。我们去吊桥公园的那天没有带学生证，售票处也非常大度的给予了学生优惠价，每人便宜了十几刀。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2018/08/20/5b7a9d30cbad8.jpg&quot; alt=&quot;013.jpg&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;如果对景点不感兴趣，这里也有各种各样的免费沙滩、海滩、公园，学校里还有凭学生证免费入内的游泳馆和旱冰场。在八月初温哥华还有一年一度的烟花比赛，可以欣赏到来自其他国家的烟花表演。&lt;/p&gt;
-&lt;p&gt;总之，只要多去了解，一定可以在这里找到不少有趣的活动。&lt;/p&gt;
-&lt;h2 id=&quot;消费&quot;&gt;消费&lt;/h2&gt;
-&lt;p&gt;&lt;strong&gt;购物消费方面&lt;/strong&gt;，国外与国内最大的区别在于“税”，大部分商品标示出来的价格都是不含税的，付款时会加上税。温哥华所在的 BC 省，税收一般是 7.5% + 5%，所以买东西时不要贪便宜而忘记加上 12.5% 的税，以免出现付款时才发现比国内贵的尴尬情况。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2018/08/20/5b7a9d310d804.jpg&quot; alt=&quot;014.jpg&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;餐饮消费方面&lt;/strong&gt;，“小费”作为一种传统西方文化，自然是要入乡随俗。哪些情况下是需要支付小费的呢？&lt;/p&gt;
-&lt;p&gt;一般而言，只要是正经坐下吃饭的餐厅里，有服务员走到你身边帮你点单、帮你倒水，那么八成是要支付小费的。&lt;/p&gt;
-&lt;p&gt;现金支付，可以留下一些零钱。信用卡支付，会包含在餐费里。直接支付即可。我们作为学生，在学校里的消费通常在 10-20 刀之间，小费通常是餐费的 10% - 15%，也就是 1-2 刀。如果是去市区的高档餐厅，小费自然也是水涨船高。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;回国纪念品&lt;/strong&gt;，加拿大的特产有枫糖、保健品、优质蜂蜜，还有 Canada Goose 的羽绒服等等，这些就不多提了，网上找找攻略就好了。&lt;/p&gt;
-&lt;p&gt;如果希望多带一些纪念品回国，可以选择一些加拿大本地品牌和特产，会比国内便宜不少。非加拿大品牌就要仔细计算一下税后价格。如果不急着购买，也可以到机场免税店进行购买。图中是景区的特色商店。&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;https://i.loli.net/2018/08/20/5b7a9d31081ca.jpg&quot; alt=&quot;015.jpg&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
-&lt;p&gt;这里也要提醒一下，航空公司对行李的重量是有要求的，如果行李超过了免费行李额就要加钱或者托人了。注意适度购物哦。&lt;/p&gt;
-&lt;h2 id=&quot;小结&quot;&gt;小结&lt;/h2&gt;
-&lt;p&gt;总而言之，温哥华是一个风景迷人，气候宜居的城市，这次的游学长达一个月的学习、生活、旅行，让我认识了世界各地的朋友，全方位地增长了眼界，在地球另一端的国家体验到了不一样的风情，这实在是一件很有趣的事情。&lt;/p&gt;
-&lt;p&gt;可以说的内容实在是太多太多，由于篇幅有限，就只介绍到这里了，希望这篇推荐能对你的游学之旅起到一定的帮助~&lt;/p&gt;
-</description>
-      <pubDate>Mon, 20 Aug 2018 18:54:10 GMT</pubDate>
-      <link>https://ifoxfactory.com/2018/08/20/Vancouver-study-tour-feelings/</link>
-      <guid isPermaLink="true">http://ifoxfactory.com/2018/08/20/Vancouver-study-tour-feelings/</guid>
-      <category>旅行</category><category>游记</category>
+      <title>有趣的在线小工具：RSS.Beauty，让 RSS 也能赏心悦目</title>
+      <description>&lt;p&gt;RSS.Beauty 是一款开源 RSS 美化工具。它的作用是把传统的 RSS/Atom 订阅源，转换成一个更加现代化、视觉友好的阅读界面。&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://rss.beauty/&quot;&gt;🏠 RSS.Beauty&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/ccbikai/RSS.Beauty&quot;&gt;🔗 GitHub - ccbikai/RSS.Beauty&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;它的功能很简单，提供了三种使用方法。&lt;/p&gt;
+&lt;p&gt;第一种是直接美化别人的 RSS 地址，输入后就可以查看美化后的结果。比如你可以在这里看到 &lt;a href=&quot;https://rss.beauty/rss?url=https%3A%2F%2Frss.utgd.net%2Frss&quot;&gt;#UNTAG 的 RSS.Beauty 效果&lt;/a&gt; 。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://ifoxfactory.com/img/in-post/untag/21031/01.png&quot; alt=&quot;RSS.Beauty 处理后的 RSS&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; referrerpolicy=&quot;no-referrer&quot;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;RSS.Beauty 处理后的 RSS&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;全文已发布在 &lt;a href=&quot;https://utgd.net/article/21031/&quot;&gt;UNTAG Premium&lt;/a&gt;&lt;/p&gt;</description>
+      <pubDate>Tue, 07 Jan 2025 10:00:00 GMT</pubDate>
+      <link>https://ifoxfactory.com/2025/01/07/untag-21031/</link>
+      <guid isPermaLink="true">http://ifoxfactory.com/2025/01/07/untag-21031/</guid>
+      <category>RSS</category><category>网站开发</category>
     </item>
   </channel>
 </rss>

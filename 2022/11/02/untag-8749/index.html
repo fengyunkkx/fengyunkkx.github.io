@@ -1,0 +1,187 @@
+<!DOCTYPE html><html lang="zh-CN" class="light" data-theme="light"> <head><meta charset="UTF-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="/_astro/dm-sans-latin-wght-normal.Xz1IZZA0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/noto-serif-sc-titles.woff2" as="font" type="font/woff2" crossorigin><title>NAS 进阶第一步，了解“本地部署” · 沨沄的博客</title><meta name="description" content="“本地部署”（Self-hosted）这个词对开发者这个群体来说并不陌生。然而这篇文章是针对个人使用情况下的本地部署。"><meta name="author" content="沨沄极客"><link rel="canonical" href="https://ifoxfactory.com/2022/11/02/untag-8749/"><link rel="alternate" type="application/rss+xml" href="/feed.xml" title="沨沄的博客"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#F5F1E6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0B1224" media="(prefers-color-scheme: dark)"><meta property="og:type" content="article"><meta property="og:url" content="https://ifoxfactory.com/2022/11/02/untag-8749/"><meta property="og:title" content="NAS 进阶第一步，了解“本地部署” · 沨沄的博客"><meta property="og:description" content="“本地部署”（Self-hosted）这个词对开发者这个群体来说并不陌生。然而这篇文章是针对个人使用情况下的本地部署。"><meta property="og:image" content="https://ifoxfactory.com/img/in-post/untag/8749/banner.webp"><meta property="article:published_time" content="2022-11-02T03:19:00.000Z"><script>(function(){const colors = ["#F5F1E6","#0B1224"];
+
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        const prefers = matchMedia('(prefers-color-scheme: dark)');
+        function apply() {
+          let theme;
+          try {
+            theme = localStorage.getItem('fox-theme');
+          } catch {}
+          const dark = (theme || (prefers.matches ? 'dark' : 'light')) === 'dark';
+          root.dataset.theme = dark ? 'dark' : 'light';
+          root.classList.toggle('dark', dark);
+          root.classList.toggle('light', !dark);
+          document
+            .querySelectorAll('meta[name=theme-color]')
+            .forEach((el) => (el.content = colors[dark ? 1 : 0]));
+        }
+        apply();
+        prefers.addEventListener('change', apply);
+        window.addEventListener('storage', apply);
+        window.addEventListener('pageshow', apply);
+      })();
+    })();</script><noscript><style is:global>
+        .topbar .tools {
+          display: none;
+        }
+        .mast .topbar nav {
+          display: flex;
+          position: static;
+          border: 0;
+          gap: 1rem;
+        }
+        .mast .topbar {
+          height: auto;
+          min-height: 4rem;
+          flex-wrap: wrap;
+          padding-block: 0.5rem;
+        }
+      </style></noscript><link rel="stylesheet" href="/_astro/Hills.5xVACFb3.css"><style>svg[data-astro-cid-vzfs6dvf],img[data-astro-cid-vzfs6dvf]{display:block;width:100%;height:100%;object-fit:cover}svg[data-astro-cid-vzfs6dvf]{--paper: var(--color-paper);--base: var(--color-sage-200);--light: var(--color-sage-100);--mid: var(--color-sage-500);--dark: var(--color-ink);--gold: var(--color-gold-400)}.flight[data-astro-cid-vzfs6dvf],.phone[data-astro-cid-vzfs6dvf],.bolt[data-astro-cid-vzfs6dvf]{--base: var(--color-slate-200);--light: var(--color-slate-300);--mid: var(--color-slate-500);--dark: var(--color-slate-800);--gold: var(--color-gold-200)}.code[data-astro-cid-vzfs6dvf],.film[data-astro-cid-vzfs6dvf],.folder[data-astro-cid-vzfs6dvf]{--base: var(--color-stone-200);--light: var(--color-stone-100);--mid: var(--color-slate-600);--dark: var(--color-slate-800);--gold: var(--color-rufous-400)}.photo[data-astro-cid-vzfs6dvf]{--base: var(--color-rufous-100);--light: var(--color-rufous-200);--mid: var(--color-sage-400);--gold: var(--color-gold-200)}.dark svg[data-astro-cid-vzfs6dvf]{filter:brightness(.88)}
+span[data-astro-cid-n7lyrcop]{white-space:nowrap}
+</style><link rel="stylesheet" href="/_astro/Masthead.C9nE8-S2.css"><link rel="stylesheet" href="/_astro/_..JW4LBGDz.css"></head> <body id="top"> <a href="#main" class="skip-link">
+跳到正文
+</a> <header class="mast"> <div class="wrap topbar"> <a class="brand" href="/" aria-label="沨沄的博客 首页"> <svg width="40" height="40" viewBox="212 212 600 600" style="color: var(--rufous)" aria-hidden="true" focusable="false">
+  <path transform="translate(218 218) scale(6)" fill="currentColor" fill-rule="evenodd" d="M2 27 17 24Q20 19 24 17L23 2 36 13 52 1Q53 13 49 24C51 40 69 47 60 69Q79 55 79 22C105 43 100 79 79 91Q68 97 48 97H12Q13 90 21 88L22 68 15 72Q17 54 33 38Q9 39 2 27Z
+       M20 26Q25 20 33 20Q30 32 20 26Z
+       M31 73 30 89H44Q36 82 39 72 41 66 51 59 33 60 31 73Z" />
+</svg> <span>沨沄的博客</span> </a> <nav id="navigation" aria-label="主导航"> <a href="/" aria-current="location"> 文章 </a><a href="/tags/"> 标签 </a><a href="/about/"> 关于 </a> </nav> <div class="tools"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var g=Object.defineProperty;var w=(c,s,d)=>s in c?g(c,s,{enumerable:!0,configurable:!0,writable:!0,value:d}):c[s]=d;var l=(c,s,d)=>w(c,typeof s!="symbol"?s+"":s,d);var E=new Set(["__proto__","constructor","prototype"]);{let c={0:t=>y(t),1:t=>d(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(d(t)),5:t=>new Set(d(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>Number.POSITIVE_INFINITY*t},s=t=>{let[p,e]=t;return p in c?c[p](e):void 0},d=t=>t.map(s),y=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([p,e])=>[p,s(e)]));class f extends HTMLElement{constructor(){super(...arguments);l(this,"Component");l(this,"hydrator");l(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let n=this.querySelectorAll("astro-slot"),r={},i=this.querySelectorAll("template[data-astro-template]");for(let o of i){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("data-astro-template")||"default"]=o.innerHTML,o.remove())}for(let o of n){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("name")||"default"]=o.innerHTML)}let u;try{u=this.hasAttribute("props")?y(JSON.parse(this.getAttribute("props"))):{}}catch(o){let a=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(a+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${a}`,this.getAttribute("props"),o),o}let h;await this.hydrator(this)(this.Component,u,r,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});l(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),n.disconnect(),this.childrenConnectedCallback()},n=new MutationObserver(()=>{var r;((r=this.lastChild)==null?void 0:r.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});n.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}getRetryImportUrl(e){let n=new URL(e,document.baseURI),r=`astro-retry=${Date.now()}`,i=n.hash.replace(/^#/,"");return n.hash=i?`${i}&${r}`:r,n.toString()}async importWithRetry(e){try{return await import(e)}catch(n){return await new Promise(r=>setTimeout(r,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let n=this.getAttribute("component-url"),r=new CustomEvent("astro:hydration-error",{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:n}});this.dispatchEvent(r)&&console.error(`[astro-island] Error hydrating ${n}`,e)}async start(){let e=JSON.parse(this.getAttribute("opts")),n=this.getAttribute("client");if(Astro[n]===void 0){window.addEventListener(`astro:${n}`,()=>this.start(),{once:!0});return}try{await Astro[n](async()=>{let r=this.getAttribute("renderer-url");try{let[i,{default:u}]=await Promise.all([this.importWithRetry(this.getAttribute("component-url")),r?this.importWithRetry(r):Promise.resolve({default:()=>()=>{}})]),h=this.getAttribute("component-export")||"default";if(h.includes(".")){this.Component=i;for(let m of h.split(".")){if(E.has(m)||!this.Component||typeof this.Component!="object"&&typeof this.Component!="function"||!Object.hasOwn(this.Component,m))throw new Error(`Invalid component export path: ${h}`);this.Component=this.Component[m]}}else{if(E.has(h))throw new Error(`Invalid component export path: ${h}`);this.Component=i[h]}return this.hydrator=u,this.hydrate}catch(i){return this.handleHydrationError(i),()=>{}}},e,this)}catch(r){this.handleHydrationError(r)}}attributeChangedCallback(){this.hydrate()}}l(f,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",f)}})();</script><astro-island uid="Z16j5r4" prefix="r19" component-url="/_astro/Controls.BAW9q9ad.js" component-export="default" renderer-url="/_astro/client.CCOBmp9K.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;Controls&quot;,&quot;value&quot;:true}" await-children><div class="header-controls"><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="搜索文章" id="react-aria-_r19R_d_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0m-.82 4.74a6 6 0 1 1 1.06-1.06l2.79 2.79a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd"></path></svg></button><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="切换到深色模式" id="react-aria-_r19R_e_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="day" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 3a.75.75 0 0 1-.75-.75V.75a.75.75 0 0 1 1.5 0v1.5A.75.75 0 0 1 8 3m0 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8m-.75 3.25a.75.75 0 0 0 1.5 0v-1.5a.75.75 0 0 0-1.5 0zM13 8a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5A.75.75 0 0 1 13 8M.75 7.25a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 0-1.5zm10.786-2.786a.75.75 0 0 1 0-1.06l1.06-1.06a.75.75 0 0 1 1.06 1.06l-1.06 1.06a.75.75 0 0 1-1.06 0m-9.193 8.132a.75.75 0 0 0 1.06 1.06l1.062-1.06a.75.75 0 0 0-1.061-1.06zm9.193-1.06a.75.75 0 0 1 1.06 0l1.06 1.06a.75.75 0 0 1-1.06 1.06l-1.06-1.06a.75.75 0 0 1 0-1.06M3.404 2.343a.75.75 0 0 0-1.06 1.06l1.06 1.061a.75.75 0 1 0 1.06-1.06z" clip-rule="evenodd"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="night" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 13.5a5.5 5.5 0 0 0 2.263-10.514 5.5 5.5 0 0 1-7.278 7.278A5.5 5.5 0 0 0 8 13.5M1.045 8.795a7.001 7.001 0 1 0 7.75-7.75l-.028-.003A7 7 0 0 0 8 1c-.527 0-.59.842-.185 1.18a4 4 0 0 1 .342.322A4 4 0 1 1 2.18 7.814C1.842 7.41 1 7.474 1 8a7 7 0 0 0 .045.794" clip-rule="evenodd"></path></svg></button></div><!--astro:end--></astro-island> <button class="icon menu" aria-label="打开导航" aria-controls="navigation" aria-expanded="false"> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 3.25A.75.75 0 0 1 2 2.5h12A.75.75 0 0 1 14 4H2a.75.75 0 0 1-.75-.75m0 4.75A.75.75 0 0 1 2 7.25h12a.75.75 0 0 1 0 1.5H2A.75.75 0 0 1 1.25 8M2 12a.75.75 0 0 0 0 1.5h12a.75.75 0 0 0 0-1.5z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 3.47a.75.75 0 0 1 1.06 0L8 6.94l3.47-3.47a.75.75 0 1 1 1.06 1.06L9.06 8l3.47 3.47a.75.75 0 1 1-1.06 1.06L8 9.06l-3.47 3.47a.75.75 0 0 1-1.06-1.06L6.94 8 3.47 4.53a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </button> </div> </div> </header> <main id="main">  <div class="progress" aria-hidden="true" data-astro-cid-iwstzw75></div> <article class="wrap reading" data-astro-cid-iwstzw75> <a href="/#stories" class="back" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+返回文章目录
+</a> <header class="headline" data-astro-cid-iwstzw75> <div class="title" data-astro-cid-iwstzw75> <!-- prettier-ignore --> <h1 id="nas-进阶第一步了解本地部署" class="editorial" data-astro-cid-iwstzw75>NAS 进阶第<span data-astro-cid-n7lyrcop>一步</span>，<span data-astro-cid-n7lyrcop>了解</span>“<span data-astro-cid-n7lyrcop>本地</span><span data-astro-cid-n7lyrcop>部署</span>”</h1>  <div class="credits" data-astro-cid-iwstzw75> <a href="/about/" rel="author" data-astro-cid-iwstzw75> 沨沄极客 </a> <time datetime="2022-11-02T03:19:00.000Z" data-astro-cid-iwstzw75>2022.11.02</time> <span class="reading-time" data-astro-cid-iwstzw75>约 9 分钟</span>  <button class="icon share" type="button" aria-label="复制文章链接" title="复制文章链接" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 6.53a.75.75 0 0 1 1.06 1.061l-.727.727a2.743 2.743 0 0 0 3.879 3.879l.727-.727a.75.75 0 0 1 1.06 1.06l-.726.727a4.243 4.243 0 0 1-6-6zm8 1.879a.75.75 0 0 0 1.06 1.06l.727-.726a4.243 4.243 0 0 0-6-6l-.727.727a.75.75 0 0 0 1.061 1.06l.727-.727a2.743 2.743 0 0 1 3.879 3.879zm-.94-1.879a.75.75 0 1 0-1.06-1.06l-4 4a.75.75 0 1 0 1.06 1.06z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.5 8a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0M15 8A7 7 0 1 1 1 8a7 7 0 0 1 14 0m-3.9-1.55a.75.75 0 1 0-1.2-.9L7.419 8.858 6.03 7.47a.75.75 0 0 0-1.06 1.06l2 2a.75.75 0 0 0 1.13-.08z" clip-rule="evenodd"></path></svg> </button> <span class="status" role="status" data-astro-cid-iwstzw75></span> </div> </div> <a href="/img/in-post/untag/8749/banner.webp" class="plate banner" aria-label="查看完整题图" data-astro-cid-iwstzw75> <img src="/img/in-post/untag/8749/banner.webp" width="400" height="240" loading="lazy" decoding="async" alt="" data-astro-cid-vzfs6dvf> </a> </header> <div class="body-grid" data-astro-cid-iwstzw75> <div class="measure" data-astro-cid-iwstzw75> <details class="article-index" data-astro-cid-iwstzw75> <summary data-astro-cid-iwstzw75>
+文章目录
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M2.97 5.47a.75.75 0 0 1 1.06 0L8 9.44l3.97-3.97a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </summary> <a href="#为什么我们需要本地部署" data-astro-cid-iwstzw75> 为什么我们需要本地部署？ </a><a href="#什么情况下需要本地部署" data-astro-cid-iwstzw75> 什么情况下需要本地部署？ </a><a class="sub" href="#1-了解其实用性" data-astro-cid-iwstzw75> 1. 了解其实用性 </a><a class="sub" href="#2-了解其功能和特点" data-astro-cid-iwstzw75> 2. 了解其功能和特点 </a><a class="sub" href="#3-了解其部署难度和时间成本" data-astro-cid-iwstzw75> 3. 了解其部署难度和时间成本 </a><a href="#试试最简单的本地部署" data-astro-cid-iwstzw75> 试试最简单的本地部署 </a><a class="sub" href="#安装方法" data-astro-cid-iwstzw75> 安装方法 </a><a class="sub" href="#如果想部署到-nas-上" data-astro-cid-iwstzw75> 如果想部署到 NAS 上 </a><a href="#关于本地部署的门槛" data-astro-cid-iwstzw75> 关于本地部署的门槛 </a><a class="sub" href="#硬件门槛" data-astro-cid-iwstzw75> 硬件门槛 </a><a class="sub" href="#软件门槛" data-astro-cid-iwstzw75> 软件门槛 </a><a href="#小结" data-astro-cid-iwstzw75> 小结 </a> </details> <div class="prose" data-post-content data-astro-cid-iwstzw75><p>“本地部署”（Self-hosted）这个词对开发者这个群体来说并不陌生。然而这篇文章是针对个人使用情况下的本地部署。</p>
+<h2 id="为什么我们需要本地部署">为什么我们需要本地部署？</h2>
+<p>本地部署服务最大的好处在于“自己可控”。从网络到硬件、从系统到软件、从服务到内容，整个本地部署服务都可以靠自己的想法来做启用、调整、升级、关停。这是本地部署服务最积极的意义。虽然看起来涉及到的概念很多，但是整个生态已经越来越成熟，非技术用户上手也越来越简单。</p>
+<p>本地部署还能够补充公共服务的短板。网盘提供的容量和速度不够用，我就自己搭一个够用的。同时也不需要放弃公共服务带来的便利。</p>
+<p><img src="/img/in-post/untag/8749/01.jpg" alt="NAS 上支持各种形式的本地部署服务" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>NAS 上支持各种形式的本地部署服务</em></p>
+<p>在人人都可以买上一台 NAS 的今天，本地部署的最大门槛——硬件，它的成本已经大大降低了。而软件方面，NAS 厂商都在提供大量自带的本地部署服务，万一满足不了你，我们还可以通过 Docker，把第三方的服务部署到本地。</p>
+<p>因此，尽管对于普通人而言仍需一些软件知识才能更好地完成部署工作，但“本地部署”服务已经不再像以往那样高高在上，只适合给企业使用了。甚至将个人电脑作为本地服务部署的平台也是完全可行的。对于我们平台的读者来说，应该没什么难度。</p>
+<h2 id="什么情况下需要本地部署">什么情况下需要本地部署？</h2>
+<p>“本地部署服务”是一类服务的统称，就像软件分类里的“本地工具”一样宽泛。具体服务之间的差异千差万别，很难给出一个绝对的标准，来判断是否需要本地部署一个服务。</p>
+<p>以我自己的经验来说，可以参考这几条来做判断什么情况下需要本地部署。</p>
+<ol>
+<li>了解服务的实用性，确定你需要这项服务。</li>
+<li>了解服务的特点和功能，不是所有服务都适合本地部署。</li>
+<li>了解服务的部署难度和时间成本后，再做决定。</li>
+</ol>
+<p>我来依次解释一下。</p>
+<h3 id="1-了解其实用性">1. 了解其实用性</h3>
+<p>如果我想部署一个本地服务，通常不是出于“折腾”这种无目的或单纯提升技术能力的角度去做的，更多是考虑到其实用性。</p>
+<p>可以说，本地部署是为了“让体验变得更好”。比如我希望管理我的一些照片视频素材，我就会自己搭建一个 Plex 或者 Emby 这样的影音媒体库服务。搭建完成后体验获得了极大提升，这就是实用性。</p>
+<p><img src="/img/in-post/untag/8749/02.jpg" alt="除了流媒体，其实你还有很多别的选择" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>除了流媒体，其实你还有很多别的选择</em></p>
+<p>从“提高体验”这个出发点出发，我会首先尝试在线版服务。拿“看板服务”来说，市面上已经有大量可选的在线版“看板服务”了，那我就会先试试这些在线版服务，如果已经能满足自己 90% 的需求了，也许我就会直接使用这些公共的看板服务，而不是选择自己搭一个。</p>
+<p>因为像看板服务通常需要和同伴一起使用，如果本地部署后，同伴访问起来更困难了，那么自己搭一个这样的本地服务就不那么实用了。一个没人用的服务，往往很快就会荒废掉。</p>
+<h3 id="2-了解其功能和特点">2. 了解其功能和特点</h3>
+<p>好的本地服务能提供比公共服务更好的体验。如果不确定，那就需要预先了解这项本地服务的功能和特点。例如 Plex 这个媒体库本地服务，它能带来的 4K 高清、本地视频、无订阅费用这样的体验，也许是任何公共的流媒体服务都提供不了的。那它就非常值得部署在本地。</p>
+<p>当然也有一些普通的本地服务由于缺乏开发资源，或者公有云提供了更具优势的服务。这时本地服务就不如公共服务了。比如自己部署一个 RSS 抓取服务，也许就比不上 Inoreader。Inoreader 作为公共 RSS 服务，它的手机端 App 和网页端功能都非常完善。本地服务缺乏 App 的情况下，就享受不了 Inoreader App 提供的全文翻译、一键进入原网页、对外分享订阅 XML 等特色功能了。</p>
+<p>关于这一点，我会在部署前，先试用一下这些服务提供的在线 Demo，甚至 NAS 本身的系统都有 Demo：</p>
+<p><a href="https://demo.synology.com/en-global">? 群晖 DSM 系统在线 Demo</a></p>
+<p><a href="https://www.qnap.com.cn/zh-cn/live-demo">? 威联通 QNAP 系统在线 Demo</a></p>
+<p><a href="https://nextcloud.com/instant-trial/">? NextCloud 在线 Demo</a></p>
+<p><a href="https://gogs.io/">? Git 服务 Gogs.io 在线 Demo</a></p>
+<p>即便没有 Demo，也应该上它的官网多了解一些功能和特点。不要看到一篇推荐文章就头脑一热去安装，装完又发现根本不适合自己，白白付出了时间。</p>
+<p><img src="/img/in-post/untag/8749/03.png" alt="一个比 Gitlab 轻量很多的 Git 本地服务：Gogs" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>一个比 Gitlab 轻量很多的 Git 本地服务：Gogs</em></p>
+<h3 id="3-了解其部署难度和时间成本">3. 了解其部署难度和时间成本</h3>
+<p>本地部署服务与本地软件的安装还是有不少区别。越复杂、越偏商用的服务，部署难度和时间成本也越高。</p>
+<p>本地软件的目标是尽可能让用户简单安装，一直点下一步就可以完成安装，尽量减少用户的安装成本。</p>
+<p>本地部署服务的目标是保证突发情况、避免宕机。安装流程的简便程度对开发者来说是次要的。安装期间有时还要配置数据库之类的参数。不熟悉的时候很容易出现各种报错，挫败感很强。</p>
+<p>所以当你决定要部署一个本地服务之间，建议充分看看他们的文档，网上搜索一下有没有人在相同的环境下部署这个服务，能剩下很多时间，毕竟安装一次要花不少时间了解相关知识。</p>
+<h2 id="试试最简单的本地部署">试试最简单的本地部署</h2>
+<p>也许你对本地部署还没有一个明确的概念，这里就介绍一个微缩版的本地部署教程。</p>
+<p>我打包了一个可以在本地独立运行的 Markdown 编辑器：<a href="https://github.com/pandao/editor.md">Editor.md</a> 。</p>
+<p>这个小工具可以很轻松地部署在自己的电脑上，当成本地工具来使用。也可以将其放在 NAS 上作为云端服务运行。</p>
+<h3 id="安装方法">安装方法</h3>
+<ul>
+<li>
+<p>第一步：下载源代码到本地。<a href="https://cdn.utgd.net/files/editormd-%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2Demo.zip">? 下载地址</a></p>
+</li>
+<li>
+<p>第二步：解压缩，并打开其中的 <code>index.html</code> 文件。</p>
+</li>
+<li>
+<p>第三步：什么？哪有第三步，已经安装完了。</p>
+</li>
+</ul>
+<p><img src="/img/in-post/untag/8749/04.png" alt="一个简单的本地部署服务" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>一个简单的本地部署服务</em></p>
+<p>尝试一下，你会发现其实本地部署一点也不难。像这种简单的服务，不需要你有任何专业知识就可以完成部署。</p>
+<h3 id="如果想部署到-nas-上">如果想部署到 NAS 上</h3>
+<p>那么为什么要把它部署到 NAS 上呢？因为这样以来，你就可以同时让多人使用。<strong>能够同时让多人使用</strong>，这正是“服务端软件”和“客户端软件”之间最大的区别。</p>
+<p>这种级别的轻量服务不需要数据库、也不需要后端服务。因此想部署在 NAS 上的话，也是非常简单的。</p>
+<ul>
+<li>第一步：将压缩包需要放进网页服务器目录下（比如群晖是 <code>/web</code> ），将文件夹命名为 <code>editor</code>。</li>
+<li>第二步：访问 NAS 的 IP 地址，例如 <code>http://192.168.1.188/editor</code></li>
+<li>可选步骤：把这个服务部署在了 NAS 上之后，如果你想再开放到外网使用也是可以的，只不过需要你再多了解一些网络相关知识，这一点不会特别容易。但内网使用已经足够你一个人用了。</li>
+</ul>
+<p>完成上面这些步骤，就可以在任意一台电脑上用浏览器打开你部署好的本地服务。</p>
+<h2 id="关于本地部署的门槛">关于本地部署的门槛</h2>
+<p>本地部署就像上面这样，部署的难度取决于需要的服务，服务依赖的东西越少，需要做的步骤就越少。反之，服务越是重度越是无所不包，你需要配置的步骤就越多。这就带来一个问题，如果我从 0 开始学习本地部署有什么样的门槛？</p>
+<h3 id="硬件门槛">硬件门槛</h3>
+<p>本地部署的最大门槛，是硬件。日所当然的，需要一台合适的机器来运行这些服务。</p>
+<p>不同于本地安装的“客户端软件”，需要做本地部署的服务通常被称为“服务端软件”。这就意味着应该有一台 7 * 24 小时开机的设备来提供这样的服务。</p>
+<p>这个硬件可以是以下选项中的任意一个：</p>
+<ul>
+<li>任意品牌的 NAS</li>
+<li>个人 PC</li>
+<li>租用云服务器</li>
+</ul>
+<p><strong>NAS</strong> 应该是目前个人玩家上手的最佳途径，因为它硬件完全自主可控、容量足够大、不产生长期订阅费用。自家网络下还能有更好的内网体验。</p>
+<p><strong>个人 PC</strong> 则可以作为初期尝鲜进行部署，Docker 目前也提供 Windows 和 macOS 版本，在图形化界面下部署和运维并不复杂。不过 PC 由于并不 24 小时开机，Windows 或 macOS 环境在部署方面也有一定的阻碍，长期使用不够稳定。</p>
+<p><strong>租用云服务器</strong>，合用作小型团队使用。现在各大云服务商，最低配服务器的最便宜套餐，活动价已经低至 120 元。来跑一些小型网页服务绰绰有余。适合家里环境不适合放 NAS 的玩家。</p>
+<p>除了机器，硬件门槛还包括网络。国内运营商封了家用的 80、443 端口，但其他端口并不受影响。这带来的影响是打电话向运营商申请、访问服务时需要带上端口号。也是有办法解决的，这一点在《<a href="https://utgd.net/shop/nas-starter-guide" title="家用 NAS 入门指南">家用 NAS 入门指南</a>》 付费教程中有详细介绍，以后可以再展开讲讲。</p>
+<h3 id="软件门槛">软件门槛</h3>
+<p>如果你购买的是群晖、威联通这些厂商的 NAS，这些机器的系统是内置了很多本地服务的，像家用场景下常用的 “文件管理”、“照片管理”、“影音管理” 等，都可以用原厂自带的服务，不需要额外折腾。</p>
+<p>上面介绍的 Markdown 编辑器是最简单的本地部署服务，它本质上是一个静态网页，因此无需考虑后端网页服务器、数据库之类的问题，部署起来也非常容易。</p>
+<p>目前做的比较好的本地部署服务，可能还会提供开箱即用的安装包，适合你在任何位置进行部署，比如 Plex 这种影音服务，原生安装时也许需要依赖不少东西，但如果你在群晖的 NAS 上安装，就可以直接用它提供的 .spk 格式的安装包进行安装，不再需要考虑太多门槛。</p>
+<p>现在最简便的方式是采用 Docker 方式部署，对系统环境的影响最小，时间成本也最低。大多数面向个人的服务都都会提供 Docker 这种通用又简便的的安装方式。</p>
+<blockquote>
+<p><strong>TIP: 关于 Docker</strong></p>
+<p>Docker 可以简单理解为一个小型的虚拟机，它包含了运行服务端所有必要的元素。Docker 的出现解决了很多部署方面的问题，只要你学会了 Docker 部署的通用方法，就基本不需要考虑部署期间的环境差异、技术细节了。</p>
+<p>即便是比较复杂的服务，也会提供比较完整的部署文档，足够解决各种各样的麻烦。</p>
+</blockquote>
+<h2 id="小结">小结</h2>
+<p>本地部署服务，这是一个很大的话题，我想通过这篇文章来阐述我对本地部署服务的看法。未来我会继续带来更多值得本地部署服务的看法、使用技巧和安装方法。</p>
+<hr>
+<p><a href="https://utgd.net/article/8749/">在 UNTAG 阅读原文</a></p>
+</div>  <footer class="endnote" data-astro-cid-iwstzw75> <div class="subjects" data-astro-cid-iwstzw75> <a href="/tags/#nas" data-astro-cid-iwstzw75>#NAS</a><a href="/tags/#%E8%87%AA%E6%89%98%E7%AE%A1" data-astro-cid-iwstzw75>#自托管</a> </div> <div class="signature" data-astro-cid-iwstzw75> <a class="sign small" href="/" aria-label="沨沄的博客 首页" data-astro-cid-r6zpem2t>
+Fengyun
+</a> </div> </footer> </div> <aside data-astro-cid-iwstzw75> <nav aria-label="本页目录" data-astro-cid-iwstzw75> <h2 data-astro-cid-iwstzw75>文章目录</h2> <a class="anchor" href="#为什么我们需要本地部署" data-astro-cid-iwstzw75> 为什么我们需要本地部署？ </a><a class="anchor" href="#什么情况下需要本地部署" data-astro-cid-iwstzw75> 什么情况下需要本地部署？ </a><a class="anchor sub" href="#1-了解其实用性" data-astro-cid-iwstzw75> 1. 了解其实用性 </a><a class="anchor sub" href="#2-了解其功能和特点" data-astro-cid-iwstzw75> 2. 了解其功能和特点 </a><a class="anchor sub" href="#3-了解其部署难度和时间成本" data-astro-cid-iwstzw75> 3. 了解其部署难度和时间成本 </a><a class="anchor" href="#试试最简单的本地部署" data-astro-cid-iwstzw75> 试试最简单的本地部署 </a><a class="anchor sub" href="#安装方法" data-astro-cid-iwstzw75> 安装方法 </a><a class="anchor sub" href="#如果想部署到-nas-上" data-astro-cid-iwstzw75> 如果想部署到 NAS 上 </a><a class="anchor" href="#关于本地部署的门槛" data-astro-cid-iwstzw75> 关于本地部署的门槛 </a><a class="anchor sub" href="#硬件门槛" data-astro-cid-iwstzw75> 硬件门槛 </a><a class="anchor sub" href="#软件门槛" data-astro-cid-iwstzw75> 软件门槛 </a><a class="anchor" href="#小结" data-astro-cid-iwstzw75> 小结 </a> <a href="#top" class="up" data-astro-cid-iwstzw75>
+回到顶部 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.03 10.53a.75.75 0 0 1-1.06 0L8 6.56l-3.97 3.97a.75.75 0 1 1-1.06-1.06l4.5-4.5a.75.75 0 0 1 1.06 0l4.5 4.5a.75.75 0 0 1 0 1.06" clip-rule="evenodd"></path></svg> </a> </nav> </aside> </div> <nav class="siblings" aria-label="相邻文章" data-astro-cid-iwstzw75> <a href="/2022/10/07/untag-8439/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+上一篇
+</small>  Windows 多屏分辨率不一致？试试 Nvidia 的超级采样技术 </a> <a class="right" href="/2022/11/25/untag-9359/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75>
+下一篇
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 8A.75.75 0 0 1 2 7.25h10.19L9.47 4.53a.75.75 0 0 1 1.06-1.06l4 4a.75.75 0 0 1 0 1.06l-4 4a.75.75 0 1 1-1.06-1.06l2.72-2.72H2A.75.75 0 0 1 1.25 8" clip-rule="evenodd"></path></svg> </small>  为什么我的 Windows 睡眠模式和别人不一样？ </a> </nav> </article>  </main> <footer class="wrap colophon"> <div class="signature">© 2017–2026 沨沄极客</div> <nav aria-label="页脚"> <a href="/myindex/">My Index</a> <a href="/navigation/">网页导航</a> <a href="/feed.xml">RSS</a> <a href="https://github.com/fengyunkkx/">
+GitHub <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.728 2.521a.75.75 0 0 1 .75.75v5.657a.751.751 0 0 1-1.5 0V5.083l-8.176 8.176a.75.75 0 0 1-1.061-1.06l8.176-8.177H7.07a.75.75 0 0 1 .001-1.5z"></path></svg> </a> </nav> <a class="icon" href="#top" aria-label="返回顶部" title="返回顶部"> <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 14.75a.75.75 0 0 1-.75-.75V3.81L4.53 6.53a.75.75 0 0 1-1.06-1.06l4-4a.75.75 0 0 1 1.06 0l4 4a.75.75 0 0 1-1.06 1.06L8.75 3.81V14a.75.75 0 0 1-.75.75" clip-rule="evenodd"></path></svg> </a> </footer> <script type="module">const n=document.querySelector(".menu"),t=document.querySelector(".mast");function a(e){n.setAttribute("aria-expanded",String(e)),n.setAttribute("aria-label",e?"收起导航":"打开导航"),t.toggleAttribute("data-open",e)}n.addEventListener("click",()=>a(!t.hasAttribute("data-open")));document.addEventListener("keydown",e=>{e.key==="Escape"&&t.hasAttribute("data-open")&&(a(!1),n.focus())});document.addEventListener("pointerdown",e=>{t.contains(e.target)||a(!1)});document.addEventListener("focusin",e=>{t.contains(e.target)||a(!1)});</script> <script>
+  if (
+    'serviceWorker' in navigator &&
+    ['https://ifoxfactory.com', 'https://www.ifoxfactory.com', 'https://fengyunkkx.github.io'].includes(
+      location.origin,
+    )
+  ) {
+    window.addEventListener(
+      'load',
+      async () => {
+        try {
+          const firstVisit = !navigator.serviceWorker.controller;
+          await navigator.serviceWorker.register('/sw.js');
+          if (firstVisit) {
+            const worker = (await navigator.serviceWorker.ready).active;
+            // The first page and its assets loaded before registration.
+            const assets = performance
+              .getEntriesByType('resource')
+              .map((entry) => entry.name)
+              .filter((url) => url.startsWith(location.origin + '/'));
+            worker?.postMessage({ type: 'foxgeeker-initial-page', assets });
+          }
+        } catch (error) {
+          console.warn('离线阅读暂不可用', error);
+        }
+      },
+      { once: true },
+    );
+  }
+</script> </body> </html> <script type="module">const c=document.querySelector(".share"),s=document.querySelector(".credits .status");c.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href.split("#")[0]),c.dataset.done="true",s.textContent="链接已复制",window.setTimeout(()=>{delete c.dataset.done,s.textContent=""},1800)}catch{s.textContent="请复制浏览器地址栏中的链接"}});document.querySelectorAll("[data-post-content] img").forEach(t=>{const n=()=>{if(!t.isConnected)return;const o=t.closest("a"),e=document.createElement(o?"span":"a");e instanceof HTMLAnchorElement&&(e.href=t.src,e.rel="noopener noreferrer",e.target="_blank"),e.className="missing-image",e.textContent=(t.alt&&!/\.(jpg|png|gif|jpeg|webp)$/i.test(t.alt)?t.alt+" · ":"")+"图片未能载入，打开原图 ↗",t.replaceWith(e)};t.addEventListener("error",n,{once:!0}),t.complete&&!t.naturalWidth&&n()});const r=Array.from(document.querySelectorAll("aside .anchor")),l=r.map(t=>document.getElementById(decodeURIComponent(t.hash.slice(1)))),d=document.querySelector(".progress"),u=document.documentElement;let i=-2;function a(){d.style.transform="scaleX("+Math.min(1,scrollY/Math.max(1,u.scrollHeight-innerHeight))+")";let t=l.length-1;for(;t>=0&&(l[t]?.getBoundingClientRect().top??1/0)>=innerHeight*.25;)t--;if(t!==i){if(r[i]?.removeAttribute("aria-current"),r[t]?.setAttribute("aria-current","location"),t>=0){const n=r[t].parentElement,o=r[t].getBoundingClientRect(),e=n.getBoundingClientRect();(o.bottom>e.bottom||o.top<e.top)&&(n.scrollTop+=o.top-e.top-e.height*.35)}i=t}}window.addEventListener("scroll",a,{passive:!0});window.addEventListener("resize",a);window.addEventListener("load",a);a();</script>

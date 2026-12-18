@@ -1,0 +1,175 @@
+<!DOCTYPE html><html lang="zh-CN" class="light" data-theme="light"> <head><meta charset="UTF-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="/_astro/dm-sans-latin-wght-normal.Xz1IZZA0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/noto-serif-sc-titles.woff2" as="font" type="font/woff2" crossorigin><title>为什么我的 Windows 睡眠模式和别人不一样？ · 沨沄的博客</title><meta name="description" content="在我们日常使用电脑的过程中，难免会出现手头的活还没有干完，但还想保留现在的电脑状态等第二天接着干的情况。这个时候如果想保留当前的工作内容，通常会选择让电脑进入睡眠状态。"><meta name="author" content="沨沄极客"><link rel="canonical" href="https://ifoxfactory.com/2022/11/25/untag-9359/"><link rel="alternate" type="application/rss+xml" href="/feed.xml" title="沨沄的博客"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#F5F1E6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0B1224" media="(prefers-color-scheme: dark)"><meta property="og:type" content="article"><meta property="og:url" content="https://ifoxfactory.com/2022/11/25/untag-9359/"><meta property="og:title" content="为什么我的 Windows 睡眠模式和别人不一样？ · 沨沄的博客"><meta property="og:description" content="在我们日常使用电脑的过程中，难免会出现手头的活还没有干完，但还想保留现在的电脑状态等第二天接着干的情况。这个时候如果想保留当前的工作内容，通常会选择让电脑进入睡眠状态。"><meta property="og:image" content="https://ifoxfactory.com/img/in-post/untag/9359/banner.webp"><meta property="article:published_time" content="2022-11-25T04:55:00.000Z"><script>(function(){const colors = ["#F5F1E6","#0B1224"];
+
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        const prefers = matchMedia('(prefers-color-scheme: dark)');
+        function apply() {
+          let theme;
+          try {
+            theme = localStorage.getItem('fox-theme');
+          } catch {}
+          const dark = (theme || (prefers.matches ? 'dark' : 'light')) === 'dark';
+          root.dataset.theme = dark ? 'dark' : 'light';
+          root.classList.toggle('dark', dark);
+          root.classList.toggle('light', !dark);
+          document
+            .querySelectorAll('meta[name=theme-color]')
+            .forEach((el) => (el.content = colors[dark ? 1 : 0]));
+        }
+        apply();
+        prefers.addEventListener('change', apply);
+        window.addEventListener('storage', apply);
+        window.addEventListener('pageshow', apply);
+      })();
+    })();</script><noscript><style is:global>
+        .topbar .tools {
+          display: none;
+        }
+        .mast .topbar nav {
+          display: flex;
+          position: static;
+          border: 0;
+          gap: 1rem;
+        }
+        .mast .topbar {
+          height: auto;
+          min-height: 4rem;
+          flex-wrap: wrap;
+          padding-block: 0.5rem;
+        }
+      </style></noscript><link rel="stylesheet" href="/_astro/Hills.5xVACFb3.css"><style>svg[data-astro-cid-vzfs6dvf],img[data-astro-cid-vzfs6dvf]{display:block;width:100%;height:100%;object-fit:cover}svg[data-astro-cid-vzfs6dvf]{--paper: var(--color-paper);--base: var(--color-sage-200);--light: var(--color-sage-100);--mid: var(--color-sage-500);--dark: var(--color-ink);--gold: var(--color-gold-400)}.flight[data-astro-cid-vzfs6dvf],.phone[data-astro-cid-vzfs6dvf],.bolt[data-astro-cid-vzfs6dvf]{--base: var(--color-slate-200);--light: var(--color-slate-300);--mid: var(--color-slate-500);--dark: var(--color-slate-800);--gold: var(--color-gold-200)}.code[data-astro-cid-vzfs6dvf],.film[data-astro-cid-vzfs6dvf],.folder[data-astro-cid-vzfs6dvf]{--base: var(--color-stone-200);--light: var(--color-stone-100);--mid: var(--color-slate-600);--dark: var(--color-slate-800);--gold: var(--color-rufous-400)}.photo[data-astro-cid-vzfs6dvf]{--base: var(--color-rufous-100);--light: var(--color-rufous-200);--mid: var(--color-sage-400);--gold: var(--color-gold-200)}.dark svg[data-astro-cid-vzfs6dvf]{filter:brightness(.88)}
+span[data-astro-cid-n7lyrcop]{white-space:nowrap}
+</style><link rel="stylesheet" href="/_astro/Masthead.C9nE8-S2.css"><link rel="stylesheet" href="/_astro/_..JW4LBGDz.css"></head> <body id="top"> <a href="#main" class="skip-link">
+跳到正文
+</a> <header class="mast"> <div class="wrap topbar"> <a class="brand" href="/" aria-label="沨沄的博客 首页"> <svg width="40" height="40" viewBox="212 212 600 600" style="color: var(--rufous)" aria-hidden="true" focusable="false">
+  <path transform="translate(218 218) scale(6)" fill="currentColor" fill-rule="evenodd" d="M2 27 17 24Q20 19 24 17L23 2 36 13 52 1Q53 13 49 24C51 40 69 47 60 69Q79 55 79 22C105 43 100 79 79 91Q68 97 48 97H12Q13 90 21 88L22 68 15 72Q17 54 33 38Q9 39 2 27Z
+       M20 26Q25 20 33 20Q30 32 20 26Z
+       M31 73 30 89H44Q36 82 39 72 41 66 51 59 33 60 31 73Z" />
+</svg> <span>沨沄的博客</span> </a> <nav id="navigation" aria-label="主导航"> <a href="/" aria-current="location"> 文章 </a><a href="/tags/"> 标签 </a><a href="/about/"> 关于 </a> </nav> <div class="tools"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var g=Object.defineProperty;var w=(c,s,d)=>s in c?g(c,s,{enumerable:!0,configurable:!0,writable:!0,value:d}):c[s]=d;var l=(c,s,d)=>w(c,typeof s!="symbol"?s+"":s,d);var E=new Set(["__proto__","constructor","prototype"]);{let c={0:t=>y(t),1:t=>d(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(d(t)),5:t=>new Set(d(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>Number.POSITIVE_INFINITY*t},s=t=>{let[p,e]=t;return p in c?c[p](e):void 0},d=t=>t.map(s),y=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([p,e])=>[p,s(e)]));class f extends HTMLElement{constructor(){super(...arguments);l(this,"Component");l(this,"hydrator");l(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let n=this.querySelectorAll("astro-slot"),r={},i=this.querySelectorAll("template[data-astro-template]");for(let o of i){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("data-astro-template")||"default"]=o.innerHTML,o.remove())}for(let o of n){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("name")||"default"]=o.innerHTML)}let u;try{u=this.hasAttribute("props")?y(JSON.parse(this.getAttribute("props"))):{}}catch(o){let a=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(a+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${a}`,this.getAttribute("props"),o),o}let h;await this.hydrator(this)(this.Component,u,r,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});l(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),n.disconnect(),this.childrenConnectedCallback()},n=new MutationObserver(()=>{var r;((r=this.lastChild)==null?void 0:r.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});n.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}getRetryImportUrl(e){let n=new URL(e,document.baseURI),r=`astro-retry=${Date.now()}`,i=n.hash.replace(/^#/,"");return n.hash=i?`${i}&${r}`:r,n.toString()}async importWithRetry(e){try{return await import(e)}catch(n){return await new Promise(r=>setTimeout(r,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let n=this.getAttribute("component-url"),r=new CustomEvent("astro:hydration-error",{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:n}});this.dispatchEvent(r)&&console.error(`[astro-island] Error hydrating ${n}`,e)}async start(){let e=JSON.parse(this.getAttribute("opts")),n=this.getAttribute("client");if(Astro[n]===void 0){window.addEventListener(`astro:${n}`,()=>this.start(),{once:!0});return}try{await Astro[n](async()=>{let r=this.getAttribute("renderer-url");try{let[i,{default:u}]=await Promise.all([this.importWithRetry(this.getAttribute("component-url")),r?this.importWithRetry(r):Promise.resolve({default:()=>()=>{}})]),h=this.getAttribute("component-export")||"default";if(h.includes(".")){this.Component=i;for(let m of h.split(".")){if(E.has(m)||!this.Component||typeof this.Component!="object"&&typeof this.Component!="function"||!Object.hasOwn(this.Component,m))throw new Error(`Invalid component export path: ${h}`);this.Component=this.Component[m]}}else{if(E.has(h))throw new Error(`Invalid component export path: ${h}`);this.Component=i[h]}return this.hydrator=u,this.hydrate}catch(i){return this.handleHydrationError(i),()=>{}}},e,this)}catch(r){this.handleHydrationError(r)}}attributeChangedCallback(){this.hydrate()}}l(f,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",f)}})();</script><astro-island uid="Z16j5r4" prefix="r19" component-url="/_astro/Controls.BAW9q9ad.js" component-export="default" renderer-url="/_astro/client.CCOBmp9K.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;Controls&quot;,&quot;value&quot;:true}" await-children><div class="header-controls"><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="搜索文章" id="react-aria-_r19R_d_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0m-.82 4.74a6 6 0 1 1 1.06-1.06l2.79 2.79a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd"></path></svg></button><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="切换到深色模式" id="react-aria-_r19R_e_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="day" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 3a.75.75 0 0 1-.75-.75V.75a.75.75 0 0 1 1.5 0v1.5A.75.75 0 0 1 8 3m0 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8m-.75 3.25a.75.75 0 0 0 1.5 0v-1.5a.75.75 0 0 0-1.5 0zM13 8a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5A.75.75 0 0 1 13 8M.75 7.25a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 0-1.5zm10.786-2.786a.75.75 0 0 1 0-1.06l1.06-1.06a.75.75 0 0 1 1.06 1.06l-1.06 1.06a.75.75 0 0 1-1.06 0m-9.193 8.132a.75.75 0 0 0 1.06 1.06l1.062-1.06a.75.75 0 0 0-1.061-1.06zm9.193-1.06a.75.75 0 0 1 1.06 0l1.06 1.06a.75.75 0 0 1-1.06 1.06l-1.06-1.06a.75.75 0 0 1 0-1.06M3.404 2.343a.75.75 0 0 0-1.06 1.06l1.06 1.061a.75.75 0 1 0 1.06-1.06z" clip-rule="evenodd"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="night" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 13.5a5.5 5.5 0 0 0 2.263-10.514 5.5 5.5 0 0 1-7.278 7.278A5.5 5.5 0 0 0 8 13.5M1.045 8.795a7.001 7.001 0 1 0 7.75-7.75l-.028-.003A7 7 0 0 0 8 1c-.527 0-.59.842-.185 1.18a4 4 0 0 1 .342.322A4 4 0 1 1 2.18 7.814C1.842 7.41 1 7.474 1 8a7 7 0 0 0 .045.794" clip-rule="evenodd"></path></svg></button></div><!--astro:end--></astro-island> <button class="icon menu" aria-label="打开导航" aria-controls="navigation" aria-expanded="false"> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 3.25A.75.75 0 0 1 2 2.5h12A.75.75 0 0 1 14 4H2a.75.75 0 0 1-.75-.75m0 4.75A.75.75 0 0 1 2 7.25h12a.75.75 0 0 1 0 1.5H2A.75.75 0 0 1 1.25 8M2 12a.75.75 0 0 0 0 1.5h12a.75.75 0 0 0 0-1.5z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 3.47a.75.75 0 0 1 1.06 0L8 6.94l3.47-3.47a.75.75 0 1 1 1.06 1.06L9.06 8l3.47 3.47a.75.75 0 1 1-1.06 1.06L8 9.06l-3.47 3.47a.75.75 0 0 1-1.06-1.06L6.94 8 3.47 4.53a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </button> </div> </div> </header> <main id="main">  <div class="progress" aria-hidden="true" data-astro-cid-iwstzw75></div> <article class="wrap reading" data-astro-cid-iwstzw75> <a href="/#stories" class="back" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+返回文章目录
+</a> <header class="headline" data-astro-cid-iwstzw75> <div class="title" data-astro-cid-iwstzw75> <!-- prettier-ignore --> <h1 id="为什么我的-windows-睡眠模式和别人不一样" class="editorial" data-astro-cid-iwstzw75><span data-astro-cid-n7lyrcop>为什么</span><span data-astro-cid-n7lyrcop>我的</span> Windows <span data-astro-cid-n7lyrcop>睡眠</span><span data-astro-cid-n7lyrcop>模式</span>和<span data-astro-cid-n7lyrcop>别人</span>不<span data-astro-cid-n7lyrcop>一样</span>？</h1>  <div class="credits" data-astro-cid-iwstzw75> <a href="/about/" rel="author" data-astro-cid-iwstzw75> 沨沄极客 </a> <time datetime="2022-11-25T04:55:00.000Z" data-astro-cid-iwstzw75>2022.11.25</time> <span class="reading-time" data-astro-cid-iwstzw75>约 7 分钟</span>  <button class="icon share" type="button" aria-label="复制文章链接" title="复制文章链接" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 6.53a.75.75 0 0 1 1.06 1.061l-.727.727a2.743 2.743 0 0 0 3.879 3.879l.727-.727a.75.75 0 0 1 1.06 1.06l-.726.727a4.243 4.243 0 0 1-6-6zm8 1.879a.75.75 0 0 0 1.06 1.06l.727-.726a4.243 4.243 0 0 0-6-6l-.727.727a.75.75 0 0 0 1.061 1.06l.727-.727a2.743 2.743 0 0 1 3.879 3.879zm-.94-1.879a.75.75 0 1 0-1.06-1.06l-4 4a.75.75 0 1 0 1.06 1.06z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.5 8a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0M15 8A7 7 0 1 1 1 8a7 7 0 0 1 14 0m-3.9-1.55a.75.75 0 1 0-1.2-.9L7.419 8.858 6.03 7.47a.75.75 0 0 0-1.06 1.06l2 2a.75.75 0 0 0 1.13-.08z" clip-rule="evenodd"></path></svg> </button> <span class="status" role="status" data-astro-cid-iwstzw75></span> </div> </div> <a href="/img/in-post/untag/9359/banner.webp" class="plate banner" aria-label="查看完整题图" data-astro-cid-iwstzw75> <img src="/img/in-post/untag/9359/banner.webp" width="400" height="240" loading="lazy" decoding="async" alt="" data-astro-cid-vzfs6dvf> </a> </header> <div class="body-grid" data-astro-cid-iwstzw75> <div class="measure" data-astro-cid-iwstzw75> <details class="article-index" data-astro-cid-iwstzw75> <summary data-astro-cid-iwstzw75>
+文章目录
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M2.97 5.47a.75.75 0 0 1 1.06 0L8 9.44l3.97-3.97a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </summary> <a href="#不同的睡眠状态" data-astro-cid-iwstzw75> 不同的睡眠状态 </a><a class="sub" href="#我的电脑支持哪些睡眠模式" data-astro-cid-iwstzw75> 我的电脑支持哪些睡眠模式？ </a><a href="#如何选择睡眠模式" data-astro-cid-iwstzw75> 如何选择睡眠模式？ </a><a class="sub" href="#那么代价是什么" data-astro-cid-iwstzw75> 那么代价是什么？ </a><a class="sub" href="#如何打开休眠模式" data-astro-cid-iwstzw75> 如何打开休眠模式？ </a><a href="#还有那些影响电脑睡眠的因素" data-astro-cid-iwstzw75> 还有那些影响电脑睡眠的因素？ </a><a class="sub" href="#离开模式捣的乱" data-astro-cid-iwstzw75> 离开模式捣的乱 </a><a class="sub" href="#如何解决离开模式导致的问题" data-astro-cid-iwstzw75> 如何解决离开模式导致的问题？ </a><a class="sub" href="#硬件支持" data-astro-cid-iwstzw75> 硬件支持 </a><a class="sub" href="#哪些硬件可以唤醒电脑" data-astro-cid-iwstzw75> 哪些硬件可以唤醒电脑？ </a><a class="sub" href="#列出所有支持唤醒的硬件" data-astro-cid-iwstzw75> 列出所有支持唤醒的硬件 </a><a class="sub" href="#关掉某些硬件唤醒权限" data-astro-cid-iwstzw75> 关掉某些硬件唤醒权限 </a><a href="#小结" data-astro-cid-iwstzw75> 小结 </a> </details> <div class="prose" data-post-content data-astro-cid-iwstzw75><p>在我们日常使用电脑的过程中，难免会出现手头的活还没有干完，但还想保留现在的电脑状态等第二天接着干的情况。这个时候如果想保留当前的工作内容，通常会选择让电脑进入睡眠状态。</p>
+<p>但你真的了解 Windows 的睡眠模式吗？这些睡眠模式之间到底有什么不同之处？能否做到真正的“开盖即用”？这篇文章就来讲讲 Windows 的睡眠模式这点事。</p>
+<h2 id="不同的睡眠状态">不同的睡眠状态</h2>
+<p>细心的人会发现，Windows 的电脑进入睡眠状态时的表现有所不同——</p>
+<ul>
+<li>台式机刚进入睡眠模式时，一碰鼠标屏幕又会亮起。</li>
+<li>带 RGB 灯效的电脑进入睡眠模式后，灯光却依然在闪烁。</li>
+<li>笔记本进入睡眠模式放进包里，拿出来又会听到风扇的嗡嗡声，屏幕却是黑的。</li>
+<li>有时候睡眠模式下的电脑又会“睡得很死”，鼠标键盘都无法激活，需要按开机键才能唤醒。</li>
+</ul>
+<p><img src="/img/in-post/untag/9359/01.png" alt="睡眠模式" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>睡眠模式</em></p>
+<p>实际上，这些被统称为“睡眠状态”（Sleep Status），在 Windows 中一共有 6 种，由浅到深被分为 S0 到 S5 状态。严格意义上讲，只有 S1 到 S4 是睡眠和休眠状态。</p>
+<ul>
+<li>S0 是待机状态，可以理解为开机且不做任何操作的状态就是待机。</li>
+<li>S1 是睡眠状态，CPU 停止工作，其他部件在工作。</li>
+<li>S2 是睡眠状态，CPU 关闭，其他部件在工作。</li>
+<li>S3 是睡眠状态，CPU 关机，任务写入内存，内存继续工作。</li>
+<li>S4 是休眠状态，硬件全部关闭，任务从内存转移到硬盘。</li>
+<li>S5 是关机状态。</li>
+</ul>
+<p>睡眠和休眠在中文中的意思很相近，其实看它们的英文名更容易理解，睡眠就是直白的 sleep，而休眠则是 hibernate，有冬眠的意思，因此休眠的程度是更深的。</p>
+<p>还有一种混合睡眠（Hiber-sleep），是一种针对台式电脑的睡眠 / 休眠方式，混合的就是 “睡眠” 和 “休眠” 。背后的原理大致是结合两者的优点，同时把任务存储进内存和硬盘，达到功耗和响应速度兼顾的效果。</p>
+<p>看完这几种状态的区别就可以理解它们的利与弊了。通俗的讲——睡的程度越深，功耗就越低，但唤醒的时间就越长。</p>
+<h3 id="我的电脑支持哪些睡眠模式">我的电脑支持哪些睡眠模式？</h3>
+<p>在 CMD 中输入&nbsp;<code>powercfg /a</code>&nbsp;，就可以列出系统上的所有可用睡眠状态。</p>
+<p><img src="/img/in-post/untag/9359/02.png" alt="我的电脑支持哪些睡眠模式" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>我的电脑支持哪些睡眠模式</em></p>
+<p>比如我这台电脑是自己组装的台式机，不支持 S1 和 S2 的睡眠状态，那实际上也只有 S3 睡眠和 S4 休眠可以选择了。</p>
+<h2 id="如何选择睡眠模式">如何选择睡眠模式？</h2>
+<p>这几种模式中，我用的最多的是 S4 级别的休眠模式，也是我最推荐的模式。</p>
+<p>首先是因为这几种模式下，开机都能完整还原休眠前的状态，而休眠模式最接近于关机，不产生任何功耗和噪音，代价只是一点点时间而已。</p>
+<p>我们都知道，Windows 启动速度与硬盘读写速度密不可分，十几年前使用机械硬盘的 Windows XP 电脑开一次机要一两分钟，从休眠唤醒也需要一分多钟。而目前固态硬盘已经普及，电脑从关机到启动只有短短几秒的时间，所以从休眠模式唤醒的速度也大大提升了。睡眠模式并不能和休眠模式在启动时间上拉开差距。</p>
+<p>因此，如果是我开头提到的那个“为隔天的工作保留任务进度”的需求，使用休眠模式再合适不过。</p>
+<h3 id="那么代价是什么">那么代价是什么？</h3>
+<p>休眠模式最大的代价就是需要你的硬盘中预留和内存大小一样的空间，来方便电脑将任务存储到硬盘中。</p>
+<p>当你进入睡眠状态时，系统会自动将内容写入 C 盘根目录下名为 <code>hiberfil.sys</code> 隐藏文件中，这个文件会跟你内存大小（包括物理和虚拟内存）一致。启动后也不会自动删除这个文件。</p>
+<p>如果你的 C 盘空间本来就紧张，你可以在开始菜单中搜索 “查看高级系统属性”，进入高级 &gt; 性能设置 &gt; 高级选项卡 &gt; 更改虚拟内存，将 C 盘设为 “无分页文件”，并给其他盘分配虚拟内存。这样就可以有效减少休眠带来的硬盘空间不足的影响。</p>
+<p>当然，如果你的其他盘读写速度不够，那启动速度也会受影响的，所以到底是用睡眠还是休眠，还是要结合实际情况来看。</p>
+<h3 id="如何打开休眠模式">如何打开休眠模式？</h3>
+<p>也许是因为睡眠状态更适合普通用户，Windows 将 S3 级别的睡眠作为了默认的睡眠模式，而休眠状态的按钮需要手动开启。</p>
+<ol>
+<li>进入控制面板。</li>
+<li>进入“电源选项”。</li>
+<li>进入左侧的“选择电源按钮的功能”。</li>
+<li>这里会显示“休眠”，勾选并保存修改。</li>
+</ol>
+<p>这样休眠就会显示在关机按钮中了。</p>
+<p><img src="/img/in-post/untag/9359/03.png" alt="如何启用休眠按钮" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>如何启用休眠按钮</em></p>
+<p><strong>注 1</strong>：第一步中，Win 11 下取消了右键开始菜单中的控制面板入口，所以最快的方法是通过底部菜单栏中的搜索功能，搜索“控制面板”。</p>
+<p><strong>注 2</strong>：如果第四步的“休眠”按钮是灰色，需要先点击最上方的“更改当前不可用的设置”，获取管理员权限。</p>
+<h2 id="还有那些影响电脑睡眠的因素">还有那些影响电脑睡眠的因素？</h2>
+<p>尽管睡眠模式的花样已经够多了，但除了睡眠模式本身，还有很多原因让睡眠模式的表现不同，有时候就像是睡眠模式失效了一般。</p>
+<p>那么如何还我们一个清爽好用的睡眠模式呢？</p>
+<h3 id="离开模式捣的乱">离开模式捣的乱</h3>
+<p>我经常听到一些朋友抱怨 Windows 笔记本的睡眠模式不好用，甚至刚开始还好好的，一段时间后 “睡眠不了”，只能每次都关机了。</p>
+<p>其实除了上面提到的这些睡眠状态，Windows 为了防止一些长期任务中断，又增加了一个睡眠体系之外的 “离开模式”。</p>
+<p>即使你在开始菜单中点了睡眠按钮，由于某些软件还在运行，它们也会阻止电脑进入睡眠状态，于是电脑只会进入“离开模式”。</p>
+<p>这个情况下，电脑只关了个屏幕显示，其他部分都在运行。鼠标一动屏幕就会亮起。由于这个模式的存在，所以有时候看上去就像 ”睡眠模式失灵了” 一样。</p>
+<h3 id="如何解决离开模式导致的问题">如何解决离开模式导致的问题？</h3>
+<p>解决这个问题的根本方法是找到那个软件并关掉自动启动，通常是下载软件、游戏加速器等。但如果找不到是哪个软件影响了睡眠，也有办法可以解决。</p>
+<p>彻底关闭离开模式的方法是 控制面板 &gt; 电源选项 &gt; 平衡 - 编辑计划的设置 &gt; 更改高级电源设置 &gt; 睡眠，检查是否有 “允许离开模式策略” 这个选项。将其关闭就可以彻底解决这个问题。</p>
+<p><img src="/img/in-post/untag/9359/04.png" alt="关闭离开模式" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>关闭离开模式</em></p>
+<p>如果没有这一选项，需要在 CMD 中输入一段指令 <code>powercfg -attributes SUB_SLEEP 25DFA149-5DD1-4736-B5AB-E8A37B5B8187 -ATTRIB_HIDE</code> ，可以让这个选项显示出来。</p>
+<h3 id="硬件支持">硬件支持</h3>
+<p>上面这些睡眠状态都是 Windows 系统层面提供的功能。而睡眠模式的重点就是多大程度上操控硬件，因此睡眠模式能否被完整支持，还依赖于硬件和配件。不同的硬件厂商的驱动对睡眠模式的支持程度也不同。</p>
+<h4 id="哪些硬件可以唤醒电脑">哪些硬件可以唤醒电脑？</h4>
+<p>在 CMD 中输入 <code>powercfg /devicequery wake_armed</code> ，就可以找到所有可以唤醒电脑的硬件，通常是鼠标、键盘这些常规外设。</p>
+<p><img src="/img/in-post/untag/9359/05.png" alt="哪些硬件可以唤醒电脑" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>哪些硬件可以唤醒电脑</em></p>
+<h4 id="列出所有支持唤醒的硬件">列出所有支持唤醒的硬件</h4>
+<p>如果输入 <code>powercfg /devicequery wake_programmable</code> ，则能看到更大范围的 “可唤醒” 硬件清单，只是现在被禁用了。</p>
+<p><img src="/img/in-post/untag/9359/06.png" alt="所有支持唤醒的硬件" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>所有支持唤醒的硬件</em></p>
+<h4 id="关掉某些硬件唤醒权限">关掉某些硬件唤醒权限</h4>
+<p>如果你只想让键盘才能唤醒休眠中的电脑，而不想让鼠标唤醒。那么可以在 “右键‘此电脑’” &gt; 设备管理器 &gt; 鼠标 &gt; 属性 &gt; 电源管理 这个位置，取消勾选“允许此设备唤醒计算机”。</p>
+<p>除了这种情况外，有时候还会出现网卡阻止进入睡眠状态的情况。也可以通过这种方式进行关闭。</p>
+<p><img src="/img/in-post/untag/9359/07.png" alt="关闭唤醒权限" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>关闭唤醒权限</em></p>
+<h2 id="小结">小结</h2>
+<p>Windows 的睡眠模式设计远比我想象的要更复杂。回头想想，也许这种设计才能够最大程度支持用途不一的硬件和外设，还要经受各种软件和驱动的考验。正因如此一旦在睡眠模式上遇到问题，并不容易解决。因此我希望通过本文，能够帮助大家对它有更多的了解，也可以帮助遇到问题的朋友进行修复。</p>
+<hr>
+<p><a href="https://utgd.net/article/9359/">在 UNTAG 阅读原文</a></p>
+</div>  <footer class="endnote" data-astro-cid-iwstzw75> <div class="subjects" data-astro-cid-iwstzw75> <a href="/tags/#windows" data-astro-cid-iwstzw75>#Windows</a><a href="/tags/#%E7%A1%AC%E4%BB%B6" data-astro-cid-iwstzw75>#硬件</a> </div> <div class="signature" data-astro-cid-iwstzw75> <a class="sign small" href="/" aria-label="沨沄的博客 首页" data-astro-cid-r6zpem2t>
+Fengyun
+</a> </div> </footer> </div> <aside data-astro-cid-iwstzw75> <nav aria-label="本页目录" data-astro-cid-iwstzw75> <h2 data-astro-cid-iwstzw75>文章目录</h2> <a class="anchor" href="#不同的睡眠状态" data-astro-cid-iwstzw75> 不同的睡眠状态 </a><a class="anchor sub" href="#我的电脑支持哪些睡眠模式" data-astro-cid-iwstzw75> 我的电脑支持哪些睡眠模式？ </a><a class="anchor" href="#如何选择睡眠模式" data-astro-cid-iwstzw75> 如何选择睡眠模式？ </a><a class="anchor sub" href="#那么代价是什么" data-astro-cid-iwstzw75> 那么代价是什么？ </a><a class="anchor sub" href="#如何打开休眠模式" data-astro-cid-iwstzw75> 如何打开休眠模式？ </a><a class="anchor" href="#还有那些影响电脑睡眠的因素" data-astro-cid-iwstzw75> 还有那些影响电脑睡眠的因素？ </a><a class="anchor sub" href="#离开模式捣的乱" data-astro-cid-iwstzw75> 离开模式捣的乱 </a><a class="anchor sub" href="#如何解决离开模式导致的问题" data-astro-cid-iwstzw75> 如何解决离开模式导致的问题？ </a><a class="anchor sub" href="#硬件支持" data-astro-cid-iwstzw75> 硬件支持 </a><a class="anchor sub" href="#哪些硬件可以唤醒电脑" data-astro-cid-iwstzw75> 哪些硬件可以唤醒电脑？ </a><a class="anchor sub" href="#列出所有支持唤醒的硬件" data-astro-cid-iwstzw75> 列出所有支持唤醒的硬件 </a><a class="anchor sub" href="#关掉某些硬件唤醒权限" data-astro-cid-iwstzw75> 关掉某些硬件唤醒权限 </a><a class="anchor" href="#小结" data-astro-cid-iwstzw75> 小结 </a> <a href="#top" class="up" data-astro-cid-iwstzw75>
+回到顶部 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.03 10.53a.75.75 0 0 1-1.06 0L8 6.56l-3.97 3.97a.75.75 0 1 1-1.06-1.06l4.5-4.5a.75.75 0 0 1 1.06 0l4.5 4.5a.75.75 0 0 1 0 1.06" clip-rule="evenodd"></path></svg> </a> </nav> </aside> </div> <nav class="siblings" aria-label="相邻文章" data-astro-cid-iwstzw75> <a href="/2022/11/02/untag-8749/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+上一篇
+</small>  NAS 进阶第一步，了解“本地部署” </a> <a class="right" href="/2022/12/08/untag-9476/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75>
+下一篇
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 8A.75.75 0 0 1 2 7.25h10.19L9.47 4.53a.75.75 0 0 1 1.06-1.06l4 4a.75.75 0 0 1 0 1.06l-4 4a.75.75 0 1 1-1.06-1.06l2.72-2.72H2A.75.75 0 0 1 1.25 8" clip-rule="evenodd"></path></svg> </small>  在 iPhone 上同步管理 Windows 的任务、日历和便笺 </a> </nav> </article>  </main> <footer class="wrap colophon"> <div class="signature">© 2017–2026 沨沄极客</div> <nav aria-label="页脚"> <a href="/myindex/">My Index</a> <a href="/navigation/">网页导航</a> <a href="/feed.xml">RSS</a> <a href="https://github.com/fengyunkkx/">
+GitHub <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.728 2.521a.75.75 0 0 1 .75.75v5.657a.751.751 0 0 1-1.5 0V5.083l-8.176 8.176a.75.75 0 0 1-1.061-1.06l8.176-8.177H7.07a.75.75 0 0 1 .001-1.5z"></path></svg> </a> </nav> <a class="icon" href="#top" aria-label="返回顶部" title="返回顶部"> <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 14.75a.75.75 0 0 1-.75-.75V3.81L4.53 6.53a.75.75 0 0 1-1.06-1.06l4-4a.75.75 0 0 1 1.06 0l4 4a.75.75 0 0 1-1.06 1.06L8.75 3.81V14a.75.75 0 0 1-.75.75" clip-rule="evenodd"></path></svg> </a> </footer> <script type="module">const n=document.querySelector(".menu"),t=document.querySelector(".mast");function a(e){n.setAttribute("aria-expanded",String(e)),n.setAttribute("aria-label",e?"收起导航":"打开导航"),t.toggleAttribute("data-open",e)}n.addEventListener("click",()=>a(!t.hasAttribute("data-open")));document.addEventListener("keydown",e=>{e.key==="Escape"&&t.hasAttribute("data-open")&&(a(!1),n.focus())});document.addEventListener("pointerdown",e=>{t.contains(e.target)||a(!1)});document.addEventListener("focusin",e=>{t.contains(e.target)||a(!1)});</script> <script>
+  if (
+    'serviceWorker' in navigator &&
+    ['https://ifoxfactory.com', 'https://www.ifoxfactory.com', 'https://fengyunkkx.github.io'].includes(
+      location.origin,
+    )
+  ) {
+    window.addEventListener(
+      'load',
+      async () => {
+        try {
+          const firstVisit = !navigator.serviceWorker.controller;
+          await navigator.serviceWorker.register('/sw.js');
+          if (firstVisit) {
+            const worker = (await navigator.serviceWorker.ready).active;
+            // The first page and its assets loaded before registration.
+            const assets = performance
+              .getEntriesByType('resource')
+              .map((entry) => entry.name)
+              .filter((url) => url.startsWith(location.origin + '/'));
+            worker?.postMessage({ type: 'foxgeeker-initial-page', assets });
+          }
+        } catch (error) {
+          console.warn('离线阅读暂不可用', error);
+        }
+      },
+      { once: true },
+    );
+  }
+</script> </body> </html> <script type="module">const c=document.querySelector(".share"),s=document.querySelector(".credits .status");c.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href.split("#")[0]),c.dataset.done="true",s.textContent="链接已复制",window.setTimeout(()=>{delete c.dataset.done,s.textContent=""},1800)}catch{s.textContent="请复制浏览器地址栏中的链接"}});document.querySelectorAll("[data-post-content] img").forEach(t=>{const n=()=>{if(!t.isConnected)return;const o=t.closest("a"),e=document.createElement(o?"span":"a");e instanceof HTMLAnchorElement&&(e.href=t.src,e.rel="noopener noreferrer",e.target="_blank"),e.className="missing-image",e.textContent=(t.alt&&!/\.(jpg|png|gif|jpeg|webp)$/i.test(t.alt)?t.alt+" · ":"")+"图片未能载入，打开原图 ↗",t.replaceWith(e)};t.addEventListener("error",n,{once:!0}),t.complete&&!t.naturalWidth&&n()});const r=Array.from(document.querySelectorAll("aside .anchor")),l=r.map(t=>document.getElementById(decodeURIComponent(t.hash.slice(1)))),d=document.querySelector(".progress"),u=document.documentElement;let i=-2;function a(){d.style.transform="scaleX("+Math.min(1,scrollY/Math.max(1,u.scrollHeight-innerHeight))+")";let t=l.length-1;for(;t>=0&&(l[t]?.getBoundingClientRect().top??1/0)>=innerHeight*.25;)t--;if(t!==i){if(r[i]?.removeAttribute("aria-current"),r[t]?.setAttribute("aria-current","location"),t>=0){const n=r[t].parentElement,o=r[t].getBoundingClientRect(),e=n.getBoundingClientRect();(o.bottom>e.bottom||o.top<e.top)&&(n.scrollTop+=o.top-e.top-e.height*.35)}i=t}}window.addEventListener("scroll",a,{passive:!0});window.addEventListener("resize",a);window.addEventListener("load",a);a();</script>

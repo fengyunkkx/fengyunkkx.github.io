@@ -1,0 +1,250 @@
+<!DOCTYPE html><html lang="zh-CN" class="light" data-theme="light"> <head><meta charset="UTF-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="/_astro/dm-sans-latin-wght-normal.Xz1IZZA0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/noto-serif-sc-titles.woff2" as="font" type="font/woff2" crossorigin><title>支持直连本地模型！不花一分钱的 AI 代码助手插件：Continue 详细教程 · 沨沄的博客</title><meta name="description" content="前段时间体验了 Cursor，其中的 Cursor Tab 和 @Codebase 功能确实很强，我现在已经开始付费使用了。"><meta name="author" content="沨沄极客"><link rel="canonical" href="https://ifoxfactory.com/2024/10/17/untag-20938/"><link rel="alternate" type="application/rss+xml" href="/feed.xml" title="沨沄的博客"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#F5F1E6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0B1224" media="(prefers-color-scheme: dark)"><meta property="og:type" content="article"><meta property="og:url" content="https://ifoxfactory.com/2024/10/17/untag-20938/"><meta property="og:title" content="支持直连本地模型！不花一分钱的 AI 代码助手插件：Continue 详细教程 · 沨沄的博客"><meta property="og:description" content="前段时间体验了 Cursor，其中的 Cursor Tab 和 @Codebase 功能确实很强，我现在已经开始付费使用了。"><meta property="og:image" content="https://ifoxfactory.com/img/in-post/untag/20938/banner.webp"><meta property="article:published_time" content="2024-10-17T10:00:00.000Z"><script>(function(){const colors = ["#F5F1E6","#0B1224"];
+
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        const prefers = matchMedia('(prefers-color-scheme: dark)');
+        function apply() {
+          let theme;
+          try {
+            theme = localStorage.getItem('fox-theme');
+          } catch {}
+          const dark = (theme || (prefers.matches ? 'dark' : 'light')) === 'dark';
+          root.dataset.theme = dark ? 'dark' : 'light';
+          root.classList.toggle('dark', dark);
+          root.classList.toggle('light', !dark);
+          document
+            .querySelectorAll('meta[name=theme-color]')
+            .forEach((el) => (el.content = colors[dark ? 1 : 0]));
+        }
+        apply();
+        prefers.addEventListener('change', apply);
+        window.addEventListener('storage', apply);
+        window.addEventListener('pageshow', apply);
+      })();
+    })();</script><noscript><style is:global>
+        .topbar .tools {
+          display: none;
+        }
+        .mast .topbar nav {
+          display: flex;
+          position: static;
+          border: 0;
+          gap: 1rem;
+        }
+        .mast .topbar {
+          height: auto;
+          min-height: 4rem;
+          flex-wrap: wrap;
+          padding-block: 0.5rem;
+        }
+      </style></noscript><link rel="stylesheet" href="/_astro/Hills.5xVACFb3.css"><style>svg[data-astro-cid-vzfs6dvf],img[data-astro-cid-vzfs6dvf]{display:block;width:100%;height:100%;object-fit:cover}svg[data-astro-cid-vzfs6dvf]{--paper: var(--color-paper);--base: var(--color-sage-200);--light: var(--color-sage-100);--mid: var(--color-sage-500);--dark: var(--color-ink);--gold: var(--color-gold-400)}.flight[data-astro-cid-vzfs6dvf],.phone[data-astro-cid-vzfs6dvf],.bolt[data-astro-cid-vzfs6dvf]{--base: var(--color-slate-200);--light: var(--color-slate-300);--mid: var(--color-slate-500);--dark: var(--color-slate-800);--gold: var(--color-gold-200)}.code[data-astro-cid-vzfs6dvf],.film[data-astro-cid-vzfs6dvf],.folder[data-astro-cid-vzfs6dvf]{--base: var(--color-stone-200);--light: var(--color-stone-100);--mid: var(--color-slate-600);--dark: var(--color-slate-800);--gold: var(--color-rufous-400)}.photo[data-astro-cid-vzfs6dvf]{--base: var(--color-rufous-100);--light: var(--color-rufous-200);--mid: var(--color-sage-400);--gold: var(--color-gold-200)}.dark svg[data-astro-cid-vzfs6dvf]{filter:brightness(.88)}
+span[data-astro-cid-n7lyrcop]{white-space:nowrap}
+</style><link rel="stylesheet" href="/_astro/Masthead.C9nE8-S2.css"><link rel="stylesheet" href="/_astro/_..JW4LBGDz.css"></head> <body id="top"> <a href="#main" class="skip-link">
+跳到正文
+</a> <header class="mast"> <div class="wrap topbar"> <a class="brand" href="/" aria-label="沨沄的博客 首页"> <svg width="40" height="40" viewBox="212 212 600 600" style="color: var(--rufous)" aria-hidden="true" focusable="false">
+  <path transform="translate(218 218) scale(6)" fill="currentColor" fill-rule="evenodd" d="M2 27 17 24Q20 19 24 17L23 2 36 13 52 1Q53 13 49 24C51 40 69 47 60 69Q79 55 79 22C105 43 100 79 79 91Q68 97 48 97H12Q13 90 21 88L22 68 15 72Q17 54 33 38Q9 39 2 27Z
+       M20 26Q25 20 33 20Q30 32 20 26Z
+       M31 73 30 89H44Q36 82 39 72 41 66 51 59 33 60 31 73Z" />
+</svg> <span>沨沄的博客</span> </a> <nav id="navigation" aria-label="主导航"> <a href="/" aria-current="location"> 文章 </a><a href="/tags/"> 标签 </a><a href="/about/"> 关于 </a> </nav> <div class="tools"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var g=Object.defineProperty;var w=(c,s,d)=>s in c?g(c,s,{enumerable:!0,configurable:!0,writable:!0,value:d}):c[s]=d;var l=(c,s,d)=>w(c,typeof s!="symbol"?s+"":s,d);var E=new Set(["__proto__","constructor","prototype"]);{let c={0:t=>y(t),1:t=>d(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(d(t)),5:t=>new Set(d(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>Number.POSITIVE_INFINITY*t},s=t=>{let[p,e]=t;return p in c?c[p](e):void 0},d=t=>t.map(s),y=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([p,e])=>[p,s(e)]));class f extends HTMLElement{constructor(){super(...arguments);l(this,"Component");l(this,"hydrator");l(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let n=this.querySelectorAll("astro-slot"),r={},i=this.querySelectorAll("template[data-astro-template]");for(let o of i){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("data-astro-template")||"default"]=o.innerHTML,o.remove())}for(let o of n){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("name")||"default"]=o.innerHTML)}let u;try{u=this.hasAttribute("props")?y(JSON.parse(this.getAttribute("props"))):{}}catch(o){let a=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(a+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${a}`,this.getAttribute("props"),o),o}let h;await this.hydrator(this)(this.Component,u,r,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});l(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),n.disconnect(),this.childrenConnectedCallback()},n=new MutationObserver(()=>{var r;((r=this.lastChild)==null?void 0:r.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});n.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}getRetryImportUrl(e){let n=new URL(e,document.baseURI),r=`astro-retry=${Date.now()}`,i=n.hash.replace(/^#/,"");return n.hash=i?`${i}&${r}`:r,n.toString()}async importWithRetry(e){try{return await import(e)}catch(n){return await new Promise(r=>setTimeout(r,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let n=this.getAttribute("component-url"),r=new CustomEvent("astro:hydration-error",{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:n}});this.dispatchEvent(r)&&console.error(`[astro-island] Error hydrating ${n}`,e)}async start(){let e=JSON.parse(this.getAttribute("opts")),n=this.getAttribute("client");if(Astro[n]===void 0){window.addEventListener(`astro:${n}`,()=>this.start(),{once:!0});return}try{await Astro[n](async()=>{let r=this.getAttribute("renderer-url");try{let[i,{default:u}]=await Promise.all([this.importWithRetry(this.getAttribute("component-url")),r?this.importWithRetry(r):Promise.resolve({default:()=>()=>{}})]),h=this.getAttribute("component-export")||"default";if(h.includes(".")){this.Component=i;for(let m of h.split(".")){if(E.has(m)||!this.Component||typeof this.Component!="object"&&typeof this.Component!="function"||!Object.hasOwn(this.Component,m))throw new Error(`Invalid component export path: ${h}`);this.Component=this.Component[m]}}else{if(E.has(h))throw new Error(`Invalid component export path: ${h}`);this.Component=i[h]}return this.hydrator=u,this.hydrate}catch(i){return this.handleHydrationError(i),()=>{}}},e,this)}catch(r){this.handleHydrationError(r)}}attributeChangedCallback(){this.hydrate()}}l(f,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",f)}})();</script><astro-island uid="ZGVI1y" prefix="r23" component-url="/_astro/Controls.BAW9q9ad.js" component-export="default" renderer-url="/_astro/client.CCOBmp9K.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;Controls&quot;,&quot;value&quot;:true}" await-children><div class="header-controls"><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="搜索文章" id="react-aria-_r23R_d_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0m-.82 4.74a6 6 0 1 1 1.06-1.06l2.79 2.79a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd"></path></svg></button><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="切换到深色模式" id="react-aria-_r23R_e_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="day" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 3a.75.75 0 0 1-.75-.75V.75a.75.75 0 0 1 1.5 0v1.5A.75.75 0 0 1 8 3m0 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8m-.75 3.25a.75.75 0 0 0 1.5 0v-1.5a.75.75 0 0 0-1.5 0zM13 8a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5A.75.75 0 0 1 13 8M.75 7.25a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 0-1.5zm10.786-2.786a.75.75 0 0 1 0-1.06l1.06-1.06a.75.75 0 0 1 1.06 1.06l-1.06 1.06a.75.75 0 0 1-1.06 0m-9.193 8.132a.75.75 0 0 0 1.06 1.06l1.062-1.06a.75.75 0 0 0-1.061-1.06zm9.193-1.06a.75.75 0 0 1 1.06 0l1.06 1.06a.75.75 0 0 1-1.06 1.06l-1.06-1.06a.75.75 0 0 1 0-1.06M3.404 2.343a.75.75 0 0 0-1.06 1.06l1.06 1.061a.75.75 0 1 0 1.06-1.06z" clip-rule="evenodd"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="night" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 13.5a5.5 5.5 0 0 0 2.263-10.514 5.5 5.5 0 0 1-7.278 7.278A5.5 5.5 0 0 0 8 13.5M1.045 8.795a7.001 7.001 0 1 0 7.75-7.75l-.028-.003A7 7 0 0 0 8 1c-.527 0-.59.842-.185 1.18a4 4 0 0 1 .342.322A4 4 0 1 1 2.18 7.814C1.842 7.41 1 7.474 1 8a7 7 0 0 0 .045.794" clip-rule="evenodd"></path></svg></button></div><!--astro:end--></astro-island> <button class="icon menu" aria-label="打开导航" aria-controls="navigation" aria-expanded="false"> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 3.25A.75.75 0 0 1 2 2.5h12A.75.75 0 0 1 14 4H2a.75.75 0 0 1-.75-.75m0 4.75A.75.75 0 0 1 2 7.25h12a.75.75 0 0 1 0 1.5H2A.75.75 0 0 1 1.25 8M2 12a.75.75 0 0 0 0 1.5h12a.75.75 0 0 0 0-1.5z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 3.47a.75.75 0 0 1 1.06 0L8 6.94l3.47-3.47a.75.75 0 1 1 1.06 1.06L9.06 8l3.47 3.47a.75.75 0 1 1-1.06 1.06L8 9.06l-3.47 3.47a.75.75 0 0 1-1.06-1.06L6.94 8 3.47 4.53a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </button> </div> </div> </header> <main id="main">  <div class="progress" aria-hidden="true" data-astro-cid-iwstzw75></div> <article class="wrap reading" data-astro-cid-iwstzw75> <a href="/#stories" class="back" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+返回文章目录
+</a> <header class="headline" data-astro-cid-iwstzw75> <div class="title" data-astro-cid-iwstzw75> <!-- prettier-ignore --> <h1 id="支持直连本地模型不花一分钱的-ai-代码助手插件continue-详细教程" class="editorial" data-astro-cid-iwstzw75><span data-astro-cid-n7lyrcop>支持</span>直连<span data-astro-cid-n7lyrcop>本地</span><span data-astro-cid-n7lyrcop>模型</span>！不花<span data-astro-cid-n7lyrcop>一分钱</span>的 AI <span data-astro-cid-n7lyrcop>代码</span><span data-astro-cid-n7lyrcop>助手</span>插件：Continue <span data-astro-cid-n7lyrcop>详细</span><span data-astro-cid-n7lyrcop>教程</span></h1>  <div class="credits" data-astro-cid-iwstzw75> <a href="/about/" rel="author" data-astro-cid-iwstzw75> 沨沄极客 </a> <time datetime="2024-10-17T10:00:00.000Z" data-astro-cid-iwstzw75>2024.10.17</time> <span class="reading-time" data-astro-cid-iwstzw75>约 8 分钟</span>  <button class="icon share" type="button" aria-label="复制文章链接" title="复制文章链接" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 6.53a.75.75 0 0 1 1.06 1.061l-.727.727a2.743 2.743 0 0 0 3.879 3.879l.727-.727a.75.75 0 0 1 1.06 1.06l-.726.727a4.243 4.243 0 0 1-6-6zm8 1.879a.75.75 0 0 0 1.06 1.06l.727-.726a4.243 4.243 0 0 0-6-6l-.727.727a.75.75 0 0 0 1.061 1.06l.727-.727a2.743 2.743 0 0 1 3.879 3.879zm-.94-1.879a.75.75 0 1 0-1.06-1.06l-4 4a.75.75 0 1 0 1.06 1.06z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.5 8a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0M15 8A7 7 0 1 1 1 8a7 7 0 0 1 14 0m-3.9-1.55a.75.75 0 1 0-1.2-.9L7.419 8.858 6.03 7.47a.75.75 0 0 0-1.06 1.06l2 2a.75.75 0 0 0 1.13-.08z" clip-rule="evenodd"></path></svg> </button> <span class="status" role="status" data-astro-cid-iwstzw75></span> </div> </div> <a href="/img/in-post/untag/20938/banner.webp" class="plate banner" aria-label="查看完整题图" data-astro-cid-iwstzw75> <img src="/img/in-post/untag/20938/banner.webp" width="400" height="240" loading="lazy" decoding="async" alt="" data-astro-cid-vzfs6dvf> </a> </header> <div class="body-grid" data-astro-cid-iwstzw75> <div class="measure" data-astro-cid-iwstzw75> <details class="article-index" data-astro-cid-iwstzw75> <summary data-astro-cid-iwstzw75>
+文章目录
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M2.97 5.47a.75.75 0 0 1 1.06 0L8 9.44l3.97-3.97a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </summary> <a href="#安装与配置" data-astro-cid-iwstzw75> 安装与配置 </a><a href="#在线模型配置" data-astro-cid-iwstzw75> 在线模型配置 </a><a class="sub" href="#推荐配置" data-astro-cid-iwstzw75> 推荐配置 </a><a class="sub" href="#可选配置" data-astro-cid-iwstzw75> 可选配置 </a><a class="sub" href="#在线模型体验如何" data-astro-cid-iwstzw75> 在线模型体验如何？ </a><a href="#本地模型配置" data-astro-cid-iwstzw75> 本地模型配置 </a><a class="sub" href="#更新使用-ollama-实现-tab-补全" data-astro-cid-iwstzw75> 更新：使用 Ollama 实现 tab 补全 </a><a class="sub" href="#本地模型体验如何" data-astro-cid-iwstzw75> 本地模型体验如何？ </a><a href="#小结" data-astro-cid-iwstzw75> 小结 </a> </details> <div class="prose" data-post-content data-astro-cid-iwstzw75><p>前段时间体验了 Cursor，其中的 Cursor Tab 和 @Codebase 功能确实很强，我现在已经开始付费使用了。</p>
+<ul>
+<li>关联阅读：<a href="https://utgd.net/article/20909">聊一聊 Cursor 比其他编程助手好在哪里</a></li>
+</ul>
+<p>不过也有开发者朋友跟我聊到，Cursor 是很厉害，但是 20 美元/月的价格实在太贵了，如果便宜一点就好了。</p>
+<p>所以我给他推荐了一些国内的 AI 代码补全插件，上面这篇文章里也提过一些——</p>
+<blockquote>
+<p>现有的 AI 编程助手已经有多家巨头在竞争了。光我试用过的就有许多：海外产品有 Github Copilot、Amazon CodeWhisperer，国内产品有字节的豆包 MarsCode、阿里的通义灵码、讯飞的 iFlyCode 等等。</p>
+</blockquote>
+<p>目前国内的这几家都是免费或者免费试用中，应该可以满足大多数的需求。最后他看了一圈，来了一句：“难道没有开源的吗？”</p>
+<p>于是我去了解了一下，还真有这样的开源插件：Continue。</p>
+<p><a href="https://www.continue.dev">🏠 Continue 官网</a></p>
+<p><img src="/img/in-post/untag/20938/01.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p>Continue 是一款 VSCode 和 JetBrains 插件，它本身不提供 AI 模型，但它提供了多种接入 AI 模型的方法，来实现多种场景下的功能。</p>
+<p><img src="/img/in-post/untag/20938/02.gif" alt="自动补全" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>自动补全</em></p>
+<p>相比直接用商业插件，用开源插件配合商业模型，更有“用多少花多少”的安心感。更不用说 Continue 还支持连接到本地的模型，如果你的 CPU、显卡性能足够，完全可以在本地跑一个 3B 级别小模型来实现 AI 补全。</p>
+<h2 id="安装与配置">安装与配置</h2>
+<p>首先，安装 Continue 插件非常简单，只需要在 VS Code 的扩展市场中找到并安装即可。</p>
+<p><a href="https://marketplace.visualstudio.com/items?itemName=Continue.continue">🔗 Continue - VSCode Marketplace</a></p>
+<p>插件的配置就要稍微研究一下了。</p>
+<p>由于代码助手的场景很多样，不同的模型的侧重点也不同，不能用一套 OpenAI API 打天下。</p>
+<p>比如最常见的 Tab 补全，表现最好的是 3B 大小的模型，因为速度最快。而 Chat 模型则可以用一些 GPT 4o、Claude 3.5 Sonnet 这样的常用对话模型。</p>
+<p><img src="/img/in-post/untag/20938/03.png" alt="官网对此的说明" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>官网对此的说明</em></p>
+<p>Continue 目前根据用途，将模型分为下面这 4 种（下面链接内有更详细的解释）：</p>
+<ul>
+<li><a href="https://docs.continue.dev/customize/model-types/chat">Chat model 聊天模型</a></li>
+<li><a href="https://docs.continue.dev/customize/model-types/autocomplete">Autocomplete model 自动完成模型</a></li>
+<li><a href="https://docs.continue.dev/customize/model-types/embeddings">Embeddings model 嵌入模型</a></li>
+<li><a href="https://docs.continue.dev/customize/model-types/reranking">Reranking model 重排模型</a></li>
+</ul>
+<h2 id="在线模型配置">在线模型配置</h2>
+<p>目前在线模型中，我比较推荐的还是 DeepSeek，DeepSeek 支持 Chat 和 AutoComplete Model，并且价格也比较低廉，很适合个人使用。</p>
+<p>你可以先在 <a href="https://www.deepseek.com">DeepSeek 官网</a> 注册账号并申请 API Key。</p>
+<h3 id="推荐配置">推荐配置</h3>
+<p>拿到 API Key 之后，你就可以根据 <a href="https://docs.continue.dev/customize/model-providers/deepseek">Continue 提供的 DeepSeek 配置文件</a>  ，在 Continue 中进行如下配置下面这些配置。</p>
+<p><img src="/img/in-post/untag/20938/04.png" alt="配置入口" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>配置入口</em></p>
+<p>首先在左侧打开 Continue ，点击下方的配置按钮，会出现 json 格式的配置文件。</p>
+<p>Chat model 配置，可以配置多项。</p>
+<pre><code class="language-json">{
+  "models": [
+    {
+      "title": "DeepSeek Chat",
+      "provider": "deepseek",
+      "model": "deepseek-chat",
+      "apiKey": "[API_KEY]"
+    }
+  ]
+}
+</code></pre>
+<p>Autocomplete model ，只能配置 1 个。</p>
+<pre><code class="language-json">{
+  "tabAutocompleteModel": {
+    "title": "DeepSeek Coder",
+    "provider": "deepseek",
+    "model": "deepseek-coder",
+    "apiKey": "[API_KEY]"
+  }
+}
+</code></pre>
+<p>注意 JSON 格式非常严格，你需要确保你的写法是准确的。</p>
+<h3 id="可选配置">可选配置</h3>
+<p>Embeddings model 可以不用配置，VSCode 中 Continue 提供了一个默认配置（使用了 Transformers.js），在默认情况下会在本地计算机运行，无需额外配置。</p>
+<p>Reranking model 也是可选配置。主要是对 <code>@Codebase</code> 功能有帮助，能够在向量搜索中找到最相关的代码片段。Continue 推荐使用 Voyage AI 的 rerank-1 （需要申请 Token）。为了简化配置步骤，你可以暂时用 Continue 提供的 Voyage AI 的免费试用配置。后面再按照 <a href="https://docs.continue.dev/customize/model-types/reranking">详细的配置文档</a> 进行配置。</p>
+<pre><code class="language-json">{
+  "reranker": {
+    "name": "free-trial"
+  }
+}
+</code></pre>
+<p>注意，上面这些只是最基础的配置，如果你有一些特别的需求，比如你希望它始终提供多行的代码补全，就需要附上额外的参数 <code>multilineCompletions</code> 等。再比如 @Codebase 的时候你想让它检索更大范围需要配置 <code>nRetrieve</code> 参数。这部分配置我推荐你自行研究一下它的文档——</p>
+<p><a href="https://docs.continue.dev/customize/deep-dives/autocomplete">🔗 Continue 自动补全文档</a></p>
+<p><a href="https://docs.continue.dev/customize/deep-dives/codebase">🔗 Continue @Codebase 文档</a></p>
+<h3 id="在线模型体验如何">在线模型体验如何？</h3>
+<p>在线模型的使用中，Continue 确实能满足我对本地代码补全的要求。</p>
+<p>当你使用 Tab，生成效果和速度跟文章开头提到的那些商业插件不相上下。</p>
+<p>当你使用 Chat 面板时，也能给出格式准确的回答。</p>
+<p><img src="/img/in-post/untag/20938/05.png" alt="Chat Model 功能" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>Chat Model 功能</em></p>
+<p>但是在 AutoComplate 功能方面还是差了一些，相比 Cursor Tab 那种只需要敲 Tab Tab 的模式，爽快感差了一截，但已经能够满足日常使用的需求。</p>
+<p>Continue 的官网上还展示了一个 Actions 功能，包括了 @Codebase 和斜杠命令如 <code>/edit</code>、<code>/test</code> 等，从动图上看效果还是很棒的。</p>
+<p><img src="/img/in-post/untag/20938/06.gif" alt="Actions 功能演示" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>Actions 功能演示</em></p>
+<p>我也体验了 @Codebase 的功能，它也会对当前代码库中的内容进行检索，检索的范围似乎比 Cursor 小一些，导致 @Codebase 的结果和体验也比 Cursor 要差一些。</p>
+<p><img src="/img/in-post/untag/20938/07.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p>但这不太严谨，只是个人体感，毕竟代码内容千差万别，Prompt 也不同，Cursor 的模型更强（默认 Claude 3.5 Sonnet），加上我没有在 Continue 中完整配置 Reranking model，多个原因共同作用下，才导致的效果不佳。</p>
+<p>瑕不掩瑜，我认为 Continue 还是很大程度上满足了日常开发的需求。</p>
+<h2 id="本地模型配置">本地模型配置</h2>
+<p>接下来再看看 Continue 的舒适区，结合本地模型配置，用自己电脑的性能去跑模型。</p>
+<p>本地模型我只推荐自定义 Autocomplete model，因为体量更好，速度更快。过大体量的 Chat model 在本地跑速度还是太慢，生成一条回复能急死人，回复质量也远不如在线模型。</p>
+<p>我用的设备是 Macbook Pro M2 ，模型则是用  <a href="https://lmstudio.ai">LM Studio</a> 来加载和启动。macOS 用户可以有其他选择，比如之前推荐过的 Jan 。</p>
+<ul>
+<li>相关阅读 1：<a href="https://utgd.net/article/20597#%E6%9C%80%E4%BD%B3%E6%9C%AC%E5%9C%B0%E4%BC%98%E5%85%88%E5%AE%A2%E6%88%B7%E7%AB%AF%E5%A5%96lm-studio">最佳本地优先客户端奖：LM Studio</a></li>
+<li>相关阅读 2：<a href="https://utgd.net/article/20556">随身带个知识库？让本地机器也可以运行 GPT 大语言模型：Jan</a></li>
+</ul>
+<p><img src="/img/in-post/untag/20938/08.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p>根据 Continue 的推荐，<a href="https://docs.continue.dev/customize/model-providers/ollama#autocomplete-model">它推荐我们使用开源模型 StarCoder2-3B 作为自动补全模型</a>，我还尝试了 DeepSeek Coder 的 1.3B 模型和 6.7B 模型。</p>
+<p>我的个人感受和 Hugging Face 下载地址都附在下方。</p>
+<p>StarCoder2-3B （适合 Tab 补全，速度快，效果好）</p>
+<p><a href="https://huggingface.co/second-state/StarCoder2-3B-GGUF/tree/main">🔗 second-state/StarCoder2-3B-GGUF 模型下载</a></p>
+<p>deepSeek-coder-1.3B （适合 Tab 补全，速度快，但输出效果一般，存在格式错误）</p>
+<p><a href="https://huggingface.co/TheBloke/deepseek-coder-1.3b-instruct-GGUF/tree/main">🔗 TheBloke/deepseek-coder-1.3b-instruct-GGUF 模型下载</a></p>
+<p>deepSeek-coder-6.7B（响应过慢，不适合代码补全）</p>
+<p><a href="https://huggingface.co/TheBloke/deepseek-coder-6.7B-instruct-GGUF/tree/main">🔗 TheBloke/deepseek-coder-6.7B-instruct-GGUF 模型下载</a></p>
+<p>所以我的最后还是乖乖用了 StarCoder2-3B。</p>
+<p>上面的下载链接列表里，<strong>我推荐选择 xxx-Q5_K_M.gguf</strong>。这些文件名通常与大语言模型的量化方法有关，目的是减少模型推理的计算复杂度，同时保持较高的精度。过高可能会导致速度变慢。</p>
+<p>当你把 StarCoder2-3B 模型放到 LM Studio 的模型目录中并启动后，LM Studio 会在 <code>localhost:1234</code> 上启动一个 AI 服务器后端（Jan 的端口是 1337）。</p>
+<p>然后你需要回到 Continue 插件配置中，配置如下信息——</p>
+<pre><code class="language-json">  "tabAutocompleteModel": {
+    "title": "StarCoder-3b-lmstudio",
+    "model": "StarCoder-3b",
+    "apiBase": "http://localhost:1234/v1/",
+    "completionOptions": {},
+    "provider": "lmstudio"
+  },
+</code></pre>
+<p>这里常见的错误是，你必须满足 JSON 格式要求。tabAutocompleteModel 后面是 <code>{}</code>，意味着只能配置一个，所以记得把刚刚配置的 DeepSeek 删掉。</p>
+<p>这样一来，就可以纯用本地电脑性能实现自动补全了，不用为商业 AI 服务花一分钱了。</p>
+<h3 id="更新使用-ollama-实现-tab-补全">更新：使用 Ollama 实现 tab 补全</h3>
+<p><code>2025-01-06 更新</code></p>
+<p>有读者在评论区提到用文中的配置，会在 LM Studio 中报错 <code>inputConfig required to render jinja prompt.</code> 。</p>
+<p>这个提示的大意是 LMStudio 在尝试处理一个 Jinja 模板（一个常用的模板引擎，用于动态生成内容）时，发现缺少一个名为 inputConfig 的变量。在这个模板中，可能有一个占位符，比如：{{ inputConfig }}，但系统没有接收到 inputConfig 的值。</p>
+<p>我写本文时，这个配置是能跑起来的。但现在我也出现了相同的提示。这应该是新版本 Continue 插件和新版本 LM Studio 之间存在一些 Prompt Template 之间的兼容性问题。</p>
+<p>所以补充一个 Continue 官方文档中的 <a href="https://docs.continue.dev/customize/deep-dives/autocomplete">Autocomplete 部分</a> 提供的替代方案，改用 <a href="https://ollama.com">Ollama</a> 进行配置。</p>
+<p>配置步骤如下：</p>
+<ol>
+<li>下载 Ollama 后启动，然后输入“ollama run qwen2.5-coder:1.5b-base” 命令，跑一个通义千问的模型出来。</li>
+<li>然后在 config.json 中配置如下：</li>
+</ol>
+<pre><code>"tabAutocompleteModel": {
+	"title": "Tab Autocomplete Model",
+	"provider": "ollama",
+	"model": "qwen2.5-coder:1.5b-base"
+},
+</code></pre>
+<ol start="3">
+<li>尝试在代码文件中按下 Tab 看看能否触发自动补全。</li>
+<li>配置完成。</li>
+</ol>
+<p>关于最初的问题，我已经<a href="https://github.com/continuedev/continue/issues/3614">提了一个 Issue 给 Continue</a>，后期看 Continue 和 LM Studio 能不能修复这个 Bug 吧。</p>
+<p><code>2025-01-07 更新</code></p>
+<p>此问题确认是 LM Studio 0.3.6 版本的问题，目前最新版本 0.3.6 build 8 已修复此问题。</p>
+<h3 id="本地模型体验如何">本地模型体验如何？</h3>
+<p>我分别在 Macbook Pro M2 和 RTX 3070Ti 的配置下进行了尝试。</p>
+<p>在使用 GPU 时，代码补全速度非常快，几乎和云端解决方案没有区别。</p>
+<p>而在 CPU 环境下，虽然响应速度稍有下降，但依然能流畅运行。</p>
+<p><img src="/img/in-post/untag/20938/09.gif" alt="Macbook Pro M2 录屏" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>Macbook Pro M2 录屏</em></p>
+<p>可以看到，速度方面非常 OK，代码质量也基本满足要求。甚至从响应速度上说，比在线版本还要快不少。</p>
+<p>这种本地处理的方式尤其适合对隐私有较高要求的开发者，因为所有的数据处理都在本地进行，不用担心代码被上传到云端。</p>
+<p>不过，需要注意的是，Continue 对硬件配置还是有一定要求的。尤其是当你使用更复杂的模型时，低配置的机器可能会有些吃力并且发热严重。</p>
+<p>因此，如果你希望获得更好的体验，还是建议使用配置较高的开发环境。</p>
+<h2 id="小结">小结</h2>
+<p>总体来说，Continue 是一款非常值得推荐的 VS Code 插件，特别适合那些重视隐私、安全性，并希望利用本地 AI 模型提高开发效率的开发者。</p>
+<p>虽然在性能上需要依赖较高的硬件配置，但它提供的灵活性和本地化的处理能力，完全可以弥补这一点。</p>
+<p>如果你有兴趣尝试 AI 驱动的代码补全，并且希望数据完全掌控在自己手中，那么 Continue 无疑是一个非常好的选择。</p>
+<hr>
+<p><a href="https://utgd.net/article/20938/">在 UNTAG 阅读原文</a></p>
+</div>  <footer class="endnote" data-astro-cid-iwstzw75> <div class="subjects" data-astro-cid-iwstzw75> <a href="/tags/#ai" data-astro-cid-iwstzw75>#AI</a><a href="/tags/#%E7%BC%96%E7%A8%8B" data-astro-cid-iwstzw75>#编程</a> </div> <div class="signature" data-astro-cid-iwstzw75> <a class="sign small" href="/" aria-label="沨沄的博客 首页" data-astro-cid-r6zpem2t>
+Fengyun
+</a> </div> </footer> </div> <aside data-astro-cid-iwstzw75> <nav aria-label="本页目录" data-astro-cid-iwstzw75> <h2 data-astro-cid-iwstzw75>文章目录</h2> <a class="anchor" href="#安装与配置" data-astro-cid-iwstzw75> 安装与配置 </a><a class="anchor" href="#在线模型配置" data-astro-cid-iwstzw75> 在线模型配置 </a><a class="anchor sub" href="#推荐配置" data-astro-cid-iwstzw75> 推荐配置 </a><a class="anchor sub" href="#可选配置" data-astro-cid-iwstzw75> 可选配置 </a><a class="anchor sub" href="#在线模型体验如何" data-astro-cid-iwstzw75> 在线模型体验如何？ </a><a class="anchor" href="#本地模型配置" data-astro-cid-iwstzw75> 本地模型配置 </a><a class="anchor sub" href="#更新使用-ollama-实现-tab-补全" data-astro-cid-iwstzw75> 更新：使用 Ollama 实现 tab 补全 </a><a class="anchor sub" href="#本地模型体验如何" data-astro-cid-iwstzw75> 本地模型体验如何？ </a><a class="anchor" href="#小结" data-astro-cid-iwstzw75> 小结 </a> <a href="#top" class="up" data-astro-cid-iwstzw75>
+回到顶部 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.03 10.53a.75.75 0 0 1-1.06 0L8 6.56l-3.97 3.97a.75.75 0 1 1-1.06-1.06l4.5-4.5a.75.75 0 0 1 1.06 0l4.5 4.5a.75.75 0 0 1 0 1.06" clip-rule="evenodd"></path></svg> </a> </nav> </aside> </div> <nav class="siblings" aria-label="相邻文章" data-astro-cid-iwstzw75> <a href="/2024/10/16/untag-20937/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+上一篇
+</small> <span class="access-label"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1a4 4 0 0 1 4 4v1l.154.004A3 3 0 0 1 15 9v3a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V9a3 3 0 0 1 2.846-2.996L4 6V5a4 4 0 0 1 4-4m0 7.75a.75.75 0 0 0-.75.75v2a.75.75 0 0 0 1.5 0v-2A.75.75 0 0 0 8 8.75M8 2.5A2.5 2.5 0 0 0 5.5 5v1h5V5A2.5 2.5 0 0 0 8 2.5" clip-rule="evenodd"></path></svg>试读</span> 尽可能简单地管理你的链接收藏：ArchiveList </a> <a class="right" href="/2024/10/21/untag-20939/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75>
+下一篇
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 8A.75.75 0 0 1 2 7.25h10.19L9.47 4.53a.75.75 0 0 1 1.06-1.06l4 4a.75.75 0 0 1 0 1.06l-4 4a.75.75 0 1 1-1.06-1.06l2.72-2.72H2A.75.75 0 0 1 1.25 8" clip-rule="evenodd"></path></svg> </small> <span class="access-label"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1a4 4 0 0 1 4 4v1l.154.004A3 3 0 0 1 15 9v3a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V9a3 3 0 0 1 2.846-2.996L4 6V5a4 4 0 0 1 4-4m0 7.75a.75.75 0 0 0-.75.75v2a.75.75 0 0 0 1.5 0v-2A.75.75 0 0 0 8 8.75M8 2.5A2.5 2.5 0 0 0 5.5 5v1h5V5A2.5 2.5 0 0 0 8 2.5" clip-rule="evenodd"></path></svg>试读</span> Obsidian 推出官方剪藏工具，Web Clipper 相关功能前瞻 </a> </nav> </article>  </main> <footer class="wrap colophon"> <div class="signature">© 2017–2026 沨沄极客</div> <nav aria-label="页脚"> <a href="/myindex/">My Index</a> <a href="/navigation/">网页导航</a> <a href="/feed.xml">RSS</a> <a href="https://github.com/fengyunkkx/">
+GitHub <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.728 2.521a.75.75 0 0 1 .75.75v5.657a.751.751 0 0 1-1.5 0V5.083l-8.176 8.176a.75.75 0 0 1-1.061-1.06l8.176-8.177H7.07a.75.75 0 0 1 .001-1.5z"></path></svg> </a> </nav> <a class="icon" href="#top" aria-label="返回顶部" title="返回顶部"> <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 14.75a.75.75 0 0 1-.75-.75V3.81L4.53 6.53a.75.75 0 0 1-1.06-1.06l4-4a.75.75 0 0 1 1.06 0l4 4a.75.75 0 0 1-1.06 1.06L8.75 3.81V14a.75.75 0 0 1-.75.75" clip-rule="evenodd"></path></svg> </a> </footer> <script type="module">const n=document.querySelector(".menu"),t=document.querySelector(".mast");function a(e){n.setAttribute("aria-expanded",String(e)),n.setAttribute("aria-label",e?"收起导航":"打开导航"),t.toggleAttribute("data-open",e)}n.addEventListener("click",()=>a(!t.hasAttribute("data-open")));document.addEventListener("keydown",e=>{e.key==="Escape"&&t.hasAttribute("data-open")&&(a(!1),n.focus())});document.addEventListener("pointerdown",e=>{t.contains(e.target)||a(!1)});document.addEventListener("focusin",e=>{t.contains(e.target)||a(!1)});</script> <script>
+  if (
+    'serviceWorker' in navigator &&
+    ['https://ifoxfactory.com', 'https://www.ifoxfactory.com', 'https://fengyunkkx.github.io'].includes(
+      location.origin,
+    )
+  ) {
+    window.addEventListener(
+      'load',
+      async () => {
+        try {
+          const firstVisit = !navigator.serviceWorker.controller;
+          await navigator.serviceWorker.register('/sw.js');
+          if (firstVisit) {
+            const worker = (await navigator.serviceWorker.ready).active;
+            // The first page and its assets loaded before registration.
+            const assets = performance
+              .getEntriesByType('resource')
+              .map((entry) => entry.name)
+              .filter((url) => url.startsWith(location.origin + '/'));
+            worker?.postMessage({ type: 'foxgeeker-initial-page', assets });
+          }
+        } catch (error) {
+          console.warn('离线阅读暂不可用', error);
+        }
+      },
+      { once: true },
+    );
+  }
+</script> </body> </html> <script type="module">const c=document.querySelector(".share"),s=document.querySelector(".credits .status");c.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href.split("#")[0]),c.dataset.done="true",s.textContent="链接已复制",window.setTimeout(()=>{delete c.dataset.done,s.textContent=""},1800)}catch{s.textContent="请复制浏览器地址栏中的链接"}});document.querySelectorAll("[data-post-content] img").forEach(t=>{const n=()=>{if(!t.isConnected)return;const o=t.closest("a"),e=document.createElement(o?"span":"a");e instanceof HTMLAnchorElement&&(e.href=t.src,e.rel="noopener noreferrer",e.target="_blank"),e.className="missing-image",e.textContent=(t.alt&&!/\.(jpg|png|gif|jpeg|webp)$/i.test(t.alt)?t.alt+" · ":"")+"图片未能载入，打开原图 ↗",t.replaceWith(e)};t.addEventListener("error",n,{once:!0}),t.complete&&!t.naturalWidth&&n()});const r=Array.from(document.querySelectorAll("aside .anchor")),l=r.map(t=>document.getElementById(decodeURIComponent(t.hash.slice(1)))),d=document.querySelector(".progress"),u=document.documentElement;let i=-2;function a(){d.style.transform="scaleX("+Math.min(1,scrollY/Math.max(1,u.scrollHeight-innerHeight))+")";let t=l.length-1;for(;t>=0&&(l[t]?.getBoundingClientRect().top??1/0)>=innerHeight*.25;)t--;if(t!==i){if(r[i]?.removeAttribute("aria-current"),r[t]?.setAttribute("aria-current","location"),t>=0){const n=r[t].parentElement,o=r[t].getBoundingClientRect(),e=n.getBoundingClientRect();(o.bottom>e.bottom||o.top<e.top)&&(n.scrollTop+=o.top-e.top-e.height*.35)}i=t}}window.addEventListener("scroll",a,{passive:!0});window.addEventListener("resize",a);window.addEventListener("load",a);a();</script>

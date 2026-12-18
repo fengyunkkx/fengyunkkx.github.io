@@ -1,0 +1,205 @@
+<!DOCTYPE html><html lang="zh-CN" class="light" data-theme="light"> <head><meta charset="UTF-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="/_astro/dm-sans-latin-wght-normal.Xz1IZZA0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/noto-serif-sc-titles.woff2" as="font" type="font/woff2" crossorigin><title>如何通过 Docker 搭建一个轻量 Git 服务端，并讲讲 Docker 的配置逻辑 · 沨沄的博客</title><meta name="description" content="在上周更新的《Obsidian 的 PC 端同步方案，无代码搞定 Git 同步》一文中我们讲到，如果想把 Obsidian 笔记通过 Git 同步，就需要选择一个合适的运营商。"><meta name="author" content="沨沄极客"><link rel="canonical" href="https://ifoxfactory.com/2023/01/13/untag-9835/"><link rel="alternate" type="application/rss+xml" href="/feed.xml" title="沨沄的博客"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#F5F1E6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0B1224" media="(prefers-color-scheme: dark)"><meta property="og:type" content="article"><meta property="og:url" content="https://ifoxfactory.com/2023/01/13/untag-9835/"><meta property="og:title" content="如何通过 Docker 搭建一个轻量 Git 服务端，并讲讲 Docker 的配置逻辑 · 沨沄的博客"><meta property="og:description" content="在上周更新的《Obsidian 的 PC 端同步方案，无代码搞定 Git 同步》一文中我们讲到，如果想把 Obsidian 笔记通过 Git 同步，就需要选择一个合适的运营商。"><meta property="og:image" content="https://ifoxfactory.com/img/in-post/untag/9835/banner.webp"><meta property="article:published_time" content="2023-01-13T04:34:00.000Z"><script>(function(){const colors = ["#F5F1E6","#0B1224"];
+
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        const prefers = matchMedia('(prefers-color-scheme: dark)');
+        function apply() {
+          let theme;
+          try {
+            theme = localStorage.getItem('fox-theme');
+          } catch {}
+          const dark = (theme || (prefers.matches ? 'dark' : 'light')) === 'dark';
+          root.dataset.theme = dark ? 'dark' : 'light';
+          root.classList.toggle('dark', dark);
+          root.classList.toggle('light', !dark);
+          document
+            .querySelectorAll('meta[name=theme-color]')
+            .forEach((el) => (el.content = colors[dark ? 1 : 0]));
+        }
+        apply();
+        prefers.addEventListener('change', apply);
+        window.addEventListener('storage', apply);
+        window.addEventListener('pageshow', apply);
+      })();
+    })();</script><noscript><style is:global>
+        .topbar .tools {
+          display: none;
+        }
+        .mast .topbar nav {
+          display: flex;
+          position: static;
+          border: 0;
+          gap: 1rem;
+        }
+        .mast .topbar {
+          height: auto;
+          min-height: 4rem;
+          flex-wrap: wrap;
+          padding-block: 0.5rem;
+        }
+      </style></noscript><link rel="stylesheet" href="/_astro/Hills.5xVACFb3.css"><style>svg[data-astro-cid-vzfs6dvf],img[data-astro-cid-vzfs6dvf]{display:block;width:100%;height:100%;object-fit:cover}svg[data-astro-cid-vzfs6dvf]{--paper: var(--color-paper);--base: var(--color-sage-200);--light: var(--color-sage-100);--mid: var(--color-sage-500);--dark: var(--color-ink);--gold: var(--color-gold-400)}.flight[data-astro-cid-vzfs6dvf],.phone[data-astro-cid-vzfs6dvf],.bolt[data-astro-cid-vzfs6dvf]{--base: var(--color-slate-200);--light: var(--color-slate-300);--mid: var(--color-slate-500);--dark: var(--color-slate-800);--gold: var(--color-gold-200)}.code[data-astro-cid-vzfs6dvf],.film[data-astro-cid-vzfs6dvf],.folder[data-astro-cid-vzfs6dvf]{--base: var(--color-stone-200);--light: var(--color-stone-100);--mid: var(--color-slate-600);--dark: var(--color-slate-800);--gold: var(--color-rufous-400)}.photo[data-astro-cid-vzfs6dvf]{--base: var(--color-rufous-100);--light: var(--color-rufous-200);--mid: var(--color-sage-400);--gold: var(--color-gold-200)}.dark svg[data-astro-cid-vzfs6dvf]{filter:brightness(.88)}
+span[data-astro-cid-n7lyrcop]{white-space:nowrap}
+</style><link rel="stylesheet" href="/_astro/Masthead.C9nE8-S2.css"><link rel="stylesheet" href="/_astro/_..JW4LBGDz.css"></head> <body id="top"> <a href="#main" class="skip-link">
+跳到正文
+</a> <header class="mast"> <div class="wrap topbar"> <a class="brand" href="/" aria-label="沨沄的博客 首页"> <svg width="40" height="40" viewBox="212 212 600 600" style="color: var(--rufous)" aria-hidden="true" focusable="false">
+  <path transform="translate(218 218) scale(6)" fill="currentColor" fill-rule="evenodd" d="M2 27 17 24Q20 19 24 17L23 2 36 13 52 1Q53 13 49 24C51 40 69 47 60 69Q79 55 79 22C105 43 100 79 79 91Q68 97 48 97H12Q13 90 21 88L22 68 15 72Q17 54 33 38Q9 39 2 27Z
+       M20 26Q25 20 33 20Q30 32 20 26Z
+       M31 73 30 89H44Q36 82 39 72 41 66 51 59 33 60 31 73Z" />
+</svg> <span>沨沄的博客</span> </a> <nav id="navigation" aria-label="主导航"> <a href="/" aria-current="location"> 文章 </a><a href="/tags/"> 标签 </a><a href="/about/"> 关于 </a> </nav> <div class="tools"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var g=Object.defineProperty;var w=(c,s,d)=>s in c?g(c,s,{enumerable:!0,configurable:!0,writable:!0,value:d}):c[s]=d;var l=(c,s,d)=>w(c,typeof s!="symbol"?s+"":s,d);var E=new Set(["__proto__","constructor","prototype"]);{let c={0:t=>y(t),1:t=>d(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(d(t)),5:t=>new Set(d(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>Number.POSITIVE_INFINITY*t},s=t=>{let[p,e]=t;return p in c?c[p](e):void 0},d=t=>t.map(s),y=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([p,e])=>[p,s(e)]));class f extends HTMLElement{constructor(){super(...arguments);l(this,"Component");l(this,"hydrator");l(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let n=this.querySelectorAll("astro-slot"),r={},i=this.querySelectorAll("template[data-astro-template]");for(let o of i){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("data-astro-template")||"default"]=o.innerHTML,o.remove())}for(let o of n){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("name")||"default"]=o.innerHTML)}let u;try{u=this.hasAttribute("props")?y(JSON.parse(this.getAttribute("props"))):{}}catch(o){let a=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(a+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${a}`,this.getAttribute("props"),o),o}let h;await this.hydrator(this)(this.Component,u,r,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});l(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),n.disconnect(),this.childrenConnectedCallback()},n=new MutationObserver(()=>{var r;((r=this.lastChild)==null?void 0:r.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});n.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}getRetryImportUrl(e){let n=new URL(e,document.baseURI),r=`astro-retry=${Date.now()}`,i=n.hash.replace(/^#/,"");return n.hash=i?`${i}&${r}`:r,n.toString()}async importWithRetry(e){try{return await import(e)}catch(n){return await new Promise(r=>setTimeout(r,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let n=this.getAttribute("component-url"),r=new CustomEvent("astro:hydration-error",{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:n}});this.dispatchEvent(r)&&console.error(`[astro-island] Error hydrating ${n}`,e)}async start(){let e=JSON.parse(this.getAttribute("opts")),n=this.getAttribute("client");if(Astro[n]===void 0){window.addEventListener(`astro:${n}`,()=>this.start(),{once:!0});return}try{await Astro[n](async()=>{let r=this.getAttribute("renderer-url");try{let[i,{default:u}]=await Promise.all([this.importWithRetry(this.getAttribute("component-url")),r?this.importWithRetry(r):Promise.resolve({default:()=>()=>{}})]),h=this.getAttribute("component-export")||"default";if(h.includes(".")){this.Component=i;for(let m of h.split(".")){if(E.has(m)||!this.Component||typeof this.Component!="object"&&typeof this.Component!="function"||!Object.hasOwn(this.Component,m))throw new Error(`Invalid component export path: ${h}`);this.Component=this.Component[m]}}else{if(E.has(h))throw new Error(`Invalid component export path: ${h}`);this.Component=i[h]}return this.hydrator=u,this.hydrate}catch(i){return this.handleHydrationError(i),()=>{}}},e,this)}catch(r){this.handleHydrationError(r)}}attributeChangedCallback(){this.hydrate()}}l(f,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",f)}})();</script><astro-island uid="Z16j5r4" prefix="r19" component-url="/_astro/Controls.BAW9q9ad.js" component-export="default" renderer-url="/_astro/client.CCOBmp9K.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;Controls&quot;,&quot;value&quot;:true}" await-children><div class="header-controls"><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="搜索文章" id="react-aria-_r19R_d_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0m-.82 4.74a6 6 0 1 1 1.06-1.06l2.79 2.79a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd"></path></svg></button><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="切换到深色模式" id="react-aria-_r19R_e_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="day" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 3a.75.75 0 0 1-.75-.75V.75a.75.75 0 0 1 1.5 0v1.5A.75.75 0 0 1 8 3m0 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8m-.75 3.25a.75.75 0 0 0 1.5 0v-1.5a.75.75 0 0 0-1.5 0zM13 8a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5A.75.75 0 0 1 13 8M.75 7.25a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 0-1.5zm10.786-2.786a.75.75 0 0 1 0-1.06l1.06-1.06a.75.75 0 0 1 1.06 1.06l-1.06 1.06a.75.75 0 0 1-1.06 0m-9.193 8.132a.75.75 0 0 0 1.06 1.06l1.062-1.06a.75.75 0 0 0-1.061-1.06zm9.193-1.06a.75.75 0 0 1 1.06 0l1.06 1.06a.75.75 0 0 1-1.06 1.06l-1.06-1.06a.75.75 0 0 1 0-1.06M3.404 2.343a.75.75 0 0 0-1.06 1.06l1.06 1.061a.75.75 0 1 0 1.06-1.06z" clip-rule="evenodd"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="night" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 13.5a5.5 5.5 0 0 0 2.263-10.514 5.5 5.5 0 0 1-7.278 7.278A5.5 5.5 0 0 0 8 13.5M1.045 8.795a7.001 7.001 0 1 0 7.75-7.75l-.028-.003A7 7 0 0 0 8 1c-.527 0-.59.842-.185 1.18a4 4 0 0 1 .342.322A4 4 0 1 1 2.18 7.814C1.842 7.41 1 7.474 1 8a7 7 0 0 0 .045.794" clip-rule="evenodd"></path></svg></button></div><!--astro:end--></astro-island> <button class="icon menu" aria-label="打开导航" aria-controls="navigation" aria-expanded="false"> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 3.25A.75.75 0 0 1 2 2.5h12A.75.75 0 0 1 14 4H2a.75.75 0 0 1-.75-.75m0 4.75A.75.75 0 0 1 2 7.25h12a.75.75 0 0 1 0 1.5H2A.75.75 0 0 1 1.25 8M2 12a.75.75 0 0 0 0 1.5h12a.75.75 0 0 0 0-1.5z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 3.47a.75.75 0 0 1 1.06 0L8 6.94l3.47-3.47a.75.75 0 1 1 1.06 1.06L9.06 8l3.47 3.47a.75.75 0 1 1-1.06 1.06L8 9.06l-3.47 3.47a.75.75 0 0 1-1.06-1.06L6.94 8 3.47 4.53a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </button> </div> </div> </header> <main id="main">  <div class="progress" aria-hidden="true" data-astro-cid-iwstzw75></div> <article class="wrap reading" data-astro-cid-iwstzw75> <a href="/#stories" class="back" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+返回文章目录
+</a> <header class="headline" data-astro-cid-iwstzw75> <div class="title" data-astro-cid-iwstzw75> <!-- prettier-ignore --> <h1 id="如何通过-docker-搭建一个轻量-git-服务端并讲讲-docker-的配置逻辑" class="editorial" data-astro-cid-iwstzw75><span data-astro-cid-n7lyrcop>如何</span><span data-astro-cid-n7lyrcop>通过</span> Docker <span data-astro-cid-n7lyrcop>搭建</span><span data-astro-cid-n7lyrcop>一个</span>轻量 Git <span data-astro-cid-n7lyrcop>服务</span>端，并讲讲 Docker 的<span data-astro-cid-n7lyrcop>配置</span><span data-astro-cid-n7lyrcop>逻辑</span></h1>  <div class="credits" data-astro-cid-iwstzw75> <a href="/about/" rel="author" data-astro-cid-iwstzw75> 沨沄极客 </a> <time datetime="2023-01-13T04:34:00.000Z" data-astro-cid-iwstzw75>2023.01.13</time> <span class="reading-time" data-astro-cid-iwstzw75>约 8 分钟</span>  <button class="icon share" type="button" aria-label="复制文章链接" title="复制文章链接" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 6.53a.75.75 0 0 1 1.06 1.061l-.727.727a2.743 2.743 0 0 0 3.879 3.879l.727-.727a.75.75 0 0 1 1.06 1.06l-.726.727a4.243 4.243 0 0 1-6-6zm8 1.879a.75.75 0 0 0 1.06 1.06l.727-.726a4.243 4.243 0 0 0-6-6l-.727.727a.75.75 0 0 0 1.061 1.06l.727-.727a2.743 2.743 0 0 1 3.879 3.879zm-.94-1.879a.75.75 0 1 0-1.06-1.06l-4 4a.75.75 0 1 0 1.06 1.06z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.5 8a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0M15 8A7 7 0 1 1 1 8a7 7 0 0 1 14 0m-3.9-1.55a.75.75 0 1 0-1.2-.9L7.419 8.858 6.03 7.47a.75.75 0 0 0-1.06 1.06l2 2a.75.75 0 0 0 1.13-.08z" clip-rule="evenodd"></path></svg> </button> <span class="status" role="status" data-astro-cid-iwstzw75></span> </div> </div> <a href="/img/in-post/untag/9835/banner.webp" class="plate banner" aria-label="查看完整题图" data-astro-cid-iwstzw75> <img src="/img/in-post/untag/9835/banner.webp" width="400" height="240" loading="lazy" decoding="async" alt="" data-astro-cid-vzfs6dvf> </a> </header> <div class="body-grid" data-astro-cid-iwstzw75> <div class="measure" data-astro-cid-iwstzw75> <details class="article-index" data-astro-cid-iwstzw75> <summary data-astro-cid-iwstzw75>
+文章目录
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M2.97 5.47a.75.75 0 0 1 1.06 0L8 9.44l3.97-3.97a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </summary> <a href="#为何选择-gogs-" data-astro-cid-iwstzw75> 为何选择 Gogs ？ </a><a href="#如何在图形界面中安装-docker-版-gogs" data-astro-cid-iwstzw75> 如何在图形界面中安装 Docker 版 Gogs </a><a class="sub" href="#了解-docker-的关键配置" data-astro-cid-iwstzw75> 了解 Docker 的关键配置 </a><a class="sub" href="#在-nas-中安装-gogs" data-astro-cid-iwstzw75> 在 NAS 中安装 Gogs </a><a href="#如何在-linux-中安装-docker-版-gogs" data-astro-cid-iwstzw75> 如何在 Linux 中安装 Docker 版 Gogs </a><a class="sub" href="#安装-docker" data-astro-cid-iwstzw75> 安装 Docker </a><a class="sub" href="#安装-gogs-的-docker-版本" data-astro-cid-iwstzw75> 安装 Gogs 的 Docker 版本 </a><a href="#如何使用-gogs" data-astro-cid-iwstzw75> 如何使用 Gogs </a><a href="#小结" data-astro-cid-iwstzw75> 小结 </a> </details> <div class="prose" data-post-content data-astro-cid-iwstzw75><p>在上周更新的《<a href="https://utgd.net/article/9642">Obsidian 的 PC 端同步方案，无代码搞定 Git 同步</a>》一文中我们讲到，如果想把 Obsidian 笔记通过 Git 同步，就需要选择一个合适的运营商。</p>
+<p>上次已经提到了一些可以选择的服务商，例如公共的有 Github、 Gitee；私有的有 Gitlab、Gogs.io 。使用公共服务的方法上次已经讲过，这次主要讲解如何本地部署一个 Git 服务。</p>
+<p>如果你不知道为什么要用 Git 同步的话，我在上篇文章中的”<a href="https://utgd.net/article/9642#elementor-toc__heading-anchor-1">网盘实时同步的麻烦事</a>“部分详细说明了原因。</p>
+<h2 id="为何选择-gogs-">为何选择 Gogs ？</h2>
+<p>我选择了 <a href="https://gogs.io/">Gogs</a> 来讲解，主要是出于以下几个原因：</p>
+<ol>
+<li>Gogs 是一个轻量化的 Git 服务，对系统占用较小。</li>
+<li>Gogs 的功能够用。</li>
+<li>Gogs 的安装流程简便。</li>
+</ol>
+<p>其中第一点最重要，因为 Gitlab 对系统配置的要求比较高，单是内存这一项就要求大于 4 GB，如果是 2 GB 内存则会直接无法运行，这个要求已经可以淘汰掉一些入门级服务器了。而 Gogs 在 NAS、树莓派、入门级服务器上都可以无压力运行，长期运行也不会影响其他服务。</p>
+<p>而且我们介绍的场景也不是多人开发协作，只是个人同步笔记用，不需要过多的开发相关功能，有最基本的 Git 服务和一个便于操作的网页就足够了。</p>
+<p>Gogs 的安装过程也比较简单，官方的 Docker 版本基本做到了开箱即用，连数据库都不需要额外配置，有个文件夹存放数据就可以。</p>
+<h2 id="如何在图形界面中安装-docker-版-gogs">如何在图形界面中安装 Docker 版 Gogs</h2>
+<p>我通常建议通过图形化界面来管理 Docker，这样能够直观看到容器的运行状态，像启动、停止、修改配置这样的操作，都能以最简单的方式完成。</p>
+<p>所以先来讲讲在图像界面下如何安装 Docker 版本的 Gogs。</p>
+<h3 id="了解-docker-的关键配置">了解 Docker 的关键配置</h3>
+<p>我们借助 Gogs 顺便了解一下通过 Docker 跑一个服务需要做什么配置。</p>
+<p>首先我们找到 Gogs 在 <code>hub.docker.com</code> 中的包：<a href="https://hub.docker.com/r/gogs/gogs/">Gogs - Docker Hub</a> 。</p>
+<p>根据它下方的文档提示可以得知，Gogs 的必要配置很少，我们根据它的官方配置可以得知，它需要这下面两行核心代码就可以完成部署。</p>
+<pre><code class="language-shell">docker pull gogs/gogs
+docker run --name=gogs -p 10022:22 -p 10880:3000 -v /var/gogs:/data gogs/gogs
+</code></pre>
+<p><img src="/img/in-post/untag/9835/01.png" alt="Gogs Docker Hub 中的说明" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>Gogs Docker Hub 中的说明</em></p>
+<p>我们把这段命令拆分一下，再用白话翻译一下——</p>
+<pre><code>docker run      # 通过 Docker 运行
+--name=gogs     # 取个名字叫 gogs
+-p 10022:22     # 把 Docker 中的 22 端口映射到宿主机的 10022 端口。
+-p 3000:3000    # 把 Docker 中的 3000 端口映射到宿主机的 3000 端口。
+-v /var/gogs:/data   # 把 Docker 中的 /data 目录映射到 /var/gogs 目录。
+gogs/gogs       # 用 gogs/gogs 这个镜像创建。
+</code></pre>
+<p>为照顾初学者，解释一下其中的名词：</p>
+<ul>
+<li>宿主机（host）：就是运行着 Docker 的这台机器。</li>
+<li>镜像（image）：可以理解为是一个系统的模板，其中包含了系统、软件、配置等文件。</li>
+<li>容器（container）：当 docker run 命令执行完，就会产生一个容器。每个容器都是独立的、隔离的、可运行的。</li>
+<li>映射（mapping）：是指将容器内部的端口或目录映射到宿主机上。当你在外部访问宿主机的 10022 端口时，就好像访问了容器的 22 端口一样。可以理解为打开一个通道。</li>
+</ul>
+<p>由于镜像是不变的，所以端口 22、端口 3000，目录 <code>/data</code> 都是不变的。变的只是宿主机上的配置，如果你的 3000 端口已经被占用了，你可以改成 3001 。</p>
+<p>还有一点需要注意，如果直接套用上面的代码，宿主机的  <code>/var/gogs</code>  应该是空的，并具有可读写权限。</p>
+<h3 id="在-nas-中安装-gogs">在 NAS 中安装 Gogs</h3>
+<p>这里以群晖 DSM 系统中的 Docker 套件为例，这个套件可以直接在套件中心里安装（可能有机型限制）。如果没有找到，可以参考本文后半段的 Linux 方式在 NAS 上安装。</p>
+<p>首先在“注册表”中搜索 gogs，第一个赞数最多的就是官方镜像，双击下载。</p>
+<p><img src="/img/in-post/untag/9835/02.png" alt="在 Docker 套件中搜索" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>在 Docker 套件中搜索</em></p>
+<p>等待下载完毕后，在“映像”菜单中，找到 <code>gogs/gogs:latest</code> 双击安装。</p>
+<p>根据上面的解释，应该很容易理解接下来的步骤，你只需要在图像界面中根据 Gogs 给出的信息，进行配置。其他的保持默认就可以了。</p>
+<p><img src="/img/in-post/untag/9835/03.png" alt="创建容器时映射端口" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>创建容器时映射端口</em></p>
+<p>在映射文件夹这一步，还需要注意目录权限问题，这一点往往是安装服务后不正常或者打不开的重要原因。</p>
+<p>为避免权限问题，通常可以建立一些公用目录，而不是放在 <code>/home</code> 目录下。我的做法是新建一个 <code>docker</code> 共享文件夹，把 <code>docker/gogs</code> 作为宿主机的映射目录。然后再修改目录的权限。</p>
+<p><img src="/img/in-post/untag/9835/04.png" alt="创建容器时映射文件夹" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>创建容器时映射文件夹</em></p>
+<p>在容器启动后，访问 <code>http://宿主机-ip:3000</code> 就可以访问 Gogs 服务了。例如 <code>http://192.168.1.168:3000</code> 。</p>
+<p><img src="/img/in-post/untag/9835/05.png" alt="安装完成后的界面" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>安装完成后的界面</em></p>
+<p>相同的操作也可以用在 Portainer 中，Portainer 也是一个 Docker 的图形化管理器，每个系统上都有。</p>
+<p>不过为了覆盖 Docker 的大部分功能，Portainer 的界面反而没有 NAS 上的 Docker 管理器那么直观，还需要多学习了解一下创建的流程。不过配置 Gogs 的流程还是大同小异的。</p>
+<p><img src="/img/in-post/untag/9835/06.png" alt="Portainer" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>Portainer</em></p>
+<h2 id="如何在-linux-中安装-docker-版-gogs">如何在 Linux 中安装 Docker 版 Gogs</h2>
+<p>接下来讲讲在 Linux 系统下如何用命令行安装 Docker 版本的 Gogs。因为 Git 服务很适合搭建在云服务器上，Git 仓库不会占据太多容量，也不用考虑远程访问的问题。</p>
+<p>注意：如果在 NAS 上通过命令行安装，则需要开启 NAS 的命令行权限，请查阅不同 NAS 的官方文档。</p>
+<h3 id="安装-docker">安装 Docker</h3>
+<p>首先你需要安装 Docker，Linux 版本的 Docker 可以通过各个发行版内置的包管理工具进行安装。</p>
+<ul>
+<li>Ubuntu 安装 Docker</li>
+</ul>
+<pre><code class="language-shell">apt install docker.io
+</code></pre>
+<ul>
+<li>CentOS 安装 Docker</li>
+</ul>
+<pre><code class="language-shell">sudo yum install docker-ce docker-ce-cli containerd.io
+</code></pre>
+<p>默认 Docker 不会启动，需要手动启动。</p>
+<ul>
+<li>启动 Docker</li>
+</ul>
+<pre><code class="language-shell">$ sudo systemctl enable docker
+$ sudo systemctl start docker
+</code></pre>
+<p>最后还有个可选步骤，你可以运行 <code>sudo docker run hello-world</code>  验证一下有没有安装成功，这个命令会下载一个简单的镜像并运行，如果你已经正确安装 Docker，你会看到一条 <code>Hello from Docker!</code> 的信息。</p>
+<h3 id="安装-gogs-的-docker-版本">安装 Gogs 的 Docker 版本</h3>
+<p>在安装完 Docker 后，可以在终端中运行以下命令来下载 Gogs Docker 镜像：</p>
+<pre><code>docker pull gogs/gogs
+</code></pre>
+<p>然后使用以下命令启动 Gogs：</p>
+<pre><code>docker run --name=gogs -p 10022:22 -p 3000:3000 -v /var/gogs:/data gogs/gogs
+</code></pre>
+<p>这段代码的含义我们上面已经拆分解释过了。需要注意的是如果你的宿主机上没有 <code>/var/gogs</code>  这个目录，应该改成一个已存在的目录，后面的 <code>/data</code> 则不需要改动。此外，宿主机的  <code>/var/gogs</code>  应该是空的，并具有可读写权限。</p>
+<p>在这些配置之后，应该就可以在浏览器中访问 Gogs 了，地址是 <code>http://宿主机-ip:3000</code></p>
+<h2 id="如何使用-gogs">如何使用 Gogs</h2>
+<p>使用 Gogs 创建仓库和 Github 类似，注册账户，创建仓库……图形化界面总是容易让人理解。这里就不再赘述了。</p>
+<p>不过有一点需要注意。在完成仓库创建后，我们需要通过 git clone 把仓库下载到本地。往常在 Github 中 git clone 仓库后再尝试 push 时会提示用账号密码登录，然后由服务器判别你是否有这个仓库的更多权限，允许你做进一步的操作。</p>
+<p>不同于 Github，在 Gogs 中推荐用个人令牌来取代密码。你需要在刚刚搭建完的 Gogs 网页中，进入”头像 - 用户设置 - 授权应用“这个界面下生成一个个人令牌。</p>
+<p><img src="/img/in-post/untag/9835/07.png" alt="生成个人令牌" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>生成个人令牌</em></p>
+<p>这个个人令牌类似一次性密码的作用，用于证明你的身份。然后当你在执行 <code>git clone</code> 的时候，需要在仓库地址中加上这个令牌，格式如下：</p>
+<pre><code>http(s)://【个人令牌】@【服务器地址:端口号】/【用户名】/【仓库名】.git
+</code></pre>
+<p>最终组合出来如下：</p>
+<pre><code>http://eb36xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxbf21@servername.myds.me:5080/username/repositorg.git
+</code></pre>
+<p>这样这个仓库就不再会丢失登录状态，始终以你的账号进行推送拉取操作了。</p>
+<p>如果你想要同步 Obsidian 库，后续的操作就可以继续参考  <a href="https://utgd.net/article/9642">Obsidian 的 PC 端同步方案，无代码搞定 Git 同步</a> 完成。如果你想同步自己的代码库也是一样的。</p>
+<p>Gogs 还提供了工单管理和知识库管理功能，支持多用户，对于小团队来说也是非常合适的选择。</p>
+<h2 id="小结">小结</h2>
+<p>本文比较细致地讲解了关于 Docker 的基础操作，这一套操作在未来讲解其他服务安装时还会使用多次。</p>
+<p>尽管 Docker 是一种非常便利的部署方式，但可别以为所有的部署都跟这次一样简单，未来也会涉及到一些复杂的情况。比如有些服务是把数据库外置的，你需要先安装一个 MySQL 的容器，再将两个容器连接在一起。再比如有些服务需要在配置阶段进行一些额外的参数配置，例如用户名、默认密码、时区等信息。</p>
+<p>总之，在通过 Docker 部署个人服务这一步上，恭喜你迈出了第一步。</p>
+<hr>
+<p><a href="https://utgd.net/article/9835/">在 UNTAG 阅读原文</a></p>
+</div>  <footer class="endnote" data-astro-cid-iwstzw75> <div class="subjects" data-astro-cid-iwstzw75> <a href="/tags/#git" data-astro-cid-iwstzw75>#Git</a><a href="/tags/#docker" data-astro-cid-iwstzw75>#Docker</a> </div> <div class="signature" data-astro-cid-iwstzw75> <a class="sign small" href="/" aria-label="沨沄的博客 首页" data-astro-cid-r6zpem2t>
+Fengyun
+</a> </div> </footer> </div> <aside data-astro-cid-iwstzw75> <nav aria-label="本页目录" data-astro-cid-iwstzw75> <h2 data-astro-cid-iwstzw75>文章目录</h2> <a class="anchor" href="#为何选择-gogs-" data-astro-cid-iwstzw75> 为何选择 Gogs ？ </a><a class="anchor" href="#如何在图形界面中安装-docker-版-gogs" data-astro-cid-iwstzw75> 如何在图形界面中安装 Docker 版 Gogs </a><a class="anchor sub" href="#了解-docker-的关键配置" data-astro-cid-iwstzw75> 了解 Docker 的关键配置 </a><a class="anchor sub" href="#在-nas-中安装-gogs" data-astro-cid-iwstzw75> 在 NAS 中安装 Gogs </a><a class="anchor" href="#如何在-linux-中安装-docker-版-gogs" data-astro-cid-iwstzw75> 如何在 Linux 中安装 Docker 版 Gogs </a><a class="anchor sub" href="#安装-docker" data-astro-cid-iwstzw75> 安装 Docker </a><a class="anchor sub" href="#安装-gogs-的-docker-版本" data-astro-cid-iwstzw75> 安装 Gogs 的 Docker 版本 </a><a class="anchor" href="#如何使用-gogs" data-astro-cid-iwstzw75> 如何使用 Gogs </a><a class="anchor" href="#小结" data-astro-cid-iwstzw75> 小结 </a> <a href="#top" class="up" data-astro-cid-iwstzw75>
+回到顶部 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.03 10.53a.75.75 0 0 1-1.06 0L8 6.56l-3.97 3.97a.75.75 0 1 1-1.06-1.06l4.5-4.5a.75.75 0 0 1 1.06 0l4.5 4.5a.75.75 0 0 1 0 1.06" clip-rule="evenodd"></path></svg> </a> </nav> </aside> </div> <nav class="siblings" aria-label="相邻文章" data-astro-cid-iwstzw75> <a href="/2022/12/30/untag-9642/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+上一篇
+</small>  Obsidian 的 PC 端同步方案，无代码搞定 Git 同步 </a> <a class="right" href="/2023/02/16/untag-10126/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75>
+下一篇
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 8A.75.75 0 0 1 2 7.25h10.19L9.47 4.53a.75.75 0 0 1 1.06-1.06l4 4a.75.75 0 0 1 0 1.06l-4 4a.75.75 0 1 1-1.06-1.06l2.72-2.72H2A.75.75 0 0 1 1.25 8" clip-rule="evenodd"></path></svg> </small>  用可视化的方式，自由生成和转换 HTML 表格 </a> </nav> </article>  </main> <footer class="wrap colophon"> <div class="signature">© 2017–2026 沨沄极客</div> <nav aria-label="页脚"> <a href="/myindex/">My Index</a> <a href="/navigation/">网页导航</a> <a href="/feed.xml">RSS</a> <a href="https://github.com/fengyunkkx/">
+GitHub <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.728 2.521a.75.75 0 0 1 .75.75v5.657a.751.751 0 0 1-1.5 0V5.083l-8.176 8.176a.75.75 0 0 1-1.061-1.06l8.176-8.177H7.07a.75.75 0 0 1 .001-1.5z"></path></svg> </a> </nav> <a class="icon" href="#top" aria-label="返回顶部" title="返回顶部"> <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 14.75a.75.75 0 0 1-.75-.75V3.81L4.53 6.53a.75.75 0 0 1-1.06-1.06l4-4a.75.75 0 0 1 1.06 0l4 4a.75.75 0 0 1-1.06 1.06L8.75 3.81V14a.75.75 0 0 1-.75.75" clip-rule="evenodd"></path></svg> </a> </footer> <script type="module">const n=document.querySelector(".menu"),t=document.querySelector(".mast");function a(e){n.setAttribute("aria-expanded",String(e)),n.setAttribute("aria-label",e?"收起导航":"打开导航"),t.toggleAttribute("data-open",e)}n.addEventListener("click",()=>a(!t.hasAttribute("data-open")));document.addEventListener("keydown",e=>{e.key==="Escape"&&t.hasAttribute("data-open")&&(a(!1),n.focus())});document.addEventListener("pointerdown",e=>{t.contains(e.target)||a(!1)});document.addEventListener("focusin",e=>{t.contains(e.target)||a(!1)});</script> <script>
+  if (
+    'serviceWorker' in navigator &&
+    ['https://ifoxfactory.com', 'https://www.ifoxfactory.com', 'https://fengyunkkx.github.io'].includes(
+      location.origin,
+    )
+  ) {
+    window.addEventListener(
+      'load',
+      async () => {
+        try {
+          const firstVisit = !navigator.serviceWorker.controller;
+          await navigator.serviceWorker.register('/sw.js');
+          if (firstVisit) {
+            const worker = (await navigator.serviceWorker.ready).active;
+            // The first page and its assets loaded before registration.
+            const assets = performance
+              .getEntriesByType('resource')
+              .map((entry) => entry.name)
+              .filter((url) => url.startsWith(location.origin + '/'));
+            worker?.postMessage({ type: 'foxgeeker-initial-page', assets });
+          }
+        } catch (error) {
+          console.warn('离线阅读暂不可用', error);
+        }
+      },
+      { once: true },
+    );
+  }
+</script> </body> </html> <script type="module">const c=document.querySelector(".share"),s=document.querySelector(".credits .status");c.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href.split("#")[0]),c.dataset.done="true",s.textContent="链接已复制",window.setTimeout(()=>{delete c.dataset.done,s.textContent=""},1800)}catch{s.textContent="请复制浏览器地址栏中的链接"}});document.querySelectorAll("[data-post-content] img").forEach(t=>{const n=()=>{if(!t.isConnected)return;const o=t.closest("a"),e=document.createElement(o?"span":"a");e instanceof HTMLAnchorElement&&(e.href=t.src,e.rel="noopener noreferrer",e.target="_blank"),e.className="missing-image",e.textContent=(t.alt&&!/\.(jpg|png|gif|jpeg|webp)$/i.test(t.alt)?t.alt+" · ":"")+"图片未能载入，打开原图 ↗",t.replaceWith(e)};t.addEventListener("error",n,{once:!0}),t.complete&&!t.naturalWidth&&n()});const r=Array.from(document.querySelectorAll("aside .anchor")),l=r.map(t=>document.getElementById(decodeURIComponent(t.hash.slice(1)))),d=document.querySelector(".progress"),u=document.documentElement;let i=-2;function a(){d.style.transform="scaleX("+Math.min(1,scrollY/Math.max(1,u.scrollHeight-innerHeight))+")";let t=l.length-1;for(;t>=0&&(l[t]?.getBoundingClientRect().top??1/0)>=innerHeight*.25;)t--;if(t!==i){if(r[i]?.removeAttribute("aria-current"),r[t]?.setAttribute("aria-current","location"),t>=0){const n=r[t].parentElement,o=r[t].getBoundingClientRect(),e=n.getBoundingClientRect();(o.bottom>e.bottom||o.top<e.top)&&(n.scrollTop+=o.top-e.top-e.height*.35)}i=t}}window.addEventListener("scroll",a,{passive:!0});window.addEventListener("resize",a);window.addEventListener("load",a);a();</script>

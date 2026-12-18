@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="zh-CN" class="light" data-theme="light"> <head><meta charset="UTF-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="/_astro/dm-sans-latin-wght-normal.Xz1IZZA0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/noto-serif-sc-titles.woff2" as="font" type="font/woff2" crossorigin><title>为什么 NAS 无法完全替代本地硬盘？ · 沨沄的博客</title><meta name="description" content="如今我们对存储的需求越来越大。很多人开始把 NAS 挂载成本地磁盘，想要用它来取代传统的本地硬盘。"><meta name="author" content="沨沄极客"><link rel="canonical" href="https://ifoxfactory.com/2024/10/30/untag-20950/"><link rel="alternate" type="application/rss+xml" href="/feed.xml" title="沨沄的博客"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#F5F1E6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0B1224" media="(prefers-color-scheme: dark)"><meta property="og:type" content="article"><meta property="og:url" content="https://ifoxfactory.com/2024/10/30/untag-20950/"><meta property="og:title" content="为什么 NAS 无法完全替代本地硬盘？ · 沨沄的博客"><meta property="og:description" content="如今我们对存储的需求越来越大。很多人开始把 NAS 挂载成本地磁盘，想要用它来取代传统的本地硬盘。"><meta property="og:image" content="https://ifoxfactory.com/img/in-post/untag/20950/banner.webp"><meta property="article:published_time" content="2024-10-30T18:00:00.000Z"><script>(function(){const colors = ["#F5F1E6","#0B1224"];
+
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        const prefers = matchMedia('(prefers-color-scheme: dark)');
+        function apply() {
+          let theme;
+          try {
+            theme = localStorage.getItem('fox-theme');
+          } catch {}
+          const dark = (theme || (prefers.matches ? 'dark' : 'light')) === 'dark';
+          root.dataset.theme = dark ? 'dark' : 'light';
+          root.classList.toggle('dark', dark);
+          root.classList.toggle('light', !dark);
+          document
+            .querySelectorAll('meta[name=theme-color]')
+            .forEach((el) => (el.content = colors[dark ? 1 : 0]));
+        }
+        apply();
+        prefers.addEventListener('change', apply);
+        window.addEventListener('storage', apply);
+        window.addEventListener('pageshow', apply);
+      })();
+    })();</script><noscript><style is:global>
+        .topbar .tools {
+          display: none;
+        }
+        .mast .topbar nav {
+          display: flex;
+          position: static;
+          border: 0;
+          gap: 1rem;
+        }
+        .mast .topbar {
+          height: auto;
+          min-height: 4rem;
+          flex-wrap: wrap;
+          padding-block: 0.5rem;
+        }
+      </style></noscript><link rel="stylesheet" href="/_astro/Hills.5xVACFb3.css"><style>svg[data-astro-cid-vzfs6dvf],img[data-astro-cid-vzfs6dvf]{display:block;width:100%;height:100%;object-fit:cover}svg[data-astro-cid-vzfs6dvf]{--paper: var(--color-paper);--base: var(--color-sage-200);--light: var(--color-sage-100);--mid: var(--color-sage-500);--dark: var(--color-ink);--gold: var(--color-gold-400)}.flight[data-astro-cid-vzfs6dvf],.phone[data-astro-cid-vzfs6dvf],.bolt[data-astro-cid-vzfs6dvf]{--base: var(--color-slate-200);--light: var(--color-slate-300);--mid: var(--color-slate-500);--dark: var(--color-slate-800);--gold: var(--color-gold-200)}.code[data-astro-cid-vzfs6dvf],.film[data-astro-cid-vzfs6dvf],.folder[data-astro-cid-vzfs6dvf]{--base: var(--color-stone-200);--light: var(--color-stone-100);--mid: var(--color-slate-600);--dark: var(--color-slate-800);--gold: var(--color-rufous-400)}.photo[data-astro-cid-vzfs6dvf]{--base: var(--color-rufous-100);--light: var(--color-rufous-200);--mid: var(--color-sage-400);--gold: var(--color-gold-200)}.dark svg[data-astro-cid-vzfs6dvf]{filter:brightness(.88)}
+span[data-astro-cid-n7lyrcop]{white-space:nowrap}
+</style><link rel="stylesheet" href="/_astro/Masthead.C9nE8-S2.css"><link rel="stylesheet" href="/_astro/_..JW4LBGDz.css"></head> <body id="top"> <a href="#main" class="skip-link">
+跳到正文
+</a> <header class="mast"> <div class="wrap topbar"> <a class="brand" href="/" aria-label="沨沄的博客 首页"> <svg width="40" height="40" viewBox="212 212 600 600" style="color: var(--rufous)" aria-hidden="true" focusable="false">
+  <path transform="translate(218 218) scale(6)" fill="currentColor" fill-rule="evenodd" d="M2 27 17 24Q20 19 24 17L23 2 36 13 52 1Q53 13 49 24C51 40 69 47 60 69Q79 55 79 22C105 43 100 79 79 91Q68 97 48 97H12Q13 90 21 88L22 68 15 72Q17 54 33 38Q9 39 2 27Z
+       M20 26Q25 20 33 20Q30 32 20 26Z
+       M31 73 30 89H44Q36 82 39 72 41 66 51 59 33 60 31 73Z" />
+</svg> <span>沨沄的博客</span> </a> <nav id="navigation" aria-label="主导航"> <a href="/" aria-current="location"> 文章 </a><a href="/tags/"> 标签 </a><a href="/about/"> 关于 </a> </nav> <div class="tools"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var g=Object.defineProperty;var w=(c,s,d)=>s in c?g(c,s,{enumerable:!0,configurable:!0,writable:!0,value:d}):c[s]=d;var l=(c,s,d)=>w(c,typeof s!="symbol"?s+"":s,d);var E=new Set(["__proto__","constructor","prototype"]);{let c={0:t=>y(t),1:t=>d(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(d(t)),5:t=>new Set(d(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>Number.POSITIVE_INFINITY*t},s=t=>{let[p,e]=t;return p in c?c[p](e):void 0},d=t=>t.map(s),y=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([p,e])=>[p,s(e)]));class f extends HTMLElement{constructor(){super(...arguments);l(this,"Component");l(this,"hydrator");l(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let n=this.querySelectorAll("astro-slot"),r={},i=this.querySelectorAll("template[data-astro-template]");for(let o of i){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("data-astro-template")||"default"]=o.innerHTML,o.remove())}for(let o of n){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("name")||"default"]=o.innerHTML)}let u;try{u=this.hasAttribute("props")?y(JSON.parse(this.getAttribute("props"))):{}}catch(o){let a=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(a+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${a}`,this.getAttribute("props"),o),o}let h;await this.hydrator(this)(this.Component,u,r,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});l(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),n.disconnect(),this.childrenConnectedCallback()},n=new MutationObserver(()=>{var r;((r=this.lastChild)==null?void 0:r.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});n.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}getRetryImportUrl(e){let n=new URL(e,document.baseURI),r=`astro-retry=${Date.now()}`,i=n.hash.replace(/^#/,"");return n.hash=i?`${i}&${r}`:r,n.toString()}async importWithRetry(e){try{return await import(e)}catch(n){return await new Promise(r=>setTimeout(r,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let n=this.getAttribute("component-url"),r=new CustomEvent("astro:hydration-error",{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:n}});this.dispatchEvent(r)&&console.error(`[astro-island] Error hydrating ${n}`,e)}async start(){let e=JSON.parse(this.getAttribute("opts")),n=this.getAttribute("client");if(Astro[n]===void 0){window.addEventListener(`astro:${n}`,()=>this.start(),{once:!0});return}try{await Astro[n](async()=>{let r=this.getAttribute("renderer-url");try{let[i,{default:u}]=await Promise.all([this.importWithRetry(this.getAttribute("component-url")),r?this.importWithRetry(r):Promise.resolve({default:()=>()=>{}})]),h=this.getAttribute("component-export")||"default";if(h.includes(".")){this.Component=i;for(let m of h.split(".")){if(E.has(m)||!this.Component||typeof this.Component!="object"&&typeof this.Component!="function"||!Object.hasOwn(this.Component,m))throw new Error(`Invalid component export path: ${h}`);this.Component=this.Component[m]}}else{if(E.has(h))throw new Error(`Invalid component export path: ${h}`);this.Component=i[h]}return this.hydrator=u,this.hydrate}catch(i){return this.handleHydrationError(i),()=>{}}},e,this)}catch(r){this.handleHydrationError(r)}}attributeChangedCallback(){this.hydrate()}}l(f,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",f)}})();</script><astro-island uid="ZGVI1y" prefix="r23" component-url="/_astro/Controls.BAW9q9ad.js" component-export="default" renderer-url="/_astro/client.CCOBmp9K.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;Controls&quot;,&quot;value&quot;:true}" await-children><div class="header-controls"><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="搜索文章" id="react-aria-_r23R_d_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0m-.82 4.74a6 6 0 1 1 1.06-1.06l2.79 2.79a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd"></path></svg></button><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="切换到深色模式" id="react-aria-_r23R_e_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="day" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 3a.75.75 0 0 1-.75-.75V.75a.75.75 0 0 1 1.5 0v1.5A.75.75 0 0 1 8 3m0 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8m-.75 3.25a.75.75 0 0 0 1.5 0v-1.5a.75.75 0 0 0-1.5 0zM13 8a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5A.75.75 0 0 1 13 8M.75 7.25a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 0-1.5zm10.786-2.786a.75.75 0 0 1 0-1.06l1.06-1.06a.75.75 0 0 1 1.06 1.06l-1.06 1.06a.75.75 0 0 1-1.06 0m-9.193 8.132a.75.75 0 0 0 1.06 1.06l1.062-1.06a.75.75 0 0 0-1.061-1.06zm9.193-1.06a.75.75 0 0 1 1.06 0l1.06 1.06a.75.75 0 0 1-1.06 1.06l-1.06-1.06a.75.75 0 0 1 0-1.06M3.404 2.343a.75.75 0 0 0-1.06 1.06l1.06 1.061a.75.75 0 1 0 1.06-1.06z" clip-rule="evenodd"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="night" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 13.5a5.5 5.5 0 0 0 2.263-10.514 5.5 5.5 0 0 1-7.278 7.278A5.5 5.5 0 0 0 8 13.5M1.045 8.795a7.001 7.001 0 1 0 7.75-7.75l-.028-.003A7 7 0 0 0 8 1c-.527 0-.59.842-.185 1.18a4 4 0 0 1 .342.322A4 4 0 1 1 2.18 7.814C1.842 7.41 1 7.474 1 8a7 7 0 0 0 .045.794" clip-rule="evenodd"></path></svg></button></div><!--astro:end--></astro-island> <button class="icon menu" aria-label="打开导航" aria-controls="navigation" aria-expanded="false"> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 3.25A.75.75 0 0 1 2 2.5h12A.75.75 0 0 1 14 4H2a.75.75 0 0 1-.75-.75m0 4.75A.75.75 0 0 1 2 7.25h12a.75.75 0 0 1 0 1.5H2A.75.75 0 0 1 1.25 8M2 12a.75.75 0 0 0 0 1.5h12a.75.75 0 0 0 0-1.5z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 3.47a.75.75 0 0 1 1.06 0L8 6.94l3.47-3.47a.75.75 0 1 1 1.06 1.06L9.06 8l3.47 3.47a.75.75 0 1 1-1.06 1.06L8 9.06l-3.47 3.47a.75.75 0 0 1-1.06-1.06L6.94 8 3.47 4.53a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </button> </div> </div> </header> <main id="main">  <div class="progress" aria-hidden="true" data-astro-cid-iwstzw75></div> <article class="wrap reading" data-astro-cid-iwstzw75> <a href="/#stories" class="back" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+返回文章目录
+</a> <header class="headline" data-astro-cid-iwstzw75> <div class="title" data-astro-cid-iwstzw75> <!-- prettier-ignore --> <h1 id="为什么-nas-无法完全替代本地硬盘" class="editorial" data-astro-cid-iwstzw75><span data-astro-cid-n7lyrcop>为什么</span> NAS <span data-astro-cid-n7lyrcop>无法</span><span data-astro-cid-n7lyrcop>完全</span><span data-astro-cid-n7lyrcop>替代</span><span data-astro-cid-n7lyrcop>本地</span><span data-astro-cid-n7lyrcop>硬盘</span>？</h1>  <div class="credits" data-astro-cid-iwstzw75> <a href="/about/" rel="author" data-astro-cid-iwstzw75> 沨沄极客 </a> <time datetime="2024-10-30T18:00:00.000Z" data-astro-cid-iwstzw75>2024.10.30</time> <span class="reading-time" data-astro-cid-iwstzw75>约 8 分钟</span>  <button class="icon share" type="button" aria-label="复制文章链接" title="复制文章链接" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 6.53a.75.75 0 0 1 1.06 1.061l-.727.727a2.743 2.743 0 0 0 3.879 3.879l.727-.727a.75.75 0 0 1 1.06 1.06l-.726.727a4.243 4.243 0 0 1-6-6zm8 1.879a.75.75 0 0 0 1.06 1.06l.727-.726a4.243 4.243 0 0 0-6-6l-.727.727a.75.75 0 0 0 1.061 1.06l.727-.727a2.743 2.743 0 0 1 3.879 3.879zm-.94-1.879a.75.75 0 1 0-1.06-1.06l-4 4a.75.75 0 1 0 1.06 1.06z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.5 8a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0M15 8A7 7 0 1 1 1 8a7 7 0 0 1 14 0m-3.9-1.55a.75.75 0 1 0-1.2-.9L7.419 8.858 6.03 7.47a.75.75 0 0 0-1.06 1.06l2 2a.75.75 0 0 0 1.13-.08z" clip-rule="evenodd"></path></svg> </button> <span class="status" role="status" data-astro-cid-iwstzw75></span> </div> </div> <a href="/img/in-post/untag/20950/banner.webp" class="plate banner" aria-label="查看完整题图" data-astro-cid-iwstzw75> <img src="/img/in-post/untag/20950/banner.webp" width="400" height="240" loading="lazy" decoding="async" alt="" data-astro-cid-vzfs6dvf> </a> </header> <div class="body-grid" data-astro-cid-iwstzw75> <div class="measure" data-astro-cid-iwstzw75> <details class="article-index" data-astro-cid-iwstzw75> <summary data-astro-cid-iwstzw75>
+文章目录
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M2.97 5.47a.75.75 0 0 1 1.06 0L8 9.44l3.97-3.97a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </summary> <a href="#遇到的问题" data-astro-cid-iwstzw75> 遇到的问题 </a><a href="#网络稳定性和性能问题" data-astro-cid-iwstzw75> 网络稳定性和性能问题 </a><a href="#文件系统兼容性的问题" data-astro-cid-iwstzw75> 文件系统兼容性的问题 </a><a href="#软件对网络存储的支持不足" data-astro-cid-iwstzw75> 软件对网络存储的支持不足 </a><a href="#iscsi-模式能够解决文件系统的问题" data-astro-cid-iwstzw75> iSCSI 模式能够解决文件系统的问题 </a><a href="#nas-的适用场景和本地硬盘的不可替代性" data-astro-cid-iwstzw75> NAS 的适用场景和本地硬盘的不可替代性 </a><a href="#怎么权衡和选择" data-astro-cid-iwstzw75> 怎么权衡和选择 </a><a href="#总结" data-astro-cid-iwstzw75> 总结 </a> </details> <div class="prose" data-post-content data-astro-cid-iwstzw75><p>如今我们对存储的需求越来越大。很多人开始把 NAS 挂载成本地磁盘，想要用它来取代传统的本地硬盘。</p>
+<p>但是，在实际使用中，这么做常常会碰到不少麻烦，比如网络不稳定、文件系统兼容性问题，还有软件支持不足等。</p>
+<p>前段时间<a href="https://utgd.net/community">读者群</a>和论坛都有人提到了有关 NAS 和硬盘盒如何选择的问题。所以今天，我们就来聊聊为什么 NAS 目前仍然不能完全替代本地硬盘。</p>
+<h2 id="遇到的问题">遇到的问题</h2>
+<p>如果你是一个 NAS 重度用户，并且喜欢把 NAS 当本地硬盘用，那么你应该已经在实践中感受到了直接把软件数据目录放在 NAS 上的种种不便。比如：</p>
+<ul>
+<li><strong>多媒体编辑软件</strong>：像 Adobe Premiere Pro 这样的视频编辑软件，需要频繁读写大量数据。如果素材文件放在 NAS 上，而网络速度又不达标，那么频繁的读写和延迟会严重影响编辑的流畅度，甚至可能导致软件崩溃。</li>
+<li><strong>虚拟机和容器</strong>：运行虚拟机或者容器时，需要高性能的磁盘读写。如果把虚拟机的磁盘文件放在 NAS 上，可能会导致启动慢、运行不稳定等问题。</li>
+<li><strong>开发环境</strong>：开发者在编译大型项目时，需要频繁读写大量小文件。如果代码仓库在 NAS 上，编译速度会大大降低，影响开发效率。</li>
+</ul>
+<p>这些例子说明，把软件的数据目录直接放在 NAS 上，可能不是个好主意。</p>
+<h2 id="网络稳定性和性能问题">网络稳定性和性能问题</h2>
+<p>首先，网络环境的稳定性对 NAS 的表现影响很大。即使你的网络速度很快，也难免会有延迟和带宽限制。相比本地硬盘的高速接口（像 SATA 或 NVMe），网络传输的速度和稳定性要差一些。如果你把 NAS 当成本地硬盘一样频繁读写，可能会遇到传输中断、文件损坏等问题。比如你在不稳定的网络环境下连续拷贝数 GB 的压缩包，一旦网络中断就会出现文件损坏的情况。</p>
+<p>另外，网络波动也会导致连接中断，特别是在用 Wi-Fi 或者网络负载很高的时候。这对需要持续、高速数据访问的软件来说，丢失哪怕一点数据都是不可接受的。比如，你在编辑视频或者处理大型数据库时，哪怕一点点延迟都会让人抓狂。</p>
+<h2 id="文件系统兼容性的问题">文件系统兼容性的问题</h2>
+<p>其次，网络文件系统和本地文件系统在功能和特性上有差别。大多数网络文件系统，比如 SMB/CIFS 或 NFS，可能不支持本地文件系统的一些特性，比如文件锁定、硬链接、符号链接等。而这些东西对某些软件来说，可能是决定性的。</p>
+<p>举个例子，电子书管理软件 Calibre 在文档中明确了一点：“<strong>不建议把它的库文件放在网络驱动器或 NAS 上</strong>”。</p>
+<p>这是因为网络文件系统可能缺少 Calibre 需要的功能，比如文件锁定和硬链接。如果你硬要把它的库文件放在 NAS 上，可能会导致数据损坏或者软件出问题。</p>
+<blockquote>
+<p>文件系统是一个复杂的野兽。大多数网络文件系统缺乏 Calibre 使用的各种文件系统功能。
+有些不支持文件锁定，有些不支持硬链接，有些只是不稳定。
+此外，Calibre 是单用户应用程序，如果您不小心在同一个网络库上运行了 Calibre 的两个副本，就会发生不好的事情。
+最后，不同的操作系统对文件系统施加不同的限制，因此，如果您跨操作系统共享网络驱动器，则会再次发生不好的事情。</p>
+</blockquote>
+<ul>
+<li>参考文档：<a href="https://manual.calibre-ebook.com/faq.html#i-am-getting-errors-with-my-calibre-library-on-a-networked-drive-nas">I am getting errors with my calibre library on a networked drive/NAS? - Calibre</a></li>
+</ul>
+<p>类似的问题在其他软件里也不少见。很多应用程序在开发时，只考虑了本地文件系统，没有针对网络文件系统做优化。如果直接把这些软件的数据目录放在 NAS 上，可能会导致速度变慢、功能异常，甚至数据丢失。</p>
+<h2 id="软件对网络存储的支持不足">软件对网络存储的支持不足</h2>
+<p>很多软件默认认为数据是存在本地硬盘上的，对网络存储的支持不够好。比如，一些数据库软件、虚拟机管理程序，可能不支持在网络驱动器上运行，因为网络延迟和文件系统特性的差异，会影响它们的正常工作。</p>
+<p>还有一些下载工具，如果你直接将下载目录设置为 NAS，同样会在网络中断再恢复时，出现“断点续传失败”的问题。</p>
+<p>就算你通过特殊设置或者第三方工具，勉强把数据放在 NAS 上，还是可能遇到各种意想不到的问题。比如，文件锁定机制可能不灵，导致多个进程同时改同一个文件，结果数据冲突。</p>
+<p>这种情况下，你更应该做的是“主动选择”那些支持了 WebDAV 协议的工具，比如 Zotero 就允许你将库文件存储在 WebDAV 驱动器上，这说明它解决了网络存储的兼容性问题，这样才能放心使用。</p>
+<h2 id="iscsi-模式能够解决文件系统的问题">iSCSI 模式能够解决文件系统的问题</h2>
+<p>如果你确实想直接把 NAS 当本地硬盘用，其实为了解决兼容性问题，NAS 也提供了这样的方案，那就是 iSCSI 协议。</p>
+<p>iSCSI 协议，可以把 NAS 模拟成本地硬盘结构。这种方式可以提高跟 Windows、macOS 系统的兼容性，软件就不再需要针对网络系统做特定优化，从而让一些需要本地文件系统特性的应用程序能正常运行。</p>
+<p>以群晖为例，群晖套件中心提供了一个官方套件：SAN Manager。</p>
+<p><img src="/img/in-post/untag/20950/01.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p>你可以参考群晖官方的文档《<a href="https://kb.synology.cn/zh-cn/DSM/tutorial/How_to_use_the_iSCSI_Target_service_on_Synology_NAS">如何开始使用Synology NAS上的iSCSI target服务 - Synology 知识中心</a>》进行配置，就可以在“文件系统”层面获得更高的稳定性和兼容性。</p>
+<p>更具体的连接操作，可以参考本站付费教程《<a href="https://utgd.net/course/20002">家用 NAS 入门指南</a>》的《<a href="https://utgd.net/course/20002/lesson/20008">第二期-上手 NAS 之基础管理</a>》中的 iSCSI 连接方式。</p>
+<p>简单地说，Windows 是原生支持的，不过目录藏得比较深。macOS 需要借助第三方应用才能挂载，比如老牌工具 Daemon Tools 就提供 iSCSI 连接的应用：<a href="https://www.daemon-tools.cc/chn/products/iscsi-target">DAEMON Tools iSCSI Target</a>。挂载完成后，你还需要进行格式化为 NTFS、APFS 后才能使用。</p>
+<p>如果你只通过单一桌面端访问，不用手机访问，这样操作是没有问题的。</p>
+<p>不过，iSCSI 也不是万能的。首先，它不能解决网络不稳定带来的问题，网络的问题还是会影响你的使用体验。其次，用 iSCSI 模式需要把 NAS 的一部分空间划分出来，且同一时间只能通过 Windows、macOS 单台设备挂载访问，不能通过 NAS 的网页界面或者其他协议直接访问。这就增加了管理的麻烦，限制了 NAS 其他方面的功能。</p>
+<h2 id="nas-的适用场景和本地硬盘的不可替代性">NAS 的适用场景和本地硬盘的不可替代性</h2>
+<p>NAS 在数据共享、备份、媒体服务等方面确实有优势。比如，在家里或者小型办公室，NAS 可以作为中心存储设备，方便不同设备之间共享文件。</p>
+<p>但是，对于需要高性能、低延迟和特殊文件系统特性的应用场景，NAS 还是没法替代本地硬盘。</p>
+<p>本地硬盘是直接连在电脑上的，读写速度更快，延迟更低。这对一些关键应用来说，还是非常重要的。而且，本地硬盘完全支持操作系统的文件系统特性，确保应用程序的兼容性和稳定性。</p>
+<h2 id="怎么权衡和选择">怎么权衡和选择</h2>
+<p>在选择存储方案时，还是要根据自己的实际需求来。如果主要是为了数据共享和备份，NAS 是个不错的选择。但如果你需要高性能的磁盘读写，或者使用依赖本地文件系统特性的应用程序，最好还是用本地硬盘。</p>
+<p>如果你真的想在 NAS 上运行特定的应用程序，可以考虑以下方法：</p>
+<ul>
+<li><strong>混合使用</strong>：把重要的应用程序和数据放在本地硬盘上，把备份和共享文件放在 NAS 上。</li>
+<li><strong>优化网络环境</strong>：用高速有线网络（比如千兆以太网或者光纤）来提高访问速度，减少网络延迟。</li>
+<li><strong>选择支持网络存储的应用程序</strong>：有些软件专门对网络存储做了优化，选择这些软件可以减少兼容性问题。</li>
+<li><strong>定期备份</strong>：不管用哪种存储方式，定期备份都是保护数据的关键。</li>
+</ul>
+<h2 id="总结">总结</h2>
+<p>本文看上去是一篇给 NAS 用户泼凉水的文章（笑），实际情况是，我自己就是一位重度 NAS 用户，并且已经将文件存储的重心从本地转移到了 NAS 上。</p>
+<p>我想说的是，<strong>不要让 NAS 去干不擅长的事情</strong>。本地硬盘和 NAS 就好比是“砍骨刀和水果刀”的区别。充分利用 NAS 和本地硬盘各自的优势，才能在数据共享和备份方面取得最佳效果。</p>
+<p>虽然 NAS 提供了灵活的网络存储解决方案，但因为网络稳定性、文件系统兼容性和软件支持等问题，没法完全替代本地硬盘。</p>
+<p>在实际使用中，大家还是要根据自己的需求，合理选择存储方案。在需要高性能和特殊文件系统特性的情况下，本地硬盘还是不可替代的。</p>
+<hr>
+<p><a href="https://utgd.net/article/20950/">在 UNTAG 阅读原文</a></p>
+</div>  <footer class="endnote" data-astro-cid-iwstzw75> <div class="subjects" data-astro-cid-iwstzw75> <a href="/tags/#nas" data-astro-cid-iwstzw75>#NAS</a><a href="/tags/#%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86" data-astro-cid-iwstzw75>#文件管理</a> </div> <div class="signature" data-astro-cid-iwstzw75> <a class="sign small" href="/" aria-label="沨沄的博客 首页" data-astro-cid-r6zpem2t>
+Fengyun
+</a> </div> </footer> </div> <aside data-astro-cid-iwstzw75> <nav aria-label="本页目录" data-astro-cid-iwstzw75> <h2 data-astro-cid-iwstzw75>文章目录</h2> <a class="anchor" href="#遇到的问题" data-astro-cid-iwstzw75> 遇到的问题 </a><a class="anchor" href="#网络稳定性和性能问题" data-astro-cid-iwstzw75> 网络稳定性和性能问题 </a><a class="anchor" href="#文件系统兼容性的问题" data-astro-cid-iwstzw75> 文件系统兼容性的问题 </a><a class="anchor" href="#软件对网络存储的支持不足" data-astro-cid-iwstzw75> 软件对网络存储的支持不足 </a><a class="anchor" href="#iscsi-模式能够解决文件系统的问题" data-astro-cid-iwstzw75> iSCSI 模式能够解决文件系统的问题 </a><a class="anchor" href="#nas-的适用场景和本地硬盘的不可替代性" data-astro-cid-iwstzw75> NAS 的适用场景和本地硬盘的不可替代性 </a><a class="anchor" href="#怎么权衡和选择" data-astro-cid-iwstzw75> 怎么权衡和选择 </a><a class="anchor" href="#总结" data-astro-cid-iwstzw75> 总结 </a> <a href="#top" class="up" data-astro-cid-iwstzw75>
+回到顶部 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.03 10.53a.75.75 0 0 1-1.06 0L8 6.56l-3.97 3.97a.75.75 0 1 1-1.06-1.06l4.5-4.5a.75.75 0 0 1 1.06 0l4.5 4.5a.75.75 0 0 1 0 1.06" clip-rule="evenodd"></path></svg> </a> </nav> </aside> </div> <nav class="siblings" aria-label="相邻文章" data-astro-cid-iwstzw75> <a href="/2024/10/24/untag-20940/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+上一篇
+</small> <span class="access-label"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1a4 4 0 0 1 4 4v1l.154.004A3 3 0 0 1 15 9v3a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V9a3 3 0 0 1 2.846-2.996L4 6V5a4 4 0 0 1 4-4m0 7.75a.75.75 0 0 0-.75.75v2a.75.75 0 0 0 1.5 0v-2A.75.75 0 0 0 8 8.75M8 2.5A2.5 2.5 0 0 0 5.5 5v1h5V5A2.5 2.5 0 0 0 8 2.5" clip-rule="evenodd"></path></svg>试读</span> 为 macOS 加上 Command + X 剪切功能的小工具 </a> <a class="right" href="/2024/10/31/untag-20949/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75>
+下一篇
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 8A.75.75 0 0 1 2 7.25h10.19L9.47 4.53a.75.75 0 0 1 1.06-1.06l4 4a.75.75 0 0 1 0 1.06l-4 4a.75.75 0 1 1-1.06-1.06l2.72-2.72H2A.75.75 0 0 1 1.25 8" clip-rule="evenodd"></path></svg> </small> <span class="access-label"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1a4 4 0 0 1 4 4v1l.154.004A3 3 0 0 1 15 9v3a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V9a3 3 0 0 1 2.846-2.996L4 6V5a4 4 0 0 1 4-4m0 7.75a.75.75 0 0 0-.75.75v2a.75.75 0 0 0 1.5 0v-2A.75.75 0 0 0 8 8.75M8 2.5A2.5 2.5 0 0 0 5.5 5v1h5V5A2.5 2.5 0 0 0 8 2.5" clip-rule="evenodd"></path></svg>试读</span> 有用的选项：群晖 DSM 7 中的“跳过遍历检查”功能，有什么用？ </a> </nav> </article>  </main> <footer class="wrap colophon"> <div class="signature">© 2017–2026 沨沄极客</div> <nav aria-label="页脚"> <a href="/myindex/">My Index</a> <a href="/navigation/">网页导航</a> <a href="/feed.xml">RSS</a> <a href="https://github.com/fengyunkkx/">
+GitHub <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.728 2.521a.75.75 0 0 1 .75.75v5.657a.751.751 0 0 1-1.5 0V5.083l-8.176 8.176a.75.75 0 0 1-1.061-1.06l8.176-8.177H7.07a.75.75 0 0 1 .001-1.5z"></path></svg> </a> </nav> <a class="icon" href="#top" aria-label="返回顶部" title="返回顶部"> <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 14.75a.75.75 0 0 1-.75-.75V3.81L4.53 6.53a.75.75 0 0 1-1.06-1.06l4-4a.75.75 0 0 1 1.06 0l4 4a.75.75 0 0 1-1.06 1.06L8.75 3.81V14a.75.75 0 0 1-.75.75" clip-rule="evenodd"></path></svg> </a> </footer> <script type="module">const n=document.querySelector(".menu"),t=document.querySelector(".mast");function a(e){n.setAttribute("aria-expanded",String(e)),n.setAttribute("aria-label",e?"收起导航":"打开导航"),t.toggleAttribute("data-open",e)}n.addEventListener("click",()=>a(!t.hasAttribute("data-open")));document.addEventListener("keydown",e=>{e.key==="Escape"&&t.hasAttribute("data-open")&&(a(!1),n.focus())});document.addEventListener("pointerdown",e=>{t.contains(e.target)||a(!1)});document.addEventListener("focusin",e=>{t.contains(e.target)||a(!1)});</script> <script>
+  if (
+    'serviceWorker' in navigator &&
+    ['https://ifoxfactory.com', 'https://www.ifoxfactory.com', 'https://fengyunkkx.github.io'].includes(
+      location.origin,
+    )
+  ) {
+    window.addEventListener(
+      'load',
+      async () => {
+        try {
+          const firstVisit = !navigator.serviceWorker.controller;
+          await navigator.serviceWorker.register('/sw.js');
+          if (firstVisit) {
+            const worker = (await navigator.serviceWorker.ready).active;
+            // The first page and its assets loaded before registration.
+            const assets = performance
+              .getEntriesByType('resource')
+              .map((entry) => entry.name)
+              .filter((url) => url.startsWith(location.origin + '/'));
+            worker?.postMessage({ type: 'foxgeeker-initial-page', assets });
+          }
+        } catch (error) {
+          console.warn('离线阅读暂不可用', error);
+        }
+      },
+      { once: true },
+    );
+  }
+</script> </body> </html> <script type="module">const c=document.querySelector(".share"),s=document.querySelector(".credits .status");c.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href.split("#")[0]),c.dataset.done="true",s.textContent="链接已复制",window.setTimeout(()=>{delete c.dataset.done,s.textContent=""},1800)}catch{s.textContent="请复制浏览器地址栏中的链接"}});document.querySelectorAll("[data-post-content] img").forEach(t=>{const n=()=>{if(!t.isConnected)return;const o=t.closest("a"),e=document.createElement(o?"span":"a");e instanceof HTMLAnchorElement&&(e.href=t.src,e.rel="noopener noreferrer",e.target="_blank"),e.className="missing-image",e.textContent=(t.alt&&!/\.(jpg|png|gif|jpeg|webp)$/i.test(t.alt)?t.alt+" · ":"")+"图片未能载入，打开原图 ↗",t.replaceWith(e)};t.addEventListener("error",n,{once:!0}),t.complete&&!t.naturalWidth&&n()});const r=Array.from(document.querySelectorAll("aside .anchor")),l=r.map(t=>document.getElementById(decodeURIComponent(t.hash.slice(1)))),d=document.querySelector(".progress"),u=document.documentElement;let i=-2;function a(){d.style.transform="scaleX("+Math.min(1,scrollY/Math.max(1,u.scrollHeight-innerHeight))+")";let t=l.length-1;for(;t>=0&&(l[t]?.getBoundingClientRect().top??1/0)>=innerHeight*.25;)t--;if(t!==i){if(r[i]?.removeAttribute("aria-current"),r[t]?.setAttribute("aria-current","location"),t>=0){const n=r[t].parentElement,o=r[t].getBoundingClientRect(),e=n.getBoundingClientRect();(o.bottom>e.bottom||o.top<e.top)&&(n.scrollTop+=o.top-e.top-e.height*.35)}i=t}}window.addEventListener("scroll",a,{passive:!0});window.addEventListener("resize",a);window.addEventListener("load",a);a();</script>

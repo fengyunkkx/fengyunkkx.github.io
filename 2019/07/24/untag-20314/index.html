@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang="zh-CN" class="light" data-theme="light"> <head><meta charset="UTF-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="/_astro/dm-sans-latin-wght-normal.Xz1IZZA0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/noto-serif-sc-titles.woff2" as="font" type="font/woff2" crossorigin><title>Windows 平台的快捷指令：Quicker 使用详解 · 沨沄的博客</title><meta name="description" content="Quicker 是一款 Windows 平台的效率工具，由独立开发者 @崔亮 开发。Quicker 的使用逻辑和软件启动器比较接近，在快捷调用的基础上增加了更深度的功能。它的亮点在于用户可以通过可视化…"><meta name="author" content="沨沄极客"><link rel="canonical" href="https://ifoxfactory.com/2019/07/24/untag-20314/"><link rel="alternate" type="application/rss+xml" href="/feed.xml" title="沨沄的博客"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#F5F1E6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0B1224" media="(prefers-color-scheme: dark)"><meta property="og:type" content="article"><meta property="og:url" content="https://ifoxfactory.com/2019/07/24/untag-20314/"><meta property="og:title" content="Windows 平台的快捷指令：Quicker 使用详解 · 沨沄的博客"><meta property="og:description" content="Quicker 是一款 Windows 平台的效率工具，由独立开发者 @崔亮 开发。Quicker 的使用逻辑和软件启动器比较接近，在快捷调用的基础上增加了更深度的功能。它的亮点在于用户可以通过可视化…"><meta property="og:image" content="https://ifoxfactory.com/img/in-post/untag/20314/banner.webp"><meta property="article:published_time" content="2019-07-24T16:20:00.000Z"><script>(function(){const colors = ["#F5F1E6","#0B1224"];
+
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        const prefers = matchMedia('(prefers-color-scheme: dark)');
+        function apply() {
+          let theme;
+          try {
+            theme = localStorage.getItem('fox-theme');
+          } catch {}
+          const dark = (theme || (prefers.matches ? 'dark' : 'light')) === 'dark';
+          root.dataset.theme = dark ? 'dark' : 'light';
+          root.classList.toggle('dark', dark);
+          root.classList.toggle('light', !dark);
+          document
+            .querySelectorAll('meta[name=theme-color]')
+            .forEach((el) => (el.content = colors[dark ? 1 : 0]));
+        }
+        apply();
+        prefers.addEventListener('change', apply);
+        window.addEventListener('storage', apply);
+        window.addEventListener('pageshow', apply);
+      })();
+    })();</script><noscript><style is:global>
+        .topbar .tools {
+          display: none;
+        }
+        .mast .topbar nav {
+          display: flex;
+          position: static;
+          border: 0;
+          gap: 1rem;
+        }
+        .mast .topbar {
+          height: auto;
+          min-height: 4rem;
+          flex-wrap: wrap;
+          padding-block: 0.5rem;
+        }
+      </style></noscript><link rel="stylesheet" href="/_astro/Hills.5xVACFb3.css"><style>svg[data-astro-cid-vzfs6dvf],img[data-astro-cid-vzfs6dvf]{display:block;width:100%;height:100%;object-fit:cover}svg[data-astro-cid-vzfs6dvf]{--paper: var(--color-paper);--base: var(--color-sage-200);--light: var(--color-sage-100);--mid: var(--color-sage-500);--dark: var(--color-ink);--gold: var(--color-gold-400)}.flight[data-astro-cid-vzfs6dvf],.phone[data-astro-cid-vzfs6dvf],.bolt[data-astro-cid-vzfs6dvf]{--base: var(--color-slate-200);--light: var(--color-slate-300);--mid: var(--color-slate-500);--dark: var(--color-slate-800);--gold: var(--color-gold-200)}.code[data-astro-cid-vzfs6dvf],.film[data-astro-cid-vzfs6dvf],.folder[data-astro-cid-vzfs6dvf]{--base: var(--color-stone-200);--light: var(--color-stone-100);--mid: var(--color-slate-600);--dark: var(--color-slate-800);--gold: var(--color-rufous-400)}.photo[data-astro-cid-vzfs6dvf]{--base: var(--color-rufous-100);--light: var(--color-rufous-200);--mid: var(--color-sage-400);--gold: var(--color-gold-200)}.dark svg[data-astro-cid-vzfs6dvf]{filter:brightness(.88)}
+span[data-astro-cid-n7lyrcop]{white-space:nowrap}
+</style><link rel="stylesheet" href="/_astro/Masthead.C9nE8-S2.css"><link rel="stylesheet" href="/_astro/_..JW4LBGDz.css"></head> <body id="top"> <a href="#main" class="skip-link">
+跳到正文
+</a> <header class="mast"> <div class="wrap topbar"> <a class="brand" href="/" aria-label="沨沄的博客 首页"> <svg width="40" height="40" viewBox="212 212 600 600" style="color: var(--rufous)" aria-hidden="true" focusable="false">
+  <path transform="translate(218 218) scale(6)" fill="currentColor" fill-rule="evenodd" d="M2 27 17 24Q20 19 24 17L23 2 36 13 52 1Q53 13 49 24C51 40 69 47 60 69Q79 55 79 22C105 43 100 79 79 91Q68 97 48 97H12Q13 90 21 88L22 68 15 72Q17 54 33 38Q9 39 2 27Z
+       M20 26Q25 20 33 20Q30 32 20 26Z
+       M31 73 30 89H44Q36 82 39 72 41 66 51 59 33 60 31 73Z" />
+</svg> <span>沨沄的博客</span> </a> <nav id="navigation" aria-label="主导航"> <a href="/" aria-current="location"> 文章 </a><a href="/tags/"> 标签 </a><a href="/about/"> 关于 </a> </nav> <div class="tools"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var g=Object.defineProperty;var w=(c,s,d)=>s in c?g(c,s,{enumerable:!0,configurable:!0,writable:!0,value:d}):c[s]=d;var l=(c,s,d)=>w(c,typeof s!="symbol"?s+"":s,d);var E=new Set(["__proto__","constructor","prototype"]);{let c={0:t=>y(t),1:t=>d(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(d(t)),5:t=>new Set(d(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>Number.POSITIVE_INFINITY*t},s=t=>{let[p,e]=t;return p in c?c[p](e):void 0},d=t=>t.map(s),y=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([p,e])=>[p,s(e)]));class f extends HTMLElement{constructor(){super(...arguments);l(this,"Component");l(this,"hydrator");l(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let n=this.querySelectorAll("astro-slot"),r={},i=this.querySelectorAll("template[data-astro-template]");for(let o of i){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("data-astro-template")||"default"]=o.innerHTML,o.remove())}for(let o of n){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("name")||"default"]=o.innerHTML)}let u;try{u=this.hasAttribute("props")?y(JSON.parse(this.getAttribute("props"))):{}}catch(o){let a=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(a+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${a}`,this.getAttribute("props"),o),o}let h;await this.hydrator(this)(this.Component,u,r,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});l(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),n.disconnect(),this.childrenConnectedCallback()},n=new MutationObserver(()=>{var r;((r=this.lastChild)==null?void 0:r.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});n.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}getRetryImportUrl(e){let n=new URL(e,document.baseURI),r=`astro-retry=${Date.now()}`,i=n.hash.replace(/^#/,"");return n.hash=i?`${i}&${r}`:r,n.toString()}async importWithRetry(e){try{return await import(e)}catch(n){return await new Promise(r=>setTimeout(r,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let n=this.getAttribute("component-url"),r=new CustomEvent("astro:hydration-error",{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:n}});this.dispatchEvent(r)&&console.error(`[astro-island] Error hydrating ${n}`,e)}async start(){let e=JSON.parse(this.getAttribute("opts")),n=this.getAttribute("client");if(Astro[n]===void 0){window.addEventListener(`astro:${n}`,()=>this.start(),{once:!0});return}try{await Astro[n](async()=>{let r=this.getAttribute("renderer-url");try{let[i,{default:u}]=await Promise.all([this.importWithRetry(this.getAttribute("component-url")),r?this.importWithRetry(r):Promise.resolve({default:()=>()=>{}})]),h=this.getAttribute("component-export")||"default";if(h.includes(".")){this.Component=i;for(let m of h.split(".")){if(E.has(m)||!this.Component||typeof this.Component!="object"&&typeof this.Component!="function"||!Object.hasOwn(this.Component,m))throw new Error(`Invalid component export path: ${h}`);this.Component=this.Component[m]}}else{if(E.has(h))throw new Error(`Invalid component export path: ${h}`);this.Component=i[h]}return this.hydrator=u,this.hydrate}catch(i){return this.handleHydrationError(i),()=>{}}},e,this)}catch(r){this.handleHydrationError(r)}}attributeChangedCallback(){this.hydrate()}}l(f,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",f)}})();</script><astro-island uid="ZGVI1y" prefix="r23" component-url="/_astro/Controls.BAW9q9ad.js" component-export="default" renderer-url="/_astro/client.CCOBmp9K.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;Controls&quot;,&quot;value&quot;:true}" await-children><div class="header-controls"><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="搜索文章" id="react-aria-_r23R_d_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0m-.82 4.74a6 6 0 1 1 1.06-1.06l2.79 2.79a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd"></path></svg></button><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="切换到深色模式" id="react-aria-_r23R_e_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="day" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 3a.75.75 0 0 1-.75-.75V.75a.75.75 0 0 1 1.5 0v1.5A.75.75 0 0 1 8 3m0 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8m-.75 3.25a.75.75 0 0 0 1.5 0v-1.5a.75.75 0 0 0-1.5 0zM13 8a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5A.75.75 0 0 1 13 8M.75 7.25a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 0-1.5zm10.786-2.786a.75.75 0 0 1 0-1.06l1.06-1.06a.75.75 0 0 1 1.06 1.06l-1.06 1.06a.75.75 0 0 1-1.06 0m-9.193 8.132a.75.75 0 0 0 1.06 1.06l1.062-1.06a.75.75 0 0 0-1.061-1.06zm9.193-1.06a.75.75 0 0 1 1.06 0l1.06 1.06a.75.75 0 0 1-1.06 1.06l-1.06-1.06a.75.75 0 0 1 0-1.06M3.404 2.343a.75.75 0 0 0-1.06 1.06l1.06 1.061a.75.75 0 1 0 1.06-1.06z" clip-rule="evenodd"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="night" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 13.5a5.5 5.5 0 0 0 2.263-10.514 5.5 5.5 0 0 1-7.278 7.278A5.5 5.5 0 0 0 8 13.5M1.045 8.795a7.001 7.001 0 1 0 7.75-7.75l-.028-.003A7 7 0 0 0 8 1c-.527 0-.59.842-.185 1.18a4 4 0 0 1 .342.322A4 4 0 1 1 2.18 7.814C1.842 7.41 1 7.474 1 8a7 7 0 0 0 .045.794" clip-rule="evenodd"></path></svg></button></div><!--astro:end--></astro-island> <button class="icon menu" aria-label="打开导航" aria-controls="navigation" aria-expanded="false"> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 3.25A.75.75 0 0 1 2 2.5h12A.75.75 0 0 1 14 4H2a.75.75 0 0 1-.75-.75m0 4.75A.75.75 0 0 1 2 7.25h12a.75.75 0 0 1 0 1.5H2A.75.75 0 0 1 1.25 8M2 12a.75.75 0 0 0 0 1.5h12a.75.75 0 0 0 0-1.5z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 3.47a.75.75 0 0 1 1.06 0L8 6.94l3.47-3.47a.75.75 0 1 1 1.06 1.06L9.06 8l3.47 3.47a.75.75 0 1 1-1.06 1.06L8 9.06l-3.47 3.47a.75.75 0 0 1-1.06-1.06L6.94 8 3.47 4.53a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </button> </div> </div> </header> <main id="main">  <div class="progress" aria-hidden="true" data-astro-cid-iwstzw75></div> <article class="wrap reading" data-astro-cid-iwstzw75> <a href="/#stories" class="back" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+返回文章目录
+</a> <header class="headline" data-astro-cid-iwstzw75> <div class="title" data-astro-cid-iwstzw75> <!-- prettier-ignore --> <h1 id="windows-平台的快捷指令quicker-使用详解" class="editorial" data-astro-cid-iwstzw75>Windows <span data-astro-cid-n7lyrcop>平台</span>的<span data-astro-cid-n7lyrcop>快捷</span><span data-astro-cid-n7lyrcop>指令</span>：Quicker <span data-astro-cid-n7lyrcop>使用</span>详解</h1>  <div class="credits" data-astro-cid-iwstzw75> <a href="/about/" rel="author" data-astro-cid-iwstzw75> 沨沄极客 </a> <time datetime="2019-07-24T16:20:00.000Z" data-astro-cid-iwstzw75>2019.07.24</time> <span class="reading-time" data-astro-cid-iwstzw75>约 19 分钟</span>  <button class="icon share" type="button" aria-label="复制文章链接" title="复制文章链接" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 6.53a.75.75 0 0 1 1.06 1.061l-.727.727a2.743 2.743 0 0 0 3.879 3.879l.727-.727a.75.75 0 0 1 1.06 1.06l-.726.727a4.243 4.243 0 0 1-6-6zm8 1.879a.75.75 0 0 0 1.06 1.06l.727-.726a4.243 4.243 0 0 0-6-6l-.727.727a.75.75 0 0 0 1.061 1.06l.727-.727a2.743 2.743 0 0 1 3.879 3.879zm-.94-1.879a.75.75 0 1 0-1.06-1.06l-4 4a.75.75 0 1 0 1.06 1.06z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.5 8a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0M15 8A7 7 0 1 1 1 8a7 7 0 0 1 14 0m-3.9-1.55a.75.75 0 1 0-1.2-.9L7.419 8.858 6.03 7.47a.75.75 0 0 0-1.06 1.06l2 2a.75.75 0 0 0 1.13-.08z" clip-rule="evenodd"></path></svg> </button> <span class="status" role="status" data-astro-cid-iwstzw75></span> </div> </div> <a href="/img/in-post/untag/20314/banner.webp" class="plate banner" aria-label="查看完整题图" data-astro-cid-iwstzw75> <img src="/img/in-post/untag/20314/banner.webp" width="400" height="240" loading="lazy" decoding="async" alt="" data-astro-cid-vzfs6dvf> </a> </header> <div class="body-grid" data-astro-cid-iwstzw75> <div class="measure" data-astro-cid-iwstzw75> <details class="article-index" data-astro-cid-iwstzw75> <summary data-astro-cid-iwstzw75>
+文章目录
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M2.97 5.47a.75.75 0 0 1 1.06 0L8 9.44l3.97-3.97a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </summary> <a href="#基本操作认识面板触发方式" data-astro-cid-iwstzw75> 基本操作：认识面板、触发方式 </a><a class="sub" href="#quicker-的主面板" data-astro-cid-iwstzw75> Quicker 的主面板 </a><a class="sub" href="#触发-quicker-的-10-种方法" data-astro-cid-iwstzw75> 触发 Quicker 的 10 种方法 </a><a href="#初次使用添加一个基础动作" data-astro-cid-iwstzw75> 初次使用：添加一个基础动作 </a><a href="#动作仓库使用共享库和简单修改" data-astro-cid-iwstzw75> 动作仓库：使用共享库和简单修改 </a><a href="#组合动作编写适合自己的动作" data-astro-cid-iwstzw75> 组合动作：编写适合自己的动作 </a><a class="sub" href="#认识动作编辑器" data-astro-cid-iwstzw75> 认识动作编辑器 </a><a class="sub" href="#编写第一个组合动作" data-astro-cid-iwstzw75> 编写第一个组合动作 </a><a class="sub" href="#用到变量的组合动作" data-astro-cid-iwstzw75> 用到变量的组合动作 </a><a class="sub" href="#修改和调试组合动作" data-astro-cid-iwstzw75> 修改和调试组合动作 </a><a class="sub" href="#分享组合动作" data-astro-cid-iwstzw75> 分享组合动作 </a><a href="#高级用法外部启动-quicker-动作" data-astro-cid-iwstzw75> 高级用法：外部启动 Quicker 动作 </a><a href="#官方教程更系统的动作教程" data-astro-cid-iwstzw75> 官方教程：更系统的动作教程 </a><a href="#总结对-windows-效率工具的看法" data-astro-cid-iwstzw75> 总结：对 Windows 效率工具的看法 </a> </details> <div class="prose" data-post-content data-astro-cid-iwstzw75><p>Quicker 是一款 Windows 平台的效率工具，由独立开发者 @崔亮 开发。Quicker 的使用逻辑和软件启动器比较接近，在快捷调用的基础上增加了更深度的功能。它的亮点在于用户可以通过可视化编程的方式编写属于自己的动作，堪称 Windows 上的捷径。</p>
+<p>诸如「为软件、操作、文字建立捷径」「为多个相关操作建立捷径」「<a href="https://getquicker.net/Sharedaction?code=73af53ad-a5be-4ee9-0477-08d663bb4b5d">一键翻译</a>」「<a href="https://getquicker.net/Sharedaction?code=6aaceddc-6917-41cf-721a-08d697a27161">批量解散文件夹</a>」等操作，都是 Quicker 功能的一部分。</p>
+<p><img src="/img/in-post/untag/20314/01.gif" alt="Quicker 演示" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>Quicker 演示</em></p>
+<p>Quicker 的开发速度很快，它的功能从不断变化到趋于稳定，官方共享库中有意思的动作也是层出不穷。如今 Quicker 即将迎来它的 0.12.0 版本，虽然版本号很保守，但功能已经做的相当全面了。这一版本对面板和文件夹做了一次大的改动，借此机会来详细讲讲如何制作 Quicker 组合动作。</p>
+<h2 id="基本操作认识面板触发方式">基本操作：认识面板、触发方式</h2>
+<p>Quicker 主体设计的非常简洁，很多功能和窗口都被隐藏在了软件的背后。我们从最简单的开始讲起。首先是它的主面板和触发方式。</p>
+<h3 id="quicker-的主面板">Quicker 的主面板</h3>
+<p>我们从主面板开始讲起。主面板分为上下两个部分：全局面板区域和上下文面板区域。</p>
+<ul>
+<li>
+<p>全局面板区域：指的是上半部分 3×4 的区域，<strong>全局动作面板会在任何情况下显示</strong>。</p>
+</li>
+<li>
+<p>上下文面板区域：指的是下半部分 4×4 的区域。<strong>通用动作面板则会根据当前窗口自动变化</strong>。比如我在 Chrome 中触发 Quicker，那么通用动作面板就会显示 Chrome 相关的动作。</p>
+</li>
+</ul>
+<p><img src="/img/in-post/untag/20314/02.png" alt="Quicker 主面板" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>Quicker 主面板</em></p>
+<p>有了这样的设计，就可以同时使用全局动作和上下文动作，全局面板可以用来打开软件、切换面板。上下文面板可以针对某个软件进行定制化操作。</p>
+<p>这两个区域的格子数量是固定的，<strong>面板的每一个格子都可以放置一个动作</strong>。如果 12/16 格摆不下，你可以点中间腰栏左侧的 ☰ 按钮进入面板管理界面，点击<strong>添加面板</strong>来增加一个面板，有点类似在手机主屏幕上增加一屏。增加之后的屏幕可以通过鼠标滚轮进行页面切换。</p>
+<p><img src="/img/in-post/untag/20314/03.png" alt="面板管理" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>面板管理</em></p>
+<h3 id="触发-quicker-的-10-种方法">触发 Quicker 的 10 种方法</h3>
+<p>了解了基础面板，我们需要一个让自己感到舒服的方式触发 Quicker。<strong>默认的触发方式是按下鼠标中键。</strong></p>
+<p>触发 Quicker 的设置在「设置 - 弹出面板 - 激活方式」中，<strong>允许你通过鼠标，用 9 种不同的方式来触发它</strong>。难能可贵的是，Quicker 考虑到了很多鼠标上闲置的 X1、X2 辅助按键、滚轮左移等按键，这样就不必占据中键等使用频率较高的按钮了，相当于在鼠标上设置了一个「Quicker 键」。如果你是键盘党，<strong>也可以用单击 Ctrl 键和自定义全局快捷键来触发</strong>。这些触发方式可以设置多个，同时使用。</p>
+<p>如果是游戏玩家，游戏玩到一半按了中键弹出了窗口该怎么办呢？在「设置 - 弹出面板 - 黑名单」中，有一个<strong>在全屏软件中禁用</strong>的选项，也可以在这里手动选择窗口。这样就不会在特定软件中用鼠标激活了。</p>
+<p><img src="/img/in-post/untag/20314/04.png" alt="触发 Quicker 面板的方式" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>触发 Quicker 面板的方式</em></p>
+<p>除了触发主面板来调用动作之外，你还可以在动作上「右键 - 悬浮」，<strong>把这些动作作为悬浮窗提取出来</strong>，要用的时候直接点击即可，不必每次调用主面板。</p>
+<p>在底部托盘图标上右键，可以选择<strong>暂停弹出</strong>和<strong>关闭所有悬浮按钮</strong>。</p>
+<p><img src="/img/in-post/untag/20314/05.png" alt="悬浮窗、托盘右键" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>悬浮窗、托盘右键</em></p>
+<p>了解了主面板和触发方式，接下来就可以开始定制自己的动作了。</p>
+<h2 id="初次使用添加一个基础动作">初次使用：添加一个基础动作</h2>
+<p>Quicker 提供了 9 种基础动作类型，分别是<strong>启动软件、打开文件、打开文件夹、运行命令、打开网址、模拟按键、发送文本、执行脚本、切换面板</strong>。也就是说，如果你不打算用到高级功能，完全可以把 Quicker 当做一个单纯的启动器来使用。</p>
+<p><img src="/img/in-post/untag/20314/06.png" alt="基础动作" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>基础动作</em></p>
+<p>基础动作添加起来也非常简便，都是容易理解的字面意思。以启动软件为例，初次打开时会弹出一个选择界面供你选择，选择后自动添加<strong>路径</strong>，然后在<strong>标题</strong>处为这个动作取一个名字，一个动作就添加完了。</p>
+<p>与其他启动器不同的是，<strong>基础动作也可以实现很多自定义操作</strong>，比如添加参数、窗口风格、以管理员身份运行等，甚至考虑到了你在多台电脑上软件路径不一致的问题。</p>
+<p>举个例子，我想让 Chrome 以隐身模式启动，通过查阅 Chrome 的文档得知隐身模式的参数是 <code>-incognito</code>，只要把它填入<strong>参数</strong>这一栏中，就能实现一键打开 Chrome 的隐身模式了。</p>
+<p><img src="/img/in-post/untag/20314/07.png" alt="启动应用" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>启动应用</em></p>
+<p>这一类动作添加简单快捷，不需要任何代码基础。你可以仅用基础动作在短时间内丰富 Quicker 的面板，把它当成一个启动器来使用。</p>
+<h2 id="动作仓库使用共享库和简单修改">动作仓库：使用共享库和简单修改</h2>
+<p>Quicker 组合动作才是它的重头戏。不过在讲解组合动作之前，我们可以通过共享库看看别人是如何制作组合动作的。</p>
+<p>Quicker 提供了一个官方的共享库，有<a href="https://getquicker.net/share">网页版</a>和软件内集成。软件内集成的共享库在腰栏的右侧图标中，点击<strong>工具箱</strong>，就能在窗口中打开共享库窗口。</p>
+<p>在共享库窗口中你能看到动作、分享人、安装次数、成功率、点赞数量。目前 Quicker 的通用动作已经有 1800 余个，许多热门软件也有数十到上百个动作。绝大多数动作都是由用户自发制作和上传的。</p>
+<p><img src="/img/in-post/untag/20314/08.png" alt="打开共享库" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>打开共享库</em></p>
+<p>看到了想要的动作，将它拖拽到主面板中的任意一格，就会弹出<strong>安装动作</strong>界面，其中会显示动作的详细信息，点击安装就可以添加到自己的面板中使用了。</p>
+<p>在网页版添加动作也同样简单，通过<strong>复制到剪贴板</strong>，在主面板上右键粘贴，也可以安装动作。</p>
+<p><img src="/img/in-post/untag/20314/09.png" alt="网页版共享库" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>网页版共享库</em></p>
+<p>大多数动作的使用方法都有所区别，所以有时候要进行二次处理。比如同样是将一段文字翻译成英文，有的动作是获取选中的文本，有的动作是处理剪贴板中的文本。为了统一操作，我们可以在动作编辑器中进行修改。下面就来讲讲如何编写组合动作。</p>
+<h2 id="组合动作编写适合自己的动作">组合动作：编写适合自己的动作</h2>
+<p>Quicker 的动作编辑器几乎不需要会写代码，只要有完善的逻辑即可实现复杂的操作。如果你有一些编程方面的知识，那制作起来会容易许多。</p>
+<p>这一部分我会介绍动作编辑器的基本操作，然后给出两个实例供大家上手试一试。</p>
+<h3 id="认识动作编辑器">认识动作编辑器</h3>
+<p>首先是在面板的空白格上「右键 - 新建组合动作」，进入动作编辑器。</p>
+<p>组合动作编辑器有三个部分组成，从左往右依次是<strong>步骤模块区域、步骤定义区域、变量定义区域、外观设置区域</strong>。这个界面和 Shortcuts 和 Automator 有点像，它们也是把步骤拖进一个流程中，实现完整的动作。</p>
+<p><img src="/img/in-post/untag/20314/10.png" alt="高级动作编辑器" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>高级动作编辑器</em></p>
+<p>使用左侧步骤模块时，只需要在动作上双击、或拖动到中间的步骤定义区域。就把新步骤加进了动作中，同时需要留意，有些动作是要照顾到输入输出的。</p>
+<p>在实际编辑步骤的过程中，你还可以使用快捷键来实现常用的编辑操作。比如按住 Shift + 单击，可以多选几个步骤一次性操作；比如调试时需要禁用步骤，可以用 Alt + 单击禁用。这些操作不用记住，可以在上面的<strong>操作提示</strong>中查看。</p>
+<p><img src="/img/in-post/untag/20314/11.png" alt="操作提示" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>操作提示</em></p>
+<p>动作编辑器中的每个步骤都有一个编辑界面，接下来看看这些动作是如何做到自己想要的功能的。</p>
+<h3 id="编写第一个组合动作">编写第一个组合动作</h3>
+<p>想在 Quicker 中制作一个组合动作，最重要的是步骤和逻辑。最简单的方法是这样的：<strong>想想自己会用什么操作实现目的，然后奖步骤组合起来实现。</strong></p>
+<p>结合一个具体案例来讲，比如想在 Photoshop 中按下「日期-文件名」的格式保存图片。<strong>先在脑中将这个操作分解为电脑可以理解的操作</strong>：</p>
+<ol>
+<li><strong>先另存为</strong>。即按下 Ctrl + Shift + S，触发「另存为」操作，此时会打开保存窗口，默认选中当前的文件名。</li>
+<li><strong>定位光标</strong>。即按下 Ctrl + Home。触发「光标跳转到首个字符前」操作。</li>
+<li><strong>接下来我们需要一个日期</strong>。获取日期，将 yyyy-MM-dd 格式的文本存到默认的 context 变量里。</li>
+<li><strong>有了日期，需要把日期填进去</strong>。粘贴日期，将 context 变量粘贴到文本框里。</li>
+<li><strong>触发「保存」</strong>。即按下 Enter，完成本次文件的保存。</li>
+</ol>
+<p>理清了逻辑，只要找到 Quicker 中对应的功能，按顺序添加即可——键盘快捷键的操作都是<strong>模拟按键</strong>步骤；日期相关的操作都可以用<strong>获取当前时间</strong>步骤；粘贴文本可以用<strong>发送文本到窗口</strong>步骤，也可以用剪贴板相关的操作<strong>文本或图片放入剪贴板</strong>步骤，再模拟按键 Ctrl + V 粘贴，最终实现这样一个动作——</p>
+<p><img src="/img/in-post/untag/20314/12.png" alt="保存日期文件" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>保存日期文件</em></p>
+<p>这样一来，基本的步骤就做完了，你可以保存后试一下这个动作。</p>
+<p>但此时大概率是无法运行的。这就是 Quicker 和捷径的一个不同之处，捷径会「执行完一个操作才会执行下一个」，而 Quicker 则是尽可能快地执行，只要没有加入「等待时间」等步骤，它就会尽可能快地执行。</p>
+<p>简单地说，就是<strong>这 5 个步骤执行的太快了</strong>，也就是<strong>几乎同时完成了 5 个步骤</strong>。而实际处理时可能连 PS 的保存窗口都没打开。</p>
+<p><img src="/img/in-post/untag/20314/13.png" alt="停留在这个界面" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>停留在这个界面</em></p>
+<p>为了解决这个问题，在这几个快捷键之间，我们需要给电脑一些反应时间。<strong>等待时间</strong>在 Quicker 中是非常有必要的一个步骤，我们在每个动作之间加上一个<strong>等待时间</strong>，再试试效果，就可以看到保存界面一闪而过，说明成功保存了。（当然，如果 PS 本身打开窗口的速度太慢，可以将等待时间设置的稍久一些。）</p>
+<p><img src="/img/in-post/untag/20314/14.gif" alt="快捷保存日期文件" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>快捷保存日期文件</em></p>
+<p>那么一个组合动作就这样完成了。</p>
+<blockquote>
+<p>Tips：为什么不用「鼠标输入」？</p>
+<p>尽管 Quicker 的「鼠标输入」步骤能够实现移动相对位置、移动到窗口左上角等操作。但窗口的位置、大小是经常改变的，而且误碰了一下鼠标、桌面的缩放比例（系统设置 - 显示 - 缩放与布局中的百分比）等因素，都会影响鼠标定位。有时候在你的电脑上能够成功运行，但换一台电脑可能就无法运行了。</p>
+<p>相比之下，键盘快捷键的触发非常精准，除非有按键冲突，基本不会有预料之外的结果。所以建议各位，优先使用「模拟按键」步骤 ，只有当某软件完全不支持快捷键时，再考虑使用「鼠标输入」的方式实现。</p>
+</blockquote>
+<h3 id="用到变量的组合动作">用到变量的组合动作</h3>
+<p>在工作中，我经常会遇到和文本处理有关的需求。比如 Minja 给我发了一个美区 App Store 的链接，我想把这个链接处理成国区 App Store 链接。一个两个链接我可以手动处理，但如果每天都有一两个，我就会想办法用 Quicker 解决。那么如何一次处理多个链接呢？</p>
+<p>我们仍然可以按上面的思路，把「处理链接」这个需求分解为几个步骤：「复制文本，粘贴到可编辑的输入框中，选中 /us/将它改成 /cn/，再选中复制」……不过，这是人类使用 PC 的思路。</p>
+<p>对机器来说，对简单数据的处理往往采用<strong>在后台静默处理</strong>的方式，更快更好也更不容易出错。这就要引入「变量」这一概念，<strong>变量可以理解为暂时存放数据的地方</strong>。</p>
+<p><img src="/img/in-post/untag/20314/15.png" alt="不同的处理思路" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>不同的处理思路</em></p>
+<p>按机器的思路来看——「先获取链接，将链接放进变量，对变量进行文本处理，再存进新的变量」，也能得到一个可用的链接。这个方法不会用到鼠标键盘，所以不会受到误触的影响，也就更稳定。这些步骤同样可以在一个组合动作中实现，下面看看具体是怎么做的。</p>
+<p><strong>第一步，首先让 Quicker 知道我想处理哪一段文本</strong>。</p>
+<p>可以发现，第一步通常是一个动作的触发方式，比如处理文本，就要让 Quicker 知道处理「哪个文本」；处理图片，就要让 Quicker 知道处理「哪个图片」。我们最常用的方式就是<strong>获取选中的文本</strong>或是<strong>获取剪贴板文本</strong>步骤。</p>
+<p><strong>第二步，把这段文本存进一个变量</strong>。</p>
+<p>想对这段文本进一步处理，就需要让文本放进变量。这里用默认提供的 context 变量来存储美区 App Store 链接。操作时，在「输出 - 内容」中选择 context，或者输入 <code>$${context}</code> 把文本放进去。</p>
+<p>Tips：在 Quicker 中，如果你想在文本框中调用一个变量，就必须在开头加上 <code>$$</code> 符号，然后用<code>{context}</code> 的形式调用特定的变量。如果你不想记这些，在最右侧的 ... 中可以用鼠标手动添加变量，这个步骤会自动完成。</p>
+<p><img src="/img/in-post/untag/20314/16.png" alt="使用变量的正确方法" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>使用变量的正确方法</em></p>
+<p><strong>第三步，将链接中的 /us/ 替换为国区的 /cn/</strong>。</p>
+<p>这里使用的步骤是<strong>替换文本</strong>。我们把结果输出到一个新的变量 <code>new_context</code> 中，现在的 <code>new_context</code> 变量中就是国区链接了。</p>
+<p><strong>第四步，最后将 new_context 变量放进剪贴板</strong>。</p>
+<p>这一步用<strong>文本或图片写入剪贴板</strong>就可以做到。将  <code>new_context</code> 的值输入到剪贴板中。</p>
+<p>最后仍然在每个步骤之间加入<strong>等待时间 100ms</strong>来确保动作可以正常运行。你也可以加上一个<strong>消息提示</strong>步骤，告诉自己链接已经完成转换了。</p>
+<p>这样一来，只要选中美区链接，再触发这个动作，链接就会被自动转换为国区链接。</p>
+<p><img src="/img/in-post/untag/20314/17.gif" alt="链接转换动作" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>链接转换动作</em></p>
+<p>这个动作中用到了变量和变量的处理，Quicker 也支持提取 JSON 内容、正则提取、合并拆分文本、字数统计等多种文本处理方式。思路大致相仿，先将文本放进变量，再进行统一处理，最后把需要的值输出到另一个变量使用。</p>
+<h3 id="修改和调试组合动作">修改和调试组合动作</h3>
+<p>编写动作的过程中必然不是一帆风顺的，可能会因为变量类型、数据溢出、操作过快等问题出现各种各样的 Bug。有时候动作能够运行，但是和你期望的结果有差距，也算是出现了 Bug。</p>
+<p>那么如何才能修改和调试动作，解决这些 Bug 呢？</p>
+<ul>
+<li>
+<p><strong>二分法</strong>，如果无法找到引发 Bug 的确切位置，首先选中一半步骤「右键 - 禁用」，查看能否运行，逐渐缩小范围直到找到问题。</p>
+</li>
+<li>
+<p><strong>打断点</strong>，在某个可能出问题的地方「右键 - 禁用」；将可能出现问题的变量换成固定的值；在变量处理完毕后弹出一个含有变量数值的窗口，检查是否有误。这些都是常用的打断点方式。</p>
+</li>
+</ul>
+<p><img src="/img/in-post/untag/20314/18.png" alt="停用某些动作来调试" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>停用某些动作来调试</em></p>
+<p>这两种方法其实也是调试程序的常规思路，<strong>而 Quicker 还有一个优势，那就是自带一个开源分享库</strong>。如果在编写过程中遇到问题，你也可以从共享库中获取一些类似的动作，看看他们是怎么处理同类问题的。</p>
+<p>很多情况下，一些看似很复杂的动作其实是大量简单动作的组合；也有一些动作也可以不依赖于复杂的步骤直接用代码实现功能。</p>
+<p>比如之前在奏折中推荐的两个动作就是两种不同的风格：@乐坛话事人 的 <a href="https://getquicker.net/sharedaction?code=c0449c93-2c6c-43c0-9b16-08d6a6d12516">听听音乐盒</a> 动作通过判断、HTTP 请求、正则提取等操作实现了一个小型的音乐客户端，其中可能有上百个步骤层层嵌套，出现 Bug 可以通过批量禁用步骤组来排查问题。而 @KBC 的 <a href="https://getquicker.net/sharedaction?code=754c796f-dd47-4cca-5cb4-08d67c18d54b">系统工具箱</a> 中提供了 21 种系统工具的打开方式，在编辑器中查看时却只有简单的两个动作，简化到了极致，不容易产生 Bug。两者都是 Quicker 动作制作中的佼佼者，多多学习这些成功的动作，Bug 自然也会减少。</p>
+<p><img src="/img/in-post/untag/20314/19.png" alt="复杂的动作，也是由简单的步骤构成的" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>复杂的动作，也是由简单的步骤构成的</em></p>
+<p>Quicker 则用可视化编程的方式，把用户常用的操作整合成特定的步骤，合理的组合起来，就能实现复杂的效果。让用户避免使用纯代码编写动作，有效地降低了使用门槛。</p>
+<h3 id="分享组合动作">分享组合动作</h3>
+<p>在完成之后，如果你觉得这个动作有普适性，希望分享给其他人。你可以在主面板的动作上单击，填写动作的相关信息、选择分类，就可以分享出来得到动作链接，分享给其他人。<strong>如果选中「发布到共享库」，则需要经过审核才能公开分享。</strong></p>
+<p><img src="/img/in-post/untag/20314/20.png" alt="动作分享" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>动作分享</em></p>
+<p>如果想让更多人用到你做的动作，可以添加「用户选择」「提示消息」等交互、提示步骤，让使用者明白你的步骤做了哪些事情，或是提供一些选项留给对方选择，将动作的触发方式和环境要求在备注中写明，避免使用者产生困扰。最后还可以给它加上一个图标、标题，这样就能将一个动作做的更易用更精致。</p>
+<p>在动作分享方面，Quicker 保护了原作者的权利。如果在别人的动作上修改后二次分享，则会显示「此动作从已分享的动作创建，点击查看来源信息」。</p>
+<h2 id="高级用法外部启动-quicker-动作">高级用法：外部启动 Quicker 动作</h2>
+<p>Quicker 的厉害之处还不止于此，Quicker 的动作不仅仅是一个格子、一个按钮、一个悬浮窗。动作还可以借助 QuickerStarter 实现在外部启动动作，这就极大地丰富了它的适用范围。</p>
+<p>比如我习惯在每晚 8 点写日记，我做了一个<a href="https://getquicker.net/sharedaction?code=9640dc6a-d637-4c24-2a60-08d69553d63a">日记模板</a>动作。但 Quicker 自身无法实现定时启动，该怎么办呢？</p>
+<p>这时就需要用到每个动作独一无二的 URI（统一资源标识符）和 Quicker 的 QuickerStarter.exe，配合Windows 自带的计划任务功能实现。</p>
+<ol>
+<li>在动作上「右键 - 信息 - 复制动作 URI」。</li>
+</ol>
+<p><img src="/img/in-post/untag/20314/21.png" alt="获取动作 URI" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>获取动作 URI</em></p>
+<ol start="2">
+<li>
+<p>打开「开始菜单 - Windows 管理工具 - 任务计划程序」，选择「创建基本任务」。</p>
+</li>
+<li>
+<p>依次设置名称、运行频率和时间，在操作这一步中选择「启动程序」，在程序和参数部分，分别填入以下信息：</p>
+</li>
+</ol>
+<ul>
+<li>程序或脚本：QuickerStarter 的路径。例如 <code>C:\Program Files\Quicker\QuickerStarter.exe</code>。</li>
+<li>添加参数：以 <code>runaction:</code> 为开头的动作 URI。例如 <code>runaction:d21531a6-a46d-43f8-94ee-a7ef992f4dcd</code>。</li>
+</ul>
+<p><img src="/img/in-post/untag/20314/22.png" alt="添加到计划任务" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>添加到计划任务</em></p>
+<p>完成之后，就能让日记模板这个动作每晚 8 点实现自动执行了。</p>
+<p>Quicker 动作的外部使用方法还不止这一个。比如 @zzzzls 的<a href="https://getquicker.net/sharedaction?code=83d4ee90-c0af-497a-fcb6-08d6b8d78aee">快捷启动</a>动作，可以让某个动作和某个键盘快捷键绑定。又比如将动作 URI  <code>quicker:runaction:ID</code> 作为快捷方式直接打开，或是在 AutoHotkey、VBA 中使用等。官方教程中提到了这些方法，具体的格式可以参考这篇《<a href="https://www.yuque.com/quicker/help/quicker-starter">从外部启动 Quicker 动作</a>》。</p>
+<h2 id="官方教程更系统的动作教程">官方教程：更系统的动作教程</h2>
+<p>目前 Quicker 提供了 76 个步骤模块，已经可以实现非常多的操作了。由于篇幅所限，本文无法对 Quicker 中的每一个动作步骤都进行详细介绍。所以本文更偏重于带领大家了解了整个应用的使用方式，从简单上手到能够做出自己的组合动作，再到修改、调试、分享、外部启动。</p>
+<p>好在 Quicker 有一群非常可爱的用户，开发者 @崔亮 和 Quicker 用户 @杨晴、@WilsonXuwx、@Marcus、@光量子 等人共同完成了一份 <a href="https://www.yuque.com/quicker/help">Quicker 官方教程</a>。在他们的努力下，官方教程正在逐步完善中，一些比较复杂、需要说明的步骤模块也有了对应的介绍。</p>
+<p><img src="/img/in-post/untag/20314/23.png" alt="Quicker 官方教程" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>Quicker 官方教程</em></p>
+<p>如果你对动作的某个功能感到困惑，可以通过这份官方教程详细学习使用方法。</p>
+<h2 id="总结对-windows-效率工具的看法">总结：对 Windows 效率工具的看法</h2>
+<p>Windows 的自动操作软件、效率工具其实并不少。</p>
+<p>如果你会一点 AutoHotkey、AutoIt、批处理的语法，就能编写出属于自己的自动化动作，用于自动执行重复性的任务。在脚本语言之外，按键精灵类的键鼠模拟软件也能在 Windows 上实现自动化操作，它内置的键鼠录制编辑器，使用起来相比编写脚本要简单许多。</p>
+<p>但在实际使用时，两者都有一些缺点，脚本语言使用起来都需要有一定的代码基础，遇到一些复杂的需求时，<strong>无法保证一次编写完成，可能要花很长的时间修改调试</strong>，这很容易劝退感兴趣但没有基础的用户。键鼠模拟工具则<strong>由于键鼠定位的不确定性，精准动作的运行成功率堪忧</strong>，因此很少被用作办公辅助工具，而被用在精度要求不那么高的游戏外挂制作上。这两种自动化的方式各有利弊，一个门槛较高，一个成功率堪忧。</p>
+<p>我认为，一款效率工具的主要任务就是<strong>让用户尽可能简单地完成复杂操作</strong>，而不是把大量时间放在学习如何使用效率工具本身上。Quicker 就做到了这一点，而且做得很好，Quicker 的学习曲线不同于脚本语言，它是先易后难的，不需要用户有太多的代码基础就能制作出想要的动作，哪怕完全不想动手也能在共享库中找到相应的动作，但是真正想做出优质的动作仍然需要深入学习。这种设计 <strong>兼顾了轻度用户和重度玩家、简单功能和复杂动作。</strong></p>
+<p>同时，Quicker 的设计思路非常先进，在早期版本就加入了可视化编程、多面板设计、公开共享库……这些元素在 Shortcuts 上也有明显的表现。在让每个人能够制作出属于自己的动作的同时，也有着<strong>便于操作的面板、便于分享的共享库、便于理解的操作逻辑</strong>。而且 Quicker 目前提供免费使用，未来的收费策略可能会根据动作分享数量，进行费用上的减免。以此来鼓励用户贡献更多的动作。</p>
+<p>可以说 Quicker 是博采众长，<strong>通过可视化编程的方式，降低了脚本编写的门槛，同时提供了许多现成的动作模组，显著提高了运行成功率。</strong> 是一款相当优秀的效率软件。</p>
+<p>你可以通过 <a href="https://getquicker.net/">Quicker 官网</a> 下载使用。</p>
+<hr>
+<p>注1：由于 Quicker 的版本更替很快，目前官网上能够下载到的版本是 0.11.9 版本，0.12.0 的内测版中将「动作目录」移除，用「面板翻页」代替。文中使用的版本均为 0.12.0 内测版，在面板管理、动作目录方面可能与目前版本有细小差别。</p>
+<p>注2：并未确定，详见 <a href="https://getquicker.net/Forum/ViewTopic/341">关于Quicker收费方式的考虑</a></p>
+<p>注3：Quicker 为了判断 Ctrl、ESC、CapsLock 等按键是否会被按下，会无法避免用到键盘钩子（HOOK），安全软件可能会因此弹出安全提示。Quicker 承诺不会监听和记录普通按键输入。</p>
+<p>参考资料</p>
+<ul>
+<li><a href="https://www.yuque.com/quicker">Quicker 官方教程</a></li>
+<li><a href="https://www.yuque.com/quicker/help/quicker-starter">从外部启动 Quicker 动作</a></li>
+</ul>
+<hr>
+<p><a href="https://utgd.net/article/20314/">在 UNTAG 阅读原文</a></p>
+</div>  <footer class="endnote" data-astro-cid-iwstzw75> <div class="subjects" data-astro-cid-iwstzw75> <a href="/tags/#quicker" data-astro-cid-iwstzw75>#Quicker</a><a href="/tags/#windows" data-astro-cid-iwstzw75>#Windows</a> </div> <div class="signature" data-astro-cid-iwstzw75> <a class="sign small" href="/" aria-label="沨沄的博客 首页" data-astro-cid-r6zpem2t>
+Fengyun
+</a> </div> </footer> </div> <aside data-astro-cid-iwstzw75> <nav aria-label="本页目录" data-astro-cid-iwstzw75> <h2 data-astro-cid-iwstzw75>文章目录</h2> <a class="anchor" href="#基本操作认识面板触发方式" data-astro-cid-iwstzw75> 基本操作：认识面板、触发方式 </a><a class="anchor sub" href="#quicker-的主面板" data-astro-cid-iwstzw75> Quicker 的主面板 </a><a class="anchor sub" href="#触发-quicker-的-10-种方法" data-astro-cid-iwstzw75> 触发 Quicker 的 10 种方法 </a><a class="anchor" href="#初次使用添加一个基础动作" data-astro-cid-iwstzw75> 初次使用：添加一个基础动作 </a><a class="anchor" href="#动作仓库使用共享库和简单修改" data-astro-cid-iwstzw75> 动作仓库：使用共享库和简单修改 </a><a class="anchor" href="#组合动作编写适合自己的动作" data-astro-cid-iwstzw75> 组合动作：编写适合自己的动作 </a><a class="anchor sub" href="#认识动作编辑器" data-astro-cid-iwstzw75> 认识动作编辑器 </a><a class="anchor sub" href="#编写第一个组合动作" data-astro-cid-iwstzw75> 编写第一个组合动作 </a><a class="anchor sub" href="#用到变量的组合动作" data-astro-cid-iwstzw75> 用到变量的组合动作 </a><a class="anchor sub" href="#修改和调试组合动作" data-astro-cid-iwstzw75> 修改和调试组合动作 </a><a class="anchor sub" href="#分享组合动作" data-astro-cid-iwstzw75> 分享组合动作 </a><a class="anchor" href="#高级用法外部启动-quicker-动作" data-astro-cid-iwstzw75> 高级用法：外部启动 Quicker 动作 </a><a class="anchor" href="#官方教程更系统的动作教程" data-astro-cid-iwstzw75> 官方教程：更系统的动作教程 </a><a class="anchor" href="#总结对-windows-效率工具的看法" data-astro-cid-iwstzw75> 总结：对 Windows 效率工具的看法 </a> <a href="#top" class="up" data-astro-cid-iwstzw75>
+回到顶部 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.03 10.53a.75.75 0 0 1-1.06 0L8 6.56l-3.97 3.97a.75.75 0 1 1-1.06-1.06l4.5-4.5a.75.75 0 0 1 1.06 0l4.5 4.5a.75.75 0 0 1 0 1.06" clip-rule="evenodd"></path></svg> </a> </nav> </aside> </div> <nav class="siblings" aria-label="相邻文章" data-astro-cid-iwstzw75> <a href="/2019/07/23/sspai-55841/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+上一篇
+</small> <span class="access-label"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1a4 4 0 0 1 4 4v1l.154.004A3 3 0 0 1 15 9v3a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V9a3 3 0 0 1 2.846-2.996L4 6V5a4 4 0 0 1 4-4m0 7.75a.75.75 0 0 0-.75.75v2a.75.75 0 0 0 1.5 0v-2A.75.75 0 0 0 8 8.75M8 2.5A2.5 2.5 0 0 0 5.5 5v1h5V5A2.5 2.5 0 0 0 8 2.5" clip-rule="evenodd"></path></svg>试读</span> 为电脑做一次大扫除，这里有一份清洁指南：外表篇 </a> <a class="right" href="/2019/07/30/sspai-55961/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75>
+下一篇
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 8A.75.75 0 0 1 2 7.25h10.19L9.47 4.53a.75.75 0 0 1 1.06-1.06l4 4a.75.75 0 0 1 0 1.06l-4 4a.75.75 0 1 1-1.06-1.06l2.72-2.72H2A.75.75 0 0 1 1.25 8" clip-rule="evenodd"></path></svg> </small> <span class="access-label"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1a4 4 0 0 1 4 4v1l.154.004A3 3 0 0 1 15 9v3a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V9a3 3 0 0 1 2.846-2.996L4 6V5a4 4 0 0 1 4-4m0 7.75a.75.75 0 0 0-.75.75v2a.75.75 0 0 0 1.5 0v-2A.75.75 0 0 0 8 8.75M8 2.5A2.5 2.5 0 0 0 5.5 5v1h5V5A2.5 2.5 0 0 0 8 2.5" clip-rule="evenodd"></path></svg>试读</span> 为电脑做一次大扫除，这里有一份清洁指南：内部篇 </a> </nav> </article>  </main> <footer class="wrap colophon"> <div class="signature">© 2017–2026 沨沄极客</div> <nav aria-label="页脚"> <a href="/myindex/">My Index</a> <a href="/navigation/">网页导航</a> <a href="/feed.xml">RSS</a> <a href="https://github.com/fengyunkkx/">
+GitHub <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.728 2.521a.75.75 0 0 1 .75.75v5.657a.751.751 0 0 1-1.5 0V5.083l-8.176 8.176a.75.75 0 0 1-1.061-1.06l8.176-8.177H7.07a.75.75 0 0 1 .001-1.5z"></path></svg> </a> </nav> <a class="icon" href="#top" aria-label="返回顶部" title="返回顶部"> <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 14.75a.75.75 0 0 1-.75-.75V3.81L4.53 6.53a.75.75 0 0 1-1.06-1.06l4-4a.75.75 0 0 1 1.06 0l4 4a.75.75 0 0 1-1.06 1.06L8.75 3.81V14a.75.75 0 0 1-.75.75" clip-rule="evenodd"></path></svg> </a> </footer> <script type="module">const n=document.querySelector(".menu"),t=document.querySelector(".mast");function a(e){n.setAttribute("aria-expanded",String(e)),n.setAttribute("aria-label",e?"收起导航":"打开导航"),t.toggleAttribute("data-open",e)}n.addEventListener("click",()=>a(!t.hasAttribute("data-open")));document.addEventListener("keydown",e=>{e.key==="Escape"&&t.hasAttribute("data-open")&&(a(!1),n.focus())});document.addEventListener("pointerdown",e=>{t.contains(e.target)||a(!1)});document.addEventListener("focusin",e=>{t.contains(e.target)||a(!1)});</script> <script>
+  if (
+    'serviceWorker' in navigator &&
+    ['https://ifoxfactory.com', 'https://www.ifoxfactory.com', 'https://fengyunkkx.github.io'].includes(
+      location.origin,
+    )
+  ) {
+    window.addEventListener(
+      'load',
+      async () => {
+        try {
+          const firstVisit = !navigator.serviceWorker.controller;
+          await navigator.serviceWorker.register('/sw.js');
+          if (firstVisit) {
+            const worker = (await navigator.serviceWorker.ready).active;
+            // The first page and its assets loaded before registration.
+            const assets = performance
+              .getEntriesByType('resource')
+              .map((entry) => entry.name)
+              .filter((url) => url.startsWith(location.origin + '/'));
+            worker?.postMessage({ type: 'foxgeeker-initial-page', assets });
+          }
+        } catch (error) {
+          console.warn('离线阅读暂不可用', error);
+        }
+      },
+      { once: true },
+    );
+  }
+</script> </body> </html> <script type="module">const c=document.querySelector(".share"),s=document.querySelector(".credits .status");c.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href.split("#")[0]),c.dataset.done="true",s.textContent="链接已复制",window.setTimeout(()=>{delete c.dataset.done,s.textContent=""},1800)}catch{s.textContent="请复制浏览器地址栏中的链接"}});document.querySelectorAll("[data-post-content] img").forEach(t=>{const n=()=>{if(!t.isConnected)return;const o=t.closest("a"),e=document.createElement(o?"span":"a");e instanceof HTMLAnchorElement&&(e.href=t.src,e.rel="noopener noreferrer",e.target="_blank"),e.className="missing-image",e.textContent=(t.alt&&!/\.(jpg|png|gif|jpeg|webp)$/i.test(t.alt)?t.alt+" · ":"")+"图片未能载入，打开原图 ↗",t.replaceWith(e)};t.addEventListener("error",n,{once:!0}),t.complete&&!t.naturalWidth&&n()});const r=Array.from(document.querySelectorAll("aside .anchor")),l=r.map(t=>document.getElementById(decodeURIComponent(t.hash.slice(1)))),d=document.querySelector(".progress"),u=document.documentElement;let i=-2;function a(){d.style.transform="scaleX("+Math.min(1,scrollY/Math.max(1,u.scrollHeight-innerHeight))+")";let t=l.length-1;for(;t>=0&&(l[t]?.getBoundingClientRect().top??1/0)>=innerHeight*.25;)t--;if(t!==i){if(r[i]?.removeAttribute("aria-current"),r[t]?.setAttribute("aria-current","location"),t>=0){const n=r[t].parentElement,o=r[t].getBoundingClientRect(),e=n.getBoundingClientRect();(o.bottom>e.bottom||o.top<e.top)&&(n.scrollTop+=o.top-e.top-e.height*.35)}i=t}}window.addEventListener("scroll",a,{passive:!0});window.addEventListener("resize",a);window.addEventListener("load",a);a();</script>

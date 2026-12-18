@@ -1,0 +1,330 @@
+<!DOCTYPE html><html lang="zh-CN" class="light" data-theme="light"> <head><meta charset="UTF-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="/_astro/dm-sans-latin-wght-normal.Xz1IZZA0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/noto-serif-sc-titles.woff2" as="font" type="font/woff2" crossorigin><title>给你的 Obsidian 加点标注框 · 沨沄的博客</title><meta name="description" content="经常写文档的人应该对“标注框”（callouts block）不会感到陌生。"><meta name="author" content="沨沄极客"><link rel="canonical" href="https://ifoxfactory.com/2023/03/23/untag-20124/"><link rel="alternate" type="application/rss+xml" href="/feed.xml" title="沨沄的博客"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#F5F1E6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0B1224" media="(prefers-color-scheme: dark)"><meta property="og:type" content="article"><meta property="og:url" content="https://ifoxfactory.com/2023/03/23/untag-20124/"><meta property="og:title" content="给你的 Obsidian 加点标注框 · 沨沄的博客"><meta property="og:description" content="经常写文档的人应该对“标注框”（callouts block）不会感到陌生。"><meta property="og:image" content="https://ifoxfactory.com/img/in-post/untag/20124/banner.webp"><meta property="article:published_time" content="2023-03-23T20:01:00.000Z"><script>(function(){const colors = ["#F5F1E6","#0B1224"];
+
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        const prefers = matchMedia('(prefers-color-scheme: dark)');
+        function apply() {
+          let theme;
+          try {
+            theme = localStorage.getItem('fox-theme');
+          } catch {}
+          const dark = (theme || (prefers.matches ? 'dark' : 'light')) === 'dark';
+          root.dataset.theme = dark ? 'dark' : 'light';
+          root.classList.toggle('dark', dark);
+          root.classList.toggle('light', !dark);
+          document
+            .querySelectorAll('meta[name=theme-color]')
+            .forEach((el) => (el.content = colors[dark ? 1 : 0]));
+        }
+        apply();
+        prefers.addEventListener('change', apply);
+        window.addEventListener('storage', apply);
+        window.addEventListener('pageshow', apply);
+      })();
+    })();</script><noscript><style is:global>
+        .topbar .tools {
+          display: none;
+        }
+        .mast .topbar nav {
+          display: flex;
+          position: static;
+          border: 0;
+          gap: 1rem;
+        }
+        .mast .topbar {
+          height: auto;
+          min-height: 4rem;
+          flex-wrap: wrap;
+          padding-block: 0.5rem;
+        }
+      </style></noscript><link rel="stylesheet" href="/_astro/Hills.5xVACFb3.css"><style>svg[data-astro-cid-vzfs6dvf],img[data-astro-cid-vzfs6dvf]{display:block;width:100%;height:100%;object-fit:cover}svg[data-astro-cid-vzfs6dvf]{--paper: var(--color-paper);--base: var(--color-sage-200);--light: var(--color-sage-100);--mid: var(--color-sage-500);--dark: var(--color-ink);--gold: var(--color-gold-400)}.flight[data-astro-cid-vzfs6dvf],.phone[data-astro-cid-vzfs6dvf],.bolt[data-astro-cid-vzfs6dvf]{--base: var(--color-slate-200);--light: var(--color-slate-300);--mid: var(--color-slate-500);--dark: var(--color-slate-800);--gold: var(--color-gold-200)}.code[data-astro-cid-vzfs6dvf],.film[data-astro-cid-vzfs6dvf],.folder[data-astro-cid-vzfs6dvf]{--base: var(--color-stone-200);--light: var(--color-stone-100);--mid: var(--color-slate-600);--dark: var(--color-slate-800);--gold: var(--color-rufous-400)}.photo[data-astro-cid-vzfs6dvf]{--base: var(--color-rufous-100);--light: var(--color-rufous-200);--mid: var(--color-sage-400);--gold: var(--color-gold-200)}.dark svg[data-astro-cid-vzfs6dvf]{filter:brightness(.88)}
+span[data-astro-cid-n7lyrcop]{white-space:nowrap}
+</style><link rel="stylesheet" href="/_astro/Masthead.C9nE8-S2.css"><link rel="stylesheet" href="/_astro/_..JW4LBGDz.css"></head> <body id="top"> <a href="#main" class="skip-link">
+跳到正文
+</a> <header class="mast"> <div class="wrap topbar"> <a class="brand" href="/" aria-label="沨沄的博客 首页"> <svg width="40" height="40" viewBox="212 212 600 600" style="color: var(--rufous)" aria-hidden="true" focusable="false">
+  <path transform="translate(218 218) scale(6)" fill="currentColor" fill-rule="evenodd" d="M2 27 17 24Q20 19 24 17L23 2 36 13 52 1Q53 13 49 24C51 40 69 47 60 69Q79 55 79 22C105 43 100 79 79 91Q68 97 48 97H12Q13 90 21 88L22 68 15 72Q17 54 33 38Q9 39 2 27Z
+       M20 26Q25 20 33 20Q30 32 20 26Z
+       M31 73 30 89H44Q36 82 39 72 41 66 51 59 33 60 31 73Z" />
+</svg> <span>沨沄的博客</span> </a> <nav id="navigation" aria-label="主导航"> <a href="/" aria-current="location"> 文章 </a><a href="/tags/"> 标签 </a><a href="/about/"> 关于 </a> </nav> <div class="tools"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var g=Object.defineProperty;var w=(c,s,d)=>s in c?g(c,s,{enumerable:!0,configurable:!0,writable:!0,value:d}):c[s]=d;var l=(c,s,d)=>w(c,typeof s!="symbol"?s+"":s,d);var E=new Set(["__proto__","constructor","prototype"]);{let c={0:t=>y(t),1:t=>d(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(d(t)),5:t=>new Set(d(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>Number.POSITIVE_INFINITY*t},s=t=>{let[p,e]=t;return p in c?c[p](e):void 0},d=t=>t.map(s),y=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([p,e])=>[p,s(e)]));class f extends HTMLElement{constructor(){super(...arguments);l(this,"Component");l(this,"hydrator");l(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let n=this.querySelectorAll("astro-slot"),r={},i=this.querySelectorAll("template[data-astro-template]");for(let o of i){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("data-astro-template")||"default"]=o.innerHTML,o.remove())}for(let o of n){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("name")||"default"]=o.innerHTML)}let u;try{u=this.hasAttribute("props")?y(JSON.parse(this.getAttribute("props"))):{}}catch(o){let a=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(a+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${a}`,this.getAttribute("props"),o),o}let h;await this.hydrator(this)(this.Component,u,r,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});l(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),n.disconnect(),this.childrenConnectedCallback()},n=new MutationObserver(()=>{var r;((r=this.lastChild)==null?void 0:r.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});n.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}getRetryImportUrl(e){let n=new URL(e,document.baseURI),r=`astro-retry=${Date.now()}`,i=n.hash.replace(/^#/,"");return n.hash=i?`${i}&${r}`:r,n.toString()}async importWithRetry(e){try{return await import(e)}catch(n){return await new Promise(r=>setTimeout(r,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let n=this.getAttribute("component-url"),r=new CustomEvent("astro:hydration-error",{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:n}});this.dispatchEvent(r)&&console.error(`[astro-island] Error hydrating ${n}`,e)}async start(){let e=JSON.parse(this.getAttribute("opts")),n=this.getAttribute("client");if(Astro[n]===void 0){window.addEventListener(`astro:${n}`,()=>this.start(),{once:!0});return}try{await Astro[n](async()=>{let r=this.getAttribute("renderer-url");try{let[i,{default:u}]=await Promise.all([this.importWithRetry(this.getAttribute("component-url")),r?this.importWithRetry(r):Promise.resolve({default:()=>()=>{}})]),h=this.getAttribute("component-export")||"default";if(h.includes(".")){this.Component=i;for(let m of h.split(".")){if(E.has(m)||!this.Component||typeof this.Component!="object"&&typeof this.Component!="function"||!Object.hasOwn(this.Component,m))throw new Error(`Invalid component export path: ${h}`);this.Component=this.Component[m]}}else{if(E.has(h))throw new Error(`Invalid component export path: ${h}`);this.Component=i[h]}return this.hydrator=u,this.hydrate}catch(i){return this.handleHydrationError(i),()=>{}}},e,this)}catch(r){this.handleHydrationError(r)}}attributeChangedCallback(){this.hydrate()}}l(f,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",f)}})();</script><astro-island uid="Z16j5r4" prefix="r19" component-url="/_astro/Controls.BAW9q9ad.js" component-export="default" renderer-url="/_astro/client.CCOBmp9K.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;Controls&quot;,&quot;value&quot;:true}" await-children><div class="header-controls"><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="搜索文章" id="react-aria-_r19R_d_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0m-.82 4.74a6 6 0 1 1 1.06-1.06l2.79 2.79a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd"></path></svg></button><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="切换到深色模式" id="react-aria-_r19R_e_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="day" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 3a.75.75 0 0 1-.75-.75V.75a.75.75 0 0 1 1.5 0v1.5A.75.75 0 0 1 8 3m0 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8m-.75 3.25a.75.75 0 0 0 1.5 0v-1.5a.75.75 0 0 0-1.5 0zM13 8a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5A.75.75 0 0 1 13 8M.75 7.25a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 0-1.5zm10.786-2.786a.75.75 0 0 1 0-1.06l1.06-1.06a.75.75 0 0 1 1.06 1.06l-1.06 1.06a.75.75 0 0 1-1.06 0m-9.193 8.132a.75.75 0 0 0 1.06 1.06l1.062-1.06a.75.75 0 0 0-1.061-1.06zm9.193-1.06a.75.75 0 0 1 1.06 0l1.06 1.06a.75.75 0 0 1-1.06 1.06l-1.06-1.06a.75.75 0 0 1 0-1.06M3.404 2.343a.75.75 0 0 0-1.06 1.06l1.06 1.061a.75.75 0 1 0 1.06-1.06z" clip-rule="evenodd"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="night" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 13.5a5.5 5.5 0 0 0 2.263-10.514 5.5 5.5 0 0 1-7.278 7.278A5.5 5.5 0 0 0 8 13.5M1.045 8.795a7.001 7.001 0 1 0 7.75-7.75l-.028-.003A7 7 0 0 0 8 1c-.527 0-.59.842-.185 1.18a4 4 0 0 1 .342.322A4 4 0 1 1 2.18 7.814C1.842 7.41 1 7.474 1 8a7 7 0 0 0 .045.794" clip-rule="evenodd"></path></svg></button></div><!--astro:end--></astro-island> <button class="icon menu" aria-label="打开导航" aria-controls="navigation" aria-expanded="false"> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 3.25A.75.75 0 0 1 2 2.5h12A.75.75 0 0 1 14 4H2a.75.75 0 0 1-.75-.75m0 4.75A.75.75 0 0 1 2 7.25h12a.75.75 0 0 1 0 1.5H2A.75.75 0 0 1 1.25 8M2 12a.75.75 0 0 0 0 1.5h12a.75.75 0 0 0 0-1.5z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 3.47a.75.75 0 0 1 1.06 0L8 6.94l3.47-3.47a.75.75 0 1 1 1.06 1.06L9.06 8l3.47 3.47a.75.75 0 1 1-1.06 1.06L8 9.06l-3.47 3.47a.75.75 0 0 1-1.06-1.06L6.94 8 3.47 4.53a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </button> </div> </div> </header> <main id="main">  <div class="progress" aria-hidden="true" data-astro-cid-iwstzw75></div> <article class="wrap reading" data-astro-cid-iwstzw75> <a href="/#stories" class="back" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+返回文章目录
+</a> <header class="headline" data-astro-cid-iwstzw75> <div class="title" data-astro-cid-iwstzw75> <!-- prettier-ignore --> <h1 id="给你的-obsidian-加点标注框" class="editorial" data-astro-cid-iwstzw75>给<span data-astro-cid-n7lyrcop>你的</span> Obsidian <span data-astro-cid-n7lyrcop>加点</span>标注框</h1>  <div class="credits" data-astro-cid-iwstzw75> <a href="/about/" rel="author" data-astro-cid-iwstzw75> 沨沄极客 </a> <time datetime="2023-03-23T20:01:00.000Z" data-astro-cid-iwstzw75>2023.03.23</time> <span class="reading-time" data-astro-cid-iwstzw75>约 5 分钟</span>  <button class="icon share" type="button" aria-label="复制文章链接" title="复制文章链接" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 6.53a.75.75 0 0 1 1.06 1.061l-.727.727a2.743 2.743 0 0 0 3.879 3.879l.727-.727a.75.75 0 0 1 1.06 1.06l-.726.727a4.243 4.243 0 0 1-6-6zm8 1.879a.75.75 0 0 0 1.06 1.06l.727-.726a4.243 4.243 0 0 0-6-6l-.727.727a.75.75 0 0 0 1.061 1.06l.727-.727a2.743 2.743 0 0 1 3.879 3.879zm-.94-1.879a.75.75 0 1 0-1.06-1.06l-4 4a.75.75 0 1 0 1.06 1.06z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.5 8a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0M15 8A7 7 0 1 1 1 8a7 7 0 0 1 14 0m-3.9-1.55a.75.75 0 1 0-1.2-.9L7.419 8.858 6.03 7.47a.75.75 0 0 0-1.06 1.06l2 2a.75.75 0 0 0 1.13-.08z" clip-rule="evenodd"></path></svg> </button> <span class="status" role="status" data-astro-cid-iwstzw75></span> </div> </div> <a href="/img/in-post/untag/20124/banner.webp" class="plate banner" aria-label="查看完整题图" data-astro-cid-iwstzw75> <img src="/img/in-post/untag/20124/banner.webp" width="400" height="240" loading="lazy" decoding="async" alt="" data-astro-cid-vzfs6dvf> </a> </header> <div class="body-grid" data-astro-cid-iwstzw75> <div class="measure" data-astro-cid-iwstzw75> <details class="article-index" data-astro-cid-iwstzw75> <summary data-astro-cid-iwstzw75>
+文章目录
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M2.97 5.47a.75.75 0 0 1 1.06 0L8 9.44l3.97-3.97a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </summary> <a href="#什么是标注框" data-astro-cid-iwstzw75> 什么是标注框 </a><a href="#obsidian-中的标注框" data-astro-cid-iwstzw75> Obsidian 中的标注框 </a><a href="#obsidian-官方的标注框写法" data-astro-cid-iwstzw75> Obsidian 官方的标注框写法 </a><a href="#obsidian-admonition-插件的标注框写法" data-astro-cid-iwstzw75> Obsidian Admonition 插件的标注框写法 </a><a href="#转标注框的-quicker-动作" data-astro-cid-iwstzw75> 转标注框的 Quicker 动作 </a><a href="#应该使用哪一种" data-astro-cid-iwstzw75> 应该使用哪一种？ </a> </details> <div class="prose" data-post-content data-astro-cid-iwstzw75><p>经常写文档的人应该对“标注框”（callouts block）不会感到陌生。</p>
+<h2 id="什么是标注框">什么是标注框</h2>
+<p>所谓标注框，就是一种带有小图标、标题、背景色的一小段文本样式，有时候还会提供折叠功能。有点类似 Markdown 中的 <code>&gt;</code> 引言块，但更加醒目。往往用于诸如提示、警告之类的用途，也经常被称为“谏言块”（admonition）。</p>
+<p><img src="/img/in-post/untag/20124/01.png" alt="基础标注框" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>基础标注框</em></p>
+<p>在 <a href="https://daringfireball.net/projects/markdown/">标准 Markdown 规范</a> 和非常流行的 <a href="https://github.github.com/gfm/">Github 式 Markdown 规范</a> 中，对于“标注框”都没有明确的定义，连 Markdown 扩展语法中也不见踪迹。因此，关于标注框这件事，各家都是采用各自的语法来实现，不同语法之间互不通用。</p>
+<h2 id="obsidian-中的标注框">Obsidian 中的标注框</h2>
+<p>目前 Obsidian 有两种方式实现标注框。</p>
+<ol>
+<li>
+<p>官方的 <a href="https://help.obsidian.md/Editing+and+formatting/Callouts">Callouts</a> 标准（从 Obsidian 0.14 版本开始可用）。</p>
+</li>
+<li>
+<p>第三方插件 <a href="https://github.com/valentine195/obsidian-admonition">Obsidian Admonition</a> 的标注框标准（兼容官方标准）。</p>
+</li>
+</ol>
+<h2 id="obsidian-官方的标注框写法">Obsidian 官方的标注框写法</h2>
+<p>Obsidian 的官方写法借助了 Markdown 中的引言块写法：<code>&gt;</code> ，在后面加上 <code>[!标注类型]</code> 就可以添加对应种类的标注框了。</p>
+<p>具体能用的标注类型也有不少，<code>tip</code>、<code>success</code>、<code>warning</code>、<code>example</code> 这些看文档时常见的类型都做了支持。</p>
+<pre><code>&gt; [!info]
+&gt; 这是一个标注框
+&gt; 它支持 **Markdown 语法**、 [[内部链接|Wikilinks]] 和 [[嵌入文件|embeds]]。
+</code></pre>
+<p><img src="/img/in-post/untag/20124/01.png" alt="基础标注框" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>基础标注框</em></p>
+<p>还可以在标题上添加更多文字信息，改掉原来的 Info 字样。</p>
+<pre><code>&gt; [!tip] 小技巧
+&gt; 这个小技巧的标题不是默认的 “Tip”
+</code></pre>
+<p><img src="/img/in-post/untag/20124/02.png" alt="自定义名称的标注框" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>自定义名称的标注框</em></p>
+<p>还有更复杂一些的嵌套标注框：</p>
+<pre><code>&gt; [!question] 标注框可以被嵌套吗？
+&gt; &gt; [!success] 当然
+&gt; &gt; &gt; [!example] 第三层嵌套
+</code></pre>
+<p><img src="/img/in-post/untag/20124/03.png" alt="嵌套标注框" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>嵌套标注框</em></p>
+<p>在 <code>&gt; [!标注]</code> 后，添加一个加号（<code>+</code>）或减号（<code>-</code>） 就可以将其设置为折叠标注框，加号是默认展开，减号是默认折叠。</p>
+<p>官方的标注框还有一大优势，它能够被官方的 Publish 服务支持。</p>
+<p>附：以下是所有支持的标注类型，它们已经有了一套默认的图标和配色，开箱即用。具体的样式可以参考 <a href="https://help.obsidian.md/Editing+and+formatting/Callouts#Supported+types">Obsidian 标注框支持的样式</a> 文档。</p>
+<table>
+<thead>
+<tr>
+<th>标注类型</th>
+<th>别名</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Note</td>
+<td></td>
+</tr>
+<tr>
+<td>Abstract</td>
+<td><code>summary</code>, <code>tldr</code></td>
+</tr>
+<tr>
+<td>Info</td>
+<td></td>
+</tr>
+<tr>
+<td>Todo</td>
+<td></td>
+</tr>
+<tr>
+<td>Tip</td>
+<td><code>hint</code>, <code>important</code></td>
+</tr>
+<tr>
+<td>Success</td>
+<td><code>check</code>, <code>done</code></td>
+</tr>
+<tr>
+<td>Question</td>
+<td><code>help</code>, <code>faq</code></td>
+</tr>
+<tr>
+<td>Warning</td>
+<td><code>caution</code>,&nbsp;<code>attention</code></td>
+</tr>
+<tr>
+<td>Failure</td>
+<td><code>fail</code>,&nbsp;<code>missing</code></td>
+</tr>
+<tr>
+<td>Danger</td>
+<td><code>error</code></td>
+</tr>
+<tr>
+<td>Bug</td>
+<td></td>
+</tr>
+<tr>
+<td>Example</td>
+<td></td>
+</tr>
+<tr>
+<td>Quote</td>
+<td><code>cite</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="obsidian-admonition-插件的标注框写法">Obsidian Admonition 插件的标注框写法</h2>
+<p>Obsidian Admonition 插件要比官方功能更早推出，在它的历史版本中一共有三套标注框语法。分别是沿用至今的<a href="https://github.com/valentine195/obsidian-admonition#usage">代码块语法</a>、实验性质的<a href="https://github.com/valentine195/obsidian-admonition#non-code-block-admonitions">非代码块语法</a>（已移除）、<a href="https://learn.microsoft.com/en-us/contribute/markdown-reference">微软文档语法</a>（已移除）。</p>
+<p>在官方功能推出后，它对官方的标注框做了增强支持，允许开启“始终启用折叠”之类的选项。并且保证“现有的所有标注框永久有效”，所以你仍然可以了解一下它的写法，并在笔记中继续使用。</p>
+<p><a href="https://github.com/valentine195/obsidian-admonition">🔗 Obsidian Admonition 插件</a></p>
+<p>最简单的用法就是在代码块后添加一个 <code>ad-标注类别</code> 的标注。</p>
+<pre><code>```ad-tip
+标注框正文内容
+```
+</code></pre>
+<p><img src="/img/in-post/untag/20124/04.png" alt="简单标注框" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>简单标注框</em></p>
+<p>接下来是完整的用法，能够自定义标题、折叠功能、图标和颜色。注意顺序不要写错。</p>
+<pre><code>```ad-&lt;type&gt; # 标注框类型
+title:                  # 自定义标题
+collapse:               # 启用折叠功能，输入 `open` 或者 `close`
+icon:                   # 自定义图标，支持 FontAwesome 和 RPGAwesome
+color:                  # 自定义颜色，支持 `200, 200, 200` 的 RGB 颜色写法
+标注框正文内容
+```
+</code></pre>
+<p>嵌套的用法就更直接了，通过往外层添加更多的代码框符号就可以了，这本身也是代码框的标准写法。</p>
+<pre><code>`````ad-question
+title: 标注框可以被嵌套吗？
+collapse: open
+
+````ad-success
+title: 当然
+
+```ad-example
+title: 第三层嵌套
+collapse: close
+```
+
+````
+
+`````
+</code></pre>
+<p><img src="/img/in-post/untag/20124/05.png" alt="嵌套标注框" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>嵌套标注框</em></p>
+<p>由于借用了代码块的写法，所以相比官方写法还有一个额外的问题，如果想在标注框中再套一层代码块应该怎么写？</p>
+<p>答案是用 <code>~~~</code> 或者 Tab 缩进来解决，Tab 时没有办法再附加代码高亮效果。</p>
+<pre><code>```ad-example
+用 ~~~ 包含一些代码
+
+~~~python
+def code:
+	print('some code')
+~~~
+
+```
+</code></pre>
+<pre><code>```ad-example
+用 Tab 包含一些代码
+
+	def code:
+		print('some code')
+
+```
+</code></pre>
+<p><img src="/img/in-post/untag/20124/06.png" alt="带代码块的标注框" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>带代码块的标注框</em></p>
+<p>Obsidian Admonition 可以有限地支持官方的 Publish 服务，具体实现方法是在通过私有域名部署 Obsidian Publish 的时候，添加一部分 JS 代码来实现的。相比直接用官方写法，终归是麻烦了一点。</p>
+<p>Obsidian Admonition 插件支持的种类差别不大，支持的别名更丰富。</p>
+<table>
+<thead>
+<tr>
+<th>标注类型</th>
+<th>别名</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>note</td>
+<td><code>note</code>, <code>seealso</code></td>
+</tr>
+<tr>
+<td>abstract</td>
+<td><code>abstract</code>, <code>summary</code>, <code>tldr</code></td>
+</tr>
+<tr>
+<td>info</td>
+<td><code>info</code>, <code>todo</code></td>
+</tr>
+<tr>
+<td>tip</td>
+<td><code>tip</code>, <code>hint</code>, <code>important</code></td>
+</tr>
+<tr>
+<td>success</td>
+<td><code>success</code>, <code>check</code>, <code>done</code></td>
+</tr>
+<tr>
+<td>question</td>
+<td><code>question</code>, <code>help</code>, <code>faq</code></td>
+</tr>
+<tr>
+<td>warning</td>
+<td><code>warning</code>, <code>caution</code>, <code>attention</code></td>
+</tr>
+<tr>
+<td>failure</td>
+<td><code>failure</code>, <code>fail</code>, <code>missing</code></td>
+</tr>
+<tr>
+<td>danger</td>
+<td><code>danger</code>, <code>error</code></td>
+</tr>
+<tr>
+<td>bug</td>
+<td><code>bug</code></td>
+</tr>
+<tr>
+<td>example</td>
+<td><code>example</code></td>
+</tr>
+<tr>
+<td>quote</td>
+<td><code>quote</code>, <code>cite</code></td>
+</tr>
+</tbody>
+</table>
+<p>Obsidian Admonition 插件还提供了一些配置项，它提供了专属的设置界面进行配置，允许你一次性调整是否开启折叠、允许 Markdown 标题（支持 LaTeX）、定制标注框样式、添加复制按钮等。更适合喜欢自定义的用户。</p>
+<p><img src="/img/in-post/untag/20124/07.png" alt="设置项" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>设置项</em></p>
+<h2 id="转标注框的-quicker-动作">转标注框的 Quicker 动作</h2>
+<p>很多时候我们已经写完了一段内容，要将其中的一部分转换为带标注框的样式。如果用 Obsidian 自带的样式，就需要逐行添加 <code>&gt;</code> ，再查一查 <code>&gt; [!info]</code> 的语法，似乎有一点麻烦。</p>
+<p>所以我做了一个 Quicker 动作，可以将一段文本转换为带标注框的样式。</p>
+<p><a href="https://getquicker.net/Sharedaction?code=fcc749a7-6412-44d3-c361-08db2ab3ed80">🔗 获取 Quicker 动作</a></p>
+<p><img src="/img/in-post/untag/20124/08.gif" alt="快速转标注框" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>快速转标注框</em></p>
+<h2 id="应该使用哪一种">应该使用哪一种？</h2>
+<p>我更推荐 Obsidian 官方的标注框写法，样式足够美观，语法足够简洁，有官方的支持，还有“用加减符号来添加折叠功能”的这样的巧思，实在叫人没什么理由拒绝。</p>
+<p>Obsidian Admonition 则更适合需要额外定制的用户，在需要定制颜色、图标的情况下是不二之选。</p>
+<p>我想开发者应该会更喜欢 Admonition 的“类代码块语法”。因为开发者在使用代码块的时候，本来也需要在代码块标记后添加 python、js 这样的标注来添加语言高亮，Admonition 只是一种特殊的语言标注而已。不需要费额外的力气就能上手这种写法。</p>
+<p>而我个人从 Obsidian 的早期版本就开始使用 Admonition，已经在大量笔记中使用、甚至在模板中都添加了这个写法，既然插件已经保证会保持向下兼容性，那么同样建议老用户继续使用 Admonition 插件。</p>
+<hr>
+<p><a href="https://utgd.net/article/20124/">在 UNTAG 阅读原文</a></p>
+</div>  <footer class="endnote" data-astro-cid-iwstzw75> <div class="subjects" data-astro-cid-iwstzw75> <a href="/tags/#obsidian" data-astro-cid-iwstzw75>#Obsidian</a><a href="/tags/#%E7%AC%94%E8%AE%B0%E5%86%99%E4%BD%9C" data-astro-cid-iwstzw75>#笔记写作</a> </div> <div class="signature" data-astro-cid-iwstzw75> <a class="sign small" href="/" aria-label="沨沄的博客 首页" data-astro-cid-r6zpem2t>
+Fengyun
+</a> </div> </footer> </div> <aside data-astro-cid-iwstzw75> <nav aria-label="本页目录" data-astro-cid-iwstzw75> <h2 data-astro-cid-iwstzw75>文章目录</h2> <a class="anchor" href="#什么是标注框" data-astro-cid-iwstzw75> 什么是标注框 </a><a class="anchor" href="#obsidian-中的标注框" data-astro-cid-iwstzw75> Obsidian 中的标注框 </a><a class="anchor" href="#obsidian-官方的标注框写法" data-astro-cid-iwstzw75> Obsidian 官方的标注框写法 </a><a class="anchor" href="#obsidian-admonition-插件的标注框写法" data-astro-cid-iwstzw75> Obsidian Admonition 插件的标注框写法 </a><a class="anchor" href="#转标注框的-quicker-动作" data-astro-cid-iwstzw75> 转标注框的 Quicker 动作 </a><a class="anchor" href="#应该使用哪一种" data-astro-cid-iwstzw75> 应该使用哪一种？ </a> <a href="#top" class="up" data-astro-cid-iwstzw75>
+回到顶部 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.03 10.53a.75.75 0 0 1-1.06 0L8 6.56l-3.97 3.97a.75.75 0 1 1-1.06-1.06l4.5-4.5a.75.75 0 0 1 1.06 0l4.5 4.5a.75.75 0 0 1 0 1.06" clip-rule="evenodd"></path></svg> </a> </nav> </aside> </div> <nav class="siblings" aria-label="相邻文章" data-astro-cid-iwstzw75> <a href="/2023/02/24/untag-10167/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+上一篇
+</small>  Bing Chat 从惊艳到阉割 </a> <a class="right" href="/2023/04/20/untag-20146/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75>
+下一篇
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 8A.75.75 0 0 1 2 7.25h10.19L9.47 4.53a.75.75 0 0 1 1.06-1.06l4 4a.75.75 0 0 1 0 1.06l-4 4a.75.75 0 1 1-1.06-1.06l2.72-2.72H2A.75.75 0 0 1 1.25 8" clip-rule="evenodd"></path></svg> </small>  受 TeamSmart AI 启发，用 Poe 组一个 AI Team </a> </nav> </article>  </main> <footer class="wrap colophon"> <div class="signature">© 2017–2026 沨沄极客</div> <nav aria-label="页脚"> <a href="/myindex/">My Index</a> <a href="/navigation/">网页导航</a> <a href="/feed.xml">RSS</a> <a href="https://github.com/fengyunkkx/">
+GitHub <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.728 2.521a.75.75 0 0 1 .75.75v5.657a.751.751 0 0 1-1.5 0V5.083l-8.176 8.176a.75.75 0 0 1-1.061-1.06l8.176-8.177H7.07a.75.75 0 0 1 .001-1.5z"></path></svg> </a> </nav> <a class="icon" href="#top" aria-label="返回顶部" title="返回顶部"> <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 14.75a.75.75 0 0 1-.75-.75V3.81L4.53 6.53a.75.75 0 0 1-1.06-1.06l4-4a.75.75 0 0 1 1.06 0l4 4a.75.75 0 0 1-1.06 1.06L8.75 3.81V14a.75.75 0 0 1-.75.75" clip-rule="evenodd"></path></svg> </a> </footer> <script type="module">const n=document.querySelector(".menu"),t=document.querySelector(".mast");function a(e){n.setAttribute("aria-expanded",String(e)),n.setAttribute("aria-label",e?"收起导航":"打开导航"),t.toggleAttribute("data-open",e)}n.addEventListener("click",()=>a(!t.hasAttribute("data-open")));document.addEventListener("keydown",e=>{e.key==="Escape"&&t.hasAttribute("data-open")&&(a(!1),n.focus())});document.addEventListener("pointerdown",e=>{t.contains(e.target)||a(!1)});document.addEventListener("focusin",e=>{t.contains(e.target)||a(!1)});</script> <script>
+  if (
+    'serviceWorker' in navigator &&
+    ['https://ifoxfactory.com', 'https://www.ifoxfactory.com', 'https://fengyunkkx.github.io'].includes(
+      location.origin,
+    )
+  ) {
+    window.addEventListener(
+      'load',
+      async () => {
+        try {
+          const firstVisit = !navigator.serviceWorker.controller;
+          await navigator.serviceWorker.register('/sw.js');
+          if (firstVisit) {
+            const worker = (await navigator.serviceWorker.ready).active;
+            // The first page and its assets loaded before registration.
+            const assets = performance
+              .getEntriesByType('resource')
+              .map((entry) => entry.name)
+              .filter((url) => url.startsWith(location.origin + '/'));
+            worker?.postMessage({ type: 'foxgeeker-initial-page', assets });
+          }
+        } catch (error) {
+          console.warn('离线阅读暂不可用', error);
+        }
+      },
+      { once: true },
+    );
+  }
+</script> </body> </html> <script type="module">const c=document.querySelector(".share"),s=document.querySelector(".credits .status");c.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href.split("#")[0]),c.dataset.done="true",s.textContent="链接已复制",window.setTimeout(()=>{delete c.dataset.done,s.textContent=""},1800)}catch{s.textContent="请复制浏览器地址栏中的链接"}});document.querySelectorAll("[data-post-content] img").forEach(t=>{const n=()=>{if(!t.isConnected)return;const o=t.closest("a"),e=document.createElement(o?"span":"a");e instanceof HTMLAnchorElement&&(e.href=t.src,e.rel="noopener noreferrer",e.target="_blank"),e.className="missing-image",e.textContent=(t.alt&&!/\.(jpg|png|gif|jpeg|webp)$/i.test(t.alt)?t.alt+" · ":"")+"图片未能载入，打开原图 ↗",t.replaceWith(e)};t.addEventListener("error",n,{once:!0}),t.complete&&!t.naturalWidth&&n()});const r=Array.from(document.querySelectorAll("aside .anchor")),l=r.map(t=>document.getElementById(decodeURIComponent(t.hash.slice(1)))),d=document.querySelector(".progress"),u=document.documentElement;let i=-2;function a(){d.style.transform="scaleX("+Math.min(1,scrollY/Math.max(1,u.scrollHeight-innerHeight))+")";let t=l.length-1;for(;t>=0&&(l[t]?.getBoundingClientRect().top??1/0)>=innerHeight*.25;)t--;if(t!==i){if(r[i]?.removeAttribute("aria-current"),r[t]?.setAttribute("aria-current","location"),t>=0){const n=r[t].parentElement,o=r[t].getBoundingClientRect(),e=n.getBoundingClientRect();(o.bottom>e.bottom||o.top<e.top)&&(n.scrollTop+=o.top-e.top-e.height*.35)}i=t}}window.addEventListener("scroll",a,{passive:!0});window.addEventListener("resize",a);window.addEventListener("load",a);a();</script>

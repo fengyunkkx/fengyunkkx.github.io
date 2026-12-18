@@ -1,0 +1,187 @@
+<!DOCTYPE html><html lang="zh-CN" class="light" data-theme="light"> <head><meta charset="UTF-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="/_astro/dm-sans-latin-wght-normal.Xz1IZZA0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/noto-serif-sc-titles.woff2" as="font" type="font/woff2" crossorigin><title>Obsidian 的手机端同步方案，iOS + Git + Shortcuts 实现自动同步 · 沨沄的博客</title><meta name="description" content="Obsidian 已经成为许多人的首选笔记应用，但如何在多个设备上同步你的 Obsidian 仓库，仍然是一个问题。"><meta name="author" content="沨沄极客"><link rel="canonical" href="https://ifoxfactory.com/2023/10/26/untag-20315/"><link rel="alternate" type="application/rss+xml" href="/feed.xml" title="沨沄的博客"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#F5F1E6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0B1224" media="(prefers-color-scheme: dark)"><meta property="og:type" content="article"><meta property="og:url" content="https://ifoxfactory.com/2023/10/26/untag-20315/"><meta property="og:title" content="Obsidian 的手机端同步方案，iOS + Git + Shortcuts 实现自动同步 · 沨沄的博客"><meta property="og:description" content="Obsidian 已经成为许多人的首选笔记应用，但如何在多个设备上同步你的 Obsidian 仓库，仍然是一个问题。"><meta property="og:image" content="https://ifoxfactory.com/img/in-post/untag/20315/banner.webp"><meta property="article:published_time" content="2023-10-26T19:02:00.000Z"><script>(function(){const colors = ["#F5F1E6","#0B1224"];
+
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        const prefers = matchMedia('(prefers-color-scheme: dark)');
+        function apply() {
+          let theme;
+          try {
+            theme = localStorage.getItem('fox-theme');
+          } catch {}
+          const dark = (theme || (prefers.matches ? 'dark' : 'light')) === 'dark';
+          root.dataset.theme = dark ? 'dark' : 'light';
+          root.classList.toggle('dark', dark);
+          root.classList.toggle('light', !dark);
+          document
+            .querySelectorAll('meta[name=theme-color]')
+            .forEach((el) => (el.content = colors[dark ? 1 : 0]));
+        }
+        apply();
+        prefers.addEventListener('change', apply);
+        window.addEventListener('storage', apply);
+        window.addEventListener('pageshow', apply);
+      })();
+    })();</script><noscript><style is:global>
+        .topbar .tools {
+          display: none;
+        }
+        .mast .topbar nav {
+          display: flex;
+          position: static;
+          border: 0;
+          gap: 1rem;
+        }
+        .mast .topbar {
+          height: auto;
+          min-height: 4rem;
+          flex-wrap: wrap;
+          padding-block: 0.5rem;
+        }
+      </style></noscript><link rel="stylesheet" href="/_astro/Hills.5xVACFb3.css"><style>svg[data-astro-cid-vzfs6dvf],img[data-astro-cid-vzfs6dvf]{display:block;width:100%;height:100%;object-fit:cover}svg[data-astro-cid-vzfs6dvf]{--paper: var(--color-paper);--base: var(--color-sage-200);--light: var(--color-sage-100);--mid: var(--color-sage-500);--dark: var(--color-ink);--gold: var(--color-gold-400)}.flight[data-astro-cid-vzfs6dvf],.phone[data-astro-cid-vzfs6dvf],.bolt[data-astro-cid-vzfs6dvf]{--base: var(--color-slate-200);--light: var(--color-slate-300);--mid: var(--color-slate-500);--dark: var(--color-slate-800);--gold: var(--color-gold-200)}.code[data-astro-cid-vzfs6dvf],.film[data-astro-cid-vzfs6dvf],.folder[data-astro-cid-vzfs6dvf]{--base: var(--color-stone-200);--light: var(--color-stone-100);--mid: var(--color-slate-600);--dark: var(--color-slate-800);--gold: var(--color-rufous-400)}.photo[data-astro-cid-vzfs6dvf]{--base: var(--color-rufous-100);--light: var(--color-rufous-200);--mid: var(--color-sage-400);--gold: var(--color-gold-200)}.dark svg[data-astro-cid-vzfs6dvf]{filter:brightness(.88)}
+span[data-astro-cid-n7lyrcop]{white-space:nowrap}
+</style><link rel="stylesheet" href="/_astro/Masthead.C9nE8-S2.css"><link rel="stylesheet" href="/_astro/_..JW4LBGDz.css"></head> <body id="top"> <a href="#main" class="skip-link">
+跳到正文
+</a> <header class="mast"> <div class="wrap topbar"> <a class="brand" href="/" aria-label="沨沄的博客 首页"> <svg width="40" height="40" viewBox="212 212 600 600" style="color: var(--rufous)" aria-hidden="true" focusable="false">
+  <path transform="translate(218 218) scale(6)" fill="currentColor" fill-rule="evenodd" d="M2 27 17 24Q20 19 24 17L23 2 36 13 52 1Q53 13 49 24C51 40 69 47 60 69Q79 55 79 22C105 43 100 79 79 91Q68 97 48 97H12Q13 90 21 88L22 68 15 72Q17 54 33 38Q9 39 2 27Z
+       M20 26Q25 20 33 20Q30 32 20 26Z
+       M31 73 30 89H44Q36 82 39 72 41 66 51 59 33 60 31 73Z" />
+</svg> <span>沨沄的博客</span> </a> <nav id="navigation" aria-label="主导航"> <a href="/" aria-current="location"> 文章 </a><a href="/tags/"> 标签 </a><a href="/about/"> 关于 </a> </nav> <div class="tools"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var g=Object.defineProperty;var w=(c,s,d)=>s in c?g(c,s,{enumerable:!0,configurable:!0,writable:!0,value:d}):c[s]=d;var l=(c,s,d)=>w(c,typeof s!="symbol"?s+"":s,d);var E=new Set(["__proto__","constructor","prototype"]);{let c={0:t=>y(t),1:t=>d(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(d(t)),5:t=>new Set(d(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>Number.POSITIVE_INFINITY*t},s=t=>{let[p,e]=t;return p in c?c[p](e):void 0},d=t=>t.map(s),y=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([p,e])=>[p,s(e)]));class f extends HTMLElement{constructor(){super(...arguments);l(this,"Component");l(this,"hydrator");l(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let n=this.querySelectorAll("astro-slot"),r={},i=this.querySelectorAll("template[data-astro-template]");for(let o of i){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("data-astro-template")||"default"]=o.innerHTML,o.remove())}for(let o of n){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("name")||"default"]=o.innerHTML)}let u;try{u=this.hasAttribute("props")?y(JSON.parse(this.getAttribute("props"))):{}}catch(o){let a=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(a+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${a}`,this.getAttribute("props"),o),o}let h;await this.hydrator(this)(this.Component,u,r,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});l(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),n.disconnect(),this.childrenConnectedCallback()},n=new MutationObserver(()=>{var r;((r=this.lastChild)==null?void 0:r.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});n.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}getRetryImportUrl(e){let n=new URL(e,document.baseURI),r=`astro-retry=${Date.now()}`,i=n.hash.replace(/^#/,"");return n.hash=i?`${i}&${r}`:r,n.toString()}async importWithRetry(e){try{return await import(e)}catch(n){return await new Promise(r=>setTimeout(r,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let n=this.getAttribute("component-url"),r=new CustomEvent("astro:hydration-error",{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:n}});this.dispatchEvent(r)&&console.error(`[astro-island] Error hydrating ${n}`,e)}async start(){let e=JSON.parse(this.getAttribute("opts")),n=this.getAttribute("client");if(Astro[n]===void 0){window.addEventListener(`astro:${n}`,()=>this.start(),{once:!0});return}try{await Astro[n](async()=>{let r=this.getAttribute("renderer-url");try{let[i,{default:u}]=await Promise.all([this.importWithRetry(this.getAttribute("component-url")),r?this.importWithRetry(r):Promise.resolve({default:()=>()=>{}})]),h=this.getAttribute("component-export")||"default";if(h.includes(".")){this.Component=i;for(let m of h.split(".")){if(E.has(m)||!this.Component||typeof this.Component!="object"&&typeof this.Component!="function"||!Object.hasOwn(this.Component,m))throw new Error(`Invalid component export path: ${h}`);this.Component=this.Component[m]}}else{if(E.has(h))throw new Error(`Invalid component export path: ${h}`);this.Component=i[h]}return this.hydrator=u,this.hydrate}catch(i){return this.handleHydrationError(i),()=>{}}},e,this)}catch(r){this.handleHydrationError(r)}}attributeChangedCallback(){this.hydrate()}}l(f,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",f)}})();</script><astro-island uid="ZGVI1y" prefix="r23" component-url="/_astro/Controls.BAW9q9ad.js" component-export="default" renderer-url="/_astro/client.CCOBmp9K.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;Controls&quot;,&quot;value&quot;:true}" await-children><div class="header-controls"><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="搜索文章" id="react-aria-_r23R_d_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0m-.82 4.74a6 6 0 1 1 1.06-1.06l2.79 2.79a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd"></path></svg></button><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="切换到深色模式" id="react-aria-_r23R_e_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="day" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 3a.75.75 0 0 1-.75-.75V.75a.75.75 0 0 1 1.5 0v1.5A.75.75 0 0 1 8 3m0 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8m-.75 3.25a.75.75 0 0 0 1.5 0v-1.5a.75.75 0 0 0-1.5 0zM13 8a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5A.75.75 0 0 1 13 8M.75 7.25a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 0-1.5zm10.786-2.786a.75.75 0 0 1 0-1.06l1.06-1.06a.75.75 0 0 1 1.06 1.06l-1.06 1.06a.75.75 0 0 1-1.06 0m-9.193 8.132a.75.75 0 0 0 1.06 1.06l1.062-1.06a.75.75 0 0 0-1.061-1.06zm9.193-1.06a.75.75 0 0 1 1.06 0l1.06 1.06a.75.75 0 0 1-1.06 1.06l-1.06-1.06a.75.75 0 0 1 0-1.06M3.404 2.343a.75.75 0 0 0-1.06 1.06l1.06 1.061a.75.75 0 1 0 1.06-1.06z" clip-rule="evenodd"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="night" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 13.5a5.5 5.5 0 0 0 2.263-10.514 5.5 5.5 0 0 1-7.278 7.278A5.5 5.5 0 0 0 8 13.5M1.045 8.795a7.001 7.001 0 1 0 7.75-7.75l-.028-.003A7 7 0 0 0 8 1c-.527 0-.59.842-.185 1.18a4 4 0 0 1 .342.322A4 4 0 1 1 2.18 7.814C1.842 7.41 1 7.474 1 8a7 7 0 0 0 .045.794" clip-rule="evenodd"></path></svg></button></div><!--astro:end--></astro-island> <button class="icon menu" aria-label="打开导航" aria-controls="navigation" aria-expanded="false"> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 3.25A.75.75 0 0 1 2 2.5h12A.75.75 0 0 1 14 4H2a.75.75 0 0 1-.75-.75m0 4.75A.75.75 0 0 1 2 7.25h12a.75.75 0 0 1 0 1.5H2A.75.75 0 0 1 1.25 8M2 12a.75.75 0 0 0 0 1.5h12a.75.75 0 0 0 0-1.5z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 3.47a.75.75 0 0 1 1.06 0L8 6.94l3.47-3.47a.75.75 0 1 1 1.06 1.06L9.06 8l3.47 3.47a.75.75 0 1 1-1.06 1.06L8 9.06l-3.47 3.47a.75.75 0 0 1-1.06-1.06L6.94 8 3.47 4.53a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </button> </div> </div> </header> <main id="main">  <div class="progress" aria-hidden="true" data-astro-cid-iwstzw75></div> <article class="wrap reading" data-astro-cid-iwstzw75> <a href="/#stories" class="back" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+返回文章目录
+</a> <header class="headline" data-astro-cid-iwstzw75> <div class="title" data-astro-cid-iwstzw75> <!-- prettier-ignore --> <h1 id="obsidian-的手机端同步方案ios--git--shortcuts-实现自动同步" class="editorial" data-astro-cid-iwstzw75>Obsidian 的<span data-astro-cid-n7lyrcop>手机</span>端<span data-astro-cid-n7lyrcop>同步</span><span data-astro-cid-n7lyrcop>方案</span>，iOS + Git + Shortcuts <span data-astro-cid-n7lyrcop>实现</span><span data-astro-cid-n7lyrcop>自动</span><span data-astro-cid-n7lyrcop>同步</span></h1>  <div class="credits" data-astro-cid-iwstzw75> <a href="/about/" rel="author" data-astro-cid-iwstzw75> 沨沄极客 </a> <time datetime="2023-10-26T19:02:00.000Z" data-astro-cid-iwstzw75>2023.10.26</time> <span class="reading-time" data-astro-cid-iwstzw75>约 7 分钟</span>  <button class="icon share" type="button" aria-label="复制文章链接" title="复制文章链接" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 6.53a.75.75 0 0 1 1.06 1.061l-.727.727a2.743 2.743 0 0 0 3.879 3.879l.727-.727a.75.75 0 0 1 1.06 1.06l-.726.727a4.243 4.243 0 0 1-6-6zm8 1.879a.75.75 0 0 0 1.06 1.06l.727-.726a4.243 4.243 0 0 0-6-6l-.727.727a.75.75 0 0 0 1.061 1.06l.727-.727a2.743 2.743 0 0 1 3.879 3.879zm-.94-1.879a.75.75 0 1 0-1.06-1.06l-4 4a.75.75 0 1 0 1.06 1.06z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.5 8a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0M15 8A7 7 0 1 1 1 8a7 7 0 0 1 14 0m-3.9-1.55a.75.75 0 1 0-1.2-.9L7.419 8.858 6.03 7.47a.75.75 0 0 0-1.06 1.06l2 2a.75.75 0 0 0 1.13-.08z" clip-rule="evenodd"></path></svg> </button> <span class="status" role="status" data-astro-cid-iwstzw75></span> </div> </div> <a href="/img/in-post/untag/20315/banner.webp" class="plate banner" aria-label="查看完整题图" data-astro-cid-iwstzw75> <img src="/img/in-post/untag/20315/banner.webp" width="400" height="240" loading="lazy" decoding="async" alt="" data-astro-cid-vzfs6dvf> </a> </header> <div class="body-grid" data-astro-cid-iwstzw75> <div class="measure" data-astro-cid-iwstzw75> <details class="article-index" data-astro-cid-iwstzw75> <summary data-astro-cid-iwstzw75>
+文章目录
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M2.97 5.47a.75.75 0 0 1 1.06 0L8 9.44l3.97-3.97a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </summary> <a href="#准备工作" data-astro-cid-iwstzw75> 准备工作 </a><a href="#关键操作步骤" data-astro-cid-iwstzw75> 关键操作步骤 </a><a class="sub" href="#连接本地-obsidian-vault-到-github-仓库" data-astro-cid-iwstzw75> 连接本地 Obsidian vault 到 GitHub 仓库 </a><a href="#实现自动化上传和下载" data-astro-cid-iwstzw75> 实现自动化上传和下载 </a><a class="sub" href="#拉取-github-拉取到本地" data-astro-cid-iwstzw75> 拉取 GitHub 拉取到本地 </a><a class="sub" href="#推送本地数据到-github" data-astro-cid-iwstzw75> 推送本地数据到 GitHub </a><a href="#免费替代方案" data-astro-cid-iwstzw75> 免费替代方案 </a><a class="sub" href="#替代方案之-obsidian-git" data-astro-cid-iwstzw75> 替代方案之 Obsidian Git </a><a class="sub" href="#额外提醒" data-astro-cid-iwstzw75> 额外提醒 </a><a class="sub" href="#关于-android-同步方案" data-astro-cid-iwstzw75> 关于 Android 同步方案 </a><a href="#小结" data-astro-cid-iwstzw75> 小结 </a> </details> <div class="prose" data-post-content data-astro-cid-iwstzw75><p>Obsidian 已经成为许多人的首选笔记应用，但如何在多个设备上同步你的 Obsidian 仓库，仍然是一个问题。</p>
+<p>先前写了一篇《<a href="https://utgd.net/article/9642">Obsidian 的 PC 端同步方案，无代码搞定 Git 同步</a>》，介绍了如何给 Obsidian 添加 Git 同步功能。如果你还没有看过这篇文章，建议先去看一下这篇文章，在 PC 端完成基础配置。</p>
+<h2 id="准备工作">准备工作</h2>
+<p>在开始本文之前，你需要做一些准备工作：</p>
+<ul>
+<li>一个已备份到 GitHub 仓库的现有 Obsidian 仓库。（<a href="https://utgd.net/article/9642">参考此文</a>）</li>
+<li>一个安装了 Obsidian、Working Copy 和 Shortcuts 的 iPhone 或 iPad。</li>
+</ul>
+<p><a href="https://apps.apple.com/app/obsidian-connected-notes/id1557175442">🔗 Obsidian - App Store 下载</a></p>
+<p><a href="https://apps.apple.com/app/shortcuts/id915249334">🔗 Shortcuts - App&nbsp;Store 下载</a></p>
+<p>需要注意的是，这篇教程中的方法并不是完全免费的，主要借助了 <a href="https://workingcopy.app">Working Copy</a> 的功能，这是一个功能强大的 Git 客户端。目前它需要一次性付费 24.99 美元，才能解锁 Push 推送这样的关键性功能，否则只能进行 Pull 单向拉取操作。</p>
+<p><a href="https://apps.apple.com/app/apple-store/id896694807">🔗 Working Copy - App Store 下载</a></p>
+<p>选择它也是有理由的，它支持了我们所需要的 clone、push、pull、fetch 等大多数常见操作，并且支持 Shortcuts 实现自动化、支持将 Git 仓库映射到 Obsidian 目录下。这为我们实现全流程自动化提供了方便。</p>
+<h2 id="关键操作步骤">关键操作步骤</h2>
+<h3 id="连接本地-obsidian-vault-到-github-仓库">连接本地 Obsidian vault 到 GitHub 仓库</h3>
+<ol>
+<li><strong>创建新的 Obsidian vault</strong>：首先，在你的 iPhone/iPad 上打开 Obsidian 应用。选择“Create new vault”，为你的 vault 起一个名字，然后点击“创建”。（不要勾选 Store in iCloud）</li>
+</ol>
+<p><img src="/img/in-post/untag/20315/01.png" alt="创建新 Vault" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>创建新 Vault</em></p>
+<ol start="2">
+<li><strong>使用 Working Copy 连接到 GitHub</strong>：打开 Working Copy 应用，点击侧边栏的“+”图标，选择“Clone repository”。然后需要登录你的 GitHub 账号，然后选择你的 Obsidian vault 仓库进行克隆。</li>
+</ol>
+<p>注 1：如果你用的不是 Github，这一步需要手动配置 Git URL 来添加仓库。</p>
+<p>注 2：如果你的仓库较大，首次 Clone 可能需要耗费较长的时间。</p>
+<p><img src="/img/in-post/untag/20315/02.png" alt="Clone 仓库到手机" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>Clone 仓库到手机</em></p>
+<ol start="3">
+<li><strong>链接仓库到文件夹</strong>：在 Working Copy 中，点开仓库，点击上方的 <code>Statue and Configuration</code>，点击仓库名称，选择 <code>Link Repository to Folder</code>。在“我的 iPhone”中，打开“Obsidian”目录，然后选择你刚刚创建的新 vault 文件夹。</li>
+</ol>
+<p>注：在 iPad上，这一步在右上角的分享按钮，点击分享按钮后可以看到 <code>Link Repository to Folder</code> 按钮。</p>
+<p><img src="/img/in-post/untag/20315/03.png" alt="链接仓库到文件夹" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>链接仓库到文件夹</em></p>
+<ol start="4">
+<li><strong>验证文件</strong>：返回 Obsidian 应用，你会发现 Github 中的 Vault 现在正常出现在了 Obsidian App 中。</li>
+</ol>
+<p><img src="/img/in-post/untag/20315/04.png" alt="两边应该能正确显示仓库" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>两边应该能正确显示仓库</em></p>
+<p>这里可能产生一个小问题，由于“新建 Obsidian vault”这一步已经创建了一个默认的 <code>.obsidian</code> 目录。在 Clone 你原本的仓库时，会出现 <code>app.json</code> 和 <code>app.json-2</code> 这样两组文件，这些文件包含 Obsidian 的界面配置等信息，如果同步了错误的数据，你会发现电脑端原本的配置会丢失（实际上可能被存储到了 <code>app.json-2</code> 中）。</p>
+<p>由于在 Obsidian 中是不显示 <code>.obsidian</code> 目录的。为了解决这个小问题，你需要在 Working Copy 中手动合并这两个文件再提交。所以就有了第 5 步。</p>
+<ol start="5">
+<li><strong>解决文件冲突</strong>：在 Working Copy 中打开 <code>.obsidian</code>  文件夹，检查是否存在重复的文件，例如 <code>app.json</code> 和 <code>app.json-2</code>。通过编辑器手动把它们合并到一个文件，删除另一个，然后再进行 Push 操作即可。</li>
+</ol>
+<p>到这一步为止，你已经完成了仓库的同步，只不过上传和下载都是手动的。需要在 Working Copy App 中点击 Pull 和 Push 来完成拉取和推送操作。</p>
+<h2 id="实现自动化上传和下载">实现自动化上传和下载</h2>
+<p>接下来我们要利用 Shortcuts 实现自动拉取和推送功能。</p>
+<p>在理想情况下，我们需要实现两个自动化动作：</p>
+<ol>
+<li>在点开 Obsidian 时，拉取最新的 Github 仓库到本地。</li>
+<li>在关闭 Obsidian 时，推送本地数据到 Github 仓库。</li>
+</ol>
+<p><img src="/img/in-post/untag/20315/05.png" alt="分别实现自动推送和拉取" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>分别实现自动推送和拉取</em></p>
+<p>上图展示了最终成品 Shortcuts，以下是详细操作步骤。</p>
+<h3 id="拉取-github-拉取到本地">拉取 GitHub 拉取到本地</h3>
+<p>操作步骤：</p>
+<ol>
+<li><strong>创建一个拉取的Shortcuts</strong>：打开 Shortcuts 应用，点击“+”创建一个新的 Shortcuts。为其命名为“拉取 Obsidian”。</li>
+<li><strong>添加拉取仓库操作</strong>：搜索 Working Copy 的“Pull form”操作并添加到你的 Shortcuts 中，并选择你的仓库。</li>
+<li><strong>自动化拉取更改</strong>：在 Shortcuts 应用中，打开“自动化”页面，创建一个新的个人自动化。选择“打开应用”作为触发器，选择“Obsidian”应用，并确保“打开时”已勾选。然后添加一个“运行Shortcuts”的操作，并选择你刚刚创建的“拉取 Obsidian”的Shortcuts。</li>
+</ol>
+<p><img src="/img/in-post/untag/20315/06.png" alt="新增拉取自动化" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>新增拉取自动化</em></p>
+<h3 id="推送本地数据到-github">推送本地数据到 GitHub</h3>
+<p>注意推送的 Shortcuts 中，需要添加 Commit 和 Push 两个操作。内容可以自定义，比如和 Obsidian Git 的默认格式保持一致。</p>
+<p>操作步骤：</p>
+<ol>
+<li><strong>创建一个推送更改的 Shortcuts</strong>：在 Shortcuts 应用中，再次点击“+”创建一个新的Shortcuts。为其命名为“备份 Obsidian”。</li>
+<li><strong>添加提交和推送仓库操作</strong>：搜索 Working Copy 的“Commit”和“Push”操作并按顺序添加到你的 Shortcuts 中。</li>
+<li><strong>自动化推送更改</strong>：再次打开“自动化”页面，创建自动化。选择“关闭 Obsidian”作为触发器。然后添加一个“运行 Shortcuts”的操作，并选择你刚刚创建的“推送 Obsidian”的 Shortcuts。</li>
+</ol>
+<p>完成以上步骤后，每次你在 iPhone 或 iPad 上打开或关闭 Obsidian 应用时，都会自动从 GitHub 拉取或推送更改，这样你的笔记就能够始终保持同步。</p>
+<p><img src="/img/in-post/untag/20315/07.png" alt="新增推送自动化" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>新增推送自动化</em></p>
+<h2 id="免费替代方案">免费替代方案</h2>
+<p>这篇文章花了很长的时间研究，我为了实现一个尽量免费的方案，也尝试了很多种不同的同步方案，比如通过 WebDAV、SMB 等协议进行同步；通过 iCloud + Git 定时同步；通过 iCloud Drive + Mac 端定时任务同步等等。但都因为某些原因放弃了：要么会搞乱电脑端的设置，要么需要等待同步，要么难以手动触发。同步的效果和体验都不是很好。</p>
+<p>但还是有一些值得一提的免费替代方案的。</p>
+<h3 id="替代方案之-obsidian-git">替代方案之 Obsidian Git</h3>
+<p>最佳的免费替代方案是 <a href="https://github.com/denolehov/obsidian-git">Obsidian Git 插件</a>，它在 <a href="https://github.com/denolehov/obsidian-git/commit/9ffda762dbc0cba380942acdeabcb66adce8253d">2022 年 9 月的更新中</a>提供了 Obsidian 手机版本，对小型仓库和 Android 用户而言是一个很好的替代方案。首次同步会比较耗时，后续的 Pull 和 Push 操作都非常快。</p>
+<p>我自己尝试之后发现，我的 Vault 对于这个插件似乎有些过大，我的设备是 iPhone 12 Pro Max，首次同步时就会出现应用闪退导致无法同步的情况。官方也表示这是由于设备和内存限制导致的，Vault 的大小会有所限制（<a href="https://github.com/denolehov/obsidian-git#performance-on-mobile">关于移动端性能的说明</a>）。而 Working Copy 则没有出现这个问题。</p>
+<p>作为参考，我目前 Obsidian Vault 的文件夹大小在 1.93 GB、3588 个文件。在 Working Copy 中显示仓库占用 843.3 MB。</p>
+<p><img src="/img/in-post/untag/20315/08.png" alt="作为参考，这是我目前 Obsidian Vault 的大小" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>作为参考，这是我目前 Obsidian Vault 的大小</em></p>
+<h3 id="额外提醒">额外提醒</h3>
+<p>如果你在 PC 端已经安装了 Obsidian Git 插件，那么每次点开 iOS 版 Obsidian 可能会弹出一个来自插件的无法同步提醒。你可以在 iOS 的插件设置中，打开“Disable on this device”选项来禁用它。</p>
+<p><img src="/img/in-post/untag/20315/09.png" alt="不在此设备上使用" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>不在此设备上使用</em></p>
+<h3 id="关于-android-同步方案">关于 Android 同步方案</h3>
+<p>关于 Android 通过 Git 同步的方案，我也还在学习中。目前我找到的是 Obsidian 社区中的这篇《<a href="https://forum.obsidian.md/t/guide-using-git-to-sync-your-obsidian-vault-on-android-devices/41887">通过 Termux 终端实现 Git 同步</a>》教程，结合 Tasker 可以实现定时同步。</p>
+<p>Android 也有一些非 Git 的同步方案，较常见的方案是使用 <a href="https://play.google.com/store/apps/details?id=com.ttxapps.dropsync">Dropsync</a> 和 <a href="https://play.google.com/store/apps/details?id=dk.tacit.android.foldersync.lite">FolderSync</a> 这样的同步工具，借助 OneDrive、Dropbox 来同步数据，这是可行的。</p>
+<p>但走云服务与 Git 同步的方法有较大差异，遇到的问题也不尽相同。通常会遇到启用了“按需同步”导致的文件重复和文件丢失问题，这些是新的话题，本文暂时不做展开。</p>
+<h2 id="小结">小结</h2>
+<p>Working Copy 确实称不上便宜，不过一次性付费总还是比周期性订阅便宜一些。而且最终实现的效果，确实是目前通过 Git 同步到手机端的方案中最方便最流畅的一个。</p>
+<p>综合考虑后，我还是认为，Working Copy 是目前我最推荐的 Obsidian 的手机端同步方案。</p>
+<p>本文要特别感谢 Megan Sullivan 在她的博客上分享的文章：《<a href="https://meganesulli.com/blog/sync-obsidian-vault-iphone-ipad/">Sync your Obsidian Vault on iOS with GitHub, Working Copy, and Apple Shortcuts | Megan Sullivan</a>》，此文中提供了非常详尽的 iPad 版本图文介绍，对本文帮助很大。如果你对具体操作有不熟悉的地方，推荐你参考这篇文章中的截图逐步操作。</p>
+<hr>
+<p><a href="https://utgd.net/article/20315/">在 UNTAG 阅读原文</a></p>
+</div>  <footer class="endnote" data-astro-cid-iwstzw75> <div class="subjects" data-astro-cid-iwstzw75> <a href="/tags/#obsidian" data-astro-cid-iwstzw75>#Obsidian</a><a href="/tags/#git" data-astro-cid-iwstzw75>#Git</a> </div> <div class="signature" data-astro-cid-iwstzw75> <a class="sign small" href="/" aria-label="沨沄的博客 首页" data-astro-cid-r6zpem2t>
+Fengyun
+</a> </div> </footer> </div> <aside data-astro-cid-iwstzw75> <nav aria-label="本页目录" data-astro-cid-iwstzw75> <h2 data-astro-cid-iwstzw75>文章目录</h2> <a class="anchor" href="#准备工作" data-astro-cid-iwstzw75> 准备工作 </a><a class="anchor" href="#关键操作步骤" data-astro-cid-iwstzw75> 关键操作步骤 </a><a class="anchor sub" href="#连接本地-obsidian-vault-到-github-仓库" data-astro-cid-iwstzw75> 连接本地 Obsidian vault 到 GitHub 仓库 </a><a class="anchor" href="#实现自动化上传和下载" data-astro-cid-iwstzw75> 实现自动化上传和下载 </a><a class="anchor sub" href="#拉取-github-拉取到本地" data-astro-cid-iwstzw75> 拉取 GitHub 拉取到本地 </a><a class="anchor sub" href="#推送本地数据到-github" data-astro-cid-iwstzw75> 推送本地数据到 GitHub </a><a class="anchor" href="#免费替代方案" data-astro-cid-iwstzw75> 免费替代方案 </a><a class="anchor sub" href="#替代方案之-obsidian-git" data-astro-cid-iwstzw75> 替代方案之 Obsidian Git </a><a class="anchor sub" href="#额外提醒" data-astro-cid-iwstzw75> 额外提醒 </a><a class="anchor sub" href="#关于-android-同步方案" data-astro-cid-iwstzw75> 关于 Android 同步方案 </a><a class="anchor" href="#小结" data-astro-cid-iwstzw75> 小结 </a> <a href="#top" class="up" data-astro-cid-iwstzw75>
+回到顶部 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.03 10.53a.75.75 0 0 1-1.06 0L8 6.56l-3.97 3.97a.75.75 0 1 1-1.06-1.06l4.5-4.5a.75.75 0 0 1 1.06 0l4.5 4.5a.75.75 0 0 1 0 1.06" clip-rule="evenodd"></path></svg> </a> </nav> </aside> </div> <nav class="siblings" aria-label="相邻文章" data-astro-cid-iwstzw75> <a href="/2023/10/26/untag-20406/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+上一篇
+</small> <span class="access-label"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1a4 4 0 0 1 4 4v1l.154.004A3 3 0 0 1 15 9v3a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V9a3 3 0 0 1 2.846-2.996L4 6V5a4 4 0 0 1 4-4m0 7.75a.75.75 0 0 0-.75.75v2a.75.75 0 0 0 1.5 0v-2A.75.75 0 0 0 8 8.75M8 2.5A2.5 2.5 0 0 0 5.5 5v1h5V5A2.5 2.5 0 0 0 8 2.5" clip-rule="evenodd"></path></svg>试读</span> 利用 Vivaldi 浏览器进行自动分屏，实现多个网页大屏展示 </a> <a class="right" href="/2023/11/01/untag-20426/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75>
+下一篇
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 8A.75.75 0 0 1 2 7.25h10.19L9.47 4.53a.75.75 0 0 1 1.06-1.06l4 4a.75.75 0 0 1 0 1.06l-4 4a.75.75 0 1 1-1.06-1.06l2.72-2.72H2A.75.75 0 0 1 1.25 8" clip-rule="evenodd"></path></svg> </small> <span class="access-label"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1a4 4 0 0 1 4 4v1l.154.004A3 3 0 0 1 15 9v3a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V9a3 3 0 0 1 2.846-2.996L4 6V5a4 4 0 0 1 4-4m0 7.75a.75.75 0 0 0-.75.75v2a.75.75 0 0 0 1.5 0v-2A.75.75 0 0 0 8 8.75M8 2.5A2.5 2.5 0 0 0 5.5 5v1h5V5A2.5 2.5 0 0 0 8 2.5" clip-rule="evenodd"></path></svg>试读</span> 利用 Obsidian Editing Toolbar 插件，添加快捷按钮 </a> </nav> </article>  </main> <footer class="wrap colophon"> <div class="signature">© 2017–2026 沨沄极客</div> <nav aria-label="页脚"> <a href="/myindex/">My Index</a> <a href="/navigation/">网页导航</a> <a href="/feed.xml">RSS</a> <a href="https://github.com/fengyunkkx/">
+GitHub <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.728 2.521a.75.75 0 0 1 .75.75v5.657a.751.751 0 0 1-1.5 0V5.083l-8.176 8.176a.75.75 0 0 1-1.061-1.06l8.176-8.177H7.07a.75.75 0 0 1 .001-1.5z"></path></svg> </a> </nav> <a class="icon" href="#top" aria-label="返回顶部" title="返回顶部"> <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 14.75a.75.75 0 0 1-.75-.75V3.81L4.53 6.53a.75.75 0 0 1-1.06-1.06l4-4a.75.75 0 0 1 1.06 0l4 4a.75.75 0 0 1-1.06 1.06L8.75 3.81V14a.75.75 0 0 1-.75.75" clip-rule="evenodd"></path></svg> </a> </footer> <script type="module">const n=document.querySelector(".menu"),t=document.querySelector(".mast");function a(e){n.setAttribute("aria-expanded",String(e)),n.setAttribute("aria-label",e?"收起导航":"打开导航"),t.toggleAttribute("data-open",e)}n.addEventListener("click",()=>a(!t.hasAttribute("data-open")));document.addEventListener("keydown",e=>{e.key==="Escape"&&t.hasAttribute("data-open")&&(a(!1),n.focus())});document.addEventListener("pointerdown",e=>{t.contains(e.target)||a(!1)});document.addEventListener("focusin",e=>{t.contains(e.target)||a(!1)});</script> <script>
+  if (
+    'serviceWorker' in navigator &&
+    ['https://ifoxfactory.com', 'https://www.ifoxfactory.com', 'https://fengyunkkx.github.io'].includes(
+      location.origin,
+    )
+  ) {
+    window.addEventListener(
+      'load',
+      async () => {
+        try {
+          const firstVisit = !navigator.serviceWorker.controller;
+          await navigator.serviceWorker.register('/sw.js');
+          if (firstVisit) {
+            const worker = (await navigator.serviceWorker.ready).active;
+            // The first page and its assets loaded before registration.
+            const assets = performance
+              .getEntriesByType('resource')
+              .map((entry) => entry.name)
+              .filter((url) => url.startsWith(location.origin + '/'));
+            worker?.postMessage({ type: 'foxgeeker-initial-page', assets });
+          }
+        } catch (error) {
+          console.warn('离线阅读暂不可用', error);
+        }
+      },
+      { once: true },
+    );
+  }
+</script> </body> </html> <script type="module">const c=document.querySelector(".share"),s=document.querySelector(".credits .status");c.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href.split("#")[0]),c.dataset.done="true",s.textContent="链接已复制",window.setTimeout(()=>{delete c.dataset.done,s.textContent=""},1800)}catch{s.textContent="请复制浏览器地址栏中的链接"}});document.querySelectorAll("[data-post-content] img").forEach(t=>{const n=()=>{if(!t.isConnected)return;const o=t.closest("a"),e=document.createElement(o?"span":"a");e instanceof HTMLAnchorElement&&(e.href=t.src,e.rel="noopener noreferrer",e.target="_blank"),e.className="missing-image",e.textContent=(t.alt&&!/\.(jpg|png|gif|jpeg|webp)$/i.test(t.alt)?t.alt+" · ":"")+"图片未能载入，打开原图 ↗",t.replaceWith(e)};t.addEventListener("error",n,{once:!0}),t.complete&&!t.naturalWidth&&n()});const r=Array.from(document.querySelectorAll("aside .anchor")),l=r.map(t=>document.getElementById(decodeURIComponent(t.hash.slice(1)))),d=document.querySelector(".progress"),u=document.documentElement;let i=-2;function a(){d.style.transform="scaleX("+Math.min(1,scrollY/Math.max(1,u.scrollHeight-innerHeight))+")";let t=l.length-1;for(;t>=0&&(l[t]?.getBoundingClientRect().top??1/0)>=innerHeight*.25;)t--;if(t!==i){if(r[i]?.removeAttribute("aria-current"),r[t]?.setAttribute("aria-current","location"),t>=0){const n=r[t].parentElement,o=r[t].getBoundingClientRect(),e=n.getBoundingClientRect();(o.bottom>e.bottom||o.top<e.top)&&(n.scrollTop+=o.top-e.top-e.height*.35)}i=t}}window.addEventListener("scroll",a,{passive:!0});window.addEventListener("resize",a);window.addEventListener("load",a);a();</script>

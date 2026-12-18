@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="zh-CN" class="light" data-theme="light"> <head><meta charset="UTF-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="/_astro/dm-sans-latin-wght-normal.Xz1IZZA0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/noto-serif-sc-titles.woff2" as="font" type="font/woff2" crossorigin><title>低价服务器可以用来做什么？部署一个免费的远程桌面中转服务：RustDesk · 沨沄的博客</title><meta name="description" content="RustDesk 是一个开源的远程桌面软件，提供了一种安全且高效的方式来访问和控制远程计算机。相比 TeamViewer、AnyDesk、ToDesk、向日葵等等一系列商业远程桌面工具而言，完全没有广…"><meta name="author" content="沨沄极客"><link rel="canonical" href="https://ifoxfactory.com/2024/05/23/untag-20705/"><link rel="alternate" type="application/rss+xml" href="/feed.xml" title="沨沄的博客"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#F5F1E6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0B1224" media="(prefers-color-scheme: dark)"><meta property="og:type" content="article"><meta property="og:url" content="https://ifoxfactory.com/2024/05/23/untag-20705/"><meta property="og:title" content="低价服务器可以用来做什么？部署一个免费的远程桌面中转服务：RustDesk · 沨沄的博客"><meta property="og:description" content="RustDesk 是一个开源的远程桌面软件，提供了一种安全且高效的方式来访问和控制远程计算机。相比 TeamViewer、AnyDesk、ToDesk、向日葵等等一系列商业远程桌面工具而言，完全没有广…"><meta property="og:image" content="https://ifoxfactory.com/img/in-post/untag/20705/banner.webp"><meta property="article:published_time" content="2024-05-23T19:01:00.000Z"><script>(function(){const colors = ["#F5F1E6","#0B1224"];
+
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        const prefers = matchMedia('(prefers-color-scheme: dark)');
+        function apply() {
+          let theme;
+          try {
+            theme = localStorage.getItem('fox-theme');
+          } catch {}
+          const dark = (theme || (prefers.matches ? 'dark' : 'light')) === 'dark';
+          root.dataset.theme = dark ? 'dark' : 'light';
+          root.classList.toggle('dark', dark);
+          root.classList.toggle('light', !dark);
+          document
+            .querySelectorAll('meta[name=theme-color]')
+            .forEach((el) => (el.content = colors[dark ? 1 : 0]));
+        }
+        apply();
+        prefers.addEventListener('change', apply);
+        window.addEventListener('storage', apply);
+        window.addEventListener('pageshow', apply);
+      })();
+    })();</script><noscript><style is:global>
+        .topbar .tools {
+          display: none;
+        }
+        .mast .topbar nav {
+          display: flex;
+          position: static;
+          border: 0;
+          gap: 1rem;
+        }
+        .mast .topbar {
+          height: auto;
+          min-height: 4rem;
+          flex-wrap: wrap;
+          padding-block: 0.5rem;
+        }
+      </style></noscript><link rel="stylesheet" href="/_astro/Hills.5xVACFb3.css"><style>svg[data-astro-cid-vzfs6dvf],img[data-astro-cid-vzfs6dvf]{display:block;width:100%;height:100%;object-fit:cover}svg[data-astro-cid-vzfs6dvf]{--paper: var(--color-paper);--base: var(--color-sage-200);--light: var(--color-sage-100);--mid: var(--color-sage-500);--dark: var(--color-ink);--gold: var(--color-gold-400)}.flight[data-astro-cid-vzfs6dvf],.phone[data-astro-cid-vzfs6dvf],.bolt[data-astro-cid-vzfs6dvf]{--base: var(--color-slate-200);--light: var(--color-slate-300);--mid: var(--color-slate-500);--dark: var(--color-slate-800);--gold: var(--color-gold-200)}.code[data-astro-cid-vzfs6dvf],.film[data-astro-cid-vzfs6dvf],.folder[data-astro-cid-vzfs6dvf]{--base: var(--color-stone-200);--light: var(--color-stone-100);--mid: var(--color-slate-600);--dark: var(--color-slate-800);--gold: var(--color-rufous-400)}.photo[data-astro-cid-vzfs6dvf]{--base: var(--color-rufous-100);--light: var(--color-rufous-200);--mid: var(--color-sage-400);--gold: var(--color-gold-200)}.dark svg[data-astro-cid-vzfs6dvf]{filter:brightness(.88)}
+span[data-astro-cid-n7lyrcop]{white-space:nowrap}
+</style><link rel="stylesheet" href="/_astro/Masthead.C9nE8-S2.css"><link rel="stylesheet" href="/_astro/_..JW4LBGDz.css"></head> <body id="top"> <a href="#main" class="skip-link">
+跳到正文
+</a> <header class="mast"> <div class="wrap topbar"> <a class="brand" href="/" aria-label="沨沄的博客 首页"> <svg width="40" height="40" viewBox="212 212 600 600" style="color: var(--rufous)" aria-hidden="true" focusable="false">
+  <path transform="translate(218 218) scale(6)" fill="currentColor" fill-rule="evenodd" d="M2 27 17 24Q20 19 24 17L23 2 36 13 52 1Q53 13 49 24C51 40 69 47 60 69Q79 55 79 22C105 43 100 79 79 91Q68 97 48 97H12Q13 90 21 88L22 68 15 72Q17 54 33 38Q9 39 2 27Z
+       M20 26Q25 20 33 20Q30 32 20 26Z
+       M31 73 30 89H44Q36 82 39 72 41 66 51 59 33 60 31 73Z" />
+</svg> <span>沨沄的博客</span> </a> <nav id="navigation" aria-label="主导航"> <a href="/" aria-current="location"> 文章 </a><a href="/tags/"> 标签 </a><a href="/about/"> 关于 </a> </nav> <div class="tools"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var g=Object.defineProperty;var w=(c,s,d)=>s in c?g(c,s,{enumerable:!0,configurable:!0,writable:!0,value:d}):c[s]=d;var l=(c,s,d)=>w(c,typeof s!="symbol"?s+"":s,d);var E=new Set(["__proto__","constructor","prototype"]);{let c={0:t=>y(t),1:t=>d(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(d(t)),5:t=>new Set(d(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>Number.POSITIVE_INFINITY*t},s=t=>{let[p,e]=t;return p in c?c[p](e):void 0},d=t=>t.map(s),y=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([p,e])=>[p,s(e)]));class f extends HTMLElement{constructor(){super(...arguments);l(this,"Component");l(this,"hydrator");l(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let n=this.querySelectorAll("astro-slot"),r={},i=this.querySelectorAll("template[data-astro-template]");for(let o of i){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("data-astro-template")||"default"]=o.innerHTML,o.remove())}for(let o of n){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("name")||"default"]=o.innerHTML)}let u;try{u=this.hasAttribute("props")?y(JSON.parse(this.getAttribute("props"))):{}}catch(o){let a=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(a+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${a}`,this.getAttribute("props"),o),o}let h;await this.hydrator(this)(this.Component,u,r,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});l(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),n.disconnect(),this.childrenConnectedCallback()},n=new MutationObserver(()=>{var r;((r=this.lastChild)==null?void 0:r.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});n.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}getRetryImportUrl(e){let n=new URL(e,document.baseURI),r=`astro-retry=${Date.now()}`,i=n.hash.replace(/^#/,"");return n.hash=i?`${i}&${r}`:r,n.toString()}async importWithRetry(e){try{return await import(e)}catch(n){return await new Promise(r=>setTimeout(r,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let n=this.getAttribute("component-url"),r=new CustomEvent("astro:hydration-error",{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:n}});this.dispatchEvent(r)&&console.error(`[astro-island] Error hydrating ${n}`,e)}async start(){let e=JSON.parse(this.getAttribute("opts")),n=this.getAttribute("client");if(Astro[n]===void 0){window.addEventListener(`astro:${n}`,()=>this.start(),{once:!0});return}try{await Astro[n](async()=>{let r=this.getAttribute("renderer-url");try{let[i,{default:u}]=await Promise.all([this.importWithRetry(this.getAttribute("component-url")),r?this.importWithRetry(r):Promise.resolve({default:()=>()=>{}})]),h=this.getAttribute("component-export")||"default";if(h.includes(".")){this.Component=i;for(let m of h.split(".")){if(E.has(m)||!this.Component||typeof this.Component!="object"&&typeof this.Component!="function"||!Object.hasOwn(this.Component,m))throw new Error(`Invalid component export path: ${h}`);this.Component=this.Component[m]}}else{if(E.has(h))throw new Error(`Invalid component export path: ${h}`);this.Component=i[h]}return this.hydrator=u,this.hydrate}catch(i){return this.handleHydrationError(i),()=>{}}},e,this)}catch(r){this.handleHydrationError(r)}}attributeChangedCallback(){this.hydrate()}}l(f,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",f)}})();</script><astro-island uid="ZGVI1y" prefix="r23" component-url="/_astro/Controls.BAW9q9ad.js" component-export="default" renderer-url="/_astro/client.CCOBmp9K.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;Controls&quot;,&quot;value&quot;:true}" await-children><div class="header-controls"><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="搜索文章" id="react-aria-_r23R_d_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0m-.82 4.74a6 6 0 1 1 1.06-1.06l2.79 2.79a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd"></path></svg></button><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="切换到深色模式" id="react-aria-_r23R_e_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="day" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 3a.75.75 0 0 1-.75-.75V.75a.75.75 0 0 1 1.5 0v1.5A.75.75 0 0 1 8 3m0 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8m-.75 3.25a.75.75 0 0 0 1.5 0v-1.5a.75.75 0 0 0-1.5 0zM13 8a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5A.75.75 0 0 1 13 8M.75 7.25a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 0-1.5zm10.786-2.786a.75.75 0 0 1 0-1.06l1.06-1.06a.75.75 0 0 1 1.06 1.06l-1.06 1.06a.75.75 0 0 1-1.06 0m-9.193 8.132a.75.75 0 0 0 1.06 1.06l1.062-1.06a.75.75 0 0 0-1.061-1.06zm9.193-1.06a.75.75 0 0 1 1.06 0l1.06 1.06a.75.75 0 0 1-1.06 1.06l-1.06-1.06a.75.75 0 0 1 0-1.06M3.404 2.343a.75.75 0 0 0-1.06 1.06l1.06 1.061a.75.75 0 1 0 1.06-1.06z" clip-rule="evenodd"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="night" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 13.5a5.5 5.5 0 0 0 2.263-10.514 5.5 5.5 0 0 1-7.278 7.278A5.5 5.5 0 0 0 8 13.5M1.045 8.795a7.001 7.001 0 1 0 7.75-7.75l-.028-.003A7 7 0 0 0 8 1c-.527 0-.59.842-.185 1.18a4 4 0 0 1 .342.322A4 4 0 1 1 2.18 7.814C1.842 7.41 1 7.474 1 8a7 7 0 0 0 .045.794" clip-rule="evenodd"></path></svg></button></div><!--astro:end--></astro-island> <button class="icon menu" aria-label="打开导航" aria-controls="navigation" aria-expanded="false"> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 3.25A.75.75 0 0 1 2 2.5h12A.75.75 0 0 1 14 4H2a.75.75 0 0 1-.75-.75m0 4.75A.75.75 0 0 1 2 7.25h12a.75.75 0 0 1 0 1.5H2A.75.75 0 0 1 1.25 8M2 12a.75.75 0 0 0 0 1.5h12a.75.75 0 0 0 0-1.5z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 3.47a.75.75 0 0 1 1.06 0L8 6.94l3.47-3.47a.75.75 0 1 1 1.06 1.06L9.06 8l3.47 3.47a.75.75 0 1 1-1.06 1.06L8 9.06l-3.47 3.47a.75.75 0 0 1-1.06-1.06L6.94 8 3.47 4.53a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </button> </div> </div> </header> <main id="main">  <div class="progress" aria-hidden="true" data-astro-cid-iwstzw75></div> <article class="wrap reading" data-astro-cid-iwstzw75> <a href="/#stories" class="back" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+返回文章目录
+</a> <header class="headline" data-astro-cid-iwstzw75> <div class="title" data-astro-cid-iwstzw75> <!-- prettier-ignore --> <h1 id="低价服务器可以用来做什么部署一个免费的远程桌面中转服务rustdesk" class="editorial" data-astro-cid-iwstzw75><span data-astro-cid-n7lyrcop>低价</span><span data-astro-cid-n7lyrcop>服务</span>器<span data-astro-cid-n7lyrcop>可以</span>用来做<span data-astro-cid-n7lyrcop>什么</span>？<span data-astro-cid-n7lyrcop>部署</span><span data-astro-cid-n7lyrcop>一个</span><span data-astro-cid-n7lyrcop>免费</span>的<span data-astro-cid-n7lyrcop>远程</span><span data-astro-cid-n7lyrcop>桌面</span>中转<span data-astro-cid-n7lyrcop>服务</span>：RustDesk</h1>  <div class="credits" data-astro-cid-iwstzw75> <a href="/about/" rel="author" data-astro-cid-iwstzw75> 沨沄极客 </a> <time datetime="2024-05-23T19:01:00.000Z" data-astro-cid-iwstzw75>2024.05.23</time> <span class="reading-time" data-astro-cid-iwstzw75>约 8 分钟</span>  <button class="icon share" type="button" aria-label="复制文章链接" title="复制文章链接" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 6.53a.75.75 0 0 1 1.06 1.061l-.727.727a2.743 2.743 0 0 0 3.879 3.879l.727-.727a.75.75 0 0 1 1.06 1.06l-.726.727a4.243 4.243 0 0 1-6-6zm8 1.879a.75.75 0 0 0 1.06 1.06l.727-.726a4.243 4.243 0 0 0-6-6l-.727.727a.75.75 0 0 0 1.061 1.06l.727-.727a2.743 2.743 0 0 1 3.879 3.879zm-.94-1.879a.75.75 0 1 0-1.06-1.06l-4 4a.75.75 0 1 0 1.06 1.06z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.5 8a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0M15 8A7 7 0 1 1 1 8a7 7 0 0 1 14 0m-3.9-1.55a.75.75 0 1 0-1.2-.9L7.419 8.858 6.03 7.47a.75.75 0 0 0-1.06 1.06l2 2a.75.75 0 0 0 1.13-.08z" clip-rule="evenodd"></path></svg> </button> <span class="status" role="status" data-astro-cid-iwstzw75></span> </div> </div> <a href="/img/in-post/untag/20705/banner.webp" class="plate banner" aria-label="查看完整题图" data-astro-cid-iwstzw75> <img src="/img/in-post/untag/20705/banner.webp" width="400" height="240" loading="lazy" decoding="async" alt="" data-astro-cid-vzfs6dvf> </a> </header> <div class="body-grid" data-astro-cid-iwstzw75> <div class="measure" data-astro-cid-iwstzw75> <details class="article-index" data-astro-cid-iwstzw75> <summary data-astro-cid-iwstzw75>
+文章目录
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M2.97 5.47a.75.75 0 0 1 1.06 0L8 9.44l3.97-3.97a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </summary> <a href="#开始之前" data-astro-cid-iwstzw75> 开始之前 </a><a href="#使用-1panel-部署服务端" data-astro-cid-iwstzw75> 使用 1Panel 部署服务端 </a><a href="#配置客户端" data-astro-cid-iwstzw75> 配置客户端 </a><a href="#客户端使用方法" data-astro-cid-iwstzw75> 客户端使用方法 </a><a href="#常见问题" data-astro-cid-iwstzw75> 常见问题 </a><a class="sub" href="#为什么首次连接总是失败" data-astro-cid-iwstzw75> 为什么首次连接总是失败？ </a><a class="sub" href="#为什么我无法连接到休眠的电脑" data-astro-cid-iwstzw75> 为什么我无法连接到休眠的电脑？ </a><a class="sub" href="#为什么感觉连接卡顿服务器需要什么配置才能流畅远程" data-astro-cid-iwstzw75> 为什么感觉连接卡顿？服务器需要什么配置才能流畅远程？ </a><a class="sub" href="#为什么我无法在远程时修改被控端的配置文件" data-astro-cid-iwstzw75> 为什么我无法在远程时修改被控端的配置文件？ </a><a class="sub" href="#关于防火墙导致的问题" data-astro-cid-iwstzw75> 关于防火墙导致的问题 </a><a href="#附上-docker-compose-文件" data-astro-cid-iwstzw75> 附上 Docker Compose 文件 </a><a href="#小结" data-astro-cid-iwstzw75> 小结 </a> </details> <div class="prose" data-post-content data-astro-cid-iwstzw75><p>RustDesk 是一个开源的远程桌面软件，提供了一种安全且高效的方式来访问和控制远程计算机。相比 TeamViewer、AnyDesk、ToDesk、向日葵等等一系列商业远程桌面工具而言，完全没有广告并且限制更少。</p>
+<p>本文将指导你如何在服务器上使用 RustDesk 搭建一个远程桌面服务。</p>
+<h2 id="开始之前">开始之前</h2>
+<p>不同于开箱即用的 TeamViewer、ToDesk 这类商业工具。RustDesk 分为服务端和客户端两个部分，其中服务端需要搭建在一台始终开机的中转服务器上。<strong>所以在开始之前，确保你已经拥有了一台可以访问的服务器。</strong></p>
+<p>本文会优先介绍通过 1Panel 运维面板进行部署的方法。1Panel 是一个用户友好的服务器管理面板，它简化了许多常见软件的安装过程，包括 RustDesk。</p>
+<p>可以阅读我的另一篇文章：《<a href="https://utgd.net/article/20666">1Panel：开源 Linux 服务器运维管理面板，让你活动买的服务器都能用起来 | #UNTAG</a>》这篇文章里介绍了如何部署 1Panel。</p>
+<p>RustDesk 也支持<a href="https://rustdesk.com/docs/en/self-host/rustdesk-server-oss/docker/">使用 Docker Compose 部署的方法</a>和<a href="https://rustdesk.com/docs/en/self-host/rustdesk-server-oss/synology/dsm-7/">在群晖 DSM 7 中使用 Docker Compose 部署</a>的方法，你可以直接参考上述官方文档进行部署，整体操作大同小异。至于为什么不直接使用 Docker 部署，文章最后会提到原因。</p>
+<p>还需要注意，在国内家用网络环境下用 NAS 搭建 RustDesk 服务端需要更多的配置，比如需要在路由器上将端口号映射到公网、域名解析等问题。而且部署和使用时需要指定中转地址，没有域名只有动态 IP 不适合部署 RustDesk。</p>
+<h2 id="使用-1panel-部署服务端">使用 1Panel 部署服务端</h2>
+<p>首先登录到你的 1Panel 管理界面。进入应用商店，找到 RustDesk 进行安装。</p>
+<p><img src="/img/in-post/untag/20705/01.png" alt="在 1Panel 应用商店中找到 RustDesk" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>在 1Panel 应用商店中找到 RustDesk</em></p>
+<p>在安装过程中，你需要配置一些基本的服务器设置：</p>
+<ul>
+<li><strong>服务器端口</strong>：这里有一系列端口需要配置，可以直接使用默认值。其中的 21116 端口是 RustDesk 用于连接的主要端口。</li>
+<li><strong>使用域名或 IP 地址</strong>：你可以选择使用服务器的 IP 地址或是域名来配置 RustDesk。这一项必须修改为实际可访问的地址。</li>
+<li><strong>端口外部访问</strong>：必须勾选才能使用。</li>
+</ul>
+<p>配置完成后确认就可以进行安装了。</p>
+<p><img src="/img/in-post/untag/20705/02.png" alt="安装时需要配置地址" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>安装时需要配置地址</em></p>
+<p>等待一段时间后，RustDesk 就会完成部署，可以在“已安装”下找到服务。</p>
+<p>1Panel 部署的 RuskDesk 是经过预配置的，所以你需要点击“进入安装目录”按钮，进入 <code>/opt/1panel/apps/rustdesk/rustdesk/</code> 目录，然后进入 <code>data/hbbs</code> 目录。</p>
+<p><img src="/img/in-post/untag/20705/03.png" alt="进入安装目录" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>进入安装目录</em></p>
+<p>找到 <code>id_ed25519.pub</code> 文件，其中的内容就是在配置客户端时需要用到的 Key。</p>
+<p><img src="/img/in-post/untag/20705/04.png" alt="Key 的位置" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>Key 的位置</em></p>
+<h2 id="配置客户端">配置客户端</h2>
+<p>RustDesk 提供了 macOS、Windows、Android、iOS、Linux，甚至是 Web 的全平台客户端。</p>
+<p>你可以在 <a href="https://rustdesk.com">RustDesk 官网</a>下载客户端，但还是会跳转到 Github 仓库进行下载。</p>
+<p><a href="https://github.com/rustdesk/rustdesk/releases">🔗 RustDesk - Github 下载</a></p>
+<p>下载完成后，在设置 - 网络中进行配置。</p>
+<ul>
+<li>ID 服务器：你的服务器地址 + 21116 端口（例如： 111.112.113.114:21116）</li>
+<li>Key：<code>id_ed25519.pub</code> 文件的内容</li>
+</ul>
+<p>然后点击应用。</p>
+<p><img src="/img/in-post/untag/20705/05.png" alt="配置中继服务器" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>配置中继服务器</em></p>
+<p>以上操作你需要在所有设备上进行配置。比如你想用家中电脑远程控制公司电脑，你需要在两台电脑上都配置中继服务器。</p>
+<p>你只需要在桌面端配置一次。然后点击右上角的“复制”按钮，就可以导出配置。“复制”左侧的“粘贴”按钮，可以导入配置。只需要将配置放在密码管理工具中，就可以在手机端粘贴配置进行快速配置了。</p>
+<p>到此为止，配置工作就完成了。</p>
+<h2 id="客户端使用方法">客户端使用方法</h2>
+<p>使用的时候，只需要将“受控端”的电脑 ID 记录下来。在你当前使用的电脑中输入这个 ID 和密码就可以进行远程连接了。</p>
+<p><img src="/img/in-post/untag/20705/06.png" alt="界面说明" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>界面说明</em></p>
+<p>这里要说明的是，电脑 ID 是不会改变的，除非你手动重置。所以你可以将受控端的电脑记录在密码管理工具中，以备不时之需。</p>
+<p>而一次性密码则会自动变化。如果你的设备完全是自己使用的，而且长时间待机，希望每次都用一样的密码，可以考虑在“设置 - 安全”这里改用“固定密码”。</p>
+<p><img src="/img/in-post/untag/20705/07.png" alt="设置固定密码" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>设置固定密码</em></p>
+<p>成功连接后就可以按照正常远程桌面的用法进行使用了。</p>
+<h2 id="常见问题">常见问题</h2>
+<h4 id="为什么首次连接总是失败">为什么首次连接总是失败？</h4>
+<p>由于 RustDesk 有它官方的中继服务器，首次连接可能会尝试走官方服务器进行连接导致连接失败。你可以右键该设备，启用“强制走中继连接”。</p>
+<p><img src="/img/in-post/untag/20705/08.png" alt="强制走中继连接" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>强制走中继连接</em></p>
+<h4 id="为什么我无法连接到休眠的电脑">为什么我无法连接到休眠的电脑？</h4>
+<p>当电脑进入休眠模式时，它实际上关闭了大部分硬件设备的电源，包括网络适配器，以节省能源。因此，电脑在休眠状态下通常无法响应网络请求，包括远程桌面连接请求。</p>
+<h4 id="为什么感觉连接卡顿服务器需要什么配置才能流畅远程">为什么感觉连接卡顿？服务器需要什么配置才能流畅远程？</h4>
+<p>远程桌面的带宽需求取决于多种因素，包括屏幕分辨率、颜色深度、桌面环境的复杂度、活动的应用程序以及用户的活动强度。例如，视频播放或图形密集的应用程序会消耗更多的带宽。</p>
+<p>通常情况下，标准的办公应用（如文档编辑、浏览网页等）可能需要每个会话大约 100 Kbps到 1 Mbps 的带宽。</p>
+<p>对于低价服务器常见的 1 Mbps 的带宽，如果是单个用户使用远程桌面进行文档编辑或其他不太消耗资源的活动，通常是足够的。但如果要进行更高分辨率、更多颜色或更高数据更新频率的活动，或者有多个用户同时连接，那么可能需要更大的带宽。也可以考虑在客户端降低画质以换取更流畅的速度。</p>
+<h4 id="为什么我无法在远程时修改被控端的配置文件">为什么我无法在远程时修改被控端的配置文件？</h4>
+<p>出于安全考虑，RustDesk 默认不允许远程修改配置。你需要在被控端本机上启用“允许远程修改配置”的选项。</p>
+<p><img src="/img/in-post/untag/20705/09.png" alt="允许远程修改配置的选项" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>允许远程修改配置的选项</em></p>
+<h4 id="关于防火墙导致的问题">关于防火墙导致的问题</h4>
+<p>2024-10-22-更新：有读者反馈客户端显示“未就绪，请检查网络连接”，点击连接时显示“ID 不存在”的问题。</p>
+<p>你需要先检查 Docker 的日志，是否正确启动了服务、是否正确输入了 IP、端口、Key。</p>
+<p>在客户端也可以找到对应的日志，通常可以看到 <code>reglster_pk of xxx.xxx.xxx.xxx due to key not confirmed</code> 的提示，这不一定是 key 错误，通常说明你和服务器之间的通信出现了问题，导致无法验证 key。</p>
+<p>在确保服务端已经正常启动、客户端正确配置后。这通常是与防火墙有关的配置问题引起的。</p>
+<p><img src="/img/in-post/untag/20705/10.png" alt="防火墙导致的问题" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>防火墙导致的问题</em></p>
+<p>这里有 3 个注意点：</p>
+<ol>
+<li>在 RustDesk 中，21116 需要开启 TCP + UDP 协议。</li>
+<li>你需要检查服务器端的防火墙配置，1Panel 的默认配置文件会在 1Panel 中自动开启 TCP + UDP。</li>
+<li>【重点】你需要检查服务器供应商（阿里云、腾讯云）是否做了安全组策略。这需要到供应商的后台打开“安全组策略”菜单，可以尝试开放 21115 - 21119 的 TCP 端口 + 21116 的 UDP 端口。</li>
+</ol>
+<p>此处尤其要注意 21116 端口的 UDP 协议是否开启。以阿里云为例，当你一键放行所有端口时，仅会放行 TCP 端口。</p>
+<p>在完成上述步骤后，再次尝试连接，应该可以解决此问题。</p>
+<h2 id="附上-docker-compose-文件">附上 Docker Compose 文件</h2>
+<p>官方文档中的 Docker 部署方法非常简略，甚至不包括端口映射。而是将端口映射作为可选内容写在了文档中，如果你直接使用官网提供的版本恐怕要踩不少坑了。</p>
+<p><a href="https://rustdesk.com/docs/en/self-host/rustdesk-server-oss/docker/">🔗 官方 Docker 部署文档 - RustDesk</a></p>
+<p>官方版本的 Docker Compose 文件示例：</p>
+<pre><code class="language-yaml">services:
+  hbbs:
+    container_name: hbbs
+    image: rustdesk/rustdesk-server:latest
+    command: hbbs
+    volumes:
+      - ./data:/root
+    network_mode: "host"
+
+    depends_on:
+      - hbbr
+    restart: unless-stopped
+
+
+  hbbr:
+    container_name: hbbr
+    image: rustdesk/rustdesk-server:latest
+    command: hbbr
+    volumes:
+      - ./data:/root
+    network_mode: "host"
+    restart: unless-stopped
+</code></pre>
+<p>这也是为什么我更推荐使用 1Panel 部署的原因，1Panel 版本的 Docker Compose 文件做了一些预配置工作，你几乎不需要改动配置文件就可以完成服务端的部署。</p>
+<p>因此，更建议使用下面这个微调过的 Docker Compose 文件。</p>
+<pre><code class="language-yaml">version: '3'
+
+networks:
+  rustdesk-net:
+    external: false
+
+services:
+  hbbs:
+    container_name: hbbs
+    ports:
+      - 21115:21115
+      - 21116:21116
+      - 21116:21116/udp
+      - 21118:21118
+    image: rustdesk/rustdesk-server:latest
+    command: hbbs -r rustdesk.example.com:21117 -k _
+    volumes:
+      - ./data:/root
+    networks:
+      - rustdesk-net
+    depends_on:
+      - hbbr
+    restart: unless-stopped
+
+  hbbr:
+    container_name: hbbr
+    ports:
+      - 21117:21117
+      - 21119:21119
+    image: rustdesk/rustdesk-server:latest
+    command: hbbr -k _
+    volumes:
+      - ./data:/root
+    networks:
+      - rustdesk-net
+    restart: unless-stopped
+</code></pre>
+<p>这个配置中添加好了端口映射和命令，其中 <code>rustdesk.example.com</code> 需要替换为实际可用的服务器地址，修改后就可以直接进行部署。</p>
+<p>你可以注释掉不需要的端口号（如果你不了解每一项的作用，不要改动）。</p>
+<pre><code># 21114 TCP 为专业版提供的 Web 控制台服务
+# 21115 TCP 用于 NAT 类型测试
+# 21116 TCP 实现 TCP 穿透
+# 21116 UDP 用作心跳/ID 服务器
+# 21117 TCP 用于数据中继
+# 21118/21119 TCP 为 Web 客户端提供 WebSocket 连接
+</code></pre>
+<p>另外在 command 最后添加的 <code>-k _</code> 的字样，即强制要求配置 Key 才能访问，这也是推荐的操作，否则可能会被人通过扫描端口等方式白嫖中转服务器，导致损失服务器流量。</p>
+<p>通过这个文件启动后，在 <code>/data</code> 目录下找到 <code>id_ed25519.pub</code> 文件作为 Key，后面的操作就和 1Panel 一样了。</p>
+<h2 id="小结">小结</h2>
+<p>RustDesk 服务我已经用了大半年的时间，我个人的使用体验是非常可靠，可以很轻松地访问到家里的电脑。服务器 2 Mbps 的小水管也足够个人使用。相比各种需要付费和忍受广告的商业服务，RustDesk 的部署过程也被 1Panel 和 Docker Compose 简化了很多。</p>
+<p>如果是 Windows 台式机，还建议你购买一张远程开机卡（淘宝很容易找到，价格在数十到上百元不等），这样就无需把电脑一直开着，只有在有需要的时候启动电脑进行远程。</p>
+<hr>
+<p><a href="https://utgd.net/article/20705/">在 UNTAG 阅读原文</a></p>
+</div>  <footer class="endnote" data-astro-cid-iwstzw75> <div class="subjects" data-astro-cid-iwstzw75> <a href="/tags/#%E8%87%AA%E6%89%98%E7%AE%A1" data-astro-cid-iwstzw75>#自托管</a><a href="/tags/#%E7%BD%91%E7%BB%9C" data-astro-cid-iwstzw75>#网络</a> </div> <div class="signature" data-astro-cid-iwstzw75> <a class="sign small" href="/" aria-label="沨沄的博客 首页" data-astro-cid-r6zpem2t>
+Fengyun
+</a> </div> </footer> </div> <aside data-astro-cid-iwstzw75> <nav aria-label="本页目录" data-astro-cid-iwstzw75> <h2 data-astro-cid-iwstzw75>文章目录</h2> <a class="anchor" href="#开始之前" data-astro-cid-iwstzw75> 开始之前 </a><a class="anchor" href="#使用-1panel-部署服务端" data-astro-cid-iwstzw75> 使用 1Panel 部署服务端 </a><a class="anchor" href="#配置客户端" data-astro-cid-iwstzw75> 配置客户端 </a><a class="anchor" href="#客户端使用方法" data-astro-cid-iwstzw75> 客户端使用方法 </a><a class="anchor" href="#常见问题" data-astro-cid-iwstzw75> 常见问题 </a><a class="anchor sub" href="#为什么首次连接总是失败" data-astro-cid-iwstzw75> 为什么首次连接总是失败？ </a><a class="anchor sub" href="#为什么我无法连接到休眠的电脑" data-astro-cid-iwstzw75> 为什么我无法连接到休眠的电脑？ </a><a class="anchor sub" href="#为什么感觉连接卡顿服务器需要什么配置才能流畅远程" data-astro-cid-iwstzw75> 为什么感觉连接卡顿？服务器需要什么配置才能流畅远程？ </a><a class="anchor sub" href="#为什么我无法在远程时修改被控端的配置文件" data-astro-cid-iwstzw75> 为什么我无法在远程时修改被控端的配置文件？ </a><a class="anchor sub" href="#关于防火墙导致的问题" data-astro-cid-iwstzw75> 关于防火墙导致的问题 </a><a class="anchor" href="#附上-docker-compose-文件" data-astro-cid-iwstzw75> 附上 Docker Compose 文件 </a><a class="anchor" href="#小结" data-astro-cid-iwstzw75> 小结 </a> <a href="#top" class="up" data-astro-cid-iwstzw75>
+回到顶部 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.03 10.53a.75.75 0 0 1-1.06 0L8 6.56l-3.97 3.97a.75.75 0 1 1-1.06-1.06l4.5-4.5a.75.75 0 0 1 1.06 0l4.5 4.5a.75.75 0 0 1 0 1.06" clip-rule="evenodd"></path></svg> </a> </nav> </aside> </div> <nav class="siblings" aria-label="相邻文章" data-astro-cid-iwstzw75> <a href="/2024/05/13/untag-20699/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+上一篇
+</small> <span class="access-label"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1a4 4 0 0 1 4 4v1l.154.004A3 3 0 0 1 15 9v3a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V9a3 3 0 0 1 2.846-2.996L4 6V5a4 4 0 0 1 4-4m0 7.75a.75.75 0 0 0-.75.75v2a.75.75 0 0 0 1.5 0v-2A.75.75 0 0 0 8 8.75M8 2.5A2.5 2.5 0 0 0 5.5 5v1h5V5A2.5 2.5 0 0 0 8 2.5" clip-rule="evenodd"></path></svg>试读</span> 用 Obsidian 和 Typora 快捷制作简历的工具 </a> <a class="right" href="/2024/05/29/untag-20734/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75>
+下一篇
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 8A.75.75 0 0 1 2 7.25h10.19L9.47 4.53a.75.75 0 0 1 1.06-1.06l4 4a.75.75 0 0 1 0 1.06l-4 4a.75.75 0 1 1-1.06-1.06l2.72-2.72H2A.75.75 0 0 1 1.25 8" clip-rule="evenodd"></path></svg> </small> <span class="access-label"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1a4 4 0 0 1 4 4v1l.154.004A3 3 0 0 1 15 9v3a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V9a3 3 0 0 1 2.846-2.996L4 6V5a4 4 0 0 1 4-4m0 7.75a.75.75 0 0 0-.75.75v2a.75.75 0 0 0 1.5 0v-2A.75.75 0 0 0 8 8.75M8 2.5A2.5 2.5 0 0 0 5.5 5v1h5V5A2.5 2.5 0 0 0 8 2.5" clip-rule="evenodd"></path></svg>试读</span> 3 款简单易用的临时邮箱服务推荐 </a> </nav> </article>  </main> <footer class="wrap colophon"> <div class="signature">© 2017–2026 沨沄极客</div> <nav aria-label="页脚"> <a href="/myindex/">My Index</a> <a href="/navigation/">网页导航</a> <a href="/feed.xml">RSS</a> <a href="https://github.com/fengyunkkx/">
+GitHub <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.728 2.521a.75.75 0 0 1 .75.75v5.657a.751.751 0 0 1-1.5 0V5.083l-8.176 8.176a.75.75 0 0 1-1.061-1.06l8.176-8.177H7.07a.75.75 0 0 1 .001-1.5z"></path></svg> </a> </nav> <a class="icon" href="#top" aria-label="返回顶部" title="返回顶部"> <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 14.75a.75.75 0 0 1-.75-.75V3.81L4.53 6.53a.75.75 0 0 1-1.06-1.06l4-4a.75.75 0 0 1 1.06 0l4 4a.75.75 0 0 1-1.06 1.06L8.75 3.81V14a.75.75 0 0 1-.75.75" clip-rule="evenodd"></path></svg> </a> </footer> <script type="module">const n=document.querySelector(".menu"),t=document.querySelector(".mast");function a(e){n.setAttribute("aria-expanded",String(e)),n.setAttribute("aria-label",e?"收起导航":"打开导航"),t.toggleAttribute("data-open",e)}n.addEventListener("click",()=>a(!t.hasAttribute("data-open")));document.addEventListener("keydown",e=>{e.key==="Escape"&&t.hasAttribute("data-open")&&(a(!1),n.focus())});document.addEventListener("pointerdown",e=>{t.contains(e.target)||a(!1)});document.addEventListener("focusin",e=>{t.contains(e.target)||a(!1)});</script> <script>
+  if (
+    'serviceWorker' in navigator &&
+    ['https://ifoxfactory.com', 'https://www.ifoxfactory.com', 'https://fengyunkkx.github.io'].includes(
+      location.origin,
+    )
+  ) {
+    window.addEventListener(
+      'load',
+      async () => {
+        try {
+          const firstVisit = !navigator.serviceWorker.controller;
+          await navigator.serviceWorker.register('/sw.js');
+          if (firstVisit) {
+            const worker = (await navigator.serviceWorker.ready).active;
+            // The first page and its assets loaded before registration.
+            const assets = performance
+              .getEntriesByType('resource')
+              .map((entry) => entry.name)
+              .filter((url) => url.startsWith(location.origin + '/'));
+            worker?.postMessage({ type: 'foxgeeker-initial-page', assets });
+          }
+        } catch (error) {
+          console.warn('离线阅读暂不可用', error);
+        }
+      },
+      { once: true },
+    );
+  }
+</script> </body> </html> <script type="module">const c=document.querySelector(".share"),s=document.querySelector(".credits .status");c.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href.split("#")[0]),c.dataset.done="true",s.textContent="链接已复制",window.setTimeout(()=>{delete c.dataset.done,s.textContent=""},1800)}catch{s.textContent="请复制浏览器地址栏中的链接"}});document.querySelectorAll("[data-post-content] img").forEach(t=>{const n=()=>{if(!t.isConnected)return;const o=t.closest("a"),e=document.createElement(o?"span":"a");e instanceof HTMLAnchorElement&&(e.href=t.src,e.rel="noopener noreferrer",e.target="_blank"),e.className="missing-image",e.textContent=(t.alt&&!/\.(jpg|png|gif|jpeg|webp)$/i.test(t.alt)?t.alt+" · ":"")+"图片未能载入，打开原图 ↗",t.replaceWith(e)};t.addEventListener("error",n,{once:!0}),t.complete&&!t.naturalWidth&&n()});const r=Array.from(document.querySelectorAll("aside .anchor")),l=r.map(t=>document.getElementById(decodeURIComponent(t.hash.slice(1)))),d=document.querySelector(".progress"),u=document.documentElement;let i=-2;function a(){d.style.transform="scaleX("+Math.min(1,scrollY/Math.max(1,u.scrollHeight-innerHeight))+")";let t=l.length-1;for(;t>=0&&(l[t]?.getBoundingClientRect().top??1/0)>=innerHeight*.25;)t--;if(t!==i){if(r[i]?.removeAttribute("aria-current"),r[t]?.setAttribute("aria-current","location"),t>=0){const n=r[t].parentElement,o=r[t].getBoundingClientRect(),e=n.getBoundingClientRect();(o.bottom>e.bottom||o.top<e.top)&&(n.scrollTop+=o.top-e.top-e.height*.35)}i=t}}window.addEventListener("scroll",a,{passive:!0});window.addEventListener("resize",a);window.addEventListener("load",a);a();</script>

@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="zh-CN" class="light" data-theme="light"> <head><meta charset="UTF-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="/_astro/dm-sans-latin-wght-normal.Xz1IZZA0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/noto-serif-sc-titles.woff2" as="font" type="font/woff2" crossorigin><title>多种方法让你在Windows上优雅的使用iCloud服务 · 沨沄的博客</title><meta name="description" content="我平时习惯使用 日历、待办事项+2Do 等App，而在Windows上无法使用它们。"><meta name="author" content="沨沄极客"><link rel="canonical" href="https://ifoxfactory.com/2017/01/30/sspai-37126/"><link rel="alternate" type="application/rss+xml" href="/feed.xml" title="沨沄的博客"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#F5F1E6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0B1224" media="(prefers-color-scheme: dark)"><meta property="og:type" content="article"><meta property="og:url" content="https://ifoxfactory.com/2017/01/30/sspai-37126/"><meta property="og:title" content="多种方法让你在Windows上优雅的使用iCloud服务 · 沨沄的博客"><meta property="og:description" content="我平时习惯使用 日历、待办事项+2Do 等App，而在Windows上无法使用它们。"><meta property="og:image" content="https://ifoxfactory.com/img/in-post/sspai/37126/01.png"><meta property="article:published_time" content="2017-01-30T12:28:00.000Z"><script>(function(){const colors = ["#F5F1E6","#0B1224"];
+
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        const prefers = matchMedia('(prefers-color-scheme: dark)');
+        function apply() {
+          let theme;
+          try {
+            theme = localStorage.getItem('fox-theme');
+          } catch {}
+          const dark = (theme || (prefers.matches ? 'dark' : 'light')) === 'dark';
+          root.dataset.theme = dark ? 'dark' : 'light';
+          root.classList.toggle('dark', dark);
+          root.classList.toggle('light', !dark);
+          document
+            .querySelectorAll('meta[name=theme-color]')
+            .forEach((el) => (el.content = colors[dark ? 1 : 0]));
+        }
+        apply();
+        prefers.addEventListener('change', apply);
+        window.addEventListener('storage', apply);
+        window.addEventListener('pageshow', apply);
+      })();
+    })();</script><noscript><style is:global>
+        .topbar .tools {
+          display: none;
+        }
+        .mast .topbar nav {
+          display: flex;
+          position: static;
+          border: 0;
+          gap: 1rem;
+        }
+        .mast .topbar {
+          height: auto;
+          min-height: 4rem;
+          flex-wrap: wrap;
+          padding-block: 0.5rem;
+        }
+      </style></noscript><link rel="stylesheet" href="/_astro/Hills.5xVACFb3.css"><style>svg[data-astro-cid-vzfs6dvf],img[data-astro-cid-vzfs6dvf]{display:block;width:100%;height:100%;object-fit:cover}svg[data-astro-cid-vzfs6dvf]{--paper: var(--color-paper);--base: var(--color-sage-200);--light: var(--color-sage-100);--mid: var(--color-sage-500);--dark: var(--color-ink);--gold: var(--color-gold-400)}.flight[data-astro-cid-vzfs6dvf],.phone[data-astro-cid-vzfs6dvf],.bolt[data-astro-cid-vzfs6dvf]{--base: var(--color-slate-200);--light: var(--color-slate-300);--mid: var(--color-slate-500);--dark: var(--color-slate-800);--gold: var(--color-gold-200)}.code[data-astro-cid-vzfs6dvf],.film[data-astro-cid-vzfs6dvf],.folder[data-astro-cid-vzfs6dvf]{--base: var(--color-stone-200);--light: var(--color-stone-100);--mid: var(--color-slate-600);--dark: var(--color-slate-800);--gold: var(--color-rufous-400)}.photo[data-astro-cid-vzfs6dvf]{--base: var(--color-rufous-100);--light: var(--color-rufous-200);--mid: var(--color-sage-400);--gold: var(--color-gold-200)}.dark svg[data-astro-cid-vzfs6dvf]{filter:brightness(.88)}
+span[data-astro-cid-n7lyrcop]{white-space:nowrap}
+</style><link rel="stylesheet" href="/_astro/Masthead.C9nE8-S2.css"><link rel="stylesheet" href="/_astro/_..JW4LBGDz.css"></head> <body id="top"> <a href="#main" class="skip-link">
+跳到正文
+</a> <header class="mast"> <div class="wrap topbar"> <a class="brand" href="/" aria-label="沨沄的博客 首页"> <svg width="40" height="40" viewBox="212 212 600 600" style="color: var(--rufous)" aria-hidden="true" focusable="false">
+  <path transform="translate(218 218) scale(6)" fill="currentColor" fill-rule="evenodd" d="M2 27 17 24Q20 19 24 17L23 2 36 13 52 1Q53 13 49 24C51 40 69 47 60 69Q79 55 79 22C105 43 100 79 79 91Q68 97 48 97H12Q13 90 21 88L22 68 15 72Q17 54 33 38Q9 39 2 27Z
+       M20 26Q25 20 33 20Q30 32 20 26Z
+       M31 73 30 89H44Q36 82 39 72 41 66 51 59 33 60 31 73Z" />
+</svg> <span>沨沄的博客</span> </a> <nav id="navigation" aria-label="主导航"> <a href="/" aria-current="location"> 文章 </a><a href="/tags/"> 标签 </a><a href="/about/"> 关于 </a> </nav> <div class="tools"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var g=Object.defineProperty;var w=(c,s,d)=>s in c?g(c,s,{enumerable:!0,configurable:!0,writable:!0,value:d}):c[s]=d;var l=(c,s,d)=>w(c,typeof s!="symbol"?s+"":s,d);var E=new Set(["__proto__","constructor","prototype"]);{let c={0:t=>y(t),1:t=>d(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(d(t)),5:t=>new Set(d(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>Number.POSITIVE_INFINITY*t},s=t=>{let[p,e]=t;return p in c?c[p](e):void 0},d=t=>t.map(s),y=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([p,e])=>[p,s(e)]));class f extends HTMLElement{constructor(){super(...arguments);l(this,"Component");l(this,"hydrator");l(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let n=this.querySelectorAll("astro-slot"),r={},i=this.querySelectorAll("template[data-astro-template]");for(let o of i){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("data-astro-template")||"default"]=o.innerHTML,o.remove())}for(let o of n){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("name")||"default"]=o.innerHTML)}let u;try{u=this.hasAttribute("props")?y(JSON.parse(this.getAttribute("props"))):{}}catch(o){let a=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(a+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${a}`,this.getAttribute("props"),o),o}let h;await this.hydrator(this)(this.Component,u,r,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});l(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),n.disconnect(),this.childrenConnectedCallback()},n=new MutationObserver(()=>{var r;((r=this.lastChild)==null?void 0:r.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});n.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}getRetryImportUrl(e){let n=new URL(e,document.baseURI),r=`astro-retry=${Date.now()}`,i=n.hash.replace(/^#/,"");return n.hash=i?`${i}&${r}`:r,n.toString()}async importWithRetry(e){try{return await import(e)}catch(n){return await new Promise(r=>setTimeout(r,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let n=this.getAttribute("component-url"),r=new CustomEvent("astro:hydration-error",{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:n}});this.dispatchEvent(r)&&console.error(`[astro-island] Error hydrating ${n}`,e)}async start(){let e=JSON.parse(this.getAttribute("opts")),n=this.getAttribute("client");if(Astro[n]===void 0){window.addEventListener(`astro:${n}`,()=>this.start(),{once:!0});return}try{await Astro[n](async()=>{let r=this.getAttribute("renderer-url");try{let[i,{default:u}]=await Promise.all([this.importWithRetry(this.getAttribute("component-url")),r?this.importWithRetry(r):Promise.resolve({default:()=>()=>{}})]),h=this.getAttribute("component-export")||"default";if(h.includes(".")){this.Component=i;for(let m of h.split(".")){if(E.has(m)||!this.Component||typeof this.Component!="object"&&typeof this.Component!="function"||!Object.hasOwn(this.Component,m))throw new Error(`Invalid component export path: ${h}`);this.Component=this.Component[m]}}else{if(E.has(h))throw new Error(`Invalid component export path: ${h}`);this.Component=i[h]}return this.hydrator=u,this.hydrate}catch(i){return this.handleHydrationError(i),()=>{}}},e,this)}catch(r){this.handleHydrationError(r)}}attributeChangedCallback(){this.hydrate()}}l(f,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",f)}})();</script><astro-island uid="Z16j5r4" prefix="r19" component-url="/_astro/Controls.BAW9q9ad.js" component-export="default" renderer-url="/_astro/client.CCOBmp9K.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;Controls&quot;,&quot;value&quot;:true}" await-children><div class="header-controls"><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="搜索文章" id="react-aria-_r19R_d_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0m-.82 4.74a6 6 0 1 1 1.06-1.06l2.79 2.79a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd"></path></svg></button><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="切换到深色模式" id="react-aria-_r19R_e_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="day" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 3a.75.75 0 0 1-.75-.75V.75a.75.75 0 0 1 1.5 0v1.5A.75.75 0 0 1 8 3m0 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8m-.75 3.25a.75.75 0 0 0 1.5 0v-1.5a.75.75 0 0 0-1.5 0zM13 8a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5A.75.75 0 0 1 13 8M.75 7.25a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 0-1.5zm10.786-2.786a.75.75 0 0 1 0-1.06l1.06-1.06a.75.75 0 0 1 1.06 1.06l-1.06 1.06a.75.75 0 0 1-1.06 0m-9.193 8.132a.75.75 0 0 0 1.06 1.06l1.062-1.06a.75.75 0 0 0-1.061-1.06zm9.193-1.06a.75.75 0 0 1 1.06 0l1.06 1.06a.75.75 0 0 1-1.06 1.06l-1.06-1.06a.75.75 0 0 1 0-1.06M3.404 2.343a.75.75 0 0 0-1.06 1.06l1.06 1.061a.75.75 0 1 0 1.06-1.06z" clip-rule="evenodd"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="night" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 13.5a5.5 5.5 0 0 0 2.263-10.514 5.5 5.5 0 0 1-7.278 7.278A5.5 5.5 0 0 0 8 13.5M1.045 8.795a7.001 7.001 0 1 0 7.75-7.75l-.028-.003A7 7 0 0 0 8 1c-.527 0-.59.842-.185 1.18a4 4 0 0 1 .342.322A4 4 0 1 1 2.18 7.814C1.842 7.41 1 7.474 1 8a7 7 0 0 0 .045.794" clip-rule="evenodd"></path></svg></button></div><!--astro:end--></astro-island> <button class="icon menu" aria-label="打开导航" aria-controls="navigation" aria-expanded="false"> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 3.25A.75.75 0 0 1 2 2.5h12A.75.75 0 0 1 14 4H2a.75.75 0 0 1-.75-.75m0 4.75A.75.75 0 0 1 2 7.25h12a.75.75 0 0 1 0 1.5H2A.75.75 0 0 1 1.25 8M2 12a.75.75 0 0 0 0 1.5h12a.75.75 0 0 0 0-1.5z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 3.47a.75.75 0 0 1 1.06 0L8 6.94l3.47-3.47a.75.75 0 1 1 1.06 1.06L9.06 8l3.47 3.47a.75.75 0 1 1-1.06 1.06L8 9.06l-3.47 3.47a.75.75 0 0 1-1.06-1.06L6.94 8 3.47 4.53a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </button> </div> </div> </header> <main id="main">  <div class="progress" aria-hidden="true" data-astro-cid-iwstzw75></div> <article class="wrap reading" data-astro-cid-iwstzw75> <a href="/#stories" class="back" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+返回文章目录
+</a> <header class="headline" data-astro-cid-iwstzw75> <div class="title" data-astro-cid-iwstzw75> <!-- prettier-ignore --> <h1 id="多种方法让你在windows上优雅的使用icloud服务" class="editorial" data-astro-cid-iwstzw75><span data-astro-cid-n7lyrcop>多种</span><span data-astro-cid-n7lyrcop>方法</span>让<span data-astro-cid-n7lyrcop>你在</span>Windows上<span data-astro-cid-n7lyrcop>优雅</span>的<span data-astro-cid-n7lyrcop>使用</span>iCloud<span data-astro-cid-n7lyrcop>服务</span></h1>  <div class="credits" data-astro-cid-iwstzw75> <a href="/about/" rel="author" data-astro-cid-iwstzw75> 沨沄极客 </a> <time datetime="2017-01-30T12:28:00.000Z" data-astro-cid-iwstzw75>2017.01.30</time> <span class="reading-time" data-astro-cid-iwstzw75>约 9 分钟</span> <a href="https://sspai.com/post/37126" data-astro-cid-iwstzw75>少数派原文 ↗</a> <button class="icon share" type="button" aria-label="复制文章链接" title="复制文章链接" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 6.53a.75.75 0 0 1 1.06 1.061l-.727.727a2.743 2.743 0 0 0 3.879 3.879l.727-.727a.75.75 0 0 1 1.06 1.06l-.726.727a4.243 4.243 0 0 1-6-6zm8 1.879a.75.75 0 0 0 1.06 1.06l.727-.726a4.243 4.243 0 0 0-6-6l-.727.727a.75.75 0 0 0 1.061 1.06l.727-.727a2.743 2.743 0 0 1 3.879 3.879zm-.94-1.879a.75.75 0 1 0-1.06-1.06l-4 4a.75.75 0 1 0 1.06 1.06z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.5 8a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0M15 8A7 7 0 1 1 1 8a7 7 0 0 1 14 0m-3.9-1.55a.75.75 0 1 0-1.2-.9L7.419 8.858 6.03 7.47a.75.75 0 0 0-1.06 1.06l2 2a.75.75 0 0 0 1.13-.08z" clip-rule="evenodd"></path></svg> </button> <span class="status" role="status" data-astro-cid-iwstzw75></span> </div> </div> <div class="plate" data-astro-cid-iwstzw75> <svg class="book" viewBox="0 0 306 180" width="306" height="180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-astro-cid-vzfs6dvf><defs data-astro-cid-vzfs6dvf><g id="branch325" data-astro-cid-vzfs6dvf><path d="M0 0Q-22-25-19-70Q-19-27 5-3Z" data-astro-cid-vzfs6dvf></path><path d="M-19-60Q-27-76-18-87Q-10-77-19-60M-19-47Q-34-51-35-67Q-21-63-19-47M-19-40Q-17-59-4-63Q-4-47-19-40M-15-30Q-32-33-38-49Q-22-47-15-30M-12-25Q-13-41 2-45Q0-30-12-25M-7-13Q-21-12-32-30Q-16-29-7-13M-6-14Q-5-31 10-33Q6-19-6-14" data-astro-cid-vzfs6dvf></path></g></defs><path fill="var(--base)" d="M0 0h306v180H0z" data-astro-cid-vzfs6dvf></path><circle cx="151" cy="87" r="69" fill="var(--light)" data-astro-cid-vzfs6dvf></circle><use href="#branch325" transform="translate(224 155) rotate(43) scale(1.24)" fill="var(--mid)" data-astro-cid-vzfs6dvf></use><use href="#branch325" transform="translate(90 154) rotate(-20) scale(1.05)" fill="var(--mid)" data-astro-cid-vzfs6dvf></use><rect x="83" y="43" width="140" height="94" rx="9" fill="var(--dark)" data-astro-cid-vzfs6dvf></rect><rect x="91" y="51" width="124" height="76" rx="4" fill="var(--paper)" data-astro-cid-vzfs6dvf></rect><path d="M65 137H241Q241 148 227 148H78Q65 147 65 137Z" fill="var(--mid)" data-astro-cid-vzfs6dvf></path><path d="M108 66l40 8v42l-40-8Zm90 0-40 8v42l40-8Z" fill="var(--mid)" data-astro-cid-vzfs6dvf></path><g transform="translate(211 121)" data-astro-cid-vzfs6dvf><circle r="25" fill="var(--gold)" data-astro-cid-vzfs6dvf></circle><circle r="19" stroke="var(--paper)" stroke-width="2" fill="none" data-astro-cid-vzfs6dvf></circle><path d="M-11 0l8 8 15-17" fill="none" stroke="var(--paper)" stroke-width="5" data-astro-cid-vzfs6dvf></path></g></svg> </div> </header> <div class="body-grid" data-astro-cid-iwstzw75> <div class="measure" data-astro-cid-iwstzw75> <details class="article-index" data-astro-cid-iwstzw75> <summary data-astro-cid-iwstzw75>
+文章目录
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M2.97 5.47a.75.75 0 0 1 1.06 0L8 9.44l3.97-3.97a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </summary> <a class="sub" href="#icloud网页版" data-astro-cid-iwstzw75> iCloud网页版 </a><a class="sub" href="#icloud-for-windows-客户端" data-astro-cid-iwstzw75> iCloud for Windows 客户端 </a><a class="sub" href="#我的目标是" data-astro-cid-iwstzw75> 我的目标是： </a><a href="#一最简单的icloud网页版" data-astro-cid-iwstzw75> 一、最简单的iCloud网页版 </a><a href="#二利用chrome-panel-tabs插件-生成独立icloud窗口" data-astro-cid-iwstzw75> 二、利用Chrome Panel Tabs插件 生成独立iCloud窗口 </a><a class="sub" href="#panel-tabs插件使用教程" data-astro-cid-iwstzw75> Panel Tabs插件使用教程： </a><a href="#三利用微软的uwp制作网站-生成独立的icloud本地uwp应用" data-astro-cid-iwstzw75> 三、利用微软的UWP制作网站 生成独立的iCloud本地UWP应用 </a><a class="sub" href="#windows-app-studio使用教程" data-astro-cid-iwstzw75> Windows App Studio使用教程： </a><a href="#四icloud客户端--microsoft-outlook-同步" data-astro-cid-iwstzw75> 四、iCloud客户端 + Microsoft Outlook 同步 </a><a href="#五win10自带的-日历邮件联系人-uwp应用" data-astro-cid-iwstzw75> 五、Win10自带的 日历、邮件、联系人 UWP应用 </a><a href="#更多方法" data-astro-cid-iwstzw75> 更多方法 </a><a class="sub" href="#利用electron构建桌面本地应用" data-astro-cid-iwstzw75> 利用Electron构建桌面本地应用 </a><a href="#总结" data-astro-cid-iwstzw75> 总结 </a> </details> <div class="prose" data-post-content data-astro-cid-iwstzw75><p>我平时习惯使用 日历、待办事项+2Do 等App，而在Windows上无法使用它们。</p>
+<p>由于我爱好各种大型单机游戏，所以短时间内不会选择更换MacBook。于是我打起了iCloud的主意，希望能在Windows下驯服它。</p>
+<p>让我们先来看看苹果官方给出的介绍——</p>
+<blockquote>
+<p><strong>苹果官网的iCloud for Windows 介绍</strong>
+<a href="https://support.apple.com/zh-cn/HT204301">什么是 iCloud（Windows 版）？</a>
+<a href="https://www.apple.com/cn/icloud/setup/pc.html">如何在PC上设置iCloud</a></p>
+</blockquote>
+<p>我们了解到想在Windows上使用iCloud，无外乎两种方法。</p>
+<h3 id="icloud网页版">iCloud网页版</h3>
+<p>除了PC版本的客户端之外，还有一种方法，可以直接在<a href="http://www.icloud.com/">http://www.iCloud.com</a>上进行操作。功能比客户端更全面，可以使用几乎所有功能，包括备忘录、iWork套件。</p>
+<a class="original-image" href="/img/in-post/sspai/37126/01.png" aria-label="查看原图 · iCloud 03.png"><img src="/img/in-post/sspai/37126/01.png" width="1288" height="905" alt="iCloud 03.png" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
+<h3 id="icloud-for-windows-客户端">iCloud for Windows 客户端</h3>
+<p>功能很简陋，如果只安装iCloud客户端，能同步的内容是iCloud Drive、照片、浏览器书签。
+而 <strong>邮件、通讯录、日历和任务</strong>，这些要依靠Outlook来同步。</p>
+<a class="original-image" href="/img/in-post/sspai/37126/02.png" aria-label="查看原图 · iCloud 01.png"><img src="/img/in-post/sspai/37126/02.png" width="718" height="406" alt="iCloud 01.png" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
+<h3 id="我的目标是">我的目标是：</h3>
+<ol>
+<li><strong>可以使用</strong> - 可以在Windows下操作iCloud日历、备忘录、待办事项、照片等。</li>
+<li><strong>服务稳定</strong> - 这些服务需要投入日常使用，所以一定要稳定。</li>
+<li><strong>提高效率</strong> - 待办事项最好能以独立窗口的形式存在，便于随时查看和完成。</li>
+<li><strong>足够优雅</strong>- 用起来顺手，能达到不错的用户体验。</li>
+</ol>
+<p>了解了这些，接下来我会介绍多种方法，让你在Windows上<strong>优雅的使用尽量完整的iCloud服务</strong>。</p>
+<h2 id="一最简单的icloud网页版">一、最简单的iCloud网页版</h2>
+<p>对iCloud略懂一点的都会知道有iCloud网页版</p>
+<a class="original-image" href="/img/in-post/sspai/37126/03.png" aria-label="查看原图 · iCloud 04.png"><img src="/img/in-post/sspai/37126/03.png" width="759" height="270" alt="iCloud 04.png" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
+如果你安装了iCloud 客户端，会自带全套的软件。
+不过这些应用本质上都是网页，点击后依然会跳转到浏览器，体验相当不友好。
+<p>但是相比下面的这些方法来讲，iCloud网页版<strong>服务稳定</strong>，有网就能访问，<strong>所有电脑都能使用</strong>。而且除了iCloud相册会因为网络原因加载较慢，其他服务都很全面且迅速。如果不是经常使用备忘录、日历、任务等功能的用户，完全够用。</p>
+<p>操作难度：★☆☆☆☆
+服务完整：★★★★☆
+用户体验：★★☆☆☆
+总结：iCloud网页版非常适合不想折腾、偶尔使用苹果自带服务的用户。</p>
+<h2 id="二利用chrome-panel-tabs插件-生成独立icloud窗口">二、利用Chrome Panel Tabs插件 生成独立iCloud窗口</h2>
+<p>尽管iCloud网页版很不错，但是它始终是基于浏览器的，在实际使用中存在着几个很大的问题：
+<strong>1. 入口问题</strong>
+打开iCloud一般都需要通过这些步骤：「打开浏览器→打开iCloud网页→登陆iCloud→选择应用（例如日历）→使用日历 」，
+这么多步骤会让人使用起来很厌烦，远不如MacBook上直接打开本地的「日历应用 」来得方便。
+<strong>2. 登陆问题</strong>
+在网页版上，单是 <strong>登陆iCloud</strong> 一项就会花费不少时间，即使勾选记住密码，有时清理了Cookie 又需要重新登录。
+尤其对于我这种开了两步验证的用户来讲，每次使用iCloud网页版更是要找到iPhone上的两步验证码才能登陆。
+<strong>3. 标签页覆盖问题</strong>
+在日常使用中，一旦打开新的标签页，就会在这个窗口新增一个网页。一段时间之后再去找iCloud标签页就会很麻烦。</p>
+<a class="original-image" href="/img/in-post/sspai/37126/04.png" aria-label="查看原图 · iCloud 05.png"><img src="/img/in-post/sspai/37126/04.png" width="673" height="219" alt="iCloud 05.png" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
+<p>基于这几个问题，可以利用Chrome浏览器的panel实验特性，生成独立的iCloud小窗口。在这里介绍Panel Tabs插件。</p>
+<h3 id="panel-tabs插件使用教程">Panel Tabs插件使用教程：</h3>
+<ol>
+<li>由于最新版本的Chrome取消了panel的实验特性，需要下载一个老版本的Chrome。在这里提供Chrome 49.0.2623.110版本的64位离线包。</li>
+</ol>
+<blockquote>
+<p>链接：<a href="http://pan.baidu.com/s/1o7Ccxp4">http://pan.baidu.com/s/1o7Ccxp4</a> 密码：08x7
+如果链接失效了，历代版本的Chrome也很容易找。</p>
+</blockquote>
+<ol>
+<li>在老版本Chrome中的地址栏输入 Chrome://flags，<strong>启用 panel 功能</strong>。</li>
+<li>在这里 <a href="https://github.com/lnikkila/chrome-panel-tabs">https://github.com/lnikkila/chrome-panel-tabs</a> 下载Panel Tabs插件并安装。（注：在Chrome的插件商店中有个同名应用，不要下载那个，功能完全不同）</li>
+<li>测试Panel Tabs 插件能否使用。</li>
+</ol>
+<a class="original-image" href="/img/in-post/sspai/37126/05.png" aria-label="查看原图 · iCloud 06.png"><img src="/img/in-post/sspai/37126/05.png" width="1065" height="609" alt="iCloud 06.png" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
+<ol start="5">
+<li>在测试成功后可以直接<strong>在线升级Chrome</strong>到最新版（这一步需要番羽土啬），升级后该功能不会显示在 Chrome://flags 中，但是实际上已经开启了。即可流畅使用Chrome中独立的iCloud窗口了。</li>
+</ol>
+<p>这个插件非常实用，不仅能创建独立的iCloud窗口，还能将所有的网站生成独立窗口，新标签页也不会对其有任何影响，即使关闭Chrome也不受影响。
+所以很适合其他一些只有网页版的协作工具使用，例如Trello、Habitica。也可以独立一些不想被新标签页覆盖的阅读类网站，例如微博、少数派等。
+而且Chrome中的其他插件也会在这里生效，例如Stylish、广告屏蔽插件，都能很好的和Plane Tabs配合使用。</p>
+<a class="original-image" href="/img/in-post/sspai/37126/06.png" aria-label="查看原图 · iCloud 07.png"><img src="/img/in-post/sspai/37126/06.png" width="932" height="701" alt="iCloud 07.png" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
+<p>操作难度：★★★☆☆
+服务完整：★★★★☆
+用户体验：★★★★☆
+总结：适合喜欢使用Chrome浏览器的用户、对多种协作工具有需求的用户。</p>
+<h2 id="三利用微软的uwp制作网站-生成独立的icloud本地uwp应用">三、利用微软的UWP制作网站 生成独立的iCloud本地UWP应用</h2>
+<p>利用Chrome panel特性生成的应用已经非常接近系统原生应用了，那么有没有办法生成一个真正的iCloud独立应用呢？</p>
+<p>有</p>
+<blockquote>
+<p>微软提供了一个页面，不需要编程基础，就可以快速生成一个UWP应用。
+<a href="https://appstudio.windows.com/zh-cn">Windows App Studio - 在 Windows 应用商店中创建应用的免费工具</a></p>
+</blockquote>
+<h3 id="windows-app-studio使用教程">Windows App Studio使用教程：</h3>
+<ol>
+<li>打开Windows App Studio，登陆Outlook账号。</li>
+<li>点击「Start New 」。（开始新项目）</li>
+</ol>
+<a class="original-image" href="/img/in-post/sspai/37126/07.png" aria-label="查看原图 · iCloud 08.png"><img src="/img/in-post/sspai/37126/07.png" width="755" height="523" alt="iCloud 08.png" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
+<ol start="3">
+<li>
+<p>根据当前系统，选择Windows 10 → Hosted Web App。（或选择Windows 8.1 → Web App Template）</p>
+</li>
+<li>
+<p>输入应用名：「iCloud日历」→「Start now! 」</p>
+</li>
+<li>
+<p>在 「Base URL」中输入网页：「<a href="https://www.icloud.com/#calendar">https://www.icloud.com/#calendar</a>」</p>
+</li>
+<li>
+<p>在「URL Rules」中添加该网站的地址范围：「<a href="https://www.icloud.com/">https://www.icloud.com/</a>」</p>
+</li>
+</ol>
+<p>（如果不在URL Rules范围的链接会跳转到浏览器中）</p>
+<ol>
+<li>点击<strong>左上角的默认图标</strong>，可以设置一个美观的图标。</li>
+<li>以上每一步都需要Save，全部完成后点击Finish。</li>
+<li>点击Generate，同时勾选Installable Package。（由于是自己使用，版本号、描述均不用填写）</li>
+</ol>
+<a class="original-image" href="/img/in-post/sspai/37126/08.png" aria-label="查看原图 · iCloud 10.png"><img src="/img/in-post/sspai/37126/08.png" width="490" height="333" alt="iCloud 10.png" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
+<ol start="10">
+<li>
+<p>之后点击安装包图标。按要求下载Windows App Studio Installer。</p>
+</li>
+<li>
+<p>最后点击Install，即可将这个应用安装到电脑上。</p>
+</li>
+</ol>
+<p>这个方法相比Chrome的Panel Tabs插件略复杂了一些，但是不再依赖Chrome，而是成为了真正的本地应用，更符合工作习惯。
+而且用户体验非常良好，清除浏览器Cookie也不会清空登陆记录，只需登录一次就能长时间使用。
+缺点是每做一个应用都需要将以上步骤做一遍，并且无法安装任何插件，广告屏蔽也不起作用。当然，iCloud网页版本身就足够好用，所以很适合直接生成为独立应用。</p>
+<a class="original-image" href="/img/in-post/sspai/37126/09.png" aria-label="查看原图 · iCloud 09.png"><img src="/img/in-post/sspai/37126/09.png" width="510" height="655" alt="iCloud 09.png" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
+<p>▲我将一些常用的网站做成了独立的UWP应用。</p>
+<p><strong>注：Win7用户不能使用UWP应用</strong></p>
+<p>操作难度：★★★★☆
+服务完整：★★★★☆
+用户体验：★★★★★
+总结：适合重度iCloud使用者、Win10用户专用、对多种协作工具有需求的用户、不想使用Chrome的用户、强迫症患者。</p>
+<h2 id="四icloud客户端--microsoft-outlook-同步">四、iCloud客户端 + Microsoft Outlook 同步</h2>
+<p>iCloud客户端 + Microsoft Outlook 同步是苹果官方提供的Windows同步方法，
+由于iCloud for Windows 客户端做的十分简陋，照片同步也没有进度条，所以我宁愿不开启照片图库。只开启照片流也会消耗不少网速，所以我只开启了照片共享，这样如果朋友共享照片给我，我能及时收到消息。</p>
+<a class="original-image" href="/img/in-post/sspai/37126/10.png" aria-label="查看原图 · iCloud 11.png"><img src="/img/in-post/sspai/37126/10.png" width="860" height="510" alt="iCloud 11.png" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
+<p>iCloud Drive中我不太存放东西，所以不做评价。</p>
+<p><strong>书签同步</strong>倒是很好用，Chrome有iCloud插件，我PC端Chrome书签和iOS端Safari书签靠它才得以同步，由于书签文件很小，所以同步也很快。</p>
+<p><strong>再谈谈并不友好的Outlook体验。</strong>
+Outlook 2007以上的版本都支持iCloud 邮件、通讯录、日历和待办事项同步。
+原本我就是用的Outlook，但是用户体验实在太差。
+每次对日历、待办事项进行操作，都会有卡顿。删除事件后有时也会重新跳出来，频繁拖动日历事件还会造成Outlook假死。
+不知道是因为我设置上有问题，还是因为网络问题。这些问题也可能只是我个人碰到的问题。但是我真的不想再用这臃肿的Outlook了。
+我的电脑在性能方面应该是没有问题的，只能归结为Outlook对iCloud的优化较差。</p>
+<p>另外由于我打开了Apple ID 两步验证，一段时间后会由于专用密码失效而导致无法连接iCloud服务器。之后修改的大量日历事件既没有提示，也无法同步到服务器上，搞得我也很烦躁。</p>
+<a class="original-image" href="/img/in-post/sspai/37126/11.png" aria-label="查看原图 · iCloud 02.png"><img src="/img/in-post/sspai/37126/11.png" width="840" height="616" alt="iCloud 02.png" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
+<p>另外客户端也不支持备忘录同步。iCloud网页版比客户端不知道高到哪里去了。</p>
+<p>操作难度：★★☆☆☆
+服务完整：★★☆☆☆
+用户体验：★☆☆☆☆
+总结：只能勉强使用，这也是我写这篇文章的原因之一。</p>
+<h2 id="五win10自带的-日历邮件联系人-uwp应用">五、Win10自带的 日历、邮件、联系人 UWP应用</h2>
+<p>Win10自带了日历、邮件的UWP应用，而且很良心的内置了Outlook、Exchange、Google、iCloud登陆，Win10上真的很缺支持iCloud登陆的日历应用。
+曾经Win10自带的日历应用出现过很奇怪的 「iCloud日程比正常时间提前一小时」的问题，个人推测是由于夏令时的问题，这个问题从我2015年发现开始持续了很长一段时间，我还对此进行了多次反馈。现在这个问题已经解决，使用起来还是很不错的。</p>
+<a class="original-image" href="/img/in-post/sspai/37126/12.png" aria-label="查看原图 · iCloud 12.png"><img src="/img/in-post/sspai/37126/12.png" width="411" height="197" alt="iCloud 12.png" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
+<p><strong>注：目前只有日历、邮件、联系人，没有待办事项的UWP应用。</strong></p>
+<p>操作难度：☆☆☆☆☆
+服务完整：★☆☆☆☆
+用户体验：★★★☆☆
+总结：无需任何折腾，登陆即可使用基本的iCloud服务。</p>
+<h2 id="更多方法">更多方法</h2>
+<h3 id="利用electron构建桌面本地应用">利用Electron构建桌面本地应用</h3>
+<blockquote>
+<p>Electron提供了丰富的本地（操作系统）的API，使你能够使用纯JavaScript来创建桌面应用程序。与其它各种的Node.js运行时不同的是Electron专注于桌面应用程序而不是Web服务器。</p>
+</blockquote>
+<p>使用Electron框架，需要一定的编程基础，对于普通用户比较专业。
+如果仅仅是使用iCloud，利用Chrome插件和UWP生成已经足够日常使用。</p>
+<p>所以不做过多介绍，附上一些教程，供有能力的用户参考。</p>
+<p>推荐教程：
+<a href="http://electron.atom.io/docs/">Electron Documentation 官方文档</a>
+<a href="http://www.tuicool.com/articles/jYfuQfI">Electron指南 - 快速入门</a>
+<a href="https://zhuanlan.zhihu.com/p/20225295?columnSlug=FrontendMagazine">使用 Electron 构建桌面应用</a>
+<a href="http://blog.csdn.net/w342916053/article/details/51701722">使用Grunt 插件打包Electron Windows应用</a></p>
+<h2 id="总结">总结</h2>
+<p>总的来讲，想在Windows上使用iCloud，始终是一种折中的方法，再怎么优化也没有iOS和MacOS配合起来好用。另外Day One、Bear等优秀的软件是iOS+MacOS独占，所以我还是不得不使用了MacOS虚拟机来使用他们的Mac版本。</p>
+<p>但是通过网页版生成独立应用，在Windows环境下也能得到比较完善的iCloud用户体验。我终于能在Windows下使用到友好的iCloud待办事项了。</p>
+</div>  <footer class="endnote" data-astro-cid-iwstzw75> <div class="subjects" data-astro-cid-iwstzw75> <a href="/tags/#windows" data-astro-cid-iwstzw75>#Windows</a><a href="/tags/#%E6%95%B0%E6%8D%AE%E5%A4%87%E4%BB%BD" data-astro-cid-iwstzw75>#数据备份</a> </div> <div class="signature" data-astro-cid-iwstzw75> <a class="sign small" href="/" aria-label="沨沄的博客 首页" data-astro-cid-r6zpem2t>
+Fengyun
+</a> </div> </footer> </div> <aside data-astro-cid-iwstzw75> <nav aria-label="本页目录" data-astro-cid-iwstzw75> <h2 data-astro-cid-iwstzw75>文章目录</h2> <a class="anchor sub" href="#icloud网页版" data-astro-cid-iwstzw75> iCloud网页版 </a><a class="anchor sub" href="#icloud-for-windows-客户端" data-astro-cid-iwstzw75> iCloud for Windows 客户端 </a><a class="anchor sub" href="#我的目标是" data-astro-cid-iwstzw75> 我的目标是： </a><a class="anchor" href="#一最简单的icloud网页版" data-astro-cid-iwstzw75> 一、最简单的iCloud网页版 </a><a class="anchor" href="#二利用chrome-panel-tabs插件-生成独立icloud窗口" data-astro-cid-iwstzw75> 二、利用Chrome Panel Tabs插件 生成独立iCloud窗口 </a><a class="anchor sub" href="#panel-tabs插件使用教程" data-astro-cid-iwstzw75> Panel Tabs插件使用教程： </a><a class="anchor" href="#三利用微软的uwp制作网站-生成独立的icloud本地uwp应用" data-astro-cid-iwstzw75> 三、利用微软的UWP制作网站 生成独立的iCloud本地UWP应用 </a><a class="anchor sub" href="#windows-app-studio使用教程" data-astro-cid-iwstzw75> Windows App Studio使用教程： </a><a class="anchor" href="#四icloud客户端--microsoft-outlook-同步" data-astro-cid-iwstzw75> 四、iCloud客户端 + Microsoft Outlook 同步 </a><a class="anchor" href="#五win10自带的-日历邮件联系人-uwp应用" data-astro-cid-iwstzw75> 五、Win10自带的 日历、邮件、联系人 UWP应用 </a><a class="anchor" href="#更多方法" data-astro-cid-iwstzw75> 更多方法 </a><a class="anchor sub" href="#利用electron构建桌面本地应用" data-astro-cid-iwstzw75> 利用Electron构建桌面本地应用 </a><a class="anchor" href="#总结" data-astro-cid-iwstzw75> 总结 </a> <a href="#top" class="up" data-astro-cid-iwstzw75>
+回到顶部 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.03 10.53a.75.75 0 0 1-1.06 0L8 6.56l-3.97 3.97a.75.75 0 1 1-1.06-1.06l4.5-4.5a.75.75 0 0 1 1.06 0l4.5 4.5a.75.75 0 0 1 0 1.06" clip-rule="evenodd"></path></svg> </a> </nav> </aside> </div> <nav class="siblings" aria-label="相邻文章" data-astro-cid-iwstzw75> <a href="/2017/01/21/sspai-37127/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+上一篇
+</small>  流淌的时间跑道 创意日历应用：Vantage Calendar </a> <a class="right" href="/2017/02/04/sspai-37300/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75>
+下一篇
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 8A.75.75 0 0 1 2 7.25h10.19L9.47 4.53a.75.75 0 0 1 1.06-1.06l4 4a.75.75 0 0 1 0 1.06l-4 4a.75.75 0 1 1-1.06-1.06l2.72-2.72H2A.75.75 0 0 1 1.25 8" clip-rule="evenodd"></path></svg> </small>  OFFTIME 断线时间：手机？想都别想 </a> </nav> </article>  </main> <footer class="wrap colophon"> <div class="signature">© 2017–2026 沨沄极客</div> <nav aria-label="页脚"> <a href="/myindex/">My Index</a> <a href="/navigation/">网页导航</a> <a href="/feed.xml">RSS</a> <a href="https://github.com/fengyunkkx/">
+GitHub <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.728 2.521a.75.75 0 0 1 .75.75v5.657a.751.751 0 0 1-1.5 0V5.083l-8.176 8.176a.75.75 0 0 1-1.061-1.06l8.176-8.177H7.07a.75.75 0 0 1 .001-1.5z"></path></svg> </a> </nav> <a class="icon" href="#top" aria-label="返回顶部" title="返回顶部"> <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 14.75a.75.75 0 0 1-.75-.75V3.81L4.53 6.53a.75.75 0 0 1-1.06-1.06l4-4a.75.75 0 0 1 1.06 0l4 4a.75.75 0 0 1-1.06 1.06L8.75 3.81V14a.75.75 0 0 1-.75.75" clip-rule="evenodd"></path></svg> </a> </footer> <script type="module">const n=document.querySelector(".menu"),t=document.querySelector(".mast");function a(e){n.setAttribute("aria-expanded",String(e)),n.setAttribute("aria-label",e?"收起导航":"打开导航"),t.toggleAttribute("data-open",e)}n.addEventListener("click",()=>a(!t.hasAttribute("data-open")));document.addEventListener("keydown",e=>{e.key==="Escape"&&t.hasAttribute("data-open")&&(a(!1),n.focus())});document.addEventListener("pointerdown",e=>{t.contains(e.target)||a(!1)});document.addEventListener("focusin",e=>{t.contains(e.target)||a(!1)});</script> <script>
+  if (
+    'serviceWorker' in navigator &&
+    ['https://ifoxfactory.com', 'https://www.ifoxfactory.com', 'https://fengyunkkx.github.io'].includes(
+      location.origin,
+    )
+  ) {
+    window.addEventListener(
+      'load',
+      async () => {
+        try {
+          const firstVisit = !navigator.serviceWorker.controller;
+          await navigator.serviceWorker.register('/sw.js');
+          if (firstVisit) {
+            const worker = (await navigator.serviceWorker.ready).active;
+            // The first page and its assets loaded before registration.
+            const assets = performance
+              .getEntriesByType('resource')
+              .map((entry) => entry.name)
+              .filter((url) => url.startsWith(location.origin + '/'));
+            worker?.postMessage({ type: 'foxgeeker-initial-page', assets });
+          }
+        } catch (error) {
+          console.warn('离线阅读暂不可用', error);
+        }
+      },
+      { once: true },
+    );
+  }
+</script> </body> </html> <script type="module">const c=document.querySelector(".share"),s=document.querySelector(".credits .status");c.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href.split("#")[0]),c.dataset.done="true",s.textContent="链接已复制",window.setTimeout(()=>{delete c.dataset.done,s.textContent=""},1800)}catch{s.textContent="请复制浏览器地址栏中的链接"}});document.querySelectorAll("[data-post-content] img").forEach(t=>{const n=()=>{if(!t.isConnected)return;const o=t.closest("a"),e=document.createElement(o?"span":"a");e instanceof HTMLAnchorElement&&(e.href=t.src,e.rel="noopener noreferrer",e.target="_blank"),e.className="missing-image",e.textContent=(t.alt&&!/\.(jpg|png|gif|jpeg|webp)$/i.test(t.alt)?t.alt+" · ":"")+"图片未能载入，打开原图 ↗",t.replaceWith(e)};t.addEventListener("error",n,{once:!0}),t.complete&&!t.naturalWidth&&n()});const r=Array.from(document.querySelectorAll("aside .anchor")),l=r.map(t=>document.getElementById(decodeURIComponent(t.hash.slice(1)))),d=document.querySelector(".progress"),u=document.documentElement;let i=-2;function a(){d.style.transform="scaleX("+Math.min(1,scrollY/Math.max(1,u.scrollHeight-innerHeight))+")";let t=l.length-1;for(;t>=0&&(l[t]?.getBoundingClientRect().top??1/0)>=innerHeight*.25;)t--;if(t!==i){if(r[i]?.removeAttribute("aria-current"),r[t]?.setAttribute("aria-current","location"),t>=0){const n=r[t].parentElement,o=r[t].getBoundingClientRect(),e=n.getBoundingClientRect();(o.bottom>e.bottom||o.top<e.top)&&(n.scrollTop+=o.top-e.top-e.height*.35)}i=t}}window.addEventListener("scroll",a,{passive:!0});window.addEventListener("resize",a);window.addEventListener("load",a);a();</script>

@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="zh-CN" class="light" data-theme="light"> <head><meta charset="UTF-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="/_astro/dm-sans-latin-wght-normal.Xz1IZZA0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/noto-serif-sc-titles.woff2" as="font" type="font/woff2" crossorigin><title>Obsidian 的 PC 端同步方案，无代码搞定 Git 同步 · 沨沄的博客</title><meta name="description" content="注：如果你正在找手机端同步方案 1，请先阅读本文创建 Git 仓库后，阅读《Obsidian 的手机端同步方案，iOS + Git + Shortcuts 实现自动同步》。"><meta name="author" content="沨沄极客"><link rel="canonical" href="https://ifoxfactory.com/2022/12/30/untag-9642/"><link rel="alternate" type="application/rss+xml" href="/feed.xml" title="沨沄的博客"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#F5F1E6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0B1224" media="(prefers-color-scheme: dark)"><meta property="og:type" content="article"><meta property="og:url" content="https://ifoxfactory.com/2022/12/30/untag-9642/"><meta property="og:title" content="Obsidian 的 PC 端同步方案，无代码搞定 Git 同步 · 沨沄的博客"><meta property="og:description" content="注：如果你正在找手机端同步方案 1，请先阅读本文创建 Git 仓库后，阅读《Obsidian 的手机端同步方案，iOS + Git + Shortcuts 实现自动同步》。"><meta property="og:image" content="https://ifoxfactory.com/img/in-post/untag/9642/banner.webp"><meta property="article:published_time" content="2022-12-30T06:03:00.000Z"><script>(function(){const colors = ["#F5F1E6","#0B1224"];
+
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        const prefers = matchMedia('(prefers-color-scheme: dark)');
+        function apply() {
+          let theme;
+          try {
+            theme = localStorage.getItem('fox-theme');
+          } catch {}
+          const dark = (theme || (prefers.matches ? 'dark' : 'light')) === 'dark';
+          root.dataset.theme = dark ? 'dark' : 'light';
+          root.classList.toggle('dark', dark);
+          root.classList.toggle('light', !dark);
+          document
+            .querySelectorAll('meta[name=theme-color]')
+            .forEach((el) => (el.content = colors[dark ? 1 : 0]));
+        }
+        apply();
+        prefers.addEventListener('change', apply);
+        window.addEventListener('storage', apply);
+        window.addEventListener('pageshow', apply);
+      })();
+    })();</script><noscript><style is:global>
+        .topbar .tools {
+          display: none;
+        }
+        .mast .topbar nav {
+          display: flex;
+          position: static;
+          border: 0;
+          gap: 1rem;
+        }
+        .mast .topbar {
+          height: auto;
+          min-height: 4rem;
+          flex-wrap: wrap;
+          padding-block: 0.5rem;
+        }
+      </style></noscript><link rel="stylesheet" href="/_astro/Hills.5xVACFb3.css"><style>svg[data-astro-cid-vzfs6dvf],img[data-astro-cid-vzfs6dvf]{display:block;width:100%;height:100%;object-fit:cover}svg[data-astro-cid-vzfs6dvf]{--paper: var(--color-paper);--base: var(--color-sage-200);--light: var(--color-sage-100);--mid: var(--color-sage-500);--dark: var(--color-ink);--gold: var(--color-gold-400)}.flight[data-astro-cid-vzfs6dvf],.phone[data-astro-cid-vzfs6dvf],.bolt[data-astro-cid-vzfs6dvf]{--base: var(--color-slate-200);--light: var(--color-slate-300);--mid: var(--color-slate-500);--dark: var(--color-slate-800);--gold: var(--color-gold-200)}.code[data-astro-cid-vzfs6dvf],.film[data-astro-cid-vzfs6dvf],.folder[data-astro-cid-vzfs6dvf]{--base: var(--color-stone-200);--light: var(--color-stone-100);--mid: var(--color-slate-600);--dark: var(--color-slate-800);--gold: var(--color-rufous-400)}.photo[data-astro-cid-vzfs6dvf]{--base: var(--color-rufous-100);--light: var(--color-rufous-200);--mid: var(--color-sage-400);--gold: var(--color-gold-200)}.dark svg[data-astro-cid-vzfs6dvf]{filter:brightness(.88)}
+span[data-astro-cid-n7lyrcop]{white-space:nowrap}
+</style><link rel="stylesheet" href="/_astro/Masthead.C9nE8-S2.css"><link rel="stylesheet" href="/_astro/_..JW4LBGDz.css"></head> <body id="top"> <a href="#main" class="skip-link">
+跳到正文
+</a> <header class="mast"> <div class="wrap topbar"> <a class="brand" href="/" aria-label="沨沄的博客 首页"> <svg width="40" height="40" viewBox="212 212 600 600" style="color: var(--rufous)" aria-hidden="true" focusable="false">
+  <path transform="translate(218 218) scale(6)" fill="currentColor" fill-rule="evenodd" d="M2 27 17 24Q20 19 24 17L23 2 36 13 52 1Q53 13 49 24C51 40 69 47 60 69Q79 55 79 22C105 43 100 79 79 91Q68 97 48 97H12Q13 90 21 88L22 68 15 72Q17 54 33 38Q9 39 2 27Z
+       M20 26Q25 20 33 20Q30 32 20 26Z
+       M31 73 30 89H44Q36 82 39 72 41 66 51 59 33 60 31 73Z" />
+</svg> <span>沨沄的博客</span> </a> <nav id="navigation" aria-label="主导航"> <a href="/" aria-current="location"> 文章 </a><a href="/tags/"> 标签 </a><a href="/about/"> 关于 </a> </nav> <div class="tools"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var g=Object.defineProperty;var w=(c,s,d)=>s in c?g(c,s,{enumerable:!0,configurable:!0,writable:!0,value:d}):c[s]=d;var l=(c,s,d)=>w(c,typeof s!="symbol"?s+"":s,d);var E=new Set(["__proto__","constructor","prototype"]);{let c={0:t=>y(t),1:t=>d(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(d(t)),5:t=>new Set(d(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>Number.POSITIVE_INFINITY*t},s=t=>{let[p,e]=t;return p in c?c[p](e):void 0},d=t=>t.map(s),y=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([p,e])=>[p,s(e)]));class f extends HTMLElement{constructor(){super(...arguments);l(this,"Component");l(this,"hydrator");l(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let n=this.querySelectorAll("astro-slot"),r={},i=this.querySelectorAll("template[data-astro-template]");for(let o of i){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("data-astro-template")||"default"]=o.innerHTML,o.remove())}for(let o of n){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("name")||"default"]=o.innerHTML)}let u;try{u=this.hasAttribute("props")?y(JSON.parse(this.getAttribute("props"))):{}}catch(o){let a=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(a+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${a}`,this.getAttribute("props"),o),o}let h;await this.hydrator(this)(this.Component,u,r,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});l(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),n.disconnect(),this.childrenConnectedCallback()},n=new MutationObserver(()=>{var r;((r=this.lastChild)==null?void 0:r.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});n.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}getRetryImportUrl(e){let n=new URL(e,document.baseURI),r=`astro-retry=${Date.now()}`,i=n.hash.replace(/^#/,"");return n.hash=i?`${i}&${r}`:r,n.toString()}async importWithRetry(e){try{return await import(e)}catch(n){return await new Promise(r=>setTimeout(r,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let n=this.getAttribute("component-url"),r=new CustomEvent("astro:hydration-error",{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:n}});this.dispatchEvent(r)&&console.error(`[astro-island] Error hydrating ${n}`,e)}async start(){let e=JSON.parse(this.getAttribute("opts")),n=this.getAttribute("client");if(Astro[n]===void 0){window.addEventListener(`astro:${n}`,()=>this.start(),{once:!0});return}try{await Astro[n](async()=>{let r=this.getAttribute("renderer-url");try{let[i,{default:u}]=await Promise.all([this.importWithRetry(this.getAttribute("component-url")),r?this.importWithRetry(r):Promise.resolve({default:()=>()=>{}})]),h=this.getAttribute("component-export")||"default";if(h.includes(".")){this.Component=i;for(let m of h.split(".")){if(E.has(m)||!this.Component||typeof this.Component!="object"&&typeof this.Component!="function"||!Object.hasOwn(this.Component,m))throw new Error(`Invalid component export path: ${h}`);this.Component=this.Component[m]}}else{if(E.has(h))throw new Error(`Invalid component export path: ${h}`);this.Component=i[h]}return this.hydrator=u,this.hydrate}catch(i){return this.handleHydrationError(i),()=>{}}},e,this)}catch(r){this.handleHydrationError(r)}}attributeChangedCallback(){this.hydrate()}}l(f,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",f)}})();</script><astro-island uid="Z16j5r4" prefix="r19" component-url="/_astro/Controls.BAW9q9ad.js" component-export="default" renderer-url="/_astro/client.CCOBmp9K.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;Controls&quot;,&quot;value&quot;:true}" await-children><div class="header-controls"><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="搜索文章" id="react-aria-_r19R_d_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0m-.82 4.74a6 6 0 1 1 1.06-1.06l2.79 2.79a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd"></path></svg></button><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="切换到深色模式" id="react-aria-_r19R_e_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="day" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 3a.75.75 0 0 1-.75-.75V.75a.75.75 0 0 1 1.5 0v1.5A.75.75 0 0 1 8 3m0 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8m-.75 3.25a.75.75 0 0 0 1.5 0v-1.5a.75.75 0 0 0-1.5 0zM13 8a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5A.75.75 0 0 1 13 8M.75 7.25a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 0-1.5zm10.786-2.786a.75.75 0 0 1 0-1.06l1.06-1.06a.75.75 0 0 1 1.06 1.06l-1.06 1.06a.75.75 0 0 1-1.06 0m-9.193 8.132a.75.75 0 0 0 1.06 1.06l1.062-1.06a.75.75 0 0 0-1.061-1.06zm9.193-1.06a.75.75 0 0 1 1.06 0l1.06 1.06a.75.75 0 0 1-1.06 1.06l-1.06-1.06a.75.75 0 0 1 0-1.06M3.404 2.343a.75.75 0 0 0-1.06 1.06l1.06 1.061a.75.75 0 1 0 1.06-1.06z" clip-rule="evenodd"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="night" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 13.5a5.5 5.5 0 0 0 2.263-10.514 5.5 5.5 0 0 1-7.278 7.278A5.5 5.5 0 0 0 8 13.5M1.045 8.795a7.001 7.001 0 1 0 7.75-7.75l-.028-.003A7 7 0 0 0 8 1c-.527 0-.59.842-.185 1.18a4 4 0 0 1 .342.322A4 4 0 1 1 2.18 7.814C1.842 7.41 1 7.474 1 8a7 7 0 0 0 .045.794" clip-rule="evenodd"></path></svg></button></div><!--astro:end--></astro-island> <button class="icon menu" aria-label="打开导航" aria-controls="navigation" aria-expanded="false"> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 3.25A.75.75 0 0 1 2 2.5h12A.75.75 0 0 1 14 4H2a.75.75 0 0 1-.75-.75m0 4.75A.75.75 0 0 1 2 7.25h12a.75.75 0 0 1 0 1.5H2A.75.75 0 0 1 1.25 8M2 12a.75.75 0 0 0 0 1.5h12a.75.75 0 0 0 0-1.5z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 3.47a.75.75 0 0 1 1.06 0L8 6.94l3.47-3.47a.75.75 0 1 1 1.06 1.06L9.06 8l3.47 3.47a.75.75 0 1 1-1.06 1.06L8 9.06l-3.47 3.47a.75.75 0 0 1-1.06-1.06L6.94 8 3.47 4.53a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </button> </div> </div> </header> <main id="main">  <div class="progress" aria-hidden="true" data-astro-cid-iwstzw75></div> <article class="wrap reading" data-astro-cid-iwstzw75> <a href="/#stories" class="back" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+返回文章目录
+</a> <header class="headline" data-astro-cid-iwstzw75> <div class="title" data-astro-cid-iwstzw75> <!-- prettier-ignore --> <h1 id="obsidian-的-pc-端同步方案无代码搞定-git-同步" class="editorial" data-astro-cid-iwstzw75>Obsidian 的 PC 端<span data-astro-cid-n7lyrcop>同步</span><span data-astro-cid-n7lyrcop>方案</span>，无<span data-astro-cid-n7lyrcop>代码</span><span data-astro-cid-n7lyrcop>搞定</span> Git <span data-astro-cid-n7lyrcop>同步</span></h1>  <div class="credits" data-astro-cid-iwstzw75> <a href="/about/" rel="author" data-astro-cid-iwstzw75> 沨沄极客 </a> <time datetime="2022-12-30T06:03:00.000Z" data-astro-cid-iwstzw75>2022.12.30</time> <span class="reading-time" data-astro-cid-iwstzw75>约 12 分钟</span>  <button class="icon share" type="button" aria-label="复制文章链接" title="复制文章链接" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 6.53a.75.75 0 0 1 1.06 1.061l-.727.727a2.743 2.743 0 0 0 3.879 3.879l.727-.727a.75.75 0 0 1 1.06 1.06l-.726.727a4.243 4.243 0 0 1-6-6zm8 1.879a.75.75 0 0 0 1.06 1.06l.727-.726a4.243 4.243 0 0 0-6-6l-.727.727a.75.75 0 0 0 1.061 1.06l.727-.727a2.743 2.743 0 0 1 3.879 3.879zm-.94-1.879a.75.75 0 1 0-1.06-1.06l-4 4a.75.75 0 1 0 1.06 1.06z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.5 8a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0M15 8A7 7 0 1 1 1 8a7 7 0 0 1 14 0m-3.9-1.55a.75.75 0 1 0-1.2-.9L7.419 8.858 6.03 7.47a.75.75 0 0 0-1.06 1.06l2 2a.75.75 0 0 0 1.13-.08z" clip-rule="evenodd"></path></svg> </button> <span class="status" role="status" data-astro-cid-iwstzw75></span> </div> </div> <a href="/img/in-post/untag/9642/banner.webp" class="plate banner" aria-label="查看完整题图" data-astro-cid-iwstzw75> <img src="/img/in-post/untag/9642/banner.webp" width="400" height="240" loading="lazy" decoding="async" alt="" data-astro-cid-vzfs6dvf> </a> </header> <div class="body-grid" data-astro-cid-iwstzw75> <div class="measure" data-astro-cid-iwstzw75> <details class="article-index" data-astro-cid-iwstzw75> <summary data-astro-cid-iwstzw75>
+文章目录
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M2.97 5.47a.75.75 0 0 1 1.06 0L8 9.44l3.97-3.97a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </summary> <a href="#看看官方的推荐方案" data-astro-cid-iwstzw75> 看看官方的推荐方案 </a><a href="#网盘实时同步的麻烦事" data-astro-cid-iwstzw75> 网盘实时同步的麻烦事 </a><a href="#最佳文本处理方案git" data-astro-cid-iwstzw75> 最佳文本处理方案：Git </a><a href="#需要做的准备" data-astro-cid-iwstzw75> 需要做的准备 </a><a href="#所需配置" data-astro-cid-iwstzw75> 所需配置 </a><a class="sub" href="#第一步创建仓库" data-astro-cid-iwstzw75> 第一步：创建仓库 </a><a class="sub" href="#第二步同步仓库到本地" data-astro-cid-iwstzw75> 第二步：同步仓库到本地 </a><a class="sub" href="#第三步合并-obsidian-库和-git-仓库" data-astro-cid-iwstzw75> 第三步：合并 Obsidian 库和 Git 仓库 </a><a class="sub" href="#第四步安装-obsidian-git-插件进行后续的同步" data-astro-cid-iwstzw75> 第四步：安装 Obsidian Git 插件进行后续的同步 </a><a class="sub" href="#补充初次使用-git-时出现报错的解决方法" data-astro-cid-iwstzw75> 补充：初次使用 git 时出现报错的解决方法 </a><a href="#更多的配置" data-astro-cid-iwstzw75> 更多的配置 </a><a class="sub" href="#如何启用自动同步" data-astro-cid-iwstzw75> 如何启用自动同步 </a><a class="sub" href="#如何解决文件同步冲突" data-astro-cid-iwstzw75> 如何解决文件同步冲突？ </a><a class="sub" href="#不想同步布局和某些配置怎么办" data-astro-cid-iwstzw75> 不想同步布局和某些配置怎么办？ </a><a class="sub" href="#如何查看文件变动-timeline" data-astro-cid-iwstzw75> 如何查看文件变动 Timeline </a><a href="#局限性" data-astro-cid-iwstzw75> 局限性 </a><a href="#小结" data-astro-cid-iwstzw75> 小结 </a> </details> <div class="prose" data-post-content data-astro-cid-iwstzw75><p>注：如果你正在找手机端同步方案 <sup class="footnote-ref"><a href="#fn:1" id="fnref:1" role="doc-noteref">1</a></sup>，请先阅读本文创建 Git 仓库后，阅读《<a href="https://utgd.net/article/20315/">Obsidian 的手机端同步方案，iOS + Git + Shortcuts 实现自动同步</a>》。</p>
+<p>关于 Obsidian 同步这件事，似乎总能让人感到头疼。同步方案不是太少，而是太多。多到你难以辨别哪种方案是最合适自己的。而且有不少同步方法是未经验证的，一些想当然的方案其实并不适合 Obsidian。</p>
+<p>这篇文章我想先聊聊 PC 之间的 Obsidian 库同步。也就是不论系统，可以在 Windows、macOS、Linux 之间稳定完成同步的方法：Git 同步方案。</p>
+<h2 id="看看官方的推荐方案">看看官方的推荐方案</h2>
+<p>我们先来看看 Obsidian 的官方文档：</p>
+<p>🔗 <a href="https://help.obsidian.md/Getting+started/Sync+your+notes+across+devices">Sync your notes across devices - Obsidian Help</a></p>
+<p>文档里提到，他们最推荐的是自己的 Obsidian Sync 同步方案，也就是通过官方服务器同步。这需要每月付费。</p>
+<p>其次，如果你需要在多个 PC 设备之间跨设备同步，他们也支持多个常规的同步云盘和工具：Dropbox、Google Drive、iCloud Drive、OneDrive、Syncthing 。</p>
+<p>这似乎看上去很美好，你用任意一个主流云盘都能完成同步。事情就这么被解决了。</p>
+<h2 id="网盘实时同步的麻烦事">网盘实时同步的麻烦事</h2>
+<p>但实际上，由于 Obsidian 双向链接的特性，每当你在修改一个文件时，就有可能出现“同时修改多个其他文件”的情况。最常见的操作就是修改了某个“被广泛引用的文档的名称”，这会同时让其他文件中的引用链接一并改名。</p>
+<p>如果此时你用了这些云盘的同步功能，并且做了一些错误设置和错误操作。比如把同步方案为增量同步到云端，或者在无网络的情况下在两台电脑分别编辑了文件，都会导致同步时出现文件冲突。</p>
+<p>我曾经把我写的稿件全部通过 NAS 备份到 OneDrive 上做异地备份，其他编辑器中的 <code>.md</code> 文件都可以正常备份。只有 Obsidian 的库出现了大量的重复文件，比如只有一份的 <code>稿件.md</code> ，在 OneDrive 上出现了 <code>稿件 1.md</code>、 <code>稿件 2.md</code>……<code>稿件 21.md</code>，多达 21 个重复的文件。</p>
+<p>最终实际只有 2000 个文件的 Obsidian 库里，硬生生出现了 60000 多个文件。而 OneDrive 网页版一次只能删除 1000 个文件，而且因为内部文件过多也不让我直接删除整个文件夹。着实让我头疼了很久。</p>
+<p>据我所知，通过 WebDAV、iCloud Drive 同步有时也会出现一些编辑冲突问题。频繁删改文件内容时，会出现“闪回”的情况，也就是丢失了最新一次的编辑内容，或者是被其他设备上的修改操作覆盖了修改。</p>
+<p>这是由于网盘无法正确识别 Obsidian 更新文件的方式导致的，当用户做了有冲突的操作，网盘只能选择其中一个版本进行保留，或者是两个都保留。而这两种方案恰恰都不是我们想要的。</p>
+<h2 id="最佳文本处理方案git">最佳文本处理方案：Git</h2>
+<p>其实像这样令人头疼的问题，遇到最多的就是开发者群体了。</p>
+<p>多人协作开发代码时遇到的冲突，可远比个人笔记的冲突多得多。而 Git 正是最适合文本类内容同步的最佳方案。</p>
+<p>通过 Git 同步的优势很明显：</p>
+<ol>
+<li>定时同步而非实时同步，可以尽可能减少实时同步造成的冲突和闪回。</li>
+<li>两边出现冲突时会提示，可以根据实际情况进行保留。</li>
+<li>Git 完整保存历史版本，可以通过 Timeline 查看每个文件的变动历史。</li>
+</ol>
+<h2 id="需要做的准备">需要做的准备</h2>
+<p>你需要先做一个决定，想把你的笔记托付给哪个 Git 平台做管理。</p>
+<ol>
+<li>公共的 Git 服务商有两家：海外的 Github、国内的 Gitee</li>
+<li>支持私有搭建的 Git 服务也推荐两家：海外的 Gitlab、国内的 Gogs.io 。</li>
+</ol>
+<p>使用哪个服务的区别不大，反而是网络对同步速度的影响比较大。如果你只想同步，有一个稳定的体验，那我会推荐国内的 Gitee。如果你英文不错，能够解决大部分与网络有关的问题，那我会推荐 Github <sup class="footnote-ref"><a href="#fn:2" id="fnref:2" role="doc-noteref">2</a></sup> 。两者都可以创建私有仓库，不用担心笔记被别人看到。</p>
+<p>而我个人使用的是 Gogs.io 的本地部署版本。较小的系统资源消耗，使其可以稳定运行在 NAS 上。具体搭建方式以后我会单独出一篇文章来介绍。</p>
+<p><img src="/img/in-post/untag/9642/01.png" alt="Gogs 中的仓库" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>Gogs 中的仓库</em></p>
+<h2 id="所需配置">所需配置</h2>
+<p>决定好哪个平台之后，你需要做三件事：</p>
+<ol>
+<li>创建一个仓库。</li>
+<li>同步仓库到本地。</li>
+<li>合并 Obsidian 库和 Git 仓库。</li>
+<li>安装 Obsidian Git 插件进行后续的同步。</li>
+</ol>
+<p>我这里用 Github 做演示。</p>
+<h3 id="第一步创建仓库">第一步：创建仓库</h3>
+<p>创建仓库并不复杂，你需要新建一个 Github 账号，然后在右上角点 New repository。</p>
+<p><img src="/img/in-post/untag/9642/02.png" alt="新建仓库" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>新建仓库</em></p>
+<p>然后填写仓库名称，其他全部保持默认就可以。</p>
+<p><img src="/img/in-post/untag/9642/03.png" alt="设置仓库选项" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>设置仓库选项</em></p>
+<h3 id="第二步同步仓库到本地">第二步：同步仓库到本地</h3>
+<p>如果你熟悉 git ，可以直接通过 <code>git clone</code> 命令把仓库拉取到本地，这是最常用的方法。</p>
+<pre><code class="language-shell">git clone [仓库url]
+</code></pre>
+<blockquote>
+<p>注意：如果运行这个代码时报错”'git' 不是内部或外部命令，也不是可运行的程序“，这说明你电脑上还没有安装 git。你需要先在 <a href="https://git-scm.com/downloads">Git 官网</a> 下载并安装 git 后才能正常进行后续操作。</p>
+</blockquote>
+<p>如果你不熟悉 git，不想学习相关命令也没关系。2022 年了，已经有足够多的图形化工具可以帮你做到这一点。</p>
+<p>你可以下载一个 <a href="https://desktop.github.com/">Github Desktop</a>，登陆后会显示所有的 Github 仓库，点击“Clone a Repository from the Internet”再选择刚刚创建的仓库，并选择一个本地位置，就可以完成拉取了。</p>
+<p><img src="/img/in-post/untag/9642/04.png" alt="Github Desktop 使用起来很方便" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>Github Desktop 使用起来很方便</em></p>
+<p>Github Desktop 也支持其他 Git 仓库，比如 Gitee、Gitlab 都可以。在第一步登录中选择 ”Skip this step“ 就可以管理其他 Git 仓库，选择仓库操作则变成了输入仓库链接。</p>
+<p>使用图形化工具还有一个好处，看似你只是省了一步 <code>git clone</code> ，但如果在未来出现了同步冲突之类的问题，你也可以用 Github Desktop 的图形化界面进行冲突处理。</p>
+<h3 id="第三步合并-obsidian-库和-git-仓库">第三步：合并 Obsidian 库和 Git 仓库</h3>
+<p>将 Git 仓库同步到本地时，Git 仓库里是空的。而看教程的你，应该已经有一个 Obsidian 库了。</p>
+<p>而 <code>git clone</code> 命令通常只允许你在空目录下执行。</p>
+<p>所以你需要将两者合并，要么是手动把现有的 Obsidian 库完整移动到这个文件夹里（不要忘记复制隐藏的 .obsidian 文件夹）。要么是把 Git 仓库里的隐藏的 .git 目录完整挪到 Obsidian 库里。</p>
+<blockquote>
+<p><strong>TIP：让 Git 库同时支持 iCloud Drive 的方法</strong></p>
+<p>如果你在用 macOS，Obsidian 库应该位于 <code>cd ~/Library/Mobile\ Documents/iCloud~md~obsidian/Documents</code> 这个 iCloud Drive 目录中。</p>
+<p>这个目录的位置不建议移动，所以最好的办法就是在一个空目录下执行 <code>git clone</code> ，然后将隐藏的 <code>.git</code> 目录转移到上述目录中。</p>
+<p>2024-02-23 更新：如果你不仅要在桌面端同步，还需要同步到手机端。同时使用 Git 和 iCloud 有一些值得注意的点，可以参考这篇文章：<a href="https://utgd.net/article/20587">《Obsidian 同步，为什么不要同时使用 iCloud 和 Git？》</a></p>
+</blockquote>
+<h3 id="第四步安装-obsidian-git-插件进行后续的同步">第四步：安装 Obsidian Git 插件进行后续的同步</h3>
+<p>接下来你需要进 Obsidian ，打开这个转移好的目录，并在这个库中，安装一个名为 <a href="https://github.com/denolehov/obsidian-git">Obsidian Git</a> 的插件。</p>
+<p>安装完成后应该会自动出现一个 Git Control View 的侧边栏。如果没有，则按下 Ctrl + P，搜索 <code>Obsidian Git: Open Source Control View</code> ，就可以打开这个面板。</p>
+<p><img src="/img/in-post/untag/9642/05.png" alt="Obsidian Git 面板" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>Obsidian Git 面板</em></p>
+<p>有了这个插件，以后的同步操作你都可以在 Obsidian 内部进行了。</p>
+<p>这个插件顶部的按钮对应了 Git 中最常见的几个操作。如果你对 Git 有一定的了解，应该对这些操作不会陌生。</p>
+<ol>
+<li>Backup：备份，提交所有的更改，并且执行推送。</li>
+<li>Commit：确认提交，但不推送。</li>
+<li>Stage all：存储当前的变更。</li>
+<li>Unstage all：取消存储变更。</li>
+<li>Push：推送到远端，可以理解为推送到 Github。</li>
+<li>Pull：从远端拉取到本地，可以理解为从 Github 拉取最新数据到本地。</li>
+<li>Change Layout：改变下方文件的排布方式。</li>
+<li>Refresh：刷新当前的文件变更情况。</li>
+</ol>
+<p>如果你不想了解他们具体是干什么的，只想知道怎么做同步，那其实就两个按键有用：</p>
+<ol>
+<li>Backup，第一个按钮，一次性完成提交并推送到 Github。</li>
+<li>Pull，第六个按钮，从 Github 同步到本地。</li>
+</ol>
+<p>到这一步就完成了所有的配置工作，第一次使用时，点击 Backup 就可以。</p>
+<h3 id="补充初次使用-git-时出现报错的解决方法">补充：初次使用 git 时出现报错的解决方法</h3>
+<p>有读者提到，如果此前从未使用过 git ，直接使用 Github Desktop 进行同步是可行的。</p>
+<p>但此时打开 Obsidian 会提示两个错误：</p>
+<p><img src="/img/in-post/untag/9642/06.png" alt="Obsidian 错误提示" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>Obsidian 错误提示</em></p>
+<p>这两个错误的意思分别是：没有指定分支、没有读取到用户名。所以这是一个账号设置错误。</p>
+<p>至于在 Github Desktop 中能够正常使用，在 Obsidian 中却不行。究其原因，是因为授权方式是通过 Github 的账号密码进行登录的。而 Obsidian 用的是命令行，采用的授权方式不同，导致只有 Obsidian 无法访问 Github。</p>
+<p>所以解决方法如下：</p>
+<ol>
+<li>打开终端，输入 <code>cd 存储库位置</code>，比如 <code>cd D:\ObsidianLibrary</code>  来打开存储库。</li>
+<li>输入 <code>git remote show origin</code> 来检查当前分支情况，依据更详细的报错，可以解决第一个问题。</li>
+<li>如果此时尚未登陆，应该会弹出一个登录窗口，提示进行登录，此时输入“账号 + 令牌”，就可以完成登录了。注意这个时候的令牌与密码不同，要用 Github 的个人访问令牌登录。参考文档《<a href="https://docs.github.com/zh/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token#%E5%88%9B%E5%BB%BA-fine-grained-personal-access-token">创建个人访问令牌</a> 》就可以生成令牌。</li>
+</ol>
+<p>你也可以直接使用以下命令来设置全局身份。</p>
+<pre><code class="language-shell">git config --global credential.helper store
+</code></pre>
+<p>这行命令的作用是在 git 中全局启用凭证存储，启用后第一次 <code>git clone</code> 或者 <code>git push</code> 时会提示你输入“账户 + 令牌”。之后执行 git 操作都不再需要密码。</p>
+<p>（此段落更新于 2023-02-10，感谢读者“黄师傅”）</p>
+<h2 id="更多的配置">更多的配置</h2>
+<h3 id="如何启用自动同步">如何启用自动同步</h3>
+<p>刚开始使用时，你也许不习惯每次手动点一下 Pull 按钮。</p>
+<p>那你可以在 Obsidian Git 插件里启用选项 <code>Auto Backup after file change</code> ，让它每隔一段时间自动进行同步，默认是 10 分钟进行一次推送。下面有一个 <code>Auto pull</code> 的选项，默认 10 分钟进行一次拉取。</p>
+<h3 id="如何解决文件同步冲突">如何解决文件同步冲突？</h3>
+<p>如果你在一台电脑上改动了文件，但是忘记同步了，并且在自动同步之前关机了。然后继续在另一台电脑上修改了同一个文件，那么回到这台电脑上做同步时就有可能发生冲突了。</p>
+<p>此时你可以选择自己手动解决这些冲突，在 Obsidian Git 界面中，每次提交时都会告诉你这些文件发生了哪些变化。</p>
+<p>由于 Git 的应用非常普遍，如果出现了其他报错，根据报错提示进行搜索，往往可以在搜索引擎中找到答案。</p>
+<h3 id="不想同步布局和某些配置怎么办">不想同步布局和某些配置怎么办？</h3>
+<p>通过调整 Git 仓库目录下的隐藏文件 .gitignore 文件，可以选择不同步某些文件。</p>
+<p>根据 Obsidian 的官方文档，他们建议你在 .gitignore 中添加 <code>.obsidian/workspace</code> 。</p>
+<p>如果你已经同步了，那就输入这行命令，这会从仓库中删除文件，未来也不再同步到仓库里，但保留本地文件。</p>
+<pre><code>git rm .obsidian/workspace --cached
+</code></pre>
+<h3 id="如何查看文件变动-timeline">如何查看文件变动 Timeline</h3>
+<p>Obsidian 的 Obsidian Git 插件，主要作用是进行提交、拉取、推送这些操作。只能列举某次提交产生的所有变化，不能直观地看到单个文件变动的历史情况。</p>
+<p>VSCode 内置了一个非常方便的功能：Timeline，它可以清晰的看到每个文件在每次 Git 提交中的变化情况。</p>
+<p>你可以在 VSCode 中打开 Obsidian 仓库，在左侧文件目录下方找到“时间线”，就可以回顾这个文件经历了哪些版本了。</p>
+<p><img src="/img/in-post/untag/9642/07.png" alt="VSCode 中的时间线面板" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>VSCode 中的时间线面板</em></p>
+<h2 id="局限性">局限性</h2>
+<p>任何方案都有其局限性。哪怕是 Obsidian Sync 官方服务提供的 5 个远程库，也有 10 GB / 个的容量限制（包括版本历史占用的容量） <sup class="footnote-ref"><a href="#fn:3" id="fnref:3" role="doc-noteref">3</a></sup>。Git 同步也不例外。</p>
+<p>Git 方案非常适合文字内容同步。其中的图片和 PDF 也可以被正常同步，只是无法追踪更改和保留历史版本。</p>
+<p>但是如果你的 Obsidian 库中包含大量的超大 PDF，达到了 GB 级别，你可能会遇到 Git 服务商的限制。</p>
+<ul>
+<li><a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github">Github 没有容量上限</a>。但建议单个仓库最好小于 1 GB，强烈建议小于 5 GB。超出时会给你发送邮件。</li>
+<li><a href="https://gitee.com/help/articles/4283">Gitee 单个仓库容量上限为 500MB</a>，用户总仓库容量为 5 GB。<sup class="footnote-ref"><a href="#fn:4" id="fnref:4" role="doc-noteref">4</a></sup></li>
+</ul>
+<p>而且你也不应该用 Git 同步超大文件。</p>
+<ul>
+<li>Github 的限制是“单个文件不能超过 100MB”，超过 50MB 时会邮件提醒用户。</li>
+<li>Gitee 的限制是“单文件大小上限为 50MB”。</li>
+</ul>
+<p>当然，如果你不介意同步的速度，就是想要 All in One，把宇宙万象都存在同一个仓库中。你可以选择自己搭建一个 Gitlab 服务器，本地部署的 Gitlab 允许你自己调整仓库大小为无限制容量、无附件大小限制。</p>
+<h2 id="小结">小结</h2>
+<p>正如文章开头所说，同步的方案非常多，但经得起时间考验的却不多。</p>
+<p>Git 本身就是一种非常适合文字内容的版本管理方案，不仅实现了同步的需求。也能为 Obsidian 库提供更好的版本管理功能。</p>
+<hr>
+<p><a href="https://utgd.net/article/9642/">在 UNTAG 阅读原文</a></p>
+<hr class="footnotes-sep">
+<section class="footnotes" role="doc-endnotes">
+<ol class="footnotes-list">
+<li id="fn:1" class="footnote-item"><p>注：如果你正在找手机端同步方案，请先阅读本文创建 Git 仓库后，阅读《<a href="https://utgd.net/article/20315/">Obsidian 的手机端同步方案，iOS + Git + Shortcuts 实现自动同步</a>》。 <a href="#fnref:1" class="footnote-backref" role="doc-backlink" aria-label="返回正文">↩︎</a></p>
+</li>
+<li id="fn:2" class="footnote-item"><p>目前 Github 在国内的直接访问速度非常慢，如果你不具备调试网络的能力，大概率会出现同步缓慢甚至同步失败的问题，非常影响同步体验。 <a href="#fnref:2" class="footnote-backref" role="doc-backlink" aria-label="返回正文">↩︎</a></p>
+</li>
+<li id="fn:3" class="footnote-item"><p>经读者提醒，目前 Obsidian Sync 容量上限已经更新到 10 GB/仓库。 <a href="#fnref:3" class="footnote-backref" role="doc-backlink" aria-label="返回正文">↩︎</a></p>
+</li>
+<li id="fn:4" class="footnote-item"><p>这里提到的限制，均为个人可以免费使用的 Gitee 社区版的限制，企业版不在本文讨论范围之内。 <a href="#fnref:4" class="footnote-backref" role="doc-backlink" aria-label="返回正文">↩︎</a></p>
+</li>
+</ol>
+</section>
+</div>  <footer class="endnote" data-astro-cid-iwstzw75> <div class="subjects" data-astro-cid-iwstzw75> <a href="/tags/#obsidian" data-astro-cid-iwstzw75>#Obsidian</a><a href="/tags/#git" data-astro-cid-iwstzw75>#Git</a> </div> <div class="signature" data-astro-cid-iwstzw75> <a class="sign small" href="/" aria-label="沨沄的博客 首页" data-astro-cid-r6zpem2t>
+Fengyun
+</a> </div> </footer> </div> <aside data-astro-cid-iwstzw75> <nav aria-label="本页目录" data-astro-cid-iwstzw75> <h2 data-astro-cid-iwstzw75>文章目录</h2> <a class="anchor" href="#看看官方的推荐方案" data-astro-cid-iwstzw75> 看看官方的推荐方案 </a><a class="anchor" href="#网盘实时同步的麻烦事" data-astro-cid-iwstzw75> 网盘实时同步的麻烦事 </a><a class="anchor" href="#最佳文本处理方案git" data-astro-cid-iwstzw75> 最佳文本处理方案：Git </a><a class="anchor" href="#需要做的准备" data-astro-cid-iwstzw75> 需要做的准备 </a><a class="anchor" href="#所需配置" data-astro-cid-iwstzw75> 所需配置 </a><a class="anchor sub" href="#第一步创建仓库" data-astro-cid-iwstzw75> 第一步：创建仓库 </a><a class="anchor sub" href="#第二步同步仓库到本地" data-astro-cid-iwstzw75> 第二步：同步仓库到本地 </a><a class="anchor sub" href="#第三步合并-obsidian-库和-git-仓库" data-astro-cid-iwstzw75> 第三步：合并 Obsidian 库和 Git 仓库 </a><a class="anchor sub" href="#第四步安装-obsidian-git-插件进行后续的同步" data-astro-cid-iwstzw75> 第四步：安装 Obsidian Git 插件进行后续的同步 </a><a class="anchor sub" href="#补充初次使用-git-时出现报错的解决方法" data-astro-cid-iwstzw75> 补充：初次使用 git 时出现报错的解决方法 </a><a class="anchor" href="#更多的配置" data-astro-cid-iwstzw75> 更多的配置 </a><a class="anchor sub" href="#如何启用自动同步" data-astro-cid-iwstzw75> 如何启用自动同步 </a><a class="anchor sub" href="#如何解决文件同步冲突" data-astro-cid-iwstzw75> 如何解决文件同步冲突？ </a><a class="anchor sub" href="#不想同步布局和某些配置怎么办" data-astro-cid-iwstzw75> 不想同步布局和某些配置怎么办？ </a><a class="anchor sub" href="#如何查看文件变动-timeline" data-astro-cid-iwstzw75> 如何查看文件变动 Timeline </a><a class="anchor" href="#局限性" data-astro-cid-iwstzw75> 局限性 </a><a class="anchor" href="#小结" data-astro-cid-iwstzw75> 小结 </a> <a href="#top" class="up" data-astro-cid-iwstzw75>
+回到顶部 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.03 10.53a.75.75 0 0 1-1.06 0L8 6.56l-3.97 3.97a.75.75 0 1 1-1.06-1.06l4.5-4.5a.75.75 0 0 1 1.06 0l4.5 4.5a.75.75 0 0 1 0 1.06" clip-rule="evenodd"></path></svg> </a> </nav> </aside> </div> <nav class="siblings" aria-label="相邻文章" data-astro-cid-iwstzw75> <a href="/2022/12/08/untag-9476/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+上一篇
+</small>  在 iPhone 上同步管理 Windows 的任务、日历和便笺 </a> <a class="right" href="/2023/01/13/untag-9835/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75>
+下一篇
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 8A.75.75 0 0 1 2 7.25h10.19L9.47 4.53a.75.75 0 0 1 1.06-1.06l4 4a.75.75 0 0 1 0 1.06l-4 4a.75.75 0 1 1-1.06-1.06l2.72-2.72H2A.75.75 0 0 1 1.25 8" clip-rule="evenodd"></path></svg> </small>  如何通过 Docker 搭建一个轻量 Git 服务端，并讲讲 Docker 的配置逻辑 </a> </nav> </article>  </main> <footer class="wrap colophon"> <div class="signature">© 2017–2026 沨沄极客</div> <nav aria-label="页脚"> <a href="/myindex/">My Index</a> <a href="/navigation/">网页导航</a> <a href="/feed.xml">RSS</a> <a href="https://github.com/fengyunkkx/">
+GitHub <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.728 2.521a.75.75 0 0 1 .75.75v5.657a.751.751 0 0 1-1.5 0V5.083l-8.176 8.176a.75.75 0 0 1-1.061-1.06l8.176-8.177H7.07a.75.75 0 0 1 .001-1.5z"></path></svg> </a> </nav> <a class="icon" href="#top" aria-label="返回顶部" title="返回顶部"> <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 14.75a.75.75 0 0 1-.75-.75V3.81L4.53 6.53a.75.75 0 0 1-1.06-1.06l4-4a.75.75 0 0 1 1.06 0l4 4a.75.75 0 0 1-1.06 1.06L8.75 3.81V14a.75.75 0 0 1-.75.75" clip-rule="evenodd"></path></svg> </a> </footer> <script type="module">const n=document.querySelector(".menu"),t=document.querySelector(".mast");function a(e){n.setAttribute("aria-expanded",String(e)),n.setAttribute("aria-label",e?"收起导航":"打开导航"),t.toggleAttribute("data-open",e)}n.addEventListener("click",()=>a(!t.hasAttribute("data-open")));document.addEventListener("keydown",e=>{e.key==="Escape"&&t.hasAttribute("data-open")&&(a(!1),n.focus())});document.addEventListener("pointerdown",e=>{t.contains(e.target)||a(!1)});document.addEventListener("focusin",e=>{t.contains(e.target)||a(!1)});</script> <script>
+  if (
+    'serviceWorker' in navigator &&
+    ['https://ifoxfactory.com', 'https://www.ifoxfactory.com', 'https://fengyunkkx.github.io'].includes(
+      location.origin,
+    )
+  ) {
+    window.addEventListener(
+      'load',
+      async () => {
+        try {
+          const firstVisit = !navigator.serviceWorker.controller;
+          await navigator.serviceWorker.register('/sw.js');
+          if (firstVisit) {
+            const worker = (await navigator.serviceWorker.ready).active;
+            // The first page and its assets loaded before registration.
+            const assets = performance
+              .getEntriesByType('resource')
+              .map((entry) => entry.name)
+              .filter((url) => url.startsWith(location.origin + '/'));
+            worker?.postMessage({ type: 'foxgeeker-initial-page', assets });
+          }
+        } catch (error) {
+          console.warn('离线阅读暂不可用', error);
+        }
+      },
+      { once: true },
+    );
+  }
+</script> </body> </html> <script type="module">const c=document.querySelector(".share"),s=document.querySelector(".credits .status");c.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href.split("#")[0]),c.dataset.done="true",s.textContent="链接已复制",window.setTimeout(()=>{delete c.dataset.done,s.textContent=""},1800)}catch{s.textContent="请复制浏览器地址栏中的链接"}});document.querySelectorAll("[data-post-content] img").forEach(t=>{const n=()=>{if(!t.isConnected)return;const o=t.closest("a"),e=document.createElement(o?"span":"a");e instanceof HTMLAnchorElement&&(e.href=t.src,e.rel="noopener noreferrer",e.target="_blank"),e.className="missing-image",e.textContent=(t.alt&&!/\.(jpg|png|gif|jpeg|webp)$/i.test(t.alt)?t.alt+" · ":"")+"图片未能载入，打开原图 ↗",t.replaceWith(e)};t.addEventListener("error",n,{once:!0}),t.complete&&!t.naturalWidth&&n()});const r=Array.from(document.querySelectorAll("aside .anchor")),l=r.map(t=>document.getElementById(decodeURIComponent(t.hash.slice(1)))),d=document.querySelector(".progress"),u=document.documentElement;let i=-2;function a(){d.style.transform="scaleX("+Math.min(1,scrollY/Math.max(1,u.scrollHeight-innerHeight))+")";let t=l.length-1;for(;t>=0&&(l[t]?.getBoundingClientRect().top??1/0)>=innerHeight*.25;)t--;if(t!==i){if(r[i]?.removeAttribute("aria-current"),r[t]?.setAttribute("aria-current","location"),t>=0){const n=r[t].parentElement,o=r[t].getBoundingClientRect(),e=n.getBoundingClientRect();(o.bottom>e.bottom||o.top<e.top)&&(n.scrollTop+=o.top-e.top-e.height*.35)}i=t}}window.addEventListener("scroll",a,{passive:!0});window.addEventListener("resize",a);window.addEventListener("load",a);a();</script>

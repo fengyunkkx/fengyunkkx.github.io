@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="zh-CN" class="light" data-theme="light"> <head><meta charset="UTF-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="/_astro/dm-sans-latin-wght-normal.Xz1IZZA0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/noto-serif-sc-titles.woff2" as="font" type="font/woff2" crossorigin><title>想学 Markdown？这篇文章帮你快速上手 · 沨沄的博客</title><meta name="description" content="想学 Markdown 却无从下手？找不到趁手的 Markdown 编辑器？想用 Markdown 做点不一样的事情？"><meta name="author" content="沨沄极客"><link rel="canonical" href="https://ifoxfactory.com/2018/03/29/sspai-43866/"><link rel="alternate" type="application/rss+xml" href="/feed.xml" title="沨沄的博客"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#F5F1E6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0B1224" media="(prefers-color-scheme: dark)"><meta property="og:type" content="article"><meta property="og:url" content="https://ifoxfactory.com/2018/03/29/sspai-43866/"><meta property="og:title" content="想学 Markdown？这篇文章帮你快速上手 · 沨沄的博客"><meta property="og:description" content="想学 Markdown 却无从下手？找不到趁手的 Markdown 编辑器？想用 Markdown 做点不一样的事情？"><meta property="og:image" content="https://ifoxfactory.com/img/in-post/sspai/43866/banner.png"><meta property="article:published_time" content="2018-03-29T14:34:00.000Z"><script>(function(){const colors = ["#F5F1E6","#0B1224"];
+
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        const prefers = matchMedia('(prefers-color-scheme: dark)');
+        function apply() {
+          let theme;
+          try {
+            theme = localStorage.getItem('fox-theme');
+          } catch {}
+          const dark = (theme || (prefers.matches ? 'dark' : 'light')) === 'dark';
+          root.dataset.theme = dark ? 'dark' : 'light';
+          root.classList.toggle('dark', dark);
+          root.classList.toggle('light', !dark);
+          document
+            .querySelectorAll('meta[name=theme-color]')
+            .forEach((el) => (el.content = colors[dark ? 1 : 0]));
+        }
+        apply();
+        prefers.addEventListener('change', apply);
+        window.addEventListener('storage', apply);
+        window.addEventListener('pageshow', apply);
+      })();
+    })();</script><noscript><style is:global>
+        .topbar .tools {
+          display: none;
+        }
+        .mast .topbar nav {
+          display: flex;
+          position: static;
+          border: 0;
+          gap: 1rem;
+        }
+        .mast .topbar {
+          height: auto;
+          min-height: 4rem;
+          flex-wrap: wrap;
+          padding-block: 0.5rem;
+        }
+      </style></noscript><link rel="stylesheet" href="/_astro/Hills.5xVACFb3.css"><style>svg[data-astro-cid-vzfs6dvf],img[data-astro-cid-vzfs6dvf]{display:block;width:100%;height:100%;object-fit:cover}svg[data-astro-cid-vzfs6dvf]{--paper: var(--color-paper);--base: var(--color-sage-200);--light: var(--color-sage-100);--mid: var(--color-sage-500);--dark: var(--color-ink);--gold: var(--color-gold-400)}.flight[data-astro-cid-vzfs6dvf],.phone[data-astro-cid-vzfs6dvf],.bolt[data-astro-cid-vzfs6dvf]{--base: var(--color-slate-200);--light: var(--color-slate-300);--mid: var(--color-slate-500);--dark: var(--color-slate-800);--gold: var(--color-gold-200)}.code[data-astro-cid-vzfs6dvf],.film[data-astro-cid-vzfs6dvf],.folder[data-astro-cid-vzfs6dvf]{--base: var(--color-stone-200);--light: var(--color-stone-100);--mid: var(--color-slate-600);--dark: var(--color-slate-800);--gold: var(--color-rufous-400)}.photo[data-astro-cid-vzfs6dvf]{--base: var(--color-rufous-100);--light: var(--color-rufous-200);--mid: var(--color-sage-400);--gold: var(--color-gold-200)}.dark svg[data-astro-cid-vzfs6dvf]{filter:brightness(.88)}
+span[data-astro-cid-n7lyrcop]{white-space:nowrap}
+</style><link rel="stylesheet" href="/_astro/Masthead.C9nE8-S2.css"><link rel="stylesheet" href="/_astro/_..JW4LBGDz.css"></head> <body id="top"> <a href="#main" class="skip-link">
+跳到正文
+</a> <header class="mast"> <div class="wrap topbar"> <a class="brand" href="/" aria-label="沨沄的博客 首页"> <svg width="40" height="40" viewBox="212 212 600 600" style="color: var(--rufous)" aria-hidden="true" focusable="false">
+  <path transform="translate(218 218) scale(6)" fill="currentColor" fill-rule="evenodd" d="M2 27 17 24Q20 19 24 17L23 2 36 13 52 1Q53 13 49 24C51 40 69 47 60 69Q79 55 79 22C105 43 100 79 79 91Q68 97 48 97H12Q13 90 21 88L22 68 15 72Q17 54 33 38Q9 39 2 27Z
+       M20 26Q25 20 33 20Q30 32 20 26Z
+       M31 73 30 89H44Q36 82 39 72 41 66 51 59 33 60 31 73Z" />
+</svg> <span>沨沄的博客</span> </a> <nav id="navigation" aria-label="主导航"> <a href="/" aria-current="location"> 文章 </a><a href="/tags/"> 标签 </a><a href="/about/"> 关于 </a> </nav> <div class="tools"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var g=Object.defineProperty;var w=(c,s,d)=>s in c?g(c,s,{enumerable:!0,configurable:!0,writable:!0,value:d}):c[s]=d;var l=(c,s,d)=>w(c,typeof s!="symbol"?s+"":s,d);var E=new Set(["__proto__","constructor","prototype"]);{let c={0:t=>y(t),1:t=>d(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(d(t)),5:t=>new Set(d(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>Number.POSITIVE_INFINITY*t},s=t=>{let[p,e]=t;return p in c?c[p](e):void 0},d=t=>t.map(s),y=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([p,e])=>[p,s(e)]));class f extends HTMLElement{constructor(){super(...arguments);l(this,"Component");l(this,"hydrator");l(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let n=this.querySelectorAll("astro-slot"),r={},i=this.querySelectorAll("template[data-astro-template]");for(let o of i){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("data-astro-template")||"default"]=o.innerHTML,o.remove())}for(let o of n){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("name")||"default"]=o.innerHTML)}let u;try{u=this.hasAttribute("props")?y(JSON.parse(this.getAttribute("props"))):{}}catch(o){let a=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(a+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${a}`,this.getAttribute("props"),o),o}let h;await this.hydrator(this)(this.Component,u,r,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});l(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),n.disconnect(),this.childrenConnectedCallback()},n=new MutationObserver(()=>{var r;((r=this.lastChild)==null?void 0:r.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});n.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}getRetryImportUrl(e){let n=new URL(e,document.baseURI),r=`astro-retry=${Date.now()}`,i=n.hash.replace(/^#/,"");return n.hash=i?`${i}&${r}`:r,n.toString()}async importWithRetry(e){try{return await import(e)}catch(n){return await new Promise(r=>setTimeout(r,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let n=this.getAttribute("component-url"),r=new CustomEvent("astro:hydration-error",{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:n}});this.dispatchEvent(r)&&console.error(`[astro-island] Error hydrating ${n}`,e)}async start(){let e=JSON.parse(this.getAttribute("opts")),n=this.getAttribute("client");if(Astro[n]===void 0){window.addEventListener(`astro:${n}`,()=>this.start(),{once:!0});return}try{await Astro[n](async()=>{let r=this.getAttribute("renderer-url");try{let[i,{default:u}]=await Promise.all([this.importWithRetry(this.getAttribute("component-url")),r?this.importWithRetry(r):Promise.resolve({default:()=>()=>{}})]),h=this.getAttribute("component-export")||"default";if(h.includes(".")){this.Component=i;for(let m of h.split(".")){if(E.has(m)||!this.Component||typeof this.Component!="object"&&typeof this.Component!="function"||!Object.hasOwn(this.Component,m))throw new Error(`Invalid component export path: ${h}`);this.Component=this.Component[m]}}else{if(E.has(h))throw new Error(`Invalid component export path: ${h}`);this.Component=i[h]}return this.hydrator=u,this.hydrate}catch(i){return this.handleHydrationError(i),()=>{}}},e,this)}catch(r){this.handleHydrationError(r)}}attributeChangedCallback(){this.hydrate()}}l(f,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",f)}})();</script><astro-island uid="SmrKx" prefix="r21" component-url="/_astro/Controls.BAW9q9ad.js" component-export="default" renderer-url="/_astro/client.CCOBmp9K.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;Controls&quot;,&quot;value&quot;:true}" await-children><div class="header-controls"><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="搜索文章" id="react-aria-_r21R_d_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0m-.82 4.74a6 6 0 1 1 1.06-1.06l2.79 2.79a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd"></path></svg></button><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="切换到深色模式" id="react-aria-_r21R_e_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="day" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 3a.75.75 0 0 1-.75-.75V.75a.75.75 0 0 1 1.5 0v1.5A.75.75 0 0 1 8 3m0 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8m-.75 3.25a.75.75 0 0 0 1.5 0v-1.5a.75.75 0 0 0-1.5 0zM13 8a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5A.75.75 0 0 1 13 8M.75 7.25a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 0-1.5zm10.786-2.786a.75.75 0 0 1 0-1.06l1.06-1.06a.75.75 0 0 1 1.06 1.06l-1.06 1.06a.75.75 0 0 1-1.06 0m-9.193 8.132a.75.75 0 0 0 1.06 1.06l1.062-1.06a.75.75 0 0 0-1.061-1.06zm9.193-1.06a.75.75 0 0 1 1.06 0l1.06 1.06a.75.75 0 0 1-1.06 1.06l-1.06-1.06a.75.75 0 0 1 0-1.06M3.404 2.343a.75.75 0 0 0-1.06 1.06l1.06 1.061a.75.75 0 1 0 1.06-1.06z" clip-rule="evenodd"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="night" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 13.5a5.5 5.5 0 0 0 2.263-10.514 5.5 5.5 0 0 1-7.278 7.278A5.5 5.5 0 0 0 8 13.5M1.045 8.795a7.001 7.001 0 1 0 7.75-7.75l-.028-.003A7 7 0 0 0 8 1c-.527 0-.59.842-.185 1.18a4 4 0 0 1 .342.322A4 4 0 1 1 2.18 7.814C1.842 7.41 1 7.474 1 8a7 7 0 0 0 .045.794" clip-rule="evenodd"></path></svg></button></div><!--astro:end--></astro-island> <button class="icon menu" aria-label="打开导航" aria-controls="navigation" aria-expanded="false"> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 3.25A.75.75 0 0 1 2 2.5h12A.75.75 0 0 1 14 4H2a.75.75 0 0 1-.75-.75m0 4.75A.75.75 0 0 1 2 7.25h12a.75.75 0 0 1 0 1.5H2A.75.75 0 0 1 1.25 8M2 12a.75.75 0 0 0 0 1.5h12a.75.75 0 0 0 0-1.5z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 3.47a.75.75 0 0 1 1.06 0L8 6.94l3.47-3.47a.75.75 0 1 1 1.06 1.06L9.06 8l3.47 3.47a.75.75 0 1 1-1.06 1.06L8 9.06l-3.47 3.47a.75.75 0 0 1-1.06-1.06L6.94 8 3.47 4.53a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </button> </div> </div> </header> <main id="main">  <div class="progress" aria-hidden="true" data-astro-cid-iwstzw75></div> <article class="wrap reading" data-astro-cid-iwstzw75> <a href="/#stories" class="back" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+返回文章目录
+</a> <header class="headline" data-astro-cid-iwstzw75> <div class="title" data-astro-cid-iwstzw75> <!-- prettier-ignore --> <h1 id="想学-markdown这篇文章帮你快速上手" class="editorial" data-astro-cid-iwstzw75><span data-astro-cid-n7lyrcop>想学</span> Markdown？<span data-astro-cid-n7lyrcop>这篇文章</span>帮你<span data-astro-cid-n7lyrcop>快速</span><span data-astro-cid-n7lyrcop>上手</span></h1>  <div class="credits" data-astro-cid-iwstzw75> <a href="/about/" rel="author" data-astro-cid-iwstzw75> 沨沄极客 </a> <time datetime="2018-03-29T14:34:00.000Z" data-astro-cid-iwstzw75>2018.03.29</time> <span class="reading-time" data-astro-cid-iwstzw75>约 5 分钟</span> <a href="https://sspai.com/post/43866" data-astro-cid-iwstzw75>少数派原文 ↗</a> <button class="icon share" type="button" aria-label="复制文章链接" title="复制文章链接" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 6.53a.75.75 0 0 1 1.06 1.061l-.727.727a2.743 2.743 0 0 0 3.879 3.879l.727-.727a.75.75 0 0 1 1.06 1.06l-.726.727a4.243 4.243 0 0 1-6-6zm8 1.879a.75.75 0 0 0 1.06 1.06l.727-.726a4.243 4.243 0 0 0-6-6l-.727.727a.75.75 0 0 0 1.061 1.06l.727-.727a2.743 2.743 0 0 1 3.879 3.879zm-.94-1.879a.75.75 0 1 0-1.06-1.06l-4 4a.75.75 0 1 0 1.06 1.06z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.5 8a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0M15 8A7 7 0 1 1 1 8a7 7 0 0 1 14 0m-3.9-1.55a.75.75 0 1 0-1.2-.9L7.419 8.858 6.03 7.47a.75.75 0 0 0-1.06 1.06l2 2a.75.75 0 0 0 1.13-.08z" clip-rule="evenodd"></path></svg> </button> <span class="status" role="status" data-astro-cid-iwstzw75></span> </div> </div> <a href="/img/in-post/sspai/43866/banner.png" class="plate banner" aria-label="查看完整题图" data-astro-cid-iwstzw75> <img src="/img/in-post/sspai/43866/banner.png" width="400" height="240" loading="lazy" decoding="async" alt="" data-astro-cid-vzfs6dvf> </a> </header> <div class="body-grid" data-astro-cid-iwstzw75> <div class="measure" data-astro-cid-iwstzw75> <details class="article-index" data-astro-cid-iwstzw75> <summary data-astro-cid-iwstzw75>
+文章目录
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M2.97 5.47a.75.75 0 0 1 1.06 0L8 9.44l3.97-3.97a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </summary> <a href="#markdown-完全入门指南" data-astro-cid-iwstzw75> Markdown 完全入门指南 </a><a href="#markdown-编辑器详细介绍" data-astro-cid-iwstzw75> Markdown 编辑器详细介绍 </a><a href="#markdown-编辑器合辑推荐" data-astro-cid-iwstzw75> Markdown 编辑器合辑推荐 </a><a href="#markdown-的特殊技巧" data-astro-cid-iwstzw75> Markdown 的特殊技巧 </a> </details> <div class="prose" data-post-content data-astro-cid-iwstzw75><p>想学 Markdown 却无从下手？找不到趁手的 Markdown 编辑器？想用 Markdown 做点不一样的事情？</p>
+<p>关注少数派专题 👉&nbsp;<a href="https://sspai.com/topic/185">15分钟，学会&nbsp;Markdown</a>，将 Markdown 好文章一网打尽！</p>
+<h2 id="markdown-完全入门指南">Markdown 完全入门指南</h2>
+<p>早在 2014 年，少数派推出过一篇专门介绍&nbsp;Markdown&nbsp;的文章：<a href="https://sspai.com/post/25137">《认识与入门 Markdown》</a>&nbsp;得到了广泛的好评。</p>
+<blockquote>
+<p>Markdown 是一种轻量级的「标记语言」，它的优点很多，目前也被越来越多的写作爱好者，撰稿者广泛使用。Markdown 的语法十分简单。常用的标记符号也不超过十个，这种相对于更为复杂的 HTML 标记语言来说，Markdown 可谓是十分轻量的，学习成本也不需要太多，且一旦熟悉这种语法规则，会有一劳永逸的效果。</p>
+</blockquote>
+<p>这段话明确了 Markdown 的几个优点——<strong>简单、轻量、学习成本低</strong>。</p>
+<a class="original-image" href="/img/in-post/sspai/43866/01.png" aria-label="查看原图"><img src="/img/in-post/sspai/43866/01.png" width="700" height="233" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
+<p>在 Word 和 Pages 中提供的大量排版、字体等设置往往不利于我们集中精力进行写作。而 Markdown 则将这些功能全部摒弃，从文字到格式，从链接到配图，通过键盘输入就可以全部搞定。</p>
+<p>如果你从未学习过 Markdown，建议你先从这篇&nbsp;<a href="https://sspai.com/post/25137">《认识与入门 Markdown》</a>&nbsp;开始阅读。文中会用最快的方式、最清晰的图例告诉你它的语法和效果，你可能一不留神就读完了它的所有规则。</p>
+<p>对 Markdown 有了一个初步的了解之后，如果你想进一步学习和了解 Markdown，接下来两篇完全入门会告诉你，Markdown 相比富文本的优势、它的使用方法、使用场景。能让你对它有进一步的了解。</p>
+<ul>
+<li><a href="https://sspai.com/post/36610">《Markdown 完全入门（上）》</a></li>
+<li><a href="https://sspai.com/post/36682">《Markdown 完全入门（下）》</a></li>
+</ul>
+<p>没能把上面两篇通篇读下来？也没关系，先来找个 Markdown 编辑器练练手吧。</p>
+<h2 id="markdown-编辑器详细介绍">Markdown 编辑器详细介绍</h2>
+<p>如今，易读易写的 Markdown 受到了越来越多的网站支持，比如知乎、简书、V2EX 等知名社区，这足以说明它的受欢迎程度。并不复杂的语法规则也使得 Markdown 编辑器如雨后春笋般冒出来，夸张一点说，几乎每个月都能看到一个 Markdown 编辑器界的新面孔。</p>
+<p>少数派为大家精选了各个平台上的优秀 Markdown 编辑器，推荐给各位——</p>
+<ul>
+<li><a href="https://sspai.com/post/30292">《让 Markdown 写作更简单，免费极简编辑器：Typora》</a></li>
+<li><a href="https://sspai.com/post/40449">《Yu Writer：漂亮好用的 Markdown 写作工具》</a></li>
+<li><a href="https://sspai.com/post/40706">《专为印象笔记打造的 Markdown 编辑器：马克飞象》</a></li>
+<li><a href="https://sspai.com/post/40806">《Markdown 写作工具里的「全能型选手」：MWeb》</a></li>
+<li><a href="https://sspai.com/post/35830">《笔记应用中的瑞士军刀：Bear》</a></li>
+<li><a href="https://sspai.com/post/30800">《专注移动端 Markdown 写作的优秀应用： MarkdownX》</a></li>
+</ul>
+<p>其中，<a href="https://typora.io/">Typora</a>、<a href="https://ivarptr.github.io/yu-writer.site/download.html">Yu Writer</a>、<a href="https://maxiang.io/">马克飞象</a>&nbsp;都是 Windows + macOS + Linux 的全平台编辑器，<a href="http://zh.mweb.im/">MWeb</a>&nbsp;和&nbsp;<a href="http://www.bear-writer.com/">Bear</a>&nbsp;是 macOS + iOS 编辑器，<a href="https://sspai.com/post/30800">MarkdownX</a>&nbsp;则是 Android 编辑器。</p>
+<a class="original-image" href="/img/in-post/sspai/43866/02.gif" aria-label="查看原图"><img src="/img/in-post/sspai/43866/02.gif" width="1146" height="695" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
+<p>Typora 有着特有的所见即所得的形式，Bear 则是以精致著称，马克飞象可以很好地满足印象笔记用户的需求……这些编辑器各有各的特点，但它们的共同点是功能全面，界面美观，相信可以满足绝大多数人的需求。</p>
+<h2 id="markdown-编辑器合辑推荐">Markdown 编辑器合辑推荐</h2>
+<p>不过，没有一款编辑器是全能的。当我们不满足于现有的工具时，总会在各种编辑器之间做一个比较，选出最适合自己的那一款。</p>
+<p>不用担心，少数派早已经为大家做过功课了。我们整理了不少优秀的 Markdown 编辑器合集——</p>
+<p>首先是少数派编辑部为大家整理的&nbsp;<a href="https://sspai.com/post/40358">《想试试其它写作工具？11 款好用的 Markdown 编辑器推荐》</a>，文中除了上面提到的编辑器，还介绍了主打简约的&nbsp;<a href="https://bywordapp.com/">Byword</a>、功能性极强的 iOS 编辑器：<a href="http://omz-software.com/editorial/">Editorial</a>、自动化程度高的&nbsp;<a href="https://itunes.apple.com/cn/app/1writer/id680469088?ls=1&amp;mt=8&amp;at=10lJSw">1Writer</a>&nbsp;等优秀的移动端编辑器。</p>
+<a class="original-image" href="/img/in-post/sspai/43866/03.jpg" aria-label="查看原图"><img src="/img/in-post/sspai/43866/03.jpg" width="700" height="233" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
+<p>Windows 上的软件经常给人一种「不精致」的感觉，中文互联网上这方面的相关资料也偏少。其实支持 Windows 的 Markdown 编辑器有不少。在这篇&nbsp;<a href="https://sspai.com/post/42126">《在 Windows 上拥有舒适的码字体验，12 款 Markdown 写作工具推荐》</a>&nbsp;中，@Eric_hong 为大家推荐了多达 12 款 Windows 编辑器，一定够你用。</p>
+<a class="original-image" href="/img/in-post/sspai/43866/04.jpg" aria-label="查看原图"><img src="/img/in-post/sspai/43866/04.jpg" width="700" height="233" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
+<p>此外，还有两篇时隔较久，但依然具有参考价值的 Markdown 编辑器合辑推荐——</p>
+<ul>
+<li><a href="https://sspai.com/post/32483">《码字必备：18 款优秀的 Markdown 写作工具》</a></li>
+<li><a href="https://sspai.com/post/27792">《解决作者们的焦虑：7 款优秀 Markdown 编辑工具推荐》</a></li>
+</ul>
+<p>如果一直在为用什么编辑器而发愁，看完这个专题，你的心中应该会有一个答案。</p>
+<h2 id="markdown-的特殊技巧">Markdown 的特殊技巧</h2>
+<p>除了用 Markdown 写作，还能做些什么？下面这些作者们分享了他们的经验——</p>
+<p>这款支持 R 语言、LaTeX、pandoc 的编辑器：Rmarkdown，能让你直接运行 Python、Java Script 等代码，直接生成你想要的结果。@可我的家里有cy 的<a href="https://sspai.com/post/42841">《能跑代码的 Markdown 编辑器：Rmarkdown》</a>&nbsp;详细介绍了这款编辑器，允许你对文档中的代码边写边调试，还能把结果直接插入到文中，便于引用数据结果。</p>
+<p>如果你看不上任何一款编辑器，不如来自己定制一个？这篇&nbsp;<a href="https://sspai.com/post/40460">《用 Atom，在 Windows 上定制属于自己的 Markdown 编辑器》</a>&nbsp;就将原本面向程序员的 Atom 编辑器改造成一个好用的 Markdown 编辑器，不仅实现了其他编辑器的大部分功能，还可以为它加装各种有意思的插件，可以说是非常多功能的编辑器了。</p>
+<a class="original-image" href="/img/in-post/sspai/40460/12.gif" aria-label="查看原图"><img src="/img/in-post/sspai/40460/12.gif" width="510" height="274" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>
+<p>而 Atom 能做的远不止这些，@玉树芝兰老师的这篇&nbsp;<a href="https://sspai.com/post/43471">《如何用 Markdown 写论文？》</a>&nbsp;详尽地介绍了如何用 Atom + Markdown + LaTeX 写数学公式、添加脚注、引用文献和图片，手把手教你如何完成一篇学术论文。让学术文稿的写作效率大大提升。</p>
+<p>少数派的稿霸 @Minja 的这篇&nbsp;<a href="https://sspai.com/post/40657">《Reveal.js：把你的 Markdown 文稿变成 PPT》</a>&nbsp;更是开拓了新思路，将 Markdown 文稿转为 PPT。不仅减少了排版的时间，还获得了 PPT 不具备的灵活性。</p>
+<p>上面这么多文章，足足可以出一本《Markdown：从入门到精通》了，不过我们可不收费（笑）。</p>
+<p>其实回到 Markdown 本身，这只是一个简单易懂的标注语言。编辑器推荐的再多，能写出好文章才是最终的目的。在善于使用它的人手中，Markdown 自然能够成为提高效率的利器。</p>
+<hr>
+<blockquote>
+<p>想了解更多 Markdown 相关的知识？来看看全新的 Markdown 专题 👉&nbsp;<a href="https://sspai.com/topic/185">15分钟，学会 Markdown</a></p>
+</blockquote>
+<blockquote>
+<p>下载&nbsp;<a href="http://sspai.com/s/nqQk">少数派 iOS 客户端</a>、关注&nbsp;<a href="http://sspai.com/s/KEPQ">少数派公众号</a>，让智能设备 Power Up。</p>
+</blockquote>
+</div>  <footer class="endnote" data-astro-cid-iwstzw75> <div class="subjects" data-astro-cid-iwstzw75> <a href="/tags/#markdown" data-astro-cid-iwstzw75>#Markdown</a><a href="/tags/#%E7%AC%94%E8%AE%B0%E5%86%99%E4%BD%9C" data-astro-cid-iwstzw75>#笔记写作</a> </div> <div class="signature" data-astro-cid-iwstzw75> <a class="sign small" href="/" aria-label="沨沄的博客 首页" data-astro-cid-r6zpem2t>
+Fengyun
+</a> </div> </footer> </div> <aside data-astro-cid-iwstzw75> <nav aria-label="本页目录" data-astro-cid-iwstzw75> <h2 data-astro-cid-iwstzw75>文章目录</h2> <a class="anchor" href="#markdown-完全入门指南" data-astro-cid-iwstzw75> Markdown 完全入门指南 </a><a class="anchor" href="#markdown-编辑器详细介绍" data-astro-cid-iwstzw75> Markdown 编辑器详细介绍 </a><a class="anchor" href="#markdown-编辑器合辑推荐" data-astro-cid-iwstzw75> Markdown 编辑器合辑推荐 </a><a class="anchor" href="#markdown-的特殊技巧" data-astro-cid-iwstzw75> Markdown 的特殊技巧 </a> <a href="#top" class="up" data-astro-cid-iwstzw75>
+回到顶部 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.03 10.53a.75.75 0 0 1-1.06 0L8 6.56l-3.97 3.97a.75.75 0 1 1-1.06-1.06l4.5-4.5a.75.75 0 0 1 1.06 0l4.5 4.5a.75.75 0 0 1 0 1.06" clip-rule="evenodd"></path></svg> </a> </nav> </aside> </div> <nav class="siblings" aria-label="相邻文章" data-astro-cid-iwstzw75> <a href="/2018/03/29/sspai-41913/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+上一篇
+</small>  在线设计 + 印刷，3 分钟做出一张拿得出手的作品：Fotor丨福利派 </a> <a class="right" href="/2018/04/03/sspai-43947/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75>
+下一篇
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 8A.75.75 0 0 1 2 7.25h10.19L9.47 4.53a.75.75 0 0 1 1.06-1.06l4 4a.75.75 0 0 1 0 1.06l-4 4a.75.75 0 1 1-1.06-1.06l2.72-2.72H2A.75.75 0 0 1 1.25 8" clip-rule="evenodd"></path></svg> </small> <span class="access-label"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1a4 4 0 0 1 4 4v1l.154.004A3 3 0 0 1 15 9v3a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V9a3 3 0 0 1 2.846-2.996L4 6V5a4 4 0 0 1 4-4m0 7.75a.75.75 0 0 0-.75.75v2a.75.75 0 0 0 1.5 0v-2A.75.75 0 0 0 8 8.75M8 2.5A2.5 2.5 0 0 0 5.5 5v1h5V5A2.5 2.5 0 0 0 8 2.5" clip-rule="evenodd"></path></svg>试读</span> 用 DropIt 打造全自动的 Windows 文件管理体系 </a> </nav> </article>  </main> <footer class="wrap colophon"> <div class="signature">© 2017–2026 沨沄极客</div> <nav aria-label="页脚"> <a href="/myindex/">My Index</a> <a href="/navigation/">网页导航</a> <a href="/feed.xml">RSS</a> <a href="https://github.com/fengyunkkx/">
+GitHub <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.728 2.521a.75.75 0 0 1 .75.75v5.657a.751.751 0 0 1-1.5 0V5.083l-8.176 8.176a.75.75 0 0 1-1.061-1.06l8.176-8.177H7.07a.75.75 0 0 1 .001-1.5z"></path></svg> </a> </nav> <a class="icon" href="#top" aria-label="返回顶部" title="返回顶部"> <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 14.75a.75.75 0 0 1-.75-.75V3.81L4.53 6.53a.75.75 0 0 1-1.06-1.06l4-4a.75.75 0 0 1 1.06 0l4 4a.75.75 0 0 1-1.06 1.06L8.75 3.81V14a.75.75 0 0 1-.75.75" clip-rule="evenodd"></path></svg> </a> </footer> <script type="module">const n=document.querySelector(".menu"),t=document.querySelector(".mast");function a(e){n.setAttribute("aria-expanded",String(e)),n.setAttribute("aria-label",e?"收起导航":"打开导航"),t.toggleAttribute("data-open",e)}n.addEventListener("click",()=>a(!t.hasAttribute("data-open")));document.addEventListener("keydown",e=>{e.key==="Escape"&&t.hasAttribute("data-open")&&(a(!1),n.focus())});document.addEventListener("pointerdown",e=>{t.contains(e.target)||a(!1)});document.addEventListener("focusin",e=>{t.contains(e.target)||a(!1)});</script> <script>
+  if (
+    'serviceWorker' in navigator &&
+    ['https://ifoxfactory.com', 'https://www.ifoxfactory.com', 'https://fengyunkkx.github.io'].includes(
+      location.origin,
+    )
+  ) {
+    window.addEventListener(
+      'load',
+      async () => {
+        try {
+          const firstVisit = !navigator.serviceWorker.controller;
+          await navigator.serviceWorker.register('/sw.js');
+          if (firstVisit) {
+            const worker = (await navigator.serviceWorker.ready).active;
+            // The first page and its assets loaded before registration.
+            const assets = performance
+              .getEntriesByType('resource')
+              .map((entry) => entry.name)
+              .filter((url) => url.startsWith(location.origin + '/'));
+            worker?.postMessage({ type: 'foxgeeker-initial-page', assets });
+          }
+        } catch (error) {
+          console.warn('离线阅读暂不可用', error);
+        }
+      },
+      { once: true },
+    );
+  }
+</script> </body> </html> <script type="module">const c=document.querySelector(".share"),s=document.querySelector(".credits .status");c.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href.split("#")[0]),c.dataset.done="true",s.textContent="链接已复制",window.setTimeout(()=>{delete c.dataset.done,s.textContent=""},1800)}catch{s.textContent="请复制浏览器地址栏中的链接"}});document.querySelectorAll("[data-post-content] img").forEach(t=>{const n=()=>{if(!t.isConnected)return;const o=t.closest("a"),e=document.createElement(o?"span":"a");e instanceof HTMLAnchorElement&&(e.href=t.src,e.rel="noopener noreferrer",e.target="_blank"),e.className="missing-image",e.textContent=(t.alt&&!/\.(jpg|png|gif|jpeg|webp)$/i.test(t.alt)?t.alt+" · ":"")+"图片未能载入，打开原图 ↗",t.replaceWith(e)};t.addEventListener("error",n,{once:!0}),t.complete&&!t.naturalWidth&&n()});const r=Array.from(document.querySelectorAll("aside .anchor")),l=r.map(t=>document.getElementById(decodeURIComponent(t.hash.slice(1)))),d=document.querySelector(".progress"),u=document.documentElement;let i=-2;function a(){d.style.transform="scaleX("+Math.min(1,scrollY/Math.max(1,u.scrollHeight-innerHeight))+")";let t=l.length-1;for(;t>=0&&(l[t]?.getBoundingClientRect().top??1/0)>=innerHeight*.25;)t--;if(t!==i){if(r[i]?.removeAttribute("aria-current"),r[t]?.setAttribute("aria-current","location"),t>=0){const n=r[t].parentElement,o=r[t].getBoundingClientRect(),e=n.getBoundingClientRect();(o.bottom>e.bottom||o.top<e.top)&&(n.scrollTop+=o.top-e.top-e.height*.35)}i=t}}window.addEventListener("scroll",a,{passive:!0});window.addEventListener("resize",a);window.addEventListener("load",a);a();</script>

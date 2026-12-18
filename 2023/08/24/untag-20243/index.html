@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="zh-CN" class="light" data-theme="light"> <head><meta charset="UTF-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="/_astro/dm-sans-latin-wght-normal.Xz1IZZA0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/noto-serif-sc-titles.woff2" as="font" type="font/woff2" crossorigin><title>利用 GPT-4 进行自然语言编程，写一个 Markdown 便利贴网页工具（提供下载） · 沨沄的博客</title><meta name="description" content="作为一个开发者，我最近一直在使用 GPT-4 做开发辅助，它对开发效率的提升可谓巨大。"><meta name="author" content="沨沄极客"><link rel="canonical" href="https://ifoxfactory.com/2023/08/24/untag-20243/"><link rel="alternate" type="application/rss+xml" href="/feed.xml" title="沨沄的博客"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#F5F1E6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0B1224" media="(prefers-color-scheme: dark)"><meta property="og:type" content="article"><meta property="og:url" content="https://ifoxfactory.com/2023/08/24/untag-20243/"><meta property="og:title" content="利用 GPT-4 进行自然语言编程，写一个 Markdown 便利贴网页工具（提供下载） · 沨沄的博客"><meta property="og:description" content="作为一个开发者，我最近一直在使用 GPT-4 做开发辅助，它对开发效率的提升可谓巨大。"><meta property="og:image" content="https://ifoxfactory.com/img/in-post/untag/20243/banner.webp"><meta property="article:published_time" content="2023-08-24T19:48:00.000Z"><script>(function(){const colors = ["#F5F1E6","#0B1224"];
+
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        const prefers = matchMedia('(prefers-color-scheme: dark)');
+        function apply() {
+          let theme;
+          try {
+            theme = localStorage.getItem('fox-theme');
+          } catch {}
+          const dark = (theme || (prefers.matches ? 'dark' : 'light')) === 'dark';
+          root.dataset.theme = dark ? 'dark' : 'light';
+          root.classList.toggle('dark', dark);
+          root.classList.toggle('light', !dark);
+          document
+            .querySelectorAll('meta[name=theme-color]')
+            .forEach((el) => (el.content = colors[dark ? 1 : 0]));
+        }
+        apply();
+        prefers.addEventListener('change', apply);
+        window.addEventListener('storage', apply);
+        window.addEventListener('pageshow', apply);
+      })();
+    })();</script><noscript><style is:global>
+        .topbar .tools {
+          display: none;
+        }
+        .mast .topbar nav {
+          display: flex;
+          position: static;
+          border: 0;
+          gap: 1rem;
+        }
+        .mast .topbar {
+          height: auto;
+          min-height: 4rem;
+          flex-wrap: wrap;
+          padding-block: 0.5rem;
+        }
+      </style></noscript><link rel="stylesheet" href="/_astro/Hills.5xVACFb3.css"><style>svg[data-astro-cid-vzfs6dvf],img[data-astro-cid-vzfs6dvf]{display:block;width:100%;height:100%;object-fit:cover}svg[data-astro-cid-vzfs6dvf]{--paper: var(--color-paper);--base: var(--color-sage-200);--light: var(--color-sage-100);--mid: var(--color-sage-500);--dark: var(--color-ink);--gold: var(--color-gold-400)}.flight[data-astro-cid-vzfs6dvf],.phone[data-astro-cid-vzfs6dvf],.bolt[data-astro-cid-vzfs6dvf]{--base: var(--color-slate-200);--light: var(--color-slate-300);--mid: var(--color-slate-500);--dark: var(--color-slate-800);--gold: var(--color-gold-200)}.code[data-astro-cid-vzfs6dvf],.film[data-astro-cid-vzfs6dvf],.folder[data-astro-cid-vzfs6dvf]{--base: var(--color-stone-200);--light: var(--color-stone-100);--mid: var(--color-slate-600);--dark: var(--color-slate-800);--gold: var(--color-rufous-400)}.photo[data-astro-cid-vzfs6dvf]{--base: var(--color-rufous-100);--light: var(--color-rufous-200);--mid: var(--color-sage-400);--gold: var(--color-gold-200)}.dark svg[data-astro-cid-vzfs6dvf]{filter:brightness(.88)}
+span[data-astro-cid-n7lyrcop]{white-space:nowrap}
+</style><link rel="stylesheet" href="/_astro/Masthead.C9nE8-S2.css"><link rel="stylesheet" href="/_astro/_..JW4LBGDz.css"></head> <body id="top"> <a href="#main" class="skip-link">
+跳到正文
+</a> <header class="mast"> <div class="wrap topbar"> <a class="brand" href="/" aria-label="沨沄的博客 首页"> <svg width="40" height="40" viewBox="212 212 600 600" style="color: var(--rufous)" aria-hidden="true" focusable="false">
+  <path transform="translate(218 218) scale(6)" fill="currentColor" fill-rule="evenodd" d="M2 27 17 24Q20 19 24 17L23 2 36 13 52 1Q53 13 49 24C51 40 69 47 60 69Q79 55 79 22C105 43 100 79 79 91Q68 97 48 97H12Q13 90 21 88L22 68 15 72Q17 54 33 38Q9 39 2 27Z
+       M20 26Q25 20 33 20Q30 32 20 26Z
+       M31 73 30 89H44Q36 82 39 72 41 66 51 59 33 60 31 73Z" />
+</svg> <span>沨沄的博客</span> </a> <nav id="navigation" aria-label="主导航"> <a href="/" aria-current="location"> 文章 </a><a href="/tags/"> 标签 </a><a href="/about/"> 关于 </a> </nav> <div class="tools"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var g=Object.defineProperty;var w=(c,s,d)=>s in c?g(c,s,{enumerable:!0,configurable:!0,writable:!0,value:d}):c[s]=d;var l=(c,s,d)=>w(c,typeof s!="symbol"?s+"":s,d);var E=new Set(["__proto__","constructor","prototype"]);{let c={0:t=>y(t),1:t=>d(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(d(t)),5:t=>new Set(d(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>Number.POSITIVE_INFINITY*t},s=t=>{let[p,e]=t;return p in c?c[p](e):void 0},d=t=>t.map(s),y=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([p,e])=>[p,s(e)]));class f extends HTMLElement{constructor(){super(...arguments);l(this,"Component");l(this,"hydrator");l(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let n=this.querySelectorAll("astro-slot"),r={},i=this.querySelectorAll("template[data-astro-template]");for(let o of i){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("data-astro-template")||"default"]=o.innerHTML,o.remove())}for(let o of n){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("name")||"default"]=o.innerHTML)}let u;try{u=this.hasAttribute("props")?y(JSON.parse(this.getAttribute("props"))):{}}catch(o){let a=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(a+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${a}`,this.getAttribute("props"),o),o}let h;await this.hydrator(this)(this.Component,u,r,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});l(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),n.disconnect(),this.childrenConnectedCallback()},n=new MutationObserver(()=>{var r;((r=this.lastChild)==null?void 0:r.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});n.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}getRetryImportUrl(e){let n=new URL(e,document.baseURI),r=`astro-retry=${Date.now()}`,i=n.hash.replace(/^#/,"");return n.hash=i?`${i}&${r}`:r,n.toString()}async importWithRetry(e){try{return await import(e)}catch(n){return await new Promise(r=>setTimeout(r,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let n=this.getAttribute("component-url"),r=new CustomEvent("astro:hydration-error",{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:n}});this.dispatchEvent(r)&&console.error(`[astro-island] Error hydrating ${n}`,e)}async start(){let e=JSON.parse(this.getAttribute("opts")),n=this.getAttribute("client");if(Astro[n]===void 0){window.addEventListener(`astro:${n}`,()=>this.start(),{once:!0});return}try{await Astro[n](async()=>{let r=this.getAttribute("renderer-url");try{let[i,{default:u}]=await Promise.all([this.importWithRetry(this.getAttribute("component-url")),r?this.importWithRetry(r):Promise.resolve({default:()=>()=>{}})]),h=this.getAttribute("component-export")||"default";if(h.includes(".")){this.Component=i;for(let m of h.split(".")){if(E.has(m)||!this.Component||typeof this.Component!="object"&&typeof this.Component!="function"||!Object.hasOwn(this.Component,m))throw new Error(`Invalid component export path: ${h}`);this.Component=this.Component[m]}}else{if(E.has(h))throw new Error(`Invalid component export path: ${h}`);this.Component=i[h]}return this.hydrator=u,this.hydrate}catch(i){return this.handleHydrationError(i),()=>{}}},e,this)}catch(r){this.handleHydrationError(r)}}attributeChangedCallback(){this.hydrate()}}l(f,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",f)}})();</script><astro-island uid="SmrKx" prefix="r21" component-url="/_astro/Controls.BAW9q9ad.js" component-export="default" renderer-url="/_astro/client.CCOBmp9K.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;Controls&quot;,&quot;value&quot;:true}" await-children><div class="header-controls"><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="搜索文章" id="react-aria-_r21R_d_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0m-.82 4.74a6 6 0 1 1 1.06-1.06l2.79 2.79a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd"></path></svg></button><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="切换到深色模式" id="react-aria-_r21R_e_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="day" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 3a.75.75 0 0 1-.75-.75V.75a.75.75 0 0 1 1.5 0v1.5A.75.75 0 0 1 8 3m0 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8m-.75 3.25a.75.75 0 0 0 1.5 0v-1.5a.75.75 0 0 0-1.5 0zM13 8a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5A.75.75 0 0 1 13 8M.75 7.25a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 0-1.5zm10.786-2.786a.75.75 0 0 1 0-1.06l1.06-1.06a.75.75 0 0 1 1.06 1.06l-1.06 1.06a.75.75 0 0 1-1.06 0m-9.193 8.132a.75.75 0 0 0 1.06 1.06l1.062-1.06a.75.75 0 0 0-1.061-1.06zm9.193-1.06a.75.75 0 0 1 1.06 0l1.06 1.06a.75.75 0 0 1-1.06 1.06l-1.06-1.06a.75.75 0 0 1 0-1.06M3.404 2.343a.75.75 0 0 0-1.06 1.06l1.06 1.061a.75.75 0 1 0 1.06-1.06z" clip-rule="evenodd"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="night" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 13.5a5.5 5.5 0 0 0 2.263-10.514 5.5 5.5 0 0 1-7.278 7.278A5.5 5.5 0 0 0 8 13.5M1.045 8.795a7.001 7.001 0 1 0 7.75-7.75l-.028-.003A7 7 0 0 0 8 1c-.527 0-.59.842-.185 1.18a4 4 0 0 1 .342.322A4 4 0 1 1 2.18 7.814C1.842 7.41 1 7.474 1 8a7 7 0 0 0 .045.794" clip-rule="evenodd"></path></svg></button></div><!--astro:end--></astro-island> <button class="icon menu" aria-label="打开导航" aria-controls="navigation" aria-expanded="false"> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 3.25A.75.75 0 0 1 2 2.5h12A.75.75 0 0 1 14 4H2a.75.75 0 0 1-.75-.75m0 4.75A.75.75 0 0 1 2 7.25h12a.75.75 0 0 1 0 1.5H2A.75.75 0 0 1 1.25 8M2 12a.75.75 0 0 0 0 1.5h12a.75.75 0 0 0 0-1.5z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 3.47a.75.75 0 0 1 1.06 0L8 6.94l3.47-3.47a.75.75 0 1 1 1.06 1.06L9.06 8l3.47 3.47a.75.75 0 1 1-1.06 1.06L8 9.06l-3.47 3.47a.75.75 0 0 1-1.06-1.06L6.94 8 3.47 4.53a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </button> </div> </div> </header> <main id="main">  <div class="progress" aria-hidden="true" data-astro-cid-iwstzw75></div> <article class="wrap reading" data-astro-cid-iwstzw75> <a href="/#stories" class="back" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+返回文章目录
+</a> <header class="headline" data-astro-cid-iwstzw75> <div class="title" data-astro-cid-iwstzw75> <!-- prettier-ignore --> <h1 id="利用-gpt-4-进行自然语言编程写一个-markdown-便利贴网页工具提供下载" class="editorial" data-astro-cid-iwstzw75><span data-astro-cid-n7lyrcop>利用</span> GPT-4 <span data-astro-cid-n7lyrcop>进行</span><span data-astro-cid-n7lyrcop>自然</span><span data-astro-cid-n7lyrcop>语言</span>编程，写<span data-astro-cid-n7lyrcop>一个</span> Markdown <span data-astro-cid-n7lyrcop>便利</span>贴<span data-astro-cid-n7lyrcop>网页</span><span data-astro-cid-n7lyrcop>工具</span>（<span data-astro-cid-n7lyrcop>提供</span><span data-astro-cid-n7lyrcop>下载</span>）</h1>  <div class="credits" data-astro-cid-iwstzw75> <a href="/about/" rel="author" data-astro-cid-iwstzw75> 沨沄极客 </a> <time datetime="2023-08-24T19:48:00.000Z" data-astro-cid-iwstzw75>2023.08.24</time> <span class="reading-time" data-astro-cid-iwstzw75>约 10 分钟</span>  <button class="icon share" type="button" aria-label="复制文章链接" title="复制文章链接" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 6.53a.75.75 0 0 1 1.06 1.061l-.727.727a2.743 2.743 0 0 0 3.879 3.879l.727-.727a.75.75 0 0 1 1.06 1.06l-.726.727a4.243 4.243 0 0 1-6-6zm8 1.879a.75.75 0 0 0 1.06 1.06l.727-.726a4.243 4.243 0 0 0-6-6l-.727.727a.75.75 0 0 0 1.061 1.06l.727-.727a2.743 2.743 0 0 1 3.879 3.879zm-.94-1.879a.75.75 0 1 0-1.06-1.06l-4 4a.75.75 0 1 0 1.06 1.06z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.5 8a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0M15 8A7 7 0 1 1 1 8a7 7 0 0 1 14 0m-3.9-1.55a.75.75 0 1 0-1.2-.9L7.419 8.858 6.03 7.47a.75.75 0 0 0-1.06 1.06l2 2a.75.75 0 0 0 1.13-.08z" clip-rule="evenodd"></path></svg> </button> <span class="status" role="status" data-astro-cid-iwstzw75></span> </div> </div> <a href="/img/in-post/untag/20243/banner.webp" class="plate banner" aria-label="查看完整题图" data-astro-cid-iwstzw75> <img src="/img/in-post/untag/20243/banner.webp" width="400" height="240" loading="lazy" decoding="async" alt="" data-astro-cid-vzfs6dvf> </a> </header> <div class="body-grid" data-astro-cid-iwstzw75> <div class="measure" data-astro-cid-iwstzw75> <details class="article-index" data-astro-cid-iwstzw75> <summary data-astro-cid-iwstzw75>
+文章目录
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M2.97 5.47a.75.75 0 0 1 1.06 0L8 9.44l3.97-3.97a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </summary> <a href="#markdown-便利贴网页工具" data-astro-cid-iwstzw75> Markdown 便利贴网页工具 </a><a href="#分享-gpt-4-开发全文" data-astro-cid-iwstzw75> 分享 GPT-4 开发全文 </a><a href="#gpt-4-对话分析" data-astro-cid-iwstzw75> GPT-4 对话分析 </a><a class="sub" href="#第一阶段讲述需求" data-astro-cid-iwstzw75> 第一阶段：讲述需求 </a><a class="sub" href="#第二阶段增加功能" data-astro-cid-iwstzw75> 第二阶段：增加功能 </a><a class="sub" href="#第三阶段美化界面" data-astro-cid-iwstzw75> 第三阶段：美化界面 </a><a class="sub" href="#第四阶段修正错误" data-astro-cid-iwstzw75> 第四阶段：修正错误 </a><a class="sub" href="#完成撰写-readme" data-astro-cid-iwstzw75> 完成，撰写 README </a><a href="#gpt-4-的效率有多高" data-astro-cid-iwstzw75> GPT-4 的效率有多高 </a><a href="#gpt-4-不是哆啦-a-梦" data-astro-cid-iwstzw75> GPT-4 不是哆啦 A 梦 </a><a href="#自然语言编程真的来了吗" data-astro-cid-iwstzw75> 自然语言编程真的来了吗？ </a> </details> <div class="prose" data-post-content data-astro-cid-iwstzw75><p>作为一个开发者，我最近一直在使用 GPT-4 做开发辅助，它对开发效率的提升可谓巨大。</p>
+<p>很多时候，只需要通过准确的问题描述，就可以获得一段考虑周全的代码，有时候比自己想的还要全面，写的还更快。</p>
+<p>我多次想过分享一些 ChatGPT 在开发方面的应用。不过每当我想分享这种喜悦，推荐一下其他人使用 ChatGPT 时，仍然经常碰壁。与我想的不同，即便是一样做开发的同事，也往往对 AI 不太感冒。</p>
+<p>其实这能理解，由于开发工作本身比较乏味，大众很难感兴趣；即便同为开发，不同领域的开发者也需要具备一定的前提才会有兴趣进一步了解。</p>
+<p>所以今天我想通过自然语言提出要求，让 GPT-4 为我实现一个简单的应用。在整个开发过程中，我没有写一行代码。借此来分享一下 GPT-4 对于开发者的价值到底有多大，AI 究竟能做到何种地步。</p>
+<h2 id="markdown-便利贴网页工具">Markdown 便利贴网页工具</h2>
+<p>我们先来看看成品，这款工具我命名为 <a href="https://lab.utgd.net/MarkdownSticky/">Markdown Sticky</a>。</p>
+<p>Markdown Sticky 是一款模拟便利贴的在线工具，使用起来也很简单，写一段话，贴在网页上，你可以直接打开链接试试——</p>
+<p><a href="https://lab.utgd.net/MarkdownSticky/">🔗 Markdown Sticky</a></p>
+<p>它的特点是支持 Markdown 编写、支持下载到本地使用、支持 PWA、支持离线使用、支持导入导出。并且数据完全本地存储在浏览器的 localStorage 中，做到了关闭页面仍然能够保留上次的笔记。</p>
+<p><img src="/img/in-post/untag/20243/01.png" alt="Markdown Sticky" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>Markdown Sticky</em></p>
+<p>我把它部署在了我们网站的服务器上，但它本身不依赖于任何在线服务，你可以到 Github 下载压缩包（顺便点个 Star）——</p>
+<p><a href="https://github.com/yarin-zhang/MarkdownSticky">🔗 MarkdownSticky - GitHub 项目地址</a></p>
+<p><a href="https://github.com/yarin-zhang/MarkdownSticky/releases/tag/v1.0.1">🔗 MarkdownSticky - Github 下载页面</a></p>
+<p>然后本地打开 <code>index.html</code> 就可以在本地使用了。</p>
+<p>代码都在 Github 开源，如果你是开发者，看到了成品可以估一下这个简单的网页应用，自己开发大致需要花多久时间能够完成。文章最后我会揭晓 GPT-4 花费的时间。</p>
+<h2 id="分享-gpt-4-开发全文">分享 GPT-4 开发全文</h2>
+<p>接下来我分享我与 GPT-4 的对话全文，这是一个 ChatGPT 分享链接，但不需要账号也能看。如果你有账号，可以用自己的账号点击 <code>Continue this conversation</code> 进行继续提问。</p>
+<p><a href="https://chat.openai.com/share/3a14864a-bcbf-4f8e-b299-327fe0da1a52">🔗 Markdown Sticky 自然语言开发 - ChatGPT 全文</a></p>
+<p><img src="/img/in-post/untag/20243/02.png" alt="非常建议大家看看全文" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>非常建议大家看看全文</em></p>
+<h2 id="gpt-4-对话分析">GPT-4 对话分析</h2>
+<p>全文有点长，如果你不想看，我可以解释下我和 GPT-4 聊了哪些，它每个阶段完成了什么。</p>
+<h3 id="第一阶段讲述需求">第一阶段：讲述需求</h3>
+<p>首先，我要明确自己的需求。</p>
+<p>我想实现一个可以自由拖拽位置的便利贴网页工具，并且我希望它尽可能简单，不要用到数据库、账户、同步等。每个人只需要下载，然后打开 index.html 就可以部署一个在自己电脑上。</p>
+<p>然后通过自然语言描述，来讲述我的需求——</p>
+<blockquote>
+<p>“我想实现一个 HTML + Markdown 的单页面的便利贴工具，类似 Google Keep 这样的便利贴工具，请告诉我应该怎么做？”</p>
+<p>“界面可以先用最简单的线框来实现。”</p>
+<p>“便利贴的功能只需要添加、删除、拖拽。”</p>
+<p>“Markdown 可以找一个开源的解析库。”</p>
+<p>“不需要用户认证，我的目的是尽量简单，能够在 Github 上下载这个仓库，然后直接运行 index.html 就能使用。”</p>
+<p>“我需要你给我提供一个 HTML 文件、CSS 文件和一个 JS 文件，实现以上所有的要求。”</p>
+</blockquote>
+<p>于是从这里开始，GPT-4 开始输出代码，我做的仅仅是将代码复制到对应的本地文件中。</p>
+<p>但第一版提供的代码出现报错，我把报错信息告诉它，它进行了自主修复，解决了第一个报错。</p>
+<p><img src="/img/in-post/untag/20243/03.png" alt="出师不利" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>出师不利</em></p>
+<p>又一次出错，这是因为它使用了一个老版本的写法，GPT-4 继续完成了一次自主修复。</p>
+<p><img src="/img/in-post/untag/20243/04.png" alt="修了两次，解决问题" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>修了两次，解决问题</em></p>
+<p>此时已经实现了一个基本框架，可以完成添加便利贴、删除便利贴这样的功能了。到目前为止还不到 10 分钟。</p>
+<p><img src="/img/in-post/untag/20243/05.png" alt="第一阶段成果展示" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>第一阶段成果展示</em></p>
+<h3 id="第二阶段增加功能">第二阶段：增加功能</h3>
+<p>接下来，我让 GPT-4 实现拖拽卡片的功能，我进行了 2 次提问，实现了拖拽效果。</p>
+<blockquote>
+<p>“接下来，我需要让这些卡片可以在网页上被自由拖动，需要一个实现可拖拽的小区域，然后卡片之间有上下层的关系。”</p>
+<p>“拖拽功能是实现了，不过在体验上有点奇怪，会显示一个拖影，然后卡片会飞过去。能否实现比较自然的拖拽？”</p>
+</blockquote>
+<p><img src="/img/in-post/untag/20243/06.gif" alt="实现了平滑拖拽功能" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>实现了平滑拖拽功能</em></p>
+<p>这个时候每次刷新页面都需要重新输入内容。所以我想让 GPT-4 先实现笔记自动保存、导入导出的功能，再加一个多行输入的功能。</p>
+<blockquote>
+<p>“很好，接下来需要继续实现一个功能，在添加笔记时，笔记会添加到 localStorage 中，在下次打开时，会自动加载 localStorage 中的笔记。”</p>
+<p>“另外，需要在网页的右上角增加导入和导出按钮，将当前页面上的所有笔记和布局以 JSON 形式保存和加载。”</p>
+<p>“最后，Markdown Notes 需要允许多行输入，目前只能输入一行内容。”</p>
+</blockquote>
+<p><img src="/img/in-post/untag/20243/07.png" alt="这是目前的进度" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>这是目前的进度</em></p>
+<h3 id="第三阶段美化界面">第三阶段：美化界面</h3>
+<p>目前为止，这个网页还很丑，所以需要做一些界面上的美化。</p>
+<blockquote>
+<p>我想为整个网页应用改进一下 CSS 样式，我有这样几个要求：</p>
+<ol>
+<li>
+<p>每篇笔记的内容应该像一张黄色便利贴。</p>
+</li>
+<li>
+<p>所有的按钮（添加、导出、导入、删除）采用对应的 SVG 图标来表示。</p>
+</li>
+<li>
+<p>导入导出按钮应当放在整个页面的右上角，以悬浮形式呈现。</p>
+</li>
+<li>
+<p>笔记中的删除图标，应当放在笔记的右下角，并以灰色呈现。</p>
+</li>
+<li>
+<p>在整个页面的右下角以小字显示一些版权信息，比如 by ❤️</p>
+</li>
+<li>
+<p>便利贴的颜色最好使用奶油色系的淡黄色，更接近真实便利贴的颜色。</p>
+</li>
+<li>
+<p>另外，帮我美化一下输入框的样式</p>
+</li>
+</ol>
+</blockquote>
+<p>这样一来，整个界面就有模有样了起来。</p>
+<p><img src="/img/in-post/untag/20243/08.png" alt="美化界面后的效果" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>美化界面后的效果</em></p>
+<p>也是从这一阶段开始，单个 JS 文件的长度超出了 GPT-4 单次输出的上限，所以它会以<code>// ...其他代码...</code> 的形式，来告诉你后面的内容。所以需要开始注意复制粘贴时的位置了。不过总的来说，仍然不需要我写任何一段代码。</p>
+<p>这里出现了一个关于 SVG 图标的问题。我尝试了几次没能让它生成我想要的图标，所以最后我还是去网上找了几个 SVG 图标的代码，手动放进了 HTML 文件中。</p>
+<h3 id="第四阶段修正错误">第四阶段：修正错误</h3>
+<p>从这里开始，出现了一些预料之外的 Bug。所以我通过描述问题的表象，让 GPT-4 解决这些问题。</p>
+<blockquote>
+<ol>
+<li>
+<p>在这段 JS 代码中，似乎仅在打开页面时，从 localStorage 中读取了位置，但在首次拖拽时，仍然会飞到卡片的初始位置开始拖拽，导致拖拽体验很差，能否改进这一点？</p>
+</li>
+<li>
+<p>当输入框内容为空时点击添加按钮，不允许添加卡片。</p>
+</li>
+<li>
+<p>当添加卡片时，卡片的位置应当出现在输入框的下方，与左侧对齐，而不是整个页面的最左侧。</p>
+</li>
+<li>
+<p>在一次性添加多个卡片时，卡片应当顺序向右，而不是重叠在一起。</p>
+</li>
+<li>
+<p>最好允许卡片的大小可以被拖拽调整。</p>
+</li>
+<li>
+<p>在添加多张卡片时，应当检测上一个位置是否已有卡片，如果没有，则在原先的位置生成，而不需要无限向后生成新的卡片。这会导致一直向右展开页面。</p>
+</li>
+<li>
+<p>拖拽调整卡片大小的可选区域太小，导致无法调整卡片大小。</p>
+</li>
+</ol>
+</blockquote>
+<p>显然，GPT-4 也会不可避免地写出 Bug，这也是很多人诟病 AI 的点。但其实在正常开发过程中，如果不是经验丰富的开发人员能够预先做一些判断，也很难提前预料这些小问题的出现，往往也是事后修补。</p>
+<h3 id="完成撰写-readme">完成，撰写 README</h3>
+<p>在完成了所有的修补之后，看上去效果已经非常不错了。我让 GPT-4 给我写了一段 Github 的中英文对照版本 README 文档。</p>
+<p><img src="/img/in-post/untag/20243/09.png" alt="中英文对照的 README 介绍" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>中英文对照的 README 介绍</em></p>
+<p>此时的网页效果如下：</p>
+<p><img src="/img/in-post/untag/20243/10.png" alt="1.0.0 版本展示" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>1.0.0 版本展示</em></p>
+<p>你可以在 Github 的 release 中下载到<a href="https://github.com/yarin-zhang/MarkdownSticky/releases/tag/v1.0.0">完全由 GPT-4 完成的 v1.0.0 版本</a>源码，压缩后仅 3.47 KB。</p>
+<p>至于目前在线版本中的 v1.0.1 版本，是我通过另一段 AI 对话实现了一些 PWA 离线使用相关的辅助功能、手动添加了一些图标等。其主要功能已经在 v1.0.0 中由 GPT-4 完全实现。</p>
+<h2 id="gpt-4-的效率有多高">GPT-4 的效率有多高</h2>
+<p>这个项目约 340 行代码，当天 9:30 开始，11:50 结束，约两个半小时的时间，就完成了所有开发和调试（基本是提意见、复制代码、看效果）。</p>
+<p>回到文章开头，我问的问题：“如果你是开发者，自己开发这款应用大致需要花多久时间能够完成？”我想每个人的答案都不太一样。</p>
+<p>但如果是我自己，可能光是研究其中用到的 interact.js 包（主要实现拖拽功能）的功能和写法，都需要看个把小时的文档或查阅相关资料，然后慢慢开发和调试。效率肯定远不如 GPT-4 来得高。</p>
+<p><img src="/img/in-post/untag/20243/11.png" alt="开发文档只看重点也得花不少时间" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><em>开发文档只看重点也得花不少时间</em></p>
+<p>有人可能会担心 AI 的代码质量不如人类。实际上，我也格外注意了可维护性。GPT-4 有时候会把同一件事情用两种不同的方式实现，比如在 HTML 中插入 SVG，后来又在 JS 中写 SVG。但只要我自己有这样的意识，也能及时地让它修正过来（可以在全文内看到这段讨论，关键词搜索“不易维护”）。</p>
+<h2 id="gpt-4-不是哆啦-a-梦">GPT-4 不是哆啦 A 梦</h2>
+<p>在这次 GPT-4 开发的整个过程中，我尽量避免了在网上找那种大段大段的 Prompt，也不特意强调开发中的术语，完全使用非开发者也能看懂的自然语言，实现了整个小工具的开发工作。</p>
+<p>以往一提到“自然语言编程”，就有人会想象这样一个场景：只要提出一句“我需要一个 Markdown 便利贴工具，给我写！”AI 就能像哆啦 A 梦一样，掏出你想要的神奇道具双手奉上。</p>
+<p>但从这个例子里可以看到，其实并不是这样。</p>
+<p>目前的 GPT-4 能够实现的“自然语言编程”仍然需要我们提出需求，至少包括“明确的需求、改进意见、美化的要求、发现问题后的反馈”这几个部分。面对模糊的需求，它也只会给出模糊的回答。</p>
+<p>当你把问题具象化到本文展示的这个程度的时候，GPT-4 才能为你而用。而要做到“好好提问”这一点，本身就需要编程相关的基础知识。门槛降低了很多，但依然存在。</p>
+<h2 id="自然语言编程真的来了吗">自然语言编程真的来了吗？</h2>
+<p>随着现代开发水平越来越高，大家对于应用软件的要求也越来越高。比如至少需要一个稳定的数据库、登录、同步之类的功能，才能配得上日常使用的需求。像本文展示的这个小工具，也许正是因为架构简单才得以快速实现。一旦涉及到用户系统等复杂功能，付出的劳动就会成倍增加。即便有了 AI，越复杂的应用就需要越精确的描述，让它实现更精确的功能。</p>
+<p>所以，实际上人们对于“自然语言编程”的要求其实也是很高的，而对开发的工作量却是普遍低估的。手机里随便一个 App，可能都是成百上千的开发人员、日积月累的辛勤付出才换来的成果。如果用传统方式设计一种“开发工具的工具”，难度之大，可想而知。</p>
+<p>目前 GPT-4 已经向我们展示了一种“自然语言编程”的可能性，只有及时抓住它的人，才能真正体会到它的优点和缺点，并适时地调整自己的工作方式，为未来全面拥抱 AI 做准备。</p>
+<hr>
+<p><a href="https://utgd.net/article/20243/">在 UNTAG 阅读原文</a></p>
+</div>  <footer class="endnote" data-astro-cid-iwstzw75> <div class="subjects" data-astro-cid-iwstzw75> <a href="/tags/#ai" data-astro-cid-iwstzw75>#AI</a><a href="/tags/#markdown" data-astro-cid-iwstzw75>#Markdown</a> </div> <div class="signature" data-astro-cid-iwstzw75> <a class="sign small" href="/" aria-label="沨沄的博客 首页" data-astro-cid-r6zpem2t>
+Fengyun
+</a> </div> </footer> </div> <aside data-astro-cid-iwstzw75> <nav aria-label="本页目录" data-astro-cid-iwstzw75> <h2 data-astro-cid-iwstzw75>文章目录</h2> <a class="anchor" href="#markdown-便利贴网页工具" data-astro-cid-iwstzw75> Markdown 便利贴网页工具 </a><a class="anchor" href="#分享-gpt-4-开发全文" data-astro-cid-iwstzw75> 分享 GPT-4 开发全文 </a><a class="anchor" href="#gpt-4-对话分析" data-astro-cid-iwstzw75> GPT-4 对话分析 </a><a class="anchor sub" href="#第一阶段讲述需求" data-astro-cid-iwstzw75> 第一阶段：讲述需求 </a><a class="anchor sub" href="#第二阶段增加功能" data-astro-cid-iwstzw75> 第二阶段：增加功能 </a><a class="anchor sub" href="#第三阶段美化界面" data-astro-cid-iwstzw75> 第三阶段：美化界面 </a><a class="anchor sub" href="#第四阶段修正错误" data-astro-cid-iwstzw75> 第四阶段：修正错误 </a><a class="anchor sub" href="#完成撰写-readme" data-astro-cid-iwstzw75> 完成，撰写 README </a><a class="anchor" href="#gpt-4-的效率有多高" data-astro-cid-iwstzw75> GPT-4 的效率有多高 </a><a class="anchor" href="#gpt-4-不是哆啦-a-梦" data-astro-cid-iwstzw75> GPT-4 不是哆啦 A 梦 </a><a class="anchor" href="#自然语言编程真的来了吗" data-astro-cid-iwstzw75> 自然语言编程真的来了吗？ </a> <a href="#top" class="up" data-astro-cid-iwstzw75>
+回到顶部 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.03 10.53a.75.75 0 0 1-1.06 0L8 6.56l-3.97 3.97a.75.75 0 1 1-1.06-1.06l4.5-4.5a.75.75 0 0 1 1.06 0l4.5 4.5a.75.75 0 0 1 0 1.06" clip-rule="evenodd"></path></svg> </a> </nav> </aside> </div> <nav class="siblings" aria-label="相邻文章" data-astro-cid-iwstzw75> <a href="/2023/07/20/untag-20229/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+上一篇
+</small>  Evernote “解散”危机之后，你应该如何高质量转移笔记？ </a> <a class="right" href="/2023/09/13/untag-20285/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75>
+下一篇
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 8A.75.75 0 0 1 2 7.25h10.19L9.47 4.53a.75.75 0 0 1 1.06-1.06l4 4a.75.75 0 0 1 0 1.06l-4 4a.75.75 0 1 1-1.06-1.06l2.72-2.72H2A.75.75 0 0 1 1.25 8" clip-rule="evenodd"></path></svg> </small> <span class="access-label"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1a4 4 0 0 1 4 4v1l.154.004A3 3 0 0 1 15 9v3a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V9a3 3 0 0 1 2.846-2.996L4 6V5a4 4 0 0 1 4-4m0 7.75a.75.75 0 0 0-.75.75v2a.75.75 0 0 0 1.5 0v-2A.75.75 0 0 0 8 8.75M8 2.5A2.5 2.5 0 0 0 5.5 5v1h5V5A2.5 2.5 0 0 0 8 2.5" clip-rule="evenodd"></path></svg>试读</span> AI 作画的可视化 Prompt 提示词工具 </a> </nav> </article>  </main> <footer class="wrap colophon"> <div class="signature">© 2017–2026 沨沄极客</div> <nav aria-label="页脚"> <a href="/myindex/">My Index</a> <a href="/navigation/">网页导航</a> <a href="/feed.xml">RSS</a> <a href="https://github.com/fengyunkkx/">
+GitHub <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.728 2.521a.75.75 0 0 1 .75.75v5.657a.751.751 0 0 1-1.5 0V5.083l-8.176 8.176a.75.75 0 0 1-1.061-1.06l8.176-8.177H7.07a.75.75 0 0 1 .001-1.5z"></path></svg> </a> </nav> <a class="icon" href="#top" aria-label="返回顶部" title="返回顶部"> <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 14.75a.75.75 0 0 1-.75-.75V3.81L4.53 6.53a.75.75 0 0 1-1.06-1.06l4-4a.75.75 0 0 1 1.06 0l4 4a.75.75 0 0 1-1.06 1.06L8.75 3.81V14a.75.75 0 0 1-.75.75" clip-rule="evenodd"></path></svg> </a> </footer> <script type="module">const n=document.querySelector(".menu"),t=document.querySelector(".mast");function a(e){n.setAttribute("aria-expanded",String(e)),n.setAttribute("aria-label",e?"收起导航":"打开导航"),t.toggleAttribute("data-open",e)}n.addEventListener("click",()=>a(!t.hasAttribute("data-open")));document.addEventListener("keydown",e=>{e.key==="Escape"&&t.hasAttribute("data-open")&&(a(!1),n.focus())});document.addEventListener("pointerdown",e=>{t.contains(e.target)||a(!1)});document.addEventListener("focusin",e=>{t.contains(e.target)||a(!1)});</script> <script>
+  if (
+    'serviceWorker' in navigator &&
+    ['https://ifoxfactory.com', 'https://www.ifoxfactory.com', 'https://fengyunkkx.github.io'].includes(
+      location.origin,
+    )
+  ) {
+    window.addEventListener(
+      'load',
+      async () => {
+        try {
+          const firstVisit = !navigator.serviceWorker.controller;
+          await navigator.serviceWorker.register('/sw.js');
+          if (firstVisit) {
+            const worker = (await navigator.serviceWorker.ready).active;
+            // The first page and its assets loaded before registration.
+            const assets = performance
+              .getEntriesByType('resource')
+              .map((entry) => entry.name)
+              .filter((url) => url.startsWith(location.origin + '/'));
+            worker?.postMessage({ type: 'foxgeeker-initial-page', assets });
+          }
+        } catch (error) {
+          console.warn('离线阅读暂不可用', error);
+        }
+      },
+      { once: true },
+    );
+  }
+</script> </body> </html> <script type="module">const c=document.querySelector(".share"),s=document.querySelector(".credits .status");c.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href.split("#")[0]),c.dataset.done="true",s.textContent="链接已复制",window.setTimeout(()=>{delete c.dataset.done,s.textContent=""},1800)}catch{s.textContent="请复制浏览器地址栏中的链接"}});document.querySelectorAll("[data-post-content] img").forEach(t=>{const n=()=>{if(!t.isConnected)return;const o=t.closest("a"),e=document.createElement(o?"span":"a");e instanceof HTMLAnchorElement&&(e.href=t.src,e.rel="noopener noreferrer",e.target="_blank"),e.className="missing-image",e.textContent=(t.alt&&!/\.(jpg|png|gif|jpeg|webp)$/i.test(t.alt)?t.alt+" · ":"")+"图片未能载入，打开原图 ↗",t.replaceWith(e)};t.addEventListener("error",n,{once:!0}),t.complete&&!t.naturalWidth&&n()});const r=Array.from(document.querySelectorAll("aside .anchor")),l=r.map(t=>document.getElementById(decodeURIComponent(t.hash.slice(1)))),d=document.querySelector(".progress"),u=document.documentElement;let i=-2;function a(){d.style.transform="scaleX("+Math.min(1,scrollY/Math.max(1,u.scrollHeight-innerHeight))+")";let t=l.length-1;for(;t>=0&&(l[t]?.getBoundingClientRect().top??1/0)>=innerHeight*.25;)t--;if(t!==i){if(r[i]?.removeAttribute("aria-current"),r[t]?.setAttribute("aria-current","location"),t>=0){const n=r[t].parentElement,o=r[t].getBoundingClientRect(),e=n.getBoundingClientRect();(o.bottom>e.bottom||o.top<e.top)&&(n.scrollTop+=o.top-e.top-e.height*.35)}i=t}}window.addEventListener("scroll",a,{passive:!0});window.addEventListener("resize",a);window.addEventListener("load",a);a();</script>
