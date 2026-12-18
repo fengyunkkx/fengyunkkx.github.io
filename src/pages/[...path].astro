@@ -22,80 +22,41 @@ const { post, idx } = Astro.props;
 const newer = posts[idx - 1];
 const older = posts[idx + 1];
 const contents = post.headings.filter((h) => h.depth <= 4);
-const number = String(posts.length - idx).padStart(3, '0');
-// Prefer a clause boundary for two-line titles. On narrower pages let the
-// browser balance whole words across as many lines as the text needs.
-const measure = (text: string) =>
-  Array.from(text).reduce(
-    (sum, glyph) => sum + (/\s/.test(glyph) ? 0.25 : /[ -~]/.test(glyph) ? 0.63 : 1),
-    0,
-  );
 
-const phrases = post.title.split(/(?<=[，：？！])(?=.)/u);
-const longer = Math.max(...phrases.map(measure));
-const paired = phrases.length === 2 && longer < 18 && Math.min(...phrases.map(measure)) > longer * 0.54;
-const headlineSize = Math.min(9, paired ? 99 / longer : 182 / measure(post.title)).toFixed(2) + 'cqi';
-const dropCap = /^<p>\p{Script=Han}[^<]{30}/u.test(post.html);
+// Prefer a clause boundary for longer titles and balance the words within each part.
+const clauses = post.title.split(/(?<=[，？！])(?=.)/u);
+const paired = clauses.length === 2 && clauses.every((part) => part.length >= 8);
 ---
 
 <Layout title={post.title} published={post.date} description={post.excerpt} image={post.image}>
   <div class="progress" aria-hidden="true"></div>
   <article class="wrap reading">
-    <header>
-      <div class="print-head">
-        <a href="/#stories" class="back">
-          <ArrowLeft width={16} height={16} aria-hidden="true" />
-          返回文章目录
-        </a>
-        <div class="imprint">
-          <Masthead compact />
+    <a href="/#stories" class="back">
+      <ArrowLeft width={16} height={16} aria-hidden="true" />
+      返回文章目录
+    </a>
+    <header class="headline">
+      <div class="title">
+        <!-- prettier-ignore -->
+        <h1 id={post.titleId} class:list={['editorial', { paired }]}>{clauses.map(phrase => (
+          <span class="phrase"><TitleText text={phrase} /></span>
+        ))}</h1>
+        {post.subtitle && <p>{post.subtitle}</p>}
+        <div class="credits">
+          <a href="/about/" rel="author">
+            {post.author}
+          </a>
+          <time datetime={post.date}>{formatDate(post.date)}</time>
+          <span>{post.readingTime} 分钟阅读</span>
+          <button class="icon share" type="button" aria-label="复制文章链接" title="复制文章链接">
+            <Link aria-hidden="true" width={16} height={16} />
+            <CircleCheck aria-hidden="true" width={16} height={16} />
+          </button>
+          <span class="status" role="status"></span>
         </div>
       </div>
-      <div class="headline">
-        <div class="title">
-          <!-- prettier-ignore -->
-          <h1 id={post.titleId} class:list={['editorial', { paired, long: longer > 9 }]} style={{ '--size': headlineSize }}>{phrases.map(phrase => (
-            <span class="phrase"><TitleText text={phrase} /></span>
-          ))}</h1>
-          {post.subtitle && <p>{post.subtitle}</p>}
-        </div>
-        <dl class="credits">
-          <div>
-            <dt>编号</dt>
-            <dd>
-              <span>№ {number}</span>
-              <button class="icon share" type="button" aria-label="复制文章链接" title="复制文章链接">
-                <Link aria-hidden="true" width={16} height={16} />
-                <CircleCheck aria-hidden="true" width={16} height={16} />
-              </button>
-              <span class="status" role="status"></span>
-            </dd>
-          </div>
-          <div>
-            <dt>作者</dt>
-            <dd>
-              <a href="/about/">{post.author}</a>
-            </dd>
-          </div>
-          <div>
-            <dt>日期</dt>
-            <dd>
-              <time datetime={post.date}>{formatDate(post.date).replaceAll('.', ' · ')}</time>
-            </dd>
-          </div>
-          <div>
-            <dt>阅读</dt>
-            <dd>{post.readingTime} 分钟</dd>
-          </div>
-          <div>
-            <dt>标签</dt>
-            <dd class="subjects">
-              {post.tags.map((tag) => (
-                <a href={tagHref(tag)}>{tag}</a>
-              ))}
-            </dd>
-          </div>
-        </dl>
+      <div class="plate">
+        <Art post={post} index={idx} />
       </div>
     </header>
 
@@ -114,12 +75,19 @@ const dropCap = /^<p>\p{Script=Han}[^<]{30}/u.test(post.html);
             ))}
           </details>
         )}
-        <div class:list={['prose', { 'drop-cap': dropCap }]} data-post-content set:html={post.html} />
+        <div class="prose" data-post-content set:html={post.html} />
+        <footer class="endnote">
+          <div class="subjects">
+            {post.tags.map((tag) => (
+              <a href={tagHref(tag)}>#{tag}</a>
+            ))}
+          </div>
+          <div class="signature">
+            <Masthead compact />
+          </div>
+        </footer>
       </div>
       <aside>
-        <div class="plate">
-          <Art post={post} index={idx} />
-        </div>
         <nav aria-label="本页目录">
           {contents.length > 0 && <h2>文章目录</h2>}
           {contents.map((h) => (
@@ -222,18 +190,16 @@ const dropCap = /^<p>\p{Script=Han}[^<]{30}/u.test(post.html);
   .progress {
     position: fixed;
     inset: 0 0 auto;
-    height: 3px;
-    background: var(--accent);
+    height: 2px;
+    background: var(--rufous);
     transform-origin: left;
     transform: scaleX(0);
     z-index: 6;
   }
   .reading {
-    --margin-width: clamp(13rem, 19vw, 16rem);
-    --column-gap: clamp(3rem, 6vw, 5.5rem);
-    padding-block: clamp(2.5rem, 3vw, 3rem) 5rem;
+    max-width: 68rem;
+    padding-block: clamp(2rem, 3vw, 3rem) 5rem;
   }
-  .print-head,
   .back,
   .up,
   .siblings small {
@@ -241,91 +207,72 @@ const dropCap = /^<p>\p{Script=Han}[^<]{30}/u.test(post.html);
     align-items: center;
     gap: 0.5rem;
   }
-  .print-head {
-    justify-content: space-between;
-    align-items: end;
-    padding-bottom: 1rem;
-  }
-  .imprint {
-    width: var(--margin-width);
-  }
   .back {
+    width: fit-content;
+    color: var(--muted);
     font-size: 0.9375rem;
     min-height: 2rem;
+    margin-bottom: 1.5rem;
   }
-  .reading a:hover,
-  .anchor[aria-current] {
+  .reading a:hover {
     color: var(--accent);
   }
   .headline,
   .body-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) var(--margin-width);
-    column-gap: var(--column-gap);
+    grid-template-columns: minmax(0, 44rem) clamp(12rem, 21vw, 15rem);
+    justify-content: space-between;
+    column-gap: clamp(3rem, 6vw, 6rem);
   }
   .headline {
-    border-block: 1px solid var(--rule, var(--foreground));
-    padding-block: clamp(2rem, 3.25vw, 3rem);
     align-items: center;
+    margin-bottom: clamp(2rem, 3.2vw, 3rem);
+  }
+  .plate {
+    aspect-ratio: 1.7;
+    overflow: hidden;
+    border-radius: var(--radius);
   }
   .title {
     container-type: inline-size;
   }
-  h1 {
-    font-size: clamp(3rem, var(--size), 4.875rem);
-    line-height: 1.21;
-    letter-spacing: -0.025em;
+  .title h1 {
+    font-size: clamp(1.625rem, 5.65cqi, 2.625rem);
+    line-height: 1.42;
+    letter-spacing: 0.01em;
     line-break: strict;
     overflow-wrap: anywhere;
   }
-
-  @container (min-width: 48rem) {
-    .paired.long .phrase {
-      display: block;
-    }
+  .paired .phrase {
+    display: block;
+    text-wrap: balance;
   }
   .title p {
     color: var(--muted);
-    font-size: 1.25rem;
-    margin-top: 1rem;
+    font-size: 1.125rem;
+    margin-top: 0.75rem;
   }
-  .credits {
-    align-self: start;
-    font: 0.8125rem/1.5 var(--folio, var(--font-mono));
-    font-variant-numeric: tabular-nums;
-  }
-  .credits > div {
-    display: grid;
-    grid-template-columns: 30% 1fr;
-    padding-block: 0.375rem;
-  }
-  .credits > div + div {
-    border-top: 1px solid var(--border);
-  }
-  dt {
-    font: 0.75rem/1.65 var(--font-sans);
-    letter-spacing: 0.15em;
-    color: var(--muted);
-  }
-  dd {
+  .credits,
+  .endnote,
+  .subjects {
     display: flex;
-    position: relative;
     align-items: center;
     flex-wrap: wrap;
-    gap: 0.25rem 0.75rem;
-    min-width: 0;
-    overflow-wrap: anywhere;
+    gap: 0.5rem 1.25rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
   }
-  dd a:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
+  .credits {
+    margin-top: 1rem;
+    position: relative;
+  }
+  .credits a {
+    color: var(--foreground);
+    font-weight: 500;
   }
   .share {
-    position: absolute;
-    right: -0.5rem;
-    width: 2rem;
-    min-width: 2rem;
-    height: 2rem;
+    color: inherit;
+    margin-left: -0.5rem;
   }
   .share svg + svg,
   .share[data-done] svg:first-child {
@@ -337,42 +284,46 @@ const dropCap = /^<p>\p{Script=Han}[^<]{30}/u.test(post.html);
   }
   .status:not(:empty) {
     position: absolute;
-    right: 2rem;
-    padding-inline: 0.5rem;
-    background: var(--background);
-    white-space: nowrap;
-    font-family: var(--font-sans);
-  }
-  .body-grid {
-    padding-top: clamp(2.5rem, 3.5vw, 3.5rem);
+    top: 100%;
+    left: 0;
+    font-size: 0.875rem;
+    color: var(--foreground);
   }
   .measure {
     min-width: 0;
-    width: min(100%, 46rem);
-    justify-self: center;
   }
   .prose {
-    font-size: clamp(1.125rem, 1.4vw, 1.25rem);
-    line-height: 1.85;
+    font-family: var(--font-sans);
+    font-size: clamp(1.125rem, 1.6vw, 1.1875rem);
+    line-height: 1.9;
+    line-break: strict;
+  }
+  .prose :global(:is(p, ul, ol, blockquote, pre, table)) {
+    margin-block: 1.1em;
+  }
+  .prose :global(li) {
+    margin-block: 0.375em;
+  }
+  .prose :global(li > :is(ul, ol, p)) {
+    margin-block: 0.5em;
+  }
+  .prose :global(.footnotes-sep) {
+    display: none;
   }
   .prose :global(:is(h2, h3)) {
     font-family: var(--editorial);
-    letter-spacing: -0.01em;
-  }
-  .drop-cap > :global(p:first-child) {
-    max-width: 31em;
-  }
-  .drop-cap > :global(p:first-child)::first-letter {
-    float: left;
-    font: 600 3.35em/1 var(--editorial);
-    margin: 0.01em 0.12em 0 0;
+    letter-spacing: 0.01em;
   }
   .prose > :global(:first-child) {
     margin-top: 0;
   }
-  .plate {
-    aspect-ratio: 1.7;
-    margin-bottom: 2.5rem;
+  .endnote {
+    margin-top: 2.5rem;
+    justify-content: space-between;
+  }
+  .signature {
+    width: 8rem;
+    margin-left: auto;
   }
   aside nav {
     position: sticky;
@@ -386,11 +337,11 @@ const dropCap = /^<p>\p{Script=Han}[^<]{30}/u.test(post.html);
   aside h2,
   .article-index summary {
     font-size: 0.875rem;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.035em;
     font-weight: 500;
   }
   aside h2 {
-    border-bottom: 1px solid var(--rule, var(--foreground));
+    border-bottom: 1px solid var(--rule);
     padding-bottom: 0.75rem;
     margin-bottom: 0.75rem;
   }
@@ -401,11 +352,12 @@ const dropCap = /^<p>\p{Script=Han}[^<]{30}/u.test(post.html);
     padding: 0.375rem 0.25rem 0.375rem 0;
   }
   .anchor[aria-current] {
+    color: var(--rufous);
     font-weight: 500;
   }
   .sub {
     padding-left: 1rem;
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
   }
   .up {
     margin-top: 1.5rem;
@@ -414,10 +366,11 @@ const dropCap = /^<p>\p{Script=Han}[^<]{30}/u.test(post.html);
   .siblings {
     margin-top: 4rem;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow-wrap: anywhere;
     gap: 2rem;
     padding-top: 2rem;
-    border-top: 1px solid var(--rule, var(--foreground));
+    border-top: 1px solid var(--rule);
   }
   .siblings a {
     font: 600 1.25rem/1.6 var(--editorial);
@@ -440,17 +393,17 @@ const dropCap = /^<p>\p{Script=Han}[^<]{30}/u.test(post.html);
   }
   @media (max-width: 60rem) {
     .reading {
+      max-width: 43rem;
       padding-block: 2.5rem 4rem;
     }
+    .headline,
     .body-grid {
       display: block;
     }
-    .measure {
-      margin-inline: auto;
+    .headline {
+      margin-bottom: 1.5rem;
     }
-    h1 {
-      font-size: clamp(2.5rem, var(--size), 4rem);
-    }
+    .plate,
     aside {
       display: none;
     }
@@ -479,43 +432,27 @@ const dropCap = /^<p>\p{Script=Han}[^<]{30}/u.test(post.html);
     .reading {
       padding-block: 1.75rem 3rem;
     }
-    .imprint {
-      width: min(46vw, 14rem);
-    }
     .back {
       font-size: 0.875rem;
+      margin-bottom: 1rem;
     }
-    .print-head {
-      padding-bottom: 0.75rem;
-    }
-    .headline {
-      display: block;
-      padding-block: 1.75rem 1.25rem;
-    }
-    h1 {
-      font-size: clamp(1.75rem, 9.75cqi, 3.25rem);
-      line-height: 1.25;
-    }
-    .paired .phrase {
-      display: block;
+    .title h1 {
+      font-size: clamp(1.625rem, 8cqi, 2rem);
     }
     .title p {
       font-size: 1rem;
     }
     .credits {
-      margin-top: 1.25rem;
-    }
-    dt {
-      font-size: 0.75rem;
-    }
-    .credits > div {
-      grid-template-columns: 5rem 1fr;
-    }
-    .body-grid {
-      padding-top: 1.5rem;
+      font-size: 0.875rem;
+      column-gap: 0.875rem;
+      margin-top: 0.75rem;
     }
     .article-index {
-      margin-bottom: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .prose {
+      font-size: 1.0625rem;
+      line-height: 1.85;
     }
     .siblings {
       display: flex;
@@ -525,6 +462,12 @@ const dropCap = /^<p>\p{Script=Han}[^<]{30}/u.test(post.html);
     }
     .siblings a {
       font-size: 1.125rem;
+    }
+  }
+  @media (max-width: 23rem) {
+    .credits {
+      font-size: 0.8125rem;
+      column-gap: 0.625rem;
     }
   }
 </style>

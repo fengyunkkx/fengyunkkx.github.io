@@ -14,7 +14,7 @@
 }
 :root {
   --folio: 'SFMono-Regular', Consolas, 'Liberation Mono', var(--font-sans);
-  --rule: color-mix(in oklab, var(--foreground) 73%, var(--background));
+  --rule: color-mix(in oklab, var(--foreground) 26%, var(--background));
   --editorial: 'Journal Serif', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
   --gutter: clamp(1.25rem, 5vw, 4rem);
 }
@@ -57,11 +57,11 @@ summary {
   display: none !important;
 }
 .wrap {
-  width: min(76rem, 100% - var(--gutter) * 2);
+  width: min(68rem, 100% - var(--gutter) * 2);
   margin-inline: auto;
 }
 .subpage {
-  padding-block: clamp(2.5rem, 6vw, 5rem) 6rem;
+  padding-block: clamp(1.875rem, 3.5vw, 3rem) 6rem;
 }
 .page-heading,
 .editorial {
@@ -102,9 +102,8 @@ summary {
   align-items: center;
 }
 .topbar {
-  height: 4.5rem;
-  gap: 2rem;
-  border-bottom: 1px solid var(--rule);
+  height: 5rem;
+  gap: clamp(1.75rem, 3.2vw, 3rem);
 }
 .brand {
   gap: 0.5rem;
@@ -114,12 +113,12 @@ summary {
   margin-right: auto;
 }
 .brand svg {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.125rem;
+  height: 2.125rem;
 }
 .topbar nav {
   height: 100%;
-  gap: clamp(1.5rem, 3.2vw, 3rem);
+  gap: clamp(1.5rem, 2.5vw, 2.375rem);
 }
 .topbar nav a {
   position: relative;
@@ -130,32 +129,33 @@ summary {
   font-weight: 500;
   letter-spacing: 0.025em;
 }
-.topbar nav a[aria-current],
 .topbar nav a:hover,
 .colophon a:hover,
 .icon:hover,
 .text-link:hover {
   color: var(--accent);
 }
-.topbar nav sup {
-  font: 400 0.65rem/1 var(--folio);
-  top: -0.65em;
-  margin-right: 0.35rem;
-  color: var(--muted);
+.topbar nav a[aria-current] {
+  color: var(--rufous-soft-foreground);
 }
-.topbar nav a:is(:hover, [aria-current]) sup {
-  color: currentColor;
+.topbar nav a[aria-current]::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 0.25rem;
+  top: calc(50% + 0.8rem);
+  background: var(--rufous);
+  clip-path: polygon(0 65%, 15% 33%, 68% 0%, 98% 15%, 100% 50%, 62% 44%, 14% 93%);
 }
 .tools {
-  margin-left: auto;
   gap: 0.25rem;
 }
-.header-controls::before {
+.tools::before {
   content: '';
   height: 1.25rem;
   width: 1px;
   background: var(--border);
-  margin-inline: 0.625rem;
+  margin-right: 1.125rem;
 }
 .header-controls {
   gap: 0.25rem;
@@ -179,8 +179,8 @@ summary {
 .menu,
 .menu svg + svg,
 .mast[data-open] .menu svg:first-child,
-.light .day,
-.dark .night {
+.light .header-controls .day,
+.dark .header-controls .night {
   display: none;
 }
 .mast[data-open] .menu svg + svg {
@@ -230,14 +230,33 @@ summary {
   }
 }
 @media (max-width: 56rem) {
-  .tools .social,
-  .header-controls::before {
+  .tools::before {
     display: none;
   }
 }
-@media (max-width: 46rem) {
+@media (min-width: 33rem) and (max-width: 46rem) {
   .topbar {
-    height: 3.875rem;
+    height: 4.25rem;
+    gap: 1rem;
+  }
+  .topbar nav {
+    gap: clamp(1rem, 3.6vw, 1.625rem);
+  }
+  .topbar nav a {
+    font-size: 0.875rem;
+  }
+  .brand {
+    font-size: 1.15rem;
+    gap: 0.4rem;
+  }
+  .brand svg {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+@media (width < 33rem) {
+  .topbar {
+    height: 4rem;
     gap: 0.25rem;
   }
   .menu {
@@ -258,9 +277,7 @@ summary {
   .mast[data-open] nav {
     display: flex;
   }
-  .topbar nav sup {
-    display: none;
-  }
+
   .brand {
     font-size: 1.125rem;
     gap: 0.25rem;

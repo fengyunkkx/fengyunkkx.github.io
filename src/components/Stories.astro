@@ -1,205 +1,127 @@
 ---
-import {
-  ArrowRight,
-  ArrowUpRight,
-  ChevronDown,
-  LayoutCellsLarge,
-  LayoutList,
-  Dice5,
-} from '@gravity-ui/icons';
-import { formatDate, tagHref } from '../lib/format';
+import { ArrowRight, ChevronDown, LayoutCellsLarge, LayoutList } from '@gravity-ui/icons';
+import { tagHref } from '../lib/format';
 import type { Post } from '../lib/posts';
 import Art from './Art.astro';
 import TitleText from './TitleText.astro';
-import Shelf from './Shelf.astro';
 interface Props {
   posts: Post[];
 }
 const { posts } = Astro.props;
-const years = Array.from(new Set(posts.map((p) => p.date.slice(0, 4))));
+const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
 const clauses = (title: string) => title.split(/(?<=，)(?=.)/u);
-const serial = (i: number) => String(posts.length - i).padStart(3, '0');
 ---
 
 <section id="notes" aria-labelledby="list-heading">
   <div class="collection" id="stories" data-view="list">
-    <div class="catalog">
-      <div class="section-bar">
-        <span class="no" aria-hidden="true">
-          No.
+    <div class="browse">
+      <h2 id="list-heading" class="sr-only">
+        文章
+      </h2>
+      <label class="year">
+        <span class="period" aria-hidden="true">
+          全部文章
         </span>
-        <h2 id="list-heading" class="editorial">
-          文章目录
-        </h2>
-        <span aria-live="polite" class="count">
-          {posts.length} 篇
-        </span>
-        <div class="options" hidden>
-          <label class="year">
-            <select aria-label="按年份筛选文章">
-              <option value="">全部年份</option>
-              {years.map((year) => (
-                <option value={year}>{year} 年</option>
-              ))}
-            </select>
-            <ChevronDown width={14} height={14} aria-hidden="true" />
-          </label>
-          <div role="group" aria-label="显示方式" class="switcher">
-            <button
-              class="icon"
-              aria-pressed="true"
-              aria-label="列表视图"
-              title="列表视图"
-              data-mode="list"
-            >
-              <LayoutList width={18} height={18} aria-hidden="true" />
-            </button>
-            <button
-              class="icon"
-              aria-pressed="false"
-              aria-label="网格视图"
-              title="网格视图"
-              data-mode="grid"
-            >
-              <LayoutCellsLarge width={18} height={18} aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-      </div>
-      <div class="stories">
-        {posts.map((post, i) => (
-          <article data-year={post.date.slice(0, 4)}>
-            <span class="serial">{serial(i)}</span>
-            <div class="preview">
-              <Art post={post} index={i} />
-            </div>
-            <div class="story">
-              {i === 0 && <span class="latest">最新文章</span>}
-              <!-- prettier-ignore -->
-              <h3><a class="story-link" href={post.url}>{clauses(post.title).map(phrase => <span class="phrase"><TitleText text={phrase} /></span>)}</a></h3>
-              <p>{post.excerpt}</p>
-            </div>
-            <div class="meta">
-              <time datetime={post.date}>{formatDate(post.date)}</time>
-              <span class="duration">{post.readingTime} 分钟</span>
-              <a href={tagHref(post.tags[0])}>{post.tags[0]}</a>
-            </div>
-          </article>
-        ))}
-      </div>
-      <div class="expand">
-        <button hidden id="more" class="button button--outline">
-          加载更多 <ChevronDown width={16} height={16} aria-hidden="true" />
+        <select aria-label="按年份筛选文章" hidden>
+          <option value="">全部年份</option>
+          {years.map((year) => (
+            <option value={year}>{year} 年</option>
+          ))}
+        </select>
+        <ChevronDown width={15} height={15} aria-hidden="true" />
+      </label>
+      <span aria-live="polite" class="count">
+        {posts.length} 篇
+      </span>
+      <div class="switcher" role="group" aria-label="显示方式" hidden>
+        <button class="icon" aria-pressed="true" aria-label="列表视图" title="列表视图" data-mode="list">
+          <LayoutList width={18} height={18} aria-hidden="true" />
         </button>
-        <a class="all" href="/archive/">
-          查看归档 <ArrowRight width={16} height={16} aria-hidden="true" />
-        </a>
-        <a class="back" href="#top">
-          回到刊头 <ArrowUpRight width={16} height={16} aria-hidden="true" />
-        </a>
+        <button class="icon" aria-pressed="false" aria-label="网格视图" title="网格视图" data-mode="grid">
+          <LayoutCellsLarge width={18} height={18} aria-hidden="true" />
+        </button>
       </div>
     </div>
-    <aside aria-label="选读">
-      <div class="sidebar">
-        <a class="plate" href={posts[0].url} tabindex="-1" aria-label={posts[0].title}></a>
-        <div class="caption">
-          <span class="plate-no">№ {serial(0)}</span>
-          <a class="plate-tag" href={tagHref(posts[0].tags[0])}>
-            {posts[0].tags[0]}
-          </a>
-          <button class="random" title="随机读一篇" hidden>
-            <Dice5 width={19} height={19} aria-hidden="true" /> 随机一篇
-          </button>
-        </div>
-        <div class="snippet">
-          <a class="extract" href={posts[0].url}>
-            {posts[0].excerpt}
-          </a>
-        </div>
-        <Shelf posts={posts} />
-      </div>
-    </aside>
+    <div class="stories">
+      {posts.map((post, i) => (
+        <article data-year={post.date.slice(0, 4)} data-lead={i === 0 ? '' : undefined}>
+          <time datetime={post.date.slice(0, 10)} aria-label={post.date.slice(0, 10)}>
+            <span class="month-day">{post.date.slice(5, 10).replace('-', '.')}</span>
+            <span class="stamp">{post.date.slice(0, 4)}</span>
+          </time>
+          <div class="story">
+            <!-- prettier-ignore -->
+            <h3><a class="story-link" href={post.url}>{clauses(post.title).map(phrase => <span class="phrase"><TitleText text={phrase} /></span>)}</a></h3>
+            <p>{post.excerpt}</p>
+          </div>
+          <div class="meta">
+            <a href={tagHref(post.tags[0])}>{post.tags[0]}</a>
+            <span>{post.readingTime} 分钟</span>
+          </div>
+          <div class="preview">
+            <Art post={post} index={i} />
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="expand">
+      <button hidden id="more" type="button">
+        加载更多 <ChevronDown width={16} height={16} aria-hidden="true" />
+      </button>
+      <a class="all" href="/archive/">
+        查看归档 <ArrowRight width={16} height={16} aria-hidden="true" />
+      </a>
+    </div>
   </div>
 </section>
 
 <script>
   const collection = document.querySelector<HTMLElement>('.collection')!;
   const selector = collection.querySelector<HTMLSelectElement>('.year select')!;
-  const cards = Array.from(collection.querySelectorAll('article'));
-  const viewButtons = collection.querySelectorAll<HTMLButtonElement>('.switcher button');
+  const entries = Array.from(collection.querySelectorAll('article'));
+  const views = collection.querySelectorAll<HTMLButtonElement>('.switcher button');
   const more = collection.querySelector<HTMLButtonElement>('#more')!;
-  const counter = collection.querySelector('.count')!;
-  const plate = collection.querySelector<HTMLAnchorElement>('.plate')!;
-  const tag = collection.querySelector<HTMLAnchorElement>('.plate-tag')!;
-  const extract = collection.querySelector<HTMLAnchorElement>('.extract')!;
-  const number = collection.querySelector('.plate-no')!;
-  const wide = window.matchMedia('(min-width: 58rem)');
-  const random = collection.querySelector<HTMLButtonElement>('.random')!;
-  collection.querySelector<HTMLElement>('.options')!.hidden = random.hidden = false;
+  const count = collection.querySelector('.count')!;
+  const period = collection.querySelector('.period')!;
+  const random = document.querySelector<HTMLButtonElement>('.drift')!;
+  collection.querySelector<HTMLElement>('.switcher')!.hidden = selector.hidden = random.hidden = false;
+
   const batch = 10;
   let limit = batch;
-  let current: HTMLElement | undefined;
-  // Move the real graphic, keeping its SVG IDs unique across both views.
-  function preview(card: HTMLElement) {
-    const useSidebar = wide.matches && collection.dataset.view === 'list';
-    if (current === card && useSidebar) return;
-    if (current) {
-      current.removeAttribute('data-active');
-      current.querySelector('.serial')!.after(plate.firstElementChild!);
-      current = undefined;
-    }
-    if (!useSidebar) return;
-    current = card;
-    current.setAttribute('data-active', '');
-    const link = card.querySelector<HTMLAnchorElement>('.story-link')!;
-    const topic = card.querySelector<HTMLAnchorElement>('.meta a')!;
-    plate.append(card.querySelector('.preview')!);
-    plate.href = extract.href = link.href;
-    plate.setAttribute('aria-label', link.textContent!);
-    number.textContent = '№ ' + card.querySelector('.serial')!.textContent;
-    tag.href = topic.href;
-    tag.textContent = topic.textContent;
-    extract.textContent = card.querySelector('p')!.textContent;
-  }
-  function matches(card: HTMLElement) {
-    return !selector.value || card.dataset.year === selector.value;
-  }
+  const matches = (entry: HTMLElement) => !selector.value || entry.dataset.year === selector.value;
   function apply() {
-    const entries = cards.filter(matches);
-    const shown = new Set(entries.slice(0, limit));
-    cards.forEach((card) => (card.hidden = !shown.has(card)));
-    counter.textContent = entries.length + ' 篇';
-    more.hidden = entries.length <= limit;
-    preview(entries[0]);
+    const selected = entries.filter(matches);
+    const shown = new Set(selected.slice(0, limit));
+    entries.forEach((entry) => {
+      entry.hidden = !shown.has(entry);
+      entry.toggleAttribute('data-lead', entry === selected[0]);
+    });
+    period.textContent = selector.value ? selector.value + ' 年' : '全部文章';
+    count.textContent = selected.length + ' 篇';
+    more.hidden = selected.length <= limit;
   }
+
   function setMode(mode: string) {
     collection.dataset.view = mode;
-    viewButtons.forEach((item) => item.setAttribute('aria-pressed', String(mode === item.dataset.mode)));
-    preview(cards.find(matches)!);
+    views.forEach((item) => item.setAttribute('aria-pressed', String(mode === item.dataset.mode)));
   }
-  for (const card of cards) {
-    card.addEventListener('pointerenter', (event) => {
-      if (event.pointerType === 'mouse') preview(card);
-    });
-    card.addEventListener('focusin', () => preview(card));
-  }
-  wide.addEventListener('change', () => preview(cards.find(matches)!));
   random.addEventListener('click', () => {
-    const pool = cards.filter(matches);
-    const entry = pool[Math.floor(Math.random() * pool.length)];
-    entry.querySelector<HTMLAnchorElement>('.story-link')!.click();
+    const pool = entries.filter(matches);
+    const link =
+      pool[Math.floor(Math.random() * pool.length)].querySelector<HTMLAnchorElement>('.story-link')!;
+    location.assign(link.href);
   });
   selector.addEventListener('change', () => {
     limit = batch;
     apply();
   });
   more.addEventListener('click', () => {
-    const first = cards.find((c) => c.hidden && matches(c));
+    const first = entries.find((entry) => entry.hidden && matches(entry));
     limit += batch;
     apply();
-    first?.querySelector<HTMLElement>('h3 a')?.focus({ preventScroll: true });
+    first?.querySelector<HTMLElement>('.story-link')?.focus({ preventScroll: true });
   });
-  viewButtons.forEach((button) =>
+  views.forEach((button) =>
     button.addEventListener('click', () => {
       const mode = button.dataset.mode!;
       setMode(mode);
@@ -216,502 +138,349 @@ const serial = (i: number) => String(posts.length - i).padStart(3, '0');
 </script>
 <style>
   .collection {
-    --no-width: 4rem;
-    --gap: clamp(1.25rem, 2.25vw, 2rem);
-    --side: 22.5%;
-    padding-block: 1rem 4rem;
+    --space: clamp(1.25rem, 2.8vw, 2.625rem);
+    --date: clamp(5.5rem, 7vw, 6.5rem);
+    padding-bottom: clamp(3.5rem, 6vw, 6rem);
   }
-  .collection[data-view='list'] {
-    display: grid;
-    grid-template-columns: calc(var(--side) + var(--gap)) minmax(0, 1fr);
-    gap: var(--gap);
-  }
-  aside {
-    grid-column: 1;
-    grid-row: 1;
-    border-right: 1px solid var(--rule);
-    padding-right: var(--gap);
-  }
-  .sidebar {
-    position: sticky;
-    top: 2rem;
-  }
-  .plate {
-    display: block;
-    aspect-ratio: 1.7;
-    background: var(--default);
-  }
-  .caption,
-  .section-bar,
-  .options,
+  .browse,
   .year,
   .switcher,
   .meta,
   .expand,
-  .all,
-  .back,
-  .random {
+  .expand > * {
     display: flex;
     align-items: center;
   }
-  .caption {
-    font-size: 0.8125rem;
-    gap: 0.875rem;
-    padding-block: 0.875rem;
-    line-height: 1;
-    border-bottom: 1px solid var(--border);
+  .browse {
+    gap: 1rem;
+    min-height: 2.5rem;
   }
-  .plate-no {
-    font: 500 0.875rem/1 var(--folio);
-  }
-  .plate-tag {
-    border-left: 1px solid var(--rule);
-    padding-left: 0.875rem;
-  }
-  .random {
-    white-space: nowrap;
-    margin-left: auto;
-    gap: 0.4rem;
-  }
-  .random svg {
-    transition: transform 0.25s ease;
-    color: var(--rufous);
-  }
-  .random:hover svg {
-    transform: rotate(45deg);
-  }
-  .snippet {
-    min-height: 7.4em;
-    font-size: 0.96rem;
-  }
-  .extract {
-    display: -webkit-box;
-    margin-top: 0.875rem;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
-    overflow: hidden;
-    line-height: 1.85;
-    color: var(--muted);
-    font-size: 0.96rem;
-    overflow-wrap: anywhere;
-  }
-  .section-bar {
-    min-height: 2.625rem;
-    padding-bottom: 0.625rem;
-    border-bottom: 1px solid var(--rule);
-  }
-  .no,
-  .serial,
-  .meta,
-  .count {
-    font-family: var(--folio);
-    color: var(--muted);
-    font-size: 0.875rem;
-  }
-  .no {
-    width: var(--no-width);
-    font-size: 0.8125rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  h2 {
-    font-size: 1.375rem;
-    letter-spacing: 0.07em;
-  }
-  .count {
-    margin-left: 0.875rem;
-    font-size: 0.8125rem;
-  }
-  .options {
-    margin-left: auto;
-    gap: 1.25rem;
+  .browse:after {
+    content: '';
+    height: 1px;
+    background: var(--rule);
+    flex: 1;
   }
   .year {
     position: relative;
-    font-size: 0.875rem;
+    gap: 0.6rem;
+    font: 600 1.25rem/1.5 var(--editorial);
+  }
+  .year:focus-within {
+    outline: 2px solid var(--focus);
+    outline-offset: 4px;
   }
   .year select {
-    appearance: none;
-    background: transparent;
-    font: inherit;
-    cursor: pointer;
-    padding: 0.4rem 1.25rem 0.4rem 0;
-  }
-  .year option {
-    background: var(--background);
-    color: var(--foreground);
-  }
-  .year svg {
+    opacity: 0;
     position: absolute;
-    right: 0;
-    pointer-events: none;
+    inset: 50% 0 auto;
+    transform: translateY(-50%);
+    width: 100%;
+    height: 2.75rem;
+    font: 400 0.9375rem/1.5 var(--font-sans);
+    color: var(--foreground);
+    background: var(--background);
+  }
+  .year select[hidden] + svg {
+    display: none;
+  }
+  .count {
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
   }
   .switcher {
+    order: 1;
+    margin-right: -0.5rem;
     gap: 0.25rem;
-  }
-  .switcher::before {
-    content: '';
-    width: 1px;
-    height: 1rem;
-    margin-right: 1rem;
-    background: var(--field-border);
   }
   .switcher button {
     color: var(--muted);
-    height: 2rem;
-    width: 2rem;
-    min-width: 2rem;
   }
-  .switcher button[aria-pressed='true'] {
-    color: var(--accent);
-    background: var(--accent-soft);
+  .switcher [aria-pressed='true'] {
+    color: var(--rufous);
   }
   article {
     display: grid;
     position: relative;
-    grid-template-columns: var(--no-width) minmax(0, 1fr) auto;
-    border-bottom: 1px solid var(--field-border);
-    align-items: baseline;
-    padding: 1.05rem 0;
+    grid-template-columns: var(--date) minmax(0, 1fr) 23%;
+    column-gap: var(--space);
+    padding: clamp(1.75rem, 2.65vw, 2.5rem) 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
   }
-  .preview {
-    width: 100%;
-    aspect-ratio: 1.7;
-    overflow: hidden;
-    background: var(--default);
+  time {
+    grid-row: 1/3;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.35;
+  }
+  .month-day {
+    font: 600 clamp(1.375rem, 1.82vw, 1.675rem)/1.5 var(--editorial);
+    color: var(--foreground);
+    letter-spacing: -0.025em;
+  }
+  .stamp {
+    font: 400 0.875rem/1.5 var(--font-sans);
+    letter-spacing: 0.06em;
+    margin-top: 0.35rem;
+  }
+  .story {
+    min-width: 0;
+    align-self: center;
+    container-type: inline-size;
   }
   h3 {
-    font: 600 clamp(1.125rem, 1.5vw, 1.375rem)/1.5 var(--editorial);
+    font: 600 clamp(1.35rem, 2vw, 1.75rem)/1.43 var(--editorial);
+    letter-spacing: 0.005em;
     text-wrap: balance;
+    line-break: strict;
     overflow-wrap: anywhere;
   }
   .story-link::after {
-    content: '';
     position: absolute;
+    content: '';
     inset: 0;
   }
-  .story p {
-    display: none;
-    font-size: 0.9375rem;
-    color: var(--muted);
-    line-height: 1.85;
-    overflow-wrap: anywhere;
-  }
-  .story-link:is(:hover, :focus-visible),
-  .random:hover,
-  .extract:hover,
-  .plate-tag:hover,
+  .story-link:hover,
+  .story-link:focus-visible,
+  .meta a:hover,
   .year:hover,
-  .year:focus-within,
-  .all:hover,
-  .back:hover,
-  .meta a:hover {
-    color: var(--accent);
+  .expand > :hover {
+    color: var(--rufous-soft-foreground);
   }
-  article[data-active] .serial {
-    color: var(--rufous);
+  .story p {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.85;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+    margin-top: 0.8rem;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .meta {
+    gap: 0.85rem;
+    font-size: 0.84375rem;
+    color: var(--muted);
+    margin-top: 1.25rem;
+    align-self: end;
   }
   .meta a {
     position: relative;
     z-index: 1;
+    color: var(--foreground);
   }
-  .meta {
-    margin-left: 1.6rem;
-    gap: 1.5rem;
-    line-height: 1.5;
-    align-items: baseline;
-    white-space: nowrap;
-  }
-  .duration {
-    min-width: 3.75rem;
-    text-align: right;
-    font-size: 0.8125rem;
-  }
-  .latest {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    letter-spacing: 0.17em;
-    font: 500 0.75rem/1.25 var(--font-sans);
-    color: var(--rufous);
-    margin-bottom: 0.45rem;
-  }
-  .latest::before {
+  .meta span:before {
     content: '';
-    width: 1.1rem;
+    display: inline-block;
+    vertical-align: middle;
+    width: 0.875rem;
     height: 1px;
-    background: currentColor;
+    margin-right: 0.85rem;
+    background: var(--rule);
   }
-  .expand {
-    gap: 2rem;
-    padding: 2.25rem 0 1rem;
+  .preview {
+    grid-area: 1/3/3;
+    align-self: center;
+    aspect-ratio: 1.7;
+    overflow: hidden;
+    border-radius: var(--radius);
   }
-  .all,
-  .back {
-    gap: 0.5rem;
-    font-size: 0.875rem;
+  .preview :global(svg),
+  .preview :global(img) {
+    transition: transform 300ms ease;
   }
-  .back {
-    margin-left: auto;
-    color: var(--muted);
+  article:has(.story-link:is(:hover, :focus-visible)) .preview > :global(*) {
+    transform: scale(1.035);
   }
-  [data-view='list'] article:first-child {
-    align-items: center;
-    border-color: var(--rule);
-    padding-block: 1.2rem;
+  [data-view='list'] article[data-lead] h3 {
+    font-size: clamp(1.625rem, 2.5vw, 2.125rem);
+    line-height: 1.42;
   }
-  [data-view='list'] article:first-child h3 {
-    font-size: clamp(1.375rem, 1.96vw, 1.85rem);
-    line-height: 1.45;
-    text-wrap: balance;
-  }
-  @media (min-width: 58rem) {
-    [data-view='list'] article .preview,
-    [data-view='list'] .meta a {
-      display: none;
-    }
-    [data-view='list'] article:first-child .phrase {
+  @container (min-width: 21rem) {
+    article[data-lead] .phrase {
       display: block;
     }
-    @media (scripting: none) {
-      .plate,
-      .caption,
-      .extract {
-        display: none;
-      }
-      [data-view='list'] article .preview {
-        display: block;
-        grid-column: 2;
-        width: 9rem;
-        margin-bottom: 1rem;
-      }
-      [data-view='list'] .story {
-        grid-column: 2;
-      }
-    }
   }
-  [data-view='grid'] aside,
-  [data-view='grid'] .no,
-  [data-view='grid'] .latest {
-    display: none;
+  .expand {
+    justify-content: space-between;
+    margin-top: 2rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  .expand > * {
+    gap: 0.5rem;
+    min-height: 2.75rem;
+  }
+  .all {
+    margin-left: auto;
   }
   [data-view='grid'] .stories {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.5rem 2rem;
-    padding-top: 2rem;
+    gap: 3.5rem 2rem;
+    margin-top: 2rem;
   }
   [data-view='grid'] article {
-    grid-template-columns: 1fr auto;
-    grid-template-rows: auto auto 1fr;
-    align-items: start;
-    gap: 1rem;
-    padding: 0 0 1.5rem;
-  }
-  [data-view='grid'] .preview,
-  [data-view='grid'] .story {
-    grid-column: 1/-1;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    border: 0;
   }
   [data-view='grid'] .preview {
-    grid-row: 1;
+    order: -1;
+    width: 100%;
+    margin-bottom: 1.2rem;
   }
-  [data-view='grid'] .serial {
-    grid-area: 2/2;
+  [data-view='grid'] .story {
+    width: 100%;
   }
-  [data-view='grid'] .meta {
-    grid-area: 2/1;
-    margin: 0;
-    gap: 0.875rem;
-    flex-wrap: wrap;
-  }
-  [data-view='grid'] .serial::before {
-    content: '№ ';
-  }
-  [data-view='grid'] .duration {
-    min-width: 0;
-  }
-  [data-view='grid'] .meta a {
-    font: 400 0.8125rem/1.5 var(--font-sans);
+  [data-view='grid'] h3 {
+    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+    text-wrap: balance;
   }
   [data-view='grid'] .story p {
-    display: -webkit-box;
-    margin-top: 0.625rem;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+    font-size: 0.9375rem;
+    line-height: 1.75;
   }
-  @media (pointer: coarse) {
-    .switcher button,
-    .year select {
-      min-height: 2.75rem;
-      min-width: 2.75rem;
-    }
-    .switcher {
-      gap: 0;
-    }
+  [data-view='grid'] .meta {
+    align-self: start;
   }
-  @media (max-width: 72rem) {
-    .collection {
-      --no-width: 3rem;
-    }
-    .meta {
-      margin-left: 1rem;
-      gap: 0.75rem;
-      font-size: 0.8125rem;
-    }
-    .caption {
-      gap: 0.5rem;
-      font-size: 0.75rem;
-    }
-    .plate-tag {
-      padding-left: 0.5rem;
-    }
+  [data-view='grid'] time .month-day:before {
+    content: '.';
+  }
+  [data-view='grid'] time {
+    flex-direction: row-reverse;
+    margin-bottom: 0.65rem;
+  }
+  [data-view='grid'] time span {
+    font: 400 0.875rem/1.5 var(--font-sans);
+    margin: 0;
+    letter-spacing: 0;
+    color: inherit;
+  }
+  @media (max-width: 60rem) {
     [data-view='grid'] .stories {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    .collection {
+      --date: 4.5rem;
+      --space: 1.25rem;
+    }
+    article {
+      grid-template-columns: var(--date) minmax(0, 1fr) 22%;
+    }
+    .meta {
+      margin-top: 0.85rem;
+    }
+    [data-view='list'] article[data-lead] h3 {
+      font-size: clamp(1.35rem, 5.55cqw, 1.625rem);
+    }
+    .story p {
+      font-size: 0.9375rem;
+      margin-top: 0.6rem;
+    }
   }
-  @media (width < 58rem) {
-    .collection[data-view='list'] {
-      display: block;
+  @media (max-width: 46rem) {
+    .browse {
+      gap: 0.75rem;
     }
-    [data-view='list'] aside {
-      max-width: 18rem;
-      margin-inline: auto;
-      padding: 0;
-      border: none;
+    .year {
+      font-size: 1.125rem;
+      gap: 0.45rem;
     }
-    .sidebar {
-      display: flex;
-      flex-direction: column-reverse;
-      position: static;
-    }
-    .sidebar .plate,
-    .sidebar .snippet,
-    .plate-tag,
-    .plate-no {
-      display: none;
-    }
-    .caption {
-      border: 0;
-      padding-bottom: 0;
-    }
-    .random {
-      margin: auto;
-      min-height: 2.75rem;
-      font-size: 0.9rem;
-    }
-    .random svg {
-      width: 1.4rem;
-      height: 1.4rem;
-    }
-    .collection[data-view='list'] {
-      padding-bottom: 2rem;
+    .count {
+      font-size: 0.8125rem;
     }
     [data-view='list'] article {
-      grid-template-columns: var(--no-width) minmax(0, 1fr) min(23%, 10rem);
-      row-gap: 0.4rem;
-      align-items: start;
+      grid-template-columns: auto minmax(0, 1fr) 25%;
+      gap: 0.625rem 1rem;
+      padding-block: 1.75rem;
+      align-items: end;
     }
-    [data-view='list'] .serial {
-      grid-area: 1/1/3;
-      align-self: center;
+    [data-view='list'] .story {
+      grid-area: 2/1/3/3;
+      align-self: start;
     }
     [data-view='list'] .preview {
       grid-area: 1/3/3;
-      align-self: center;
-      width: calc(100% - 1rem);
-      margin-left: 1rem;
-      aspect-ratio: 1.45;
+      border-radius: calc(var(--radius) * 0.75);
     }
-    [data-view='list'] .story {
-      grid-area: 1/2;
+    [data-view='list'] time {
+      grid-area: 1/1;
+      flex-direction: row-reverse;
+      align-items: center;
       align-self: end;
     }
-    [data-view='list'] .meta {
-      grid-area: 2/2;
-      margin: 0;
-      align-self: start;
+    [data-view='list'] .month-day:before {
+      content: '.';
     }
-    [data-view='list'] .duration {
+    [data-view='list'] time span {
+      font: 400 0.8125rem/1.5 var(--font-sans);
+      letter-spacing: 0.02em;
+      color: inherit;
+      margin: 0;
+    }
+    [data-view='list'] .meta {
+      margin: 0;
+      grid-area: 1/2;
+      font-size: 0.8125rem;
+      white-space: nowrap;
+      line-height: 1.5;
       min-width: 0;
     }
-    .meta a {
-      font: 400 0.8125rem/1.5 var(--font-sans);
+    [data-view='list'] h3,
+    [data-view='list'] article[data-lead] h3 {
+      font-size: clamp(1.15rem, 5.7cqw, 1.375rem);
+      line-height: 1.5;
     }
-  }
-  @media (max-width: 40rem) {
-    .section-bar {
-      padding-bottom: 0.45rem;
-    }
-    .collection {
-      padding-top: 0;
-    }
-    .count,
-    .no,
-    .switcher::before,
-    .back {
+    [data-view='list'] .story p {
       display: none;
     }
-    h2 {
-      font-size: 1.25rem;
-      letter-spacing: 0.03em;
-    }
-    .year {
-      font-size: 0.8125rem;
-    }
-    .options {
-      gap: 0.5rem;
-    }
+
     .switcher {
       gap: 0;
     }
-    [data-view='list'] article {
-      grid-template-columns: auto minmax(0, 1fr) 26%;
-      row-gap: 0.6rem;
-      padding-block: 1.35rem;
-    }
-    [data-view='list'] .story {
-      grid-area: 1/1/2/3;
-    }
-    [data-view='list'] .preview {
-      grid-area: 1/3/3;
-      width: calc(100% - 0.75rem);
-      margin-left: 0.75rem;
-      aspect-ratio: 1.25;
-    }
-    [data-view='list'] .meta {
-      grid-area: 2/2;
-      gap: 0.625rem;
-    }
-    [data-view='list'] .serial {
-      grid-area: 2/1;
-      font-size: 0.75rem;
-      padding-right: 0.65rem;
-      align-self: baseline;
-    }
-    [data-view='list'] .serial::before {
-      content: '№ ';
-    }
-    [data-view='list'] .duration {
-      display: none;
-    }
-    [data-view='list'] h3 {
-      font-size: 1.095rem;
-    }
-    [data-view='list'] article:first-child h3 {
-      font-size: 1.24rem;
-    }
-    .meta,
-    .meta a {
-      font-size: 0.75rem;
-    }
+  }
+  @media (max-width: 35rem) {
     [data-view='grid'] .stories {
       grid-template-columns: 1fr;
-      gap: 1.75rem;
-      padding-top: 1.5rem;
+      gap: 2.625rem;
     }
-    .expand {
-      justify-content: center;
+    [data-view='list'] article {
+      gap: 0.5rem 0.85rem;
+      padding-block: 1.4rem;
+    }
+    [data-view='list'] .preview {
+      aspect-ratio: 1.4;
+    }
+    [data-view='list'] .meta {
+      gap: 0.5rem;
+    }
+    [data-view='list'] .meta a {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    [data-view='list'] .meta span {
+      flex: none;
+    }
+    [data-view='list'] .meta span:before {
+      margin-right: 0.5rem;
+      width: 0.625rem;
+    }
+  }
+  @media (max-width: 24rem) {
+    [data-view='list'] .meta span {
+      display: none;
+    }
+    .browse {
+      gap: 0.375rem;
     }
   }
 </style>

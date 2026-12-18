@@ -1,166 +1,157 @@
 ---
 import { siteTitle } from '../lib/format';
 import Hills from './Hills.astro';
-
+import Shore from './Shore.astro';
 interface Props {
   compact?: boolean;
 }
 const { compact = false } = Astro.props;
-const Frame = compact ? 'a' : 'section';
-const Name = compact ? 'span' : 'h1';
 ---
 
-<Frame
-  class:list={['nameplate', { compact }]}
-  href={compact ? '/' : undefined}
-  aria-label={compact ? siteTitle + ' 首页' : undefined}
->
-  <div class="composition">
-    <div class="strap" aria-hidden="true">
-      <span>A Personal Journal</span>
-      <i></i>
-      <span>Est. 2017</span>
+{compact ? (
+  <a class="sign small" href="/" aria-label={siteTitle + ' 首页'}>
+    Fengyun
+  </a>
+) : (
+  <header class="land">
+    <h1 class="sr-only">{siteTitle}</h1>
+    <div class="panorama">
+      <Hills wide>
+        <Shore />
+      </Hills>
+      <div class="sign personal" aria-hidden="true">
+        Fengyun
+      </div>
+      <button class="drift" aria-label="随机读一篇" type="button" hidden>
+        <svg viewBox="0 0 76 44" aria-hidden="true" fill="currentColor">
+          <g class="wake">
+            <path d="M13 33l-12 1 5 1Z M58 32l18-1-5 2Z M26 37l-15 1 7 1Z M55 36l12 1-8 1Z" />
+          </g>
+          <g class="reflection">
+            <path d="M4 32l36-2 32 2-31 2Z M18 37l28-2 11 2Z M35 41l18-1-9 2Z" />
+          </g>
+          <g class="fold">
+            <path d="M2 13l38 8 34-10-17 18-39 1Z" />
+            <path fill="var(--background)" d="M16 17L37 2l22 15-18 6Z" />
+            <path d="M16 17L37 2l-7 18Zm21-15 22 15-11 3Z" />
+            <path d="M74 11L37 22 18 30l39-1Z" class="flap" />
+            <path d="M2 13l36 9-21 7Z" fill="var(--background)" opacity=".22" />
+          </g>
+        </svg>
+        <span>随机读一篇</span>
+      </button>
     </div>
-    <!-- prettier-ignore -->
-    <Name class="name" aria-label={siteTitle}>{[siteTitle.slice(0,2), siteTitle[2], siteTitle.slice(3)].map(part => <span>{part}</span>)}</Name>
-    <div class="scene">
-      <Hills />
-    </div>
-    <div class="credit" aria-hidden="true">
-      Fengyun
-    </div>
-    <div class="motto">
-      探索和折腾，
-      <br />
-      记录技术、设计与日常生活。
-    </div>
-  </div>
-</Frame>
-
+  </header>
+)}
 <style>
   @font-face {
-    font-family: 'Fox Nameplate';
-    font-weight: 900;
-    font-display: swap;
-    src: url('/fonts/masthead.woff2') format('woff2');
-  }
-  @font-face {
     font-family: 'Fox Signature';
-    font-display: swap;
     src: url('/fonts/signature.woff2') format('woff2');
+    font-display: swap;
   }
-  .nameplate {
+  .sign {
     display: block;
-    container-type: inline-size;
-    width: 100%;
-    color: var(--foreground);
-    isolation: isolate;
-  }
-  .compact {
-    width: 16rem;
-    max-width: 100%;
-  }
-  .composition {
-    position: relative;
-    aspect-ratio: 100/36;
-    user-select: none;
-  }
-  .strap,
-  .name {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .strap {
-    gap: 2cqw;
-    font: 500 1.15cqw/1.1 var(--font-sans);
-    text-transform: uppercase;
-    letter-spacing: 0.34em;
-    position: absolute;
-    inset: 0 0.25% auto 0.5%;
-  }
-  .strap i {
-    flex: 1;
-    border-top: max(1px, 0.095cqw) solid var(--rule);
-  }
-  .name {
-    position: absolute;
-    inset: 9% 0.1% auto -0.5%;
     font:
-      900 19.65cqw/1 'Fox Nameplate',
-      var(--editorial);
-    letter-spacing: -0.009em;
+      400 1em/1 'Fox Signature',
+      cursive;
+    color: var(--rufous);
+    transform: rotate(-7deg);
     white-space: nowrap;
   }
-  .name > span:last-child {
-    margin-right: -0.004em;
+  .small {
+    width: fit-content;
+    max-width: 100%;
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-inline-start: auto;
   }
-  .name > span:nth-child(2) {
-    font-size: 10.1cqw;
-    transform: translate(-0.055em, -0.38em);
+  .land {
+    container-type: inline-size;
   }
-  .scene {
+  .panorama {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1190/343;
+  }
+  .panorama :global(.landscape) {
     position: absolute;
-    inset: auto auto 0 25.6%;
-    width: 46%;
-    pointer-events: none;
+    bottom: 0;
+    left: 0;
   }
-  .credit {
+  .personal {
     position: absolute;
-    right: 2.1%;
-    top: 62%;
-    font:
-      400 9.3cqw/1 'Fox Signature',
-      cursive;
-    transform: rotate(-8deg);
+    left: 10.2%;
+    top: 2.5%;
+    font-size: 12.65cqw;
+  }
+  .drift {
+    position: absolute;
+    left: 36%;
+    top: 72%;
+    width: max(4.9cqw, 2.75rem);
+    min-height: 2.75rem;
+    display: grid;
+    place-items: center;
+    transform: translate(-50%, -50%);
     color: var(--rufous);
+  }
+  .wake {
+    opacity: 0.42;
+    transform-origin: center;
+    transition: transform 300ms ease;
+  }
+  .drift:is(:hover, :focus-visible) .wake {
+    transform: scaleX(1.32);
+  }
+  .drift svg {
+    overflow: visible;
+  }
+  .reflection {
+    opacity: 0.32;
+  }
+  .flap {
+    fill: var(--rufous-soft-foreground);
+  }
+  .fold {
+    transform-origin: center;
+    transition: transform 300ms ease;
+  }
+  .drift span {
+    position: absolute;
+    bottom: 100%;
+    white-space: nowrap;
+    color: var(--foreground);
+    font: 500 0.8125rem/1.8 var(--font-sans);
+    border-radius: var(--radius);
+    padding: 0.25rem 0.75rem;
+    background: var(--background);
+    opacity: 0;
+    transform: translateY(0.3rem);
+    transition:
+      opacity 0.18s,
+      transform 0.18s;
     pointer-events: none;
   }
-  .motto {
-    position: absolute;
-    top: 71%;
-    left: 0.45%;
-    line-height: 1.75;
-    width: 20em;
-    font-size: max(0.8125rem, 1.4cqw);
-    letter-spacing: 0.055em;
-    text-wrap: balance;
+  .drift:is(:hover, :focus-visible) .fold {
+    transform: translate(3px, -2px) rotate(-7deg);
   }
-  @media (max-width: 54rem) {
-    .nameplate:not(.compact) .motto {
-      top: 102%;
-      font-size: clamp(0.75rem, 2.25cqw, 1rem);
-      width: 100%;
-      text-align: center;
-      letter-spacing: 0.065em;
-      left: 0;
-    }
-    .motto br {
-      display: none;
-    }
-    .nameplate:not(.compact) .strap {
-      font-size: max(1.35cqw, 0.55rem);
-    }
-    .nameplate:not(.compact) {
-      padding-bottom: 2.25rem;
-    }
+  .drift:is(:hover, :focus-visible) span {
+    transform: translateY(0);
+    opacity: 1;
   }
-  .compact .strap,
-  .compact .motto {
-    display: none;
-  }
-  .scene :global(use[href='#flight']) {
-    translate: 70px -43px;
-  }
-  @media (max-width: 29rem) {
-    .nameplate:not(.compact) .name {
-      top: 13%;
+  @media (max-width: 46rem) {
+    .panorama {
+      aspect-ratio: 100/34;
     }
-    .nameplate:not(.compact) .composition {
-      aspect-ratio: 100/39;
+    .personal {
+      left: 5%;
+      top: 1%;
+      font-size: 15.65cqw;
     }
-    .nameplate:not(.compact) .credit {
-      top: 66%;
+    .drift {
+      top: 76%;
+    }
+    .drift svg {
+      width: 6.7cqw;
     }
   }
 </style>
