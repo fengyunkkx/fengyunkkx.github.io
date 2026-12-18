@@ -1,0 +1,154 @@
+.prose {
+  font-size: 1.0625rem;
+  line-height: 1.95;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose :is(p, ul, ol, blockquote, pre, table, figure, video) {
+  margin-block: 1.35em;
+}
+.prose p {
+  text-wrap: pretty;
+}
+.prose :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 600;
+  line-height: 1.45;
+  margin: 2.4em 0 0.9em;
+  text-wrap: balance;
+}
+.prose h2 {
+  font-size: 1.625em;
+}
+.prose h3 {
+  font-size: 1.3em;
+}
+.prose h4 {
+  font-size: 1.125em;
+}
+.prose strong {
+  font-weight: 600;
+}
+.prose a,
+.text-link {
+  color: var(--accent);
+  text-underline-offset: 0.25em;
+}
+.prose a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.prose a:hover {
+  text-decoration-thickness: 2px;
+}
+.prose ul {
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose :is(ul, ol) {
+  padding-left: 1.65em;
+}
+.prose li {
+  margin-block: 0.5em;
+}
+.prose li::marker {
+  color: var(--accent);
+}
+.prose li > ul,
+.prose li > ol {
+  margin-block: 0.5em;
+}
+.prose blockquote {
+  padding: 0.25em 1.25em;
+  border-left: 3px solid var(--rufous);
+  color: var(--muted);
+}
+.prose blockquote > :first-child {
+  margin-top: 0;
+}
+.prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+.prose :is(img, video) {
+  max-width: 100%;
+  height: auto;
+  max-height: 85vh;
+  object-fit: contain;
+  display: block;
+  margin: 2em auto;
+  border-radius: var(--radius);
+}
+.prose :is(iframe, embed) {
+  max-width: 100%;
+}
+.prose :is(figcaption, small) {
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.prose figcaption {
+  text-align: center;
+}
+.prose pre,
+.prose :not(pre) > code {
+  font-family: var(--font-mono);
+  background: var(--default);
+  font-size: 0.9em;
+  border-radius: var(--radius);
+}
+.prose :not(pre) > code {
+  padding: 0.12em 0.35em;
+}
+.prose pre {
+  padding: 1.25rem;
+  overflow: auto;
+  line-height: 1.7;
+}
+.prose table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.prose :is(td, th) {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.875rem;
+  min-width: 5rem;
+}
+.prose th {
+  background: var(--default);
+  text-align: left;
+}
+.prose hr {
+  border-color: var(--border);
+  margin-block: 2.5rem;
+}
+.prose .footnotes {
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-top: 3rem;
+}
+.prose .missing-image {
+  display: block;
+  padding: 1rem;
+  margin: 1.5rem auto;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  text-align: center;
+}
+@media (max-width: 40rem) {
+  .prose {
+    font-size: 1rem;
+  }
+  .prose h2 {
+    font-size: 1.4em;
+  }
+}

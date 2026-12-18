@@ -1,0 +1,280 @@
+---
+import { ChevronDown } from '@gravity-ui/icons';
+import Layout from '../layouts/Layout.astro';
+import { posts } from '../lib/posts';
+import { formatDate, tagId, tagHref } from '../lib/format';
+
+const counts = new Map<string, number>();
+for (const post of posts) {
+  for (const name of new Set(post.tags)) counts.set(name, (counts.get(name) ?? 0) + 1);
+}
+const tags = [
+  { id: 'all', name: '全部', count: posts.length, href: '#all' },
+  ...Array.from(counts, ([name, count]) => ({ id: tagId(name), name, count, href: tagHref(name) })).sort(
+    (a, b) => b.count - a.count,
+  ),
+];
+---
+
+<Layout
+  title="标签"
+  description={`按主题浏览沨沄的博客，共 ${counts.size} 个标签、${posts.length} 篇文章。`}
+>
+  <div class="wrap subpage topics">
+    <header>
+      <h1 class="page-heading">标签</h1>
+      <span>共 {counts.size} 个标签</span>
+    </header>
+
+    <nav aria-label="按标签筛选文章">
+      <button class="skip-link" type="button">
+        跳到文章列表
+      </button>
+      {tags.map(({ id, href, name, count }) => (
+        <a id={id} href={href} aria-current={id === 'all' ? 'location' : undefined}>
+          <span>{name}</span>
+          <small>{count}</small>
+        </a>
+      ))}
+    </nav>
+
+    <label class="picker" hidden>
+      <select aria-label="按标签筛选文章">
+        {tags.map(({ id, name, count }) => (
+          <option value={id}>
+            {name} · {count} 篇
+          </option>
+        ))}
+      </select>
+      <ChevronDown width={16} height={16} aria-hidden="true" />
+    </label>
+
+    <section aria-labelledby="topic-name">
+      <div class="results" aria-live="polite" aria-atomic="true">
+        <h2 id="topic-name" tabindex="-1">
+          全部文章
+        </h2>
+        <span id="topic-count">{posts.length} 篇</span>
+      </div>
+      <ul>
+        {posts.map((post) => (
+          <li data-tags={post.tags.map(tagId).join(' ')}>
+            <a class="entry" href={post.url}>
+              <time datetime={post.date.slice(0, 10)}>{formatDate(post.date)}</time>
+              <span>{post.title}</span>
+            </a>
+            <div class="related">
+              {post.tags.map((tag) => (
+                <a href={tagHref(tag)}>#{tag}</a>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Layout>
+
+<script>
+  const topics = document.querySelector<HTMLElement>('.topics')!;
+  const links = Array.from(topics.querySelectorAll<HTMLAnchorElement>('nav a'));
+  const picker = topics.querySelector('select')!;
+  const heading = document.getElementById('topic-name')!;
+  const count = document.getElementById('topic-count')!;
+  const entries = Array.from(topics.querySelectorAll('li'), (row) => ({
+    row,
+    tags: row.dataset.tags!.split(' '),
+  }));
+
+  function filter() {
+    let hash = '';
+    try {
+      hash = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+    } catch {}
+    const current = links.find((link) => link.id === hash) ?? links[0];
+    for (const link of links) {
+      if (link === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+
+    picker.value = current.id;
+    const all = current === links[0];
+    let matches = 0;
+    for (const { row, tags } of entries) {
+      row.hidden = !all && !tags.includes(current.id);
+      if (!row.hidden) matches++;
+    }
+    heading.textContent = all ? '全部文章' : current.querySelector('span')!.textContent;
+    count.textContent = matches + ' 篇';
+  }
+
+  topics.querySelector<HTMLLabelElement>('.picker')!.hidden = false;
+  picker.addEventListener('change', () => {
+    location.hash = picker.value;
+  });
+  topics.querySelector('button')!.addEventListener('click', () => heading.focus());
+  window.addEventListener('hashchange', filter);
+  window.addEventListener('pageshow', filter);
+  filter();
+</script>
+
+<style>
+  .topics {
+    font-variant-numeric: tabular-nums;
+  }
+  header,
+  .results,
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+  }
+  header {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  header span,
+  .results span,
+  time,
+  .related {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  nav {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.25rem 0.5rem;
+    margin: 1.5rem -0.75rem 2.5rem;
+  }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    justify-self: start;
+    padding-inline: 0.75rem;
+    border-radius: var(--radius);
+    scroll-margin-top: 85vh;
+    font-size: 0.9375rem;
+  }
+  nav small {
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+  nav a:hover {
+    background: var(--default);
+  }
+  nav a[aria-current] {
+    color: var(--accent-soft-foreground);
+    background: var(--accent-soft);
+    font-weight: 600;
+  }
+  nav a[aria-current] small {
+    color: inherit;
+  }
+  .picker {
+    display: none;
+  }
+  .results::after {
+    content: '';
+    align-self: center;
+    flex: 1;
+    border-top: 1px solid var(--separator);
+  }
+  h2 {
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  ul {
+    margin-top: 0.75rem;
+  }
+  .entry {
+    flex: 1;
+    display: grid;
+    align-items: baseline;
+    gap: 0.25rem;
+    padding-block: 0.75rem;
+    text-wrap: pretty;
+  }
+  .related {
+    display: none;
+  }
+  li a:hover {
+    color: var(--accent);
+  }
+
+  @media (width < 48rem) {
+    nav {
+      grid-template-columns: repeat(auto-fit, minmax(7.25rem, 1fr));
+    }
+    nav:has(+ .picker:not([hidden])) {
+      display: none;
+    }
+    .picker {
+      display: flex;
+      position: relative;
+      align-items: center;
+      margin-block: 1.5rem 0.5rem;
+    }
+    select {
+      width: 100%;
+      appearance: none;
+      min-height: 2.75rem;
+      padding: 0.5rem 2rem 0.5rem 0.75rem;
+      color: var(--field-foreground);
+      background: var(--field-background);
+      border: var(--field-border-width) solid var(--field-border);
+      border-radius: var(--field-radius);
+    }
+    .picker :global(svg) {
+      position: absolute;
+      right: 0.75rem;
+      pointer-events: none;
+    }
+    .results {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    li:has(~ li:not([hidden])) {
+      border-bottom: 1px solid var(--separator);
+    }
+  }
+  @media (min-width: 48rem) {
+    header {
+      padding-bottom: 2rem;
+    }
+    h2 {
+      font-size: 1.625rem;
+    }
+    .entry {
+      font-size: 1.0625rem;
+      grid-template-columns: 8rem 1fr;
+    }
+  }
+  @media (min-width: 61rem) {
+    nav {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+    .related {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: end;
+      gap: 0 1rem;
+      max-width: 35%;
+    }
+    .related a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+    }
+  }
+  @media (min-width: 74rem) {
+    nav {
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+    }
+  }
+</style>

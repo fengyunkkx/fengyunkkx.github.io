@@ -1,0 +1,225 @@
+---
+import type { Post } from '../lib/posts';
+interface Props {
+  post: Post;
+  index: number;
+}
+const { post, index } = Astro.props;
+const editions: Record<string, string> = {
+  'Untag-refactoring-the-user-module': 'key',
+  'Untag-blog': 'flight',
+  'Python-Django-Alipay-Wechatpay': 'code',
+  'How-to-export-photos-from-Google-Photos': 'photo',
+  'Dell-Mobile-Connect': 'phone',
+  'Automatically-Chinese-subtitles-for-English-videos': 'film',
+  'Apple-Conference-2019-3': 'sun',
+  'Quicker-Lab-001': 'folder',
+  'This-new-Windows-software-may-be-your-favorite-weapon-Quicker': 'bolt',
+};
+const plate = editions[post.url.split('/').at(-2)!] ?? 'book';
+const hasCover = post.image?.startsWith('/img/');
+const branch = 'branch' + index;
+---
+
+{hasCover ? (
+  <img src={post.image} width="400" height="240" loading="lazy" decoding="async" alt="" />
+) : (
+  <svg
+    class={plate}
+    viewBox="0 0 306 180"
+    width="306"
+    height="180"
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true"
+  >
+    <defs>
+      <g id={branch}>
+        <path d="M0 0Q-22-25-19-70Q-19-27 5-3Z" />
+        <path d="M-19-60Q-27-76-18-87Q-10-77-19-60M-19-47Q-34-51-35-67Q-21-63-19-47M-19-40Q-17-59-4-63Q-4-47-19-40M-15-30Q-32-33-38-49Q-22-47-15-30M-12-25Q-13-41 2-45Q0-30-12-25M-7-13Q-21-12-32-30Q-16-29-7-13M-6-14Q-5-31 10-33Q6-19-6-14" />
+      </g>
+    </defs>
+    <path fill="var(--base)" d="M0 0h306v180H0z" />
+    {plate === 'key' ? (
+      <>
+        <circle cx="157" cy="87" r="67" fill="var(--light)" />
+        <use
+          href={'#' + branch}
+          transform="translate(122 158) rotate(-19) scale(1.26)"
+          fill="var(--mid)"
+        />
+        <use
+          href={'#' + branch}
+          transform="translate(203 157) rotate(49) scale(1.41)"
+          fill="var(--dark)"
+        />
+        <use href={'#' + branch} transform="translate(209 162) rotate(77) scale(.83)" fill="var(--mid)" />
+        <use
+          href={'#' + branch}
+          transform="translate(98 158) rotate(-51) scale(.78)"
+          fill="var(--dark)"
+        />
+        <g transform="rotate(-9 145 90)">
+          <rect x="92" y="36" width="113" height="103" rx="7" fill="var(--dark)" />
+          <rect x="98" y="53" width="101" height="80" rx="3" fill="var(--paper)" />
+          <g fill="var(--light)">
+            {[102, 111, 120].map((x) => (
+              <circle cx={x} cy="45" r="2.6" />
+            ))}
+          </g>
+          <circle cx="146" cy="76" r="11" fill="var(--mid)" />
+          <path d="M126 103Q128 88 146 89T166 103Z" fill="var(--mid)" />
+          <rect x="110" y="110" width="74" height="15" rx="7" fill="var(--base)" />
+          {[122, 132, 142, 152, 162, 172].map((x) => (
+            <circle cx={x} cy="117.5" r="2.5" fill="var(--dark)" />
+          ))}
+        </g>
+        <g transform="rotate(38 198 31)" fill="var(--gold)">
+          <path d="M201 71h13v54h-23v-10h10v-7h-8v-10h8Z" />
+          <path d="M207 30a25 25 0 1 0 .01 0M207 42a10 10 0 1 0 .01 0" fill-rule="evenodd" />
+        </g>
+        <path
+          d="M222 25l3-12 3 12 11 3-11 3-3 11-3-11-10-3ZM70 70l2-8 2 8 8 2-8 2-2 8-2-8-8-2Z"
+          fill="var(--paper)"
+        />
+      </>
+    ) : plate === 'flight' ? (
+      <>
+        <circle cx="199" cy="74" r="45" fill="var(--gold)" />
+        <path
+          fill="var(--paper)"
+          d="M9 52h112l-23-4q-5-7-18-4-13-17-26-1-14-4-20 6Z M213 85h101l-15-6q-11-12-24-4-18-19-34 5Z"
+        />
+        <path fill="var(--light)" d="M0 100l33 7 38-25 74 46 63-36 20 12 29-18 49 13v81H0Z" />
+        <path fill="var(--mid)" d="M0 103q97 56 175 43l63-32 68-14v80H0Z" />
+        <path fill="var(--dark)" d="M0 119q28-11 95 19t115 39l-12 3H0ZM157 180Q219 130 306 122V180Z" />
+        <path
+          d="M5 135q75 47 110-10c24-38-24-34-15-15s51 5 69-26"
+          fill="none"
+          stroke="var(--paper)"
+          stroke-width="2.3"
+          stroke-dasharray="6 5"
+        />
+        <path fill="var(--dark)" d="M108 61L216 36L178 119L150 90L128 103L134 78Z" />
+        <path fill="var(--paper)" d="M92 57L226 27L182 113L145 83L205 41L132 73Z" />
+        <path fill="var(--light)" d="M132 73L205 41L145 83L128 103Z" />
+        <use
+          href={'#' + branch}
+          transform="translate(53 188) rotate(-10) scale(.86)"
+          fill="var(--dark)"
+        />
+        <use href={'#' + branch} transform="translate(236 194) rotate(51) scale(.9)" fill="var(--dark)" />
+      </>
+    ) : plate === 'photo' || plate === 'sun' ? (
+      <>
+        <circle cx="140" cy="88" r="70" fill="var(--light)" />
+        <g transform="rotate(-9 150 90)">
+          <path fill="var(--dark)" d="M85 33H227V155H85Z" />
+          <path fill="var(--paper)" d="M80 29H222V151H80Z" />
+          <path fill="var(--mid)" d="M90 39H212V123H90Z" />
+          <circle cx="170" cy="69" r="22" fill="var(--gold)" />
+          <path fill="var(--base)" d="M90 93l32-27 41 35 23-18 26 17v23H90Z" />
+          <path fill="var(--dark)" d="M90 97l52 13 70-14v27H90Z" />
+        </g>
+        <use href={'#' + branch} transform="translate(205 171) rotate(44)" fill="var(--dark)" />
+      </>
+    ) : (
+      <>
+        <circle cx="151" cy="87" r="69" fill="var(--light)" />
+        <use
+          href={'#' + branch}
+          transform="translate(224 155) rotate(43) scale(1.24)"
+          fill="var(--mid)"
+        />
+        <use
+          href={'#' + branch}
+          transform="translate(90 154) rotate(-20) scale(1.05)"
+          fill="var(--mid)"
+        />
+        <rect x="83" y="43" width="140" height="94" rx="9" fill="var(--dark)" />
+        <rect x="91" y="51" width="124" height="76" rx="4" fill="var(--paper)" />
+        <path d="M65 137H241Q241 148 227 148H78Q65 147 65 137Z" fill="var(--mid)" />
+        {plate === 'bolt' ? (
+          <path d="M164 57l-40 38h24l-6 28 40-42h-26Z" fill="var(--gold)" />
+        ) : plate === 'folder' ? (
+          <path d="M114 70h24l8 9h41l-5 34h-68Z" fill="var(--gold)" />
+        ) : plate === 'film' ? (
+          <path d="M136 62l41 25-41 26Zm-24 55h82v4h-82Z" fill="var(--mid)" />
+        ) : plate === 'book' ? (
+          <path d="M108 66l40 8v42l-40-8Zm90 0-40 8v42l40-8Z" fill="var(--mid)" />
+        ) : (
+          <path
+            d="M132 76l-16 14 16 14m43-28 16 14-16 14m-29 6 14-40"
+            stroke="var(--mid)"
+            stroke-width="7"
+            fill="none"
+          />
+        )}
+        {plate === 'phone' ? (
+          <>
+            <rect x="191" y="72" width="46" height="83" rx="6" fill="var(--mid)" />
+            <path d="M196 80h36v63h-36Z" fill="var(--base)" />
+          </>
+        ) : (
+          <g transform="translate(211 121)">
+            <circle r="25" fill="var(--gold)" />
+            <circle r="19" stroke="var(--paper)" stroke-width="2" fill="none" />
+            {plate === 'code' ? (
+              <path
+                d="M-9-10L0 1 9-10M0 0V12M-9 0H9M-9 6H9"
+                stroke-width="3"
+                fill="none"
+                stroke="var(--paper)"
+              />
+            ) : (
+              <path d="M-11 0l8 8 15-17" fill="none" stroke="var(--paper)" stroke-width="5" />
+            )}
+          </g>
+        )}
+      </>
+    )}
+  </svg>
+)}
+<style>
+  svg,
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  svg {
+    --paper: var(--color-paper);
+    --base: var(--color-sage-200);
+    --light: var(--color-sage-100);
+    --mid: var(--color-sage-500);
+    --dark: var(--color-ink);
+    --gold: var(--color-gold-400);
+  }
+  .flight,
+  .phone,
+  .bolt {
+    --base: var(--color-slate-200);
+    --light: var(--color-slate-300);
+    --mid: var(--color-slate-500);
+    --dark: var(--color-slate-800);
+    --gold: var(--color-gold-200);
+  }
+  .code,
+  .film,
+  .folder {
+    --base: var(--color-stone-200);
+    --light: var(--color-stone-100);
+    --mid: var(--color-slate-600);
+    --dark: var(--color-slate-800);
+    --gold: var(--color-rufous-400);
+  }
+  .photo {
+    --base: var(--color-rufous-100);
+    --light: var(--color-rufous-200);
+    --mid: var(--color-sage-400);
+    --gold: var(--color-gold-200);
+  }
+  :global(.dark) svg {
+    filter: brightness(0.88);
+  }
+</style>

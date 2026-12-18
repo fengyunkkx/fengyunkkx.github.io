@@ -1,0 +1,396 @@
+---
+import { Button } from '@heroui/react';
+import { ArrowRotateLeft, ChevronDown } from '@gravity-ui/icons';
+import Layout from '../layouts/Layout.astro';
+import { posts } from '../lib/posts';
+import { formatDate, tagHref } from '../lib/format';
+
+const months = [...new Set(posts.map((post) => post.date.slice(0, 7)))].sort();
+const years = [...new Set(posts.map((post) => post.date.slice(0, 4)))].map((year) => ({
+  year,
+  articles: posts.filter((post) => post.date.startsWith(year)),
+}));
+---
+
+<Layout title="归档" description={`沨沄的博客文章归档，按年月浏览全部 ${posts.length} 篇文章。`}>
+  <div class="wrap subpage archive">
+    <div class="archive-head">
+      <div class="archive-title">
+        <h1 class="page-heading">归档</h1>
+        <output id="result-count" aria-live="polite">
+          共 {posts.length} 篇文章
+        </output>
+      </div>
+      <form id="period" aria-label="按月份筛选文章" hidden>
+        {['from', 'to'].map((name, index) => (
+          <>
+            {index > 0 && <span aria-hidden="true">至</span>}
+            <label>
+              <select name={name} aria-label={index ? '结束月份' : '起始月份'}>
+                {months.map((month, i) => (
+                  <option value={month} selected={i === (index ? months.length - 1 : 0)}>
+                    {month.replace('-', '.')}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown width={16} height={16} aria-hidden="true" />
+            </label>
+          </>
+        ))}
+        <Button
+          type="reset"
+          size="sm"
+          variant="ghost"
+          className="min-h-11 min-w-11"
+          aria-label="重置日期筛选"
+        >
+          <ArrowRotateLeft width={16} height={16} aria-hidden="true" />
+          <span class="reset-label">重置</span>
+        </Button>
+      </form>
+    </div>
+    <div class="archive-body">
+      <nav aria-label="跳转至年份" id="year-links">
+        {years.map(({ year, articles }) => (
+          <a href={'#year-' + year}>
+            {year}
+            <small>{articles.length} 篇</small>
+          </a>
+        ))}
+      </nav>
+      <div class="timeline">
+        {years.map(({ year, articles }) => (
+          <section id={'year-' + year} aria-labelledby={'heading-' + year}>
+            <h2 id={'heading-' + year}>{year}</h2>
+            <ul>
+              {articles.map((post) => (
+                <li data-month={post.date.slice(0, 7)}>
+                  <a class="entry" href={post.url}>
+                    <time datetime={post.date.slice(0, 10)}>{formatDate(post.date).slice(5)}</time>
+                    <span>{post.title}</span>
+                  </a>
+                  {post.tags[0] && (
+                    <a class="topic" href={tagHref(post.tags[0])}>
+                      #{post.tags[0]}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        <p id="archive-empty" hidden>
+          这段时间没有发表文章，试试其他月份。
+        </p>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#period')!;
+  const from = form.querySelector<HTMLSelectElement>('[name=from]')!;
+  const to = form.querySelector<HTMLSelectElement>('[name=to]')!;
+  const count = document.querySelector<HTMLOutputElement>('#result-count')!;
+  const empty = document.querySelector<HTMLElement>('#archive-empty')!;
+  const navigation = document.querySelector<HTMLElement>('#year-links')!;
+  const groups = Array.from(navigation.querySelectorAll('a'), (link) => {
+    const section = document.getElementById(link.hash.slice(1))!;
+    return { link, section, entries: section.querySelectorAll('li') };
+  });
+  const first = from.value;
+  const last = to.value;
+  let current: HTMLAnchorElement | undefined;
+
+  function currentYear() {
+    const visible = groups.filter((group) => !group.section.hidden);
+    const active =
+      visible.filter((group) => group.section.getBoundingClientRect().top <= 128).pop() ?? visible[0];
+    if (current === active?.link) return;
+    current?.removeAttribute('aria-current');
+    current = active?.link;
+    current?.setAttribute('aria-current', 'location');
+  }
+
+  function filter(start: string, end: string, save = false) {
+    // The old homepage stored its newest month in "from".
+    if (start > end) [start, end] = [end, start];
+    from.value = start;
+    to.value = end;
+    let total = 0;
+    for (const { link, section, entries } of groups) {
+      let matches = 0;
+      for (const entry of entries) {
+        const month = entry.dataset.month!;
+        entry.hidden = month < start || month > end;
+        if (!entry.hidden) matches++;
+      }
+      link.hidden = section.hidden = !matches;
+      link.querySelector('small')!.textContent = matches + ' 篇';
+      total += matches;
+    }
+    count.value = '共 ' + total + ' 篇文章';
+    empty.hidden = total !== 0;
+    navigation.hidden = total === 0;
+    currentYear();
+    if (save) {
+      const url = new URL(location.href);
+      for (const key of ['from', 'to', 'year', 'month']) url.searchParams.delete(key);
+      if (start !== first || end !== last) {
+        url.searchParams.set('from', start);
+        url.searchParams.set('to', end);
+      }
+      url.hash = '';
+      history.replaceState(history.state, '', url);
+    }
+  }
+
+  function readPeriod() {
+    const params = new URLSearchParams(location.search);
+    const year = params.get('year');
+    const valid = (s: string | null) => (s && /^\d{4}-(0[1-9]|1[0-2])$/.test(s) ? s : undefined);
+    const month = valid(params.get('month'));
+    const start = valid(params.get('from')) ?? month ?? valid(year + '-01') ?? first;
+    const end = valid(params.get('to')) ?? month ?? valid(year + '-12') ?? last;
+    // Also support shared links whose bounds fall in months without articles.
+    for (const select of [from, to]) {
+      for (const value of [start, end]) {
+        const options = Array.from(select.options);
+        if (!options.some((option) => option.value === value)) {
+          const next = options.find((option) => option.value > value);
+          select.add(new Option(value.replace('-', '.'), value), next ?? null);
+        }
+      }
+    }
+    filter(start, end);
+  }
+
+  form.addEventListener('change', () => filter(from.value, to.value, true));
+  form.addEventListener('reset', (event) => {
+    event.preventDefault();
+    filter(first, last, true);
+  });
+  form.hidden = false;
+  readPeriod();
+  window.addEventListener('pageshow', readPeriod);
+  window.addEventListener('popstate', readPeriod);
+  window.addEventListener('scroll', currentYear, { passive: true });
+</script>
+
+<style>
+  .archive {
+    font-variant-numeric: tabular-nums;
+  }
+  .archive-head,
+  .archive-title,
+  form {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .archive-head {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .archive-title {
+    align-items: baseline;
+  }
+  output,
+  form,
+  time,
+  .topic {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  form {
+    max-width: 100%;
+    gap: 0.5rem;
+  }
+  label {
+    position: relative;
+    min-width: 0;
+  }
+  label :global(svg) {
+    position: absolute;
+    top: 50%;
+    right: 0.5rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  select {
+    appearance: none;
+    width: 100%;
+    padding: 0.5rem 1.75rem 0.5rem 0.625rem;
+    min-height: 2.75rem;
+    font-weight: 500;
+    color: var(--field-foreground);
+    background: var(--field-background);
+    border: var(--field-border-width) solid var(--field-border);
+    border-radius: var(--field-radius);
+    cursor: pointer;
+  }
+  select:hover {
+    border-color: var(--field-border-hover);
+  }
+  .reset-label,
+  .topic,
+  nav small {
+    display: none;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.25rem;
+    justify-content: space-between;
+  }
+  nav a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: 0.9375rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  nav a[aria-current],
+  nav a:hover,
+  .entry:hover,
+  .topic:hover {
+    color: var(--accent);
+  }
+  .timeline {
+    min-width: 0;
+    padding-top: 1rem;
+  }
+  section {
+    position: relative;
+    padding-left: 1.5rem;
+    scroll-margin-top: 6rem;
+  }
+  section::before {
+    content: '';
+    position: absolute;
+    top: 1.25rem;
+    left: 0.25rem;
+    bottom: 0;
+    border-left: 1px solid var(--border);
+  }
+  section:has(~ section:not([hidden])) {
+    padding-bottom: 2.25rem;
+  }
+  section:has(~ section:not([hidden]))::before {
+    bottom: -1.25rem;
+  }
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    font-size: 1.75rem;
+    line-height: 2.5rem;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+  h2::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 0.5625rem;
+    height: 0.5625rem;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 0 0.375rem var(--background);
+  }
+  h2::after {
+    content: '';
+    flex: 1;
+    border-top: 1px solid var(--separator);
+  }
+  ul {
+    margin-top: 0.5rem;
+  }
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+  }
+  .entry {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    align-items: baseline;
+    line-height: 1.65;
+    padding-block: 0.625rem;
+  }
+  .entry span {
+    text-wrap: pretty;
+  }
+  #archive-empty {
+    color: var(--muted);
+  }
+  @media (min-width: 23rem) {
+    .reset-label {
+      display: inline;
+    }
+    form {
+      gap: 0.75rem;
+    }
+    select {
+      padding-inline: 0.75rem 2rem;
+    }
+    label :global(svg) {
+      right: 0.75rem;
+    }
+  }
+  @media (min-width: 48rem) {
+    .archive-head {
+      padding-bottom: 2rem;
+    }
+    .archive-body {
+      display: grid;
+      grid-template-columns: 19% 1fr;
+      align-items: start;
+      gap: 5%;
+      padding-top: 2.5rem;
+    }
+    nav {
+      position: sticky;
+      top: 6rem;
+      display: grid;
+      max-width: 9rem;
+      justify-content: stretch;
+    }
+    nav a {
+      justify-content: space-between;
+      padding-inline: 1rem;
+      border-left: 2px solid var(--separator);
+      font-size: 1rem;
+    }
+    nav a[aria-current] {
+      border-color: var(--accent);
+    }
+    nav small {
+      display: block;
+      font-weight: 400;
+    }
+    .timeline {
+      padding-top: 0;
+      grid-column: 2;
+    }
+    section {
+      padding-left: 2.5rem;
+    }
+    h2 {
+      font-size: 2rem;
+    }
+    .entry {
+      grid-template-columns: 5rem 1fr;
+      padding-block: 0.75rem;
+      font-size: 1.0625rem;
+    }
+    .topic {
+      display: block;
+      padding-block: 0.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,279 @@
+@import '../../theme/index.css';
+@import './prose.css';
+@font-face {
+  font-family: 'Noto Serif SC';
+  src: url('/fonts/noto-serif-sc-headings.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+:root {
+  --editorial: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+}
+html {
+  scroll-padding-top: 1.75rem;
+}
+body {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+main {
+  flex: 1;
+}
+a,
+button {
+  transition:
+    color 180ms,
+    background-color 180ms,
+    border-color 180ms;
+}
+button,
+select,
+summary {
+  cursor: pointer;
+}
+:focus-visible:not(.search-field__input) {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent-soft-foreground);
+}
+[hidden] {
+  display: none !important;
+}
+.wrap {
+  width: min(69rem, 100% - var(--gutter) * 2);
+  margin-inline: auto;
+}
+.subpage {
+  padding-block: clamp(2.5rem, 6vw, 5rem) 6rem;
+}
+.page-heading,
+.editorial {
+  font-family: var(--editorial);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.015em;
+  text-wrap: balance;
+}
+.page-heading {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+}
+.skip-link {
+  position: fixed;
+  top: -8rem;
+  left: 1rem;
+  background: var(--surface);
+  padding: 1rem;
+  z-index: 15;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+.mast {
+  position: relative;
+  z-index: 4;
+  border-bottom: 1px solid var(--border);
+}
+.topbar,
+.brand,
+.topbar nav,
+.tools,
+.header-controls,
+.colophon,
+.colophon nav,
+.colophon a,
+.icon {
+  display: flex;
+  align-items: center;
+}
+.topbar {
+  height: 4.5rem;
+  gap: 2rem;
+}
+.brand {
+  gap: 0.5rem;
+  white-space: nowrap;
+  font: 600 1.375rem/1 var(--font-sans);
+  letter-spacing: -0.04em;
+  margin-right: auto;
+}
+.brand svg {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+.topbar nav {
+  height: 100%;
+  gap: 2rem;
+}
+.topbar nav a {
+  position: relative;
+  display: grid;
+  align-items: center;
+  height: 100%;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+}
+.topbar nav a[aria-current],
+.topbar nav a:hover,
+.colophon a:hover,
+.icon:hover,
+.text-link:hover {
+  color: var(--accent);
+}
+.topbar nav a[aria-current]::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: currentColor;
+}
+.tools {
+  gap: 0.25rem;
+}
+.tools::before {
+  content: '';
+  height: 1.25rem;
+  width: 1px;
+  background: var(--border);
+  margin-right: 1rem;
+}
+.header-controls {
+  gap: 0.25rem;
+}
+.header-controls button,
+.icon {
+  height: 2.25rem;
+  width: 2.25rem;
+  min-width: 2.25rem;
+  color: var(--foreground);
+  justify-content: center;
+  border-radius: var(--radius);
+}
+.header-controls button svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.icon:hover {
+  background: var(--default);
+}
+.menu,
+.menu svg + svg,
+.mast[data-open] .menu svg:first-child,
+.light .day,
+.dark .night {
+  display: none;
+}
+.mast[data-open] .menu svg + svg {
+  display: block;
+}
+.colophon {
+  gap: 2rem;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  padding: 2rem 0;
+  font-size: 0.875rem;
+}
+.colophon nav {
+  gap: 1.5rem;
+  margin-left: auto;
+}
+.colophon a {
+  gap: 0.125rem;
+}
+.search-result {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 500;
+  padding: 1rem 0;
+  border-top: 1px solid var(--border);
+}
+.search-result small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+  margin-bottom: 0.25rem;
+}
+.search-result svg {
+  flex: none;
+}
+.search-result:hover {
+  color: var(--accent);
+}
+@media (pointer: coarse) {
+  .icon,
+  .header-controls button {
+    height: 2.75rem;
+    width: 2.75rem;
+  }
+}
+@media (max-width: 46rem) {
+  .topbar {
+    height: 3.875rem;
+    gap: 0.25rem;
+  }
+  .menu {
+    display: flex;
+  }
+  .topbar nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 3.75rem;
+    background: var(--background);
+    border-block: 1px solid var(--border);
+    justify-content: space-evenly;
+    gap: 0;
+  }
+  .mast[data-open] nav {
+    display: flex;
+  }
+  .tools::before {
+    display: none;
+  }
+  .brand {
+    font-size: 1.125rem;
+    gap: 0.25rem;
+  }
+  .brand svg {
+    width: 2rem;
+    height: 2rem;
+  }
+  .header-controls,
+  .tools {
+    gap: 0;
+  }
+  .colophon {
+    gap: 1rem;
+    justify-content: space-between;
+  }
+  .colophon nav {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

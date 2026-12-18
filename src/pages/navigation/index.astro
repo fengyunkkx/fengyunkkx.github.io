@@ -1,0 +1,186 @@
+---
+import { ArrowUpRight } from '@gravity-ui/icons';
+import Directory from '../../components/Directory.astro';
+import DirectorySearch from '../../components/DirectorySearch.astro';
+import bookmarks from '../../data/directories/bookmarks.json';
+
+const websites = [
+  { name: 'MSDN 我告诉你', href: 'https://msdn.itellyou.cn/', category: '资源下载' },
+  { name: '少数派', href: 'https://www.sspai.com/', category: '应用推荐' },
+];
+const groups = bookmarks.map((group, i) => ({
+  ...group,
+  id: 'bookmarks-' + i,
+  title: group.title.substring(group.title.indexOf(' ') + 1).replace('-', ' · '),
+}));
+const sections = [
+  { id: 'tables', title: '常用网站列表' },
+  ...groups,
+  { id: 'typography', title: '本站导航' },
+];
+---
+
+<Directory
+  title="沨沄的时空间"
+  description="欢迎来到我的时空间，这里用于存放一些常用网址和常用软件的下载地址。"
+  sections={sections}
+>
+  <DirectorySearch slot="search" placeholder="筛选书签、网址或分类" />
+  <section class="directory-group" data-filter-section id="tables">
+    <h2>常用网站列表</h2>
+    <ul>
+      {websites.map(({ name, href, category }) => (
+        <li data-filter-item>
+          <a href={href} target="_blank" rel="noopener noreferrer">
+            <span>
+              {name}
+              <small>
+                {category} · {href}
+              </small>
+            </span>
+            <ArrowUpRight width={16} height={16} aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <div id="bookmarks">
+    <h2>书签导航栏</h2>
+    <p class="text-sm text-muted">本列表由 Chrome 导出，是本人常用的一些网站，未经筛选，需要自取。</p>
+  </div>
+  {groups.map(({ id, title, entries }) => (
+    <section class="directory-group" data-filter-section id={id}>
+      <h2>{title}</h2>
+      <ul>
+        {entries.map(({ name, href }) =>
+          name.startsWith('-----') ? (
+            <li class="divider" data-filter-item>
+              <a href={href} target="_blank" rel="noopener noreferrer">
+                {name.replaceAll('-----', '').trim()}
+              </a>
+            </li>
+          ) : (
+            <li data-filter-item>
+              <a href={href} target="_blank" rel="noopener noreferrer">
+                <span>
+                  {name}
+                  <small>{new URL(href).host}</small>
+                </span>
+                <ArrowUpRight width={16} height={16} aria-hidden="true" />
+              </a>
+            </li>
+          ),
+        )}
+      </ul>
+    </section>
+  ))}
+  <section class="directory-group site-links" id="typography">
+    <h2>本站导航</h2>
+    <p>
+      Navigation of <a href="/">iFoxFactory</a>
+    </p>
+    <p>
+      这里是我的博客：<a href="/">http://www.ifoxfactory.com</a>
+    </p>
+    <p>
+      这里是我的时空间：<a href="/navigation/">http://www.ifoxfactory.com/navigation/navigation.html</a>
+    </p>
+    <p>
+      这里是常用的软件下载列表：
+      <a href="/navigation/tools-real/">http://www.ifoxfactory.com/navigation/tools-real.html</a>
+    </p>
+    <p>本页面仅限于本人使用。</p>
+    <blockquote lang="en">
+      <p>Montaigne Time is the most precious treasure of all wealth.</p>
+      <cite>Deo Flash do</cite>
+    </blockquote>
+    <div>
+      <a href="https://fengyunkkx.gitbooks.io/rapid-deployment-toolbox/">好工具推荐</a>
+      <a href="/about/">关于我</a>
+      <a href="https://github.com/fengyunkkx">Github</a>
+      <a href="https://twitter.com/fengyunkkx">Twitter</a>
+      <a href="https://github.com/fengyunkkx/fengyunkkx.github.io">博客源码</a>
+      <a href="/navigation/bootstrap-demo/">Bootstrap 示例</a>
+    </div>
+  </section>
+</Directory>
+
+<style>
+  ul {
+    display: grid;
+    gap: calc(var(--spacing) * 2) calc(var(--spacing) * 9);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  }
+  li > a {
+    display: flex;
+    justify-content: space-between;
+    gap: calc(var(--spacing) * 3);
+    padding-block: calc(var(--spacing) * 2);
+    color: var(--foreground);
+    line-height: 1.6;
+    text-decoration: none;
+  }
+  li > a :global(svg) {
+    flex-shrink: 0;
+    margin-top: var(--spacing);
+    color: var(--muted);
+  }
+  small {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .divider {
+    grid-column: 1 / -1;
+  }
+  .divider a {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .divider a::after {
+    content: '';
+    flex: 1;
+    align-self: center;
+    border-top: var(--border-width) solid var(--separator);
+  }
+  li a:is(:hover, :focus-visible),
+  li a:is(:hover, :focus-visible) :global(svg) {
+    color: var(--accent);
+  }
+  #bookmarks {
+    margin-block: calc(var(--spacing) * 10) calc(var(--spacing) * 6);
+  }
+  #bookmarks h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  #bookmarks:not(:has(~ section[data-filter-section]:not([hidden]))) {
+    display: none;
+  }
+  .site-links {
+    font-size: 0.9375rem;
+    line-height: 2;
+  }
+  .site-links a {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .site-links a:hover {
+    color: var(--accent);
+  }
+  .site-links div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--spacing) * 4);
+  }
+  blockquote {
+    color: var(--muted);
+    line-height: 1.6;
+    margin-block: calc(var(--spacing) * 6);
+    padding-inline-start: calc(var(--spacing) * 4);
+    border-inline-start: calc(var(--border-width) * 2) solid var(--border);
+  }
+</style>

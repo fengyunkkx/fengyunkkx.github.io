@@ -1,0 +1,358 @@
+---
+import type { GetStaticPaths } from 'astro';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ChevronDown,
+  Clock,
+  Link,
+  CircleCheck,
+  ChevronUp,
+} from '@gravity-ui/icons';
+import Layout from '../layouts/Layout.astro';
+import { posts, type Post } from '../lib/posts';
+import { formatDate, tagHref } from '../lib/format';
+export const getStaticPaths = (() =>
+  posts.map((post, idx) => ({
+    params: { path: post.url.slice(1, -1) },
+    props: { post, idx },
+  }))) satisfies GetStaticPaths;
+interface Props {
+  post: Post;
+  idx: number;
+}
+const { post, idx } = Astro.props;
+const newer = posts[idx - 1],
+  older = posts[idx + 1];
+const contents = post.headings.filter((h) => h.depth <= 4);
+---
+
+<Layout title={post.title} published={post.date} description={post.excerpt} image={post.image}>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="wrap reading">
+    <article>
+      <header class="byline">
+        <a href="/" class="back">
+          <ArrowLeft width={16} height={16} aria-hidden="true" />
+          全部文章
+        </a>
+        <h1 id={post.titleId}>{post.title}</h1>
+        {post.subtitle && <p>{post.subtitle}</p>}
+        <div class="credits">
+          <a href="/about/">{post.author}</a>
+          <time datetime={post.date}>{formatDate(post.date)}</time>
+          <span>
+            <Clock aria-hidden="true" width={15} height={15} />
+            {post.readingTime} 分钟
+          </span>
+          <button class="icon share" aria-label="复制文章链接" title="复制文章链接">
+            <Link aria-hidden="true" width={17} height={17} />
+            <CircleCheck aria-hidden="true" width={17} height={17} />
+          </button>
+          <span class="status" role="status"></span>
+        </div>
+        <nav class="subjects" aria-label="文章标签">
+          {post.tags.map((tag) => (
+            <a href={tagHref(tag)}>#{tag}</a>
+          ))}
+        </nav>
+      </header>
+      {contents.length > 0 && (
+        <details class="outline">
+          <summary>
+            文章目录
+            <ChevronDown width={16} height={16} aria-hidden="true" />
+          </summary>
+          {contents.map((h) => (
+            <a href={'#' + h.slug}>{h.text}</a>
+          ))}
+        </details>
+      )}
+      <div class="prose" data-post-content set:html={post.html} />
+      <nav class="siblings" aria-label="相邻文章">
+        {older && (
+          <a href={older.url}>
+            <small>
+              <ArrowLeft width={16} height={16} aria-hidden="true" />
+              上一篇
+            </small>
+            {older.title}
+          </a>
+        )}
+        {newer && (
+          <a class="right" href={newer.url}>
+            <small>
+              下一篇
+              <ArrowRight width={16} height={16} aria-hidden="true" />
+            </small>
+            {newer.title}
+          </a>
+        )}
+      </nav>
+    </article>
+    <aside>
+      <nav aria-label="本页目录">
+        {contents.length > 0 && <h2>文章目录</h2>}
+        {contents.map((h) => (
+          <a class:list={['anchor', { sub: h.depth > 2 }]} href={'#' + h.slug}>
+            {h.text}
+          </a>
+        ))}
+        <a href="#top" class="up">
+          回到顶部 <ChevronUp width={15} height={15} aria-hidden="true" />
+        </a>
+      </nav>
+    </aside>
+  </div>
+</Layout>
+<script>
+  const share = document.querySelector<HTMLButtonElement>('.share')!;
+  const status = document.querySelector<HTMLElement>('.credits .status')!;
+  share.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(location.href.split('#')[0]);
+      share.dataset.done = 'true';
+      status.textContent = '链接已复制';
+      window.setTimeout(() => {
+        delete share.dataset.done;
+        status.textContent = '';
+      }, 1800);
+    } catch {
+      status.textContent = '请复制浏览器地址栏中的链接';
+    }
+  });
+  document.querySelectorAll<HTMLImageElement>('[data-post-content] img').forEach((img) => {
+    const fallback = () => {
+      if (!img.isConnected) return;
+      const parent = img.closest('a');
+      const label = document.createElement(parent ? 'span' : 'a');
+      if (label instanceof HTMLAnchorElement) {
+        label.href = img.src;
+        label.rel = 'noopener noreferrer';
+        label.target = '_blank';
+      }
+      label.className = 'missing-image';
+      label.textContent =
+        (img.alt && !/\.(jpg|png|gif|jpeg|webp)$/i.test(img.alt) ? img.alt + ' · ' : '') +
+        '图片未能载入，打开原图 ↗';
+      img.replaceWith(label);
+    };
+    img.addEventListener('error', fallback, { once: true });
+    if (img.complete && !img.naturalWidth) fallback();
+  });
+  const anchors = Array.from(document.querySelectorAll<HTMLAnchorElement>('aside .anchor'));
+  const targets = anchors.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+  const progress = document.querySelector<HTMLElement>('.progress')!;
+  const doc = document.documentElement;
+  let previous = -2;
+  function update() {
+    progress.style.transform =
+      'scaleX(' + Math.min(1, scrollY / Math.max(1, doc.scrollHeight - innerHeight)) + ')';
+    let at = targets.length - 1;
+    while (at >= 0 && (targets[at]?.getBoundingClientRect().top ?? Infinity) >= innerHeight * 0.25) at--;
+    if (at === previous) return;
+    anchors[previous]?.removeAttribute('aria-current');
+    anchors[at]?.setAttribute('aria-current', 'location');
+    if (at >= 0) {
+      const nav = anchors[at].parentElement!;
+      const item = anchors[at].getBoundingClientRect();
+      const box = nav.getBoundingClientRect();
+      if (item.bottom > box.bottom || item.top < box.top)
+        nav.scrollTop += item.top - box.top - box.height * 0.35;
+    }
+    previous = at;
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update);
+  update();
+</script>
+<style>
+  .progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--accent);
+    transform-origin: left;
+    transform: scaleX(0);
+    z-index: 6;
+  }
+  .reading {
+    display: grid;
+    grid-template-columns: minmax(0, 46rem) minmax(0, 14rem);
+    justify-content: space-between;
+    gap: clamp(2rem, 6vw, 7rem);
+    padding: 3.5rem 0 5rem;
+  }
+  .byline {
+    padding-bottom: 2.25rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2.5rem;
+  }
+  .back,
+  .credits,
+  .credits span,
+  .subjects,
+  .siblings small,
+  .up {
+    display: flex;
+    align-items: center;
+  }
+  .back,
+  .up,
+  .credits,
+  .siblings small {
+    font-size: 0.875rem;
+    color: var(--muted);
+    gap: 0.5rem;
+  }
+  .back {
+    width: fit-content;
+    margin-bottom: 2rem;
+  }
+  h1 {
+    font-size: clamp(1.8rem, 3.4vw, 2.875rem);
+    line-height: 1.38;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .byline p {
+    font-size: 1.25rem;
+    color: var(--muted);
+    margin-top: 1rem;
+  }
+  .credits {
+    margin: 1.25rem 0 0.5rem;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+  .credits span {
+    gap: 0.375rem;
+  }
+  .share svg + svg,
+  .share[data-done] svg:first-child {
+    display: none;
+  }
+  .share[data-done] svg + svg {
+    display: block;
+    color: var(--success);
+  }
+  .subjects {
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.875rem;
+  }
+  .subjects a,
+  .reading a:hover,
+  .anchor[aria-current] {
+    color: var(--accent);
+  }
+  .subjects a:hover {
+    text-decoration: underline;
+  }
+  aside nav {
+    position: sticky;
+    top: 3rem;
+    max-height: calc(100svh - 6rem);
+    overflow: auto;
+    scrollbar-width: thin;
+    font-size: 0.875rem;
+    line-height: 1.65;
+  }
+  aside {
+    margin-top: 4rem;
+  }
+  aside h2 {
+    font-weight: 600;
+    margin: 0 0 1rem;
+  }
+  .anchor {
+    display: block;
+    padding: 0.375rem 1rem;
+    color: var(--muted);
+    border-left: 2px solid var(--border);
+    overflow-wrap: anywhere;
+  }
+  .anchor[aria-current] {
+    border-color: var(--accent);
+    font-weight: 500;
+  }
+  .anchor.sub {
+    padding-left: 2rem;
+    font-size: 0.8125rem;
+  }
+  .up {
+    margin: 1.75rem 0 0.5rem;
+  }
+  .siblings {
+    margin-top: 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .siblings small {
+    margin-bottom: 0.625rem;
+  }
+  .right {
+    grid-column: 2;
+    text-align: right;
+  }
+  .right small {
+    justify-content: end;
+  }
+  .outline {
+    display: none;
+  }
+  @media (max-width: 55rem) {
+    .reading {
+      display: block;
+      padding: 2rem 0 3rem;
+      max-width: 42rem;
+    }
+    .byline {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.25rem;
+    }
+    .credits {
+      gap: 0.25rem 0.75rem;
+      font-size: 0.8125rem;
+    }
+    .back {
+      margin-bottom: 1.5rem;
+    }
+    aside {
+      display: none;
+    }
+    .outline {
+      display: block;
+      margin-bottom: 2rem;
+    }
+    .outline summary {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      font-weight: 500;
+    }
+    .outline a {
+      display: block;
+      padding-top: 0.75rem;
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+    .outline[open] svg {
+      transform: rotate(180deg);
+    }
+    .siblings {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.9375rem;
+      gap: 1.5rem;
+    }
+  }
+</style>

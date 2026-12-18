@@ -1,0 +1,30 @@
+---
+import Directory from '../../components/Directory.astro';
+import questions from '../../data/directories/front.html?raw';
+
+const sections = Array.from(questions.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g), ([, id, title]) => ({
+  id,
+  title,
+}));
+---
+
+<Directory
+  title="前端开发面试题（包括答案）"
+  titleId="-front-end-developer-questions"
+  description="Front-end-Developer-Questions"
+  sections={sections}
+>
+  <article class="prose" set:html={questions} />
+</Directory>
+
+<style>
+  .prose {
+    max-width: 46rem;
+    margin-inline: auto;
+    overflow-wrap: anywhere;
+  }
+  .prose :global(pre) {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+</style>
