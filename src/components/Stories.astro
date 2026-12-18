@@ -85,8 +85,8 @@ const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
       <button class="js-only" hidden={posts.length <= batch} id="more" type="button">
         加载更多 <ChevronDown width={16} height={16} aria-hidden="true" />
       </button>
-      <a class="all" href="/archive/">
-        查看归档 <ArrowRight width={16} height={16} aria-hidden="true" />
+      <a class="all" href="/tags/">
+        按标签和日期筛选 <ArrowRight width={16} height={16} aria-hidden="true" />
       </a>
     </div>
   </div>
@@ -100,6 +100,7 @@ const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
   const more = collection.querySelector<HTMLButtonElement>('#more')!;
   const count = collection.querySelector('.count')!;
   const period = collection.querySelector('.period')!;
+  const filters = collection.querySelector<HTMLAnchorElement>('.all')!;
   const random = document.querySelector<HTMLButtonElement>('.drift')!;
   const batch = Number(collection.dataset.batch);
   let limit = batch;
@@ -112,6 +113,7 @@ const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
       entry.toggleAttribute('data-lead', entry === selected[0]);
     });
     period.textContent = selector.value ? selector.value + ' 年' : '全部文章';
+    filters.href = selector.value ? '/tags/?year=' + selector.value : '/tags/';
     count.textContent = selected.length + ' 篇';
     more.hidden = selected.length <= limit;
   }
