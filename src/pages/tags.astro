@@ -37,7 +37,7 @@ const tags = [
       ))}
     </nav>
 
-    <label class="picker" hidden>
+    <label class="picker js-only">
       <select aria-label="按标签筛选文章">
         {tags.map(({ id, name, count }) => (
           <option value={id}>
@@ -109,7 +109,6 @@ const tags = [
     count.textContent = matches + ' 篇';
   }
 
-  topics.querySelector<HTMLLabelElement>('.picker')!.hidden = false;
   picker.addEventListener('change', () => {
     location.hash = picker.value;
   });
@@ -202,7 +201,7 @@ const tags = [
     display: none;
   }
   @media (width < 48rem) {
-    nav:has(+ .picker:not([hidden])) {
+    :global(.js) nav {
       display: none;
     }
     .picker {

@@ -35,7 +35,7 @@ const years = [...new Set(posts.map((post) => post.date.slice(0, 4)))].map((year
             </a>
           ))}
         </nav>
-        <form id="period" aria-label="按月份筛选文章" hidden>
+        <form id="period" class="js-only" aria-label="按月份筛选文章">
           <span class="range">月份范围</span>
           {['from', 'to'].map((name, index) => (
             <>
@@ -179,7 +179,6 @@ const years = [...new Set(posts.map((post) => post.date.slice(0, 4)))].map((year
     event.preventDefault();
     filter(first, last, true);
   });
-  form.hidden = false;
   readPeriod();
   window.addEventListener('pageshow', readPeriod);
   window.addEventListener('popstate', readPeriod);

@@ -42,7 +42,8 @@ tags:
 
 ## 外观与资源
 
-- `theme/` 是 [Niltavi UI](https://github.com/niltavi/niltavi-ui/tree/d773dda28e5251dba55e1713ff5b767d9a7792c0) 的原版主题，保留 MIT 许可。网站样式在 `src/styles/`，插图在 `Hills.astro` 和 `Art.astro`。调整图标母版后运行 `npm run icons`。
+- `theme/` 来自 [Niltavi UI](https://github.com/niltavi/niltavi-ui/tree/d773dda28e5251dba55e1713ff5b767d9a7792c0)，保留 MIT 许可。网站样式在 `src/styles/`，插图在 `Hills.astro` 和 `Art.astro`。调整图标母版后运行 `npm run icons`。
+- 签名字体随 `Masthead.astro` 样式内嵌。首屏预加载 DM Sans 和文章标题字库，均使用 `font-display: optional` 避免显示后重新断行。更新主题时保留 `theme/fonts/dm-sans.css` 的这一设置。更换中文字体子集时，同步检查 `site.css` 中补充字库的 `unicode-range`。
 - DM Sans 和标题使用的 Noto Serif SC 子集随站点提供，字体目录附有 OFL 许可。新添中文标题可使用系统宋体回退。
 - RSS 在 `/feed.xml`，保留最新十篇全文及旧条目标识。LiveRe 留言仅在读者展开关于页的留言区后按需加载。正文的站外图片仍由各图床提供。
 - 离线脚本只在生产构建与指定正式域名下注册。本地预览不注册。离线阅读不包含第三方资源。
