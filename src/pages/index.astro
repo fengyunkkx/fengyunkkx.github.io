@@ -18,7 +18,7 @@ import { posts } from '../lib/posts';
 <script is:inline>
   const params = new URLSearchParams(location.search);
   if (['from', 'to', 'year', 'month'].some((name) => params.has(name)))
-    location.replace('/archive/' + location.search);
+    location.replace('/tags/' + location.search + location.hash);
 </script>
 <style>
   .cover {

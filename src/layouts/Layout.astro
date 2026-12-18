@@ -31,8 +31,7 @@ const links = [
 const path = Astro.url.pathname.replace(/\/*$/, '/');
 const current = (href: string) => {
   if (path === href) return 'page';
-  if (href === '/' && (published || path === '/archive/' || /^\/page\d+\/$/.test(path)))
-    return 'location';
+  if (href === '/' && (published || /^\/page\d+\/$/.test(path))) return 'location';
 };
 const colors = [resolved.light.background, resolved.dark.background];
 ---

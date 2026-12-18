@@ -1,124 +1,306 @@
 ---
-import { ArrowRight, ChevronDown } from '@gravity-ui/icons';
+import { ArrowRotateLeft, Calendar, ChevronDown, LayoutList, ListTimeline } from '@gravity-ui/icons';
 import Layout from '../layouts/Layout.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import TitleText from '../components/TitleText.astro';
 import { posts } from '../lib/posts';
-import { formatDate, tagId, tagHref } from '../lib/format';
+import { formatDate, tagId } from '../lib/format';
 
 const counts = new Map<string, number>();
 for (const post of posts) {
   for (const name of new Set(post.tags)) counts.set(name, (counts.get(name) ?? 0) + 1);
 }
 const tags = [
-  { id: 'all', name: '全部', count: posts.length, href: '#all' },
-  ...Array.from(counts, ([name, count]) => ({ id: tagId(name), name, count, href: tagHref(name) })).sort(
+  { id: 'all', name: '全部', count: posts.length },
+  ...Array.from(counts, ([name, count]) => ({ id: tagId(name), name, count })).sort(
     (a, b) => b.count - a.count,
   ),
 ];
+const months = [...new Set(posts.map((post) => post.date.slice(0, 7)))].sort();
+const years = [...new Set(posts.map((post) => post.date.slice(0, 4)))].map((year) => ({
+  year,
+  articles: posts.filter((post) => post.date.startsWith(year)),
+}));
 ---
 
 <Layout
   title="标签"
-  description={`按主题浏览沨沄的博客，共 ${counts.size} 个标签、${posts.length} 篇文章。`}
+  description={`按标签和日期筛选沨沄的博客文章，共 ${counts.size} 个标签、${posts.length} 篇文章。`}
 >
   <div class="wrap subpage topics">
-    <SectionTitle title="标签索引">
-      共 {counts.size} 个标签
-      <a class="archive-link text-link" href="/archive/">
-        查看归档 <ArrowRight width={16} height={16} aria-hidden="true" />
-      </a>
-    </SectionTitle>
+    <SectionTitle title="标签">共 {counts.size} 个标签</SectionTitle>
 
-    <nav aria-label="按标签筛选文章">
+    <form class="filters js-only" aria-label="筛选文章">
       <button class="skip-link" type="button">
         跳到文章列表
       </button>
-      {tags.map(({ id, href, name, count }) => (
-        <a id={id} href={href} aria-current={id === 'all' ? 'location' : undefined}>
-          <span>{name}</span>
-          <small>{count}</small>
-        </a>
-      ))}
-    </nav>
-
-    <label class="picker js-only">
-      <select aria-label="按标签筛选文章">
+      <nav aria-label="按标签筛选文章">
         {tags.map(({ id, name, count }) => (
-          <option value={id}>
-            {name} · {count} 篇
-          </option>
+          <a
+            id={id}
+            href={'#' + encodeURIComponent(id)}
+            aria-current={id === 'all' ? 'location' : undefined}
+          >
+            <span>{name}</span>
+            <small>{count}</small>
+          </a>
         ))}
-      </select>
-      <ChevronDown width={16} height={16} aria-hidden="true" />
-    </label>
+      </nav>
+
+      <div class="pickers">
+        <label>
+          <select name="tag" aria-label="按标签筛选文章">
+            {tags.map(({ id, name }) => (
+              <option value={id}>{id === 'all' ? '全部标签' : name}</option>
+            ))}
+          </select>
+          <ChevronDown width={16} height={16} aria-hidden="true" />
+        </label>
+        <label>
+          <select name="year" aria-label="按年份筛选文章">
+            <option value="">全部年份</option>
+            {years.map(({ year }) => (
+              <option value={year}>{year} 年</option>
+            ))}
+            <option value="custom" disabled>
+              自选月份
+            </option>
+          </select>
+          <ChevronDown width={16} height={16} aria-hidden="true" />
+        </label>
+      </div>
+
+      <div class="dates">
+        <div class="years" role="group" aria-label="按年份筛选文章">
+          <button type="button" value="">
+            全部年份
+          </button>
+          {years.map(({ year }) => (
+            <button type="button" value={year}>
+              {year}
+            </button>
+          ))}
+        </div>
+        <div class="months" role="group" aria-label="按月份筛选文章">
+          <Calendar width={16} height={16} aria-hidden="true" />
+          {['from', 'to'].map((name, index) => (
+            <>
+              {index > 0 && <span aria-hidden="true">至</span>}
+              <label>
+                <select name={name} aria-label={index ? '结束月份' : '起始月份'}>
+                  {months.map((month, i) => (
+                    <option value={month} selected={i === (index ? months.length - 1 : 0)}>
+                      {month.replace('-', '.')}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown width={14} height={14} aria-hidden="true" />
+              </label>
+            </>
+          ))}
+        </div>
+        <button type="reset" aria-label="重置筛选">
+          <ArrowRotateLeft width={16} height={16} aria-hidden="true" />
+          重置
+        </button>
+      </div>
+    </form>
 
     <section aria-labelledby="topic-name">
-      <div class="results" aria-live="polite" aria-atomic="true">
-        <h2 id="topic-name" tabindex="-1">
-          全部文章
-        </h2>
-        <span id="topic-count">{posts.length} 篇</span>
+      <div class="results">
+        <div aria-live="polite" aria-atomic="true">
+          <h2 id="topic-name" tabindex="-1">
+            全部文章
+          </h2>
+          <span id="topic-count">{posts.length} 篇</span>
+        </div>
+        <div class="views js-only" role="group" aria-label="显示方式">
+          <button type="button" value="list" aria-pressed="true">
+            <LayoutList width={16} height={16} aria-hidden="true" /> 列表
+          </button>
+          <button type="button" value="year" aria-pressed="false">
+            <ListTimeline width={16} height={16} aria-hidden="true" /> 按年
+          </button>
+        </div>
       </div>
-      <ul>
-        {posts.map((post) => (
-          <li data-tags={post.tags.map(tagId).join(' ')}>
-            <a class="entry" href={post.url}>
-              <time datetime={post.date.slice(0, 10)}>{formatDate(post.date)}</time>
-              <span>
-                <TitleText text={post.title} />
-              </span>
-            </a>
-            <div class="related">
-              {post.tags.map((tag) => (
-                <a href={tagHref(tag)}>#{tag}</a>
-              ))}
-            </div>
-          </li>
-        ))}
-      </ul>
+      {years.map(({ year, articles }) => (
+        <div class="year-group" id={'year-' + year}>
+          <h3>
+            {year} <small>{articles.length} 篇</small>
+          </h3>
+          <ul>
+            {articles.map((post) => (
+              <li
+                data-month={post.date.slice(0, 7)}
+                data-tags={[...new Set(post.tags.map(tagId))].join(' ')}
+              >
+                <a class="entry" href={post.url}>
+                  <!-- prettier-ignore -->
+                  <time datetime={post.date.slice(0, 10)}><span>{year}.</span>{formatDate(post.date).slice(5)}</time>
+                  <span>
+                    <TitleText text={post.title} />
+                  </span>
+                </a>
+                <div class="related">
+                  {post.tags.map((tag) => (
+                    <a href={'#' + encodeURIComponent(tagId(tag))}>#{tag}</a>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <p id="no-results" hidden>
+        没有符合条件的文章，试试其他标签或日期。
+      </p>
     </section>
   </div>
 </Layout>
 
 <script>
   const topics = document.querySelector<HTMLElement>('.topics')!;
-  const links = Array.from(topics.querySelectorAll<HTMLAnchorElement>('nav a'));
-  const picker = topics.querySelector('select')!;
+  const form = topics.querySelector('form')!;
+  const tags = Array.from(form.querySelectorAll<HTMLAnchorElement>('nav a'));
+  const years = form.querySelectorAll<HTMLButtonElement>('.years button');
+  const views = topics.querySelectorAll<HTMLButtonElement>('.views button');
+  const tagPicker = form.querySelector<HTMLSelectElement>('[name=tag]')!;
+  const yearPicker = form.querySelector<HTMLSelectElement>('[name=year]')!;
+  const from = form.querySelector<HTMLSelectElement>('[name=from]')!;
+  const to = form.querySelector<HTMLSelectElement>('[name=to]')!;
+  const first = from.options[0].value;
+  const last = to.options[to.options.length - 1].value;
+  const reset = form.querySelector<HTMLButtonElement>('[type=reset]')!;
   const heading = document.getElementById('topic-name')!;
   const count = document.getElementById('topic-count')!;
-  const entries = Array.from(topics.querySelectorAll('li'), (row) => ({
-    row,
-    tags: row.dataset.tags!.split(' '),
+  const empty = document.getElementById('no-results')!;
+  const groups = Array.from(topics.querySelectorAll<HTMLElement>('.year-group'), (group) => ({
+    group,
+    count: group.querySelector('small')!,
+    entries: Array.from(group.querySelectorAll('li'), (row) => ({
+      row,
+      month: row.dataset.month!,
+      tags: row.dataset.tags!.split(' '),
+    })),
   }));
 
+  function readPeriod(params: URLSearchParams) {
+    const valid = (s: string | null) => (s && /^\d{4}-(0[1-9]|1[0-2])$/.test(s) ? s : undefined);
+    const year = params.get('year');
+    const month = valid(params.get('month'));
+    let start = valid(params.get('from')) ?? month ?? valid(year + '-01') ?? first;
+    let end = valid(params.get('to')) ?? month ?? valid(year + '-12') ?? last;
+    // Older homepage links put the newest month first.
+    if (start > end) [start, end] = [end, start];
+    // A year or shared link may start or end in a month with no posts.
+    for (const select of [from, to]) {
+      for (const value of [start, end]) {
+        const options = Array.from(select.options);
+        if (!options.some((option) => option.value === value)) {
+          const next = options.find((option) => option.value > value);
+          select.add(new Option(value.replace('-', '.'), value), next ?? null);
+        }
+      }
+    }
+    from.value = start;
+    to.value = end;
+    const all = start === first && end === last;
+    const fullYear = start.endsWith('-01') && end === start.slice(0, 4) + '-12';
+    const selected = all ? '' : fullYear ? start.slice(0, 4) : 'custom';
+    yearPicker.value = Array.from(yearPicker.options).some((option) => option.value === selected)
+      ? selected
+      : 'custom';
+    years.forEach((button) => button.setAttribute('aria-pressed', String(button.value === selected)));
+    return { start, end, all };
+  }
+
   function filter() {
+    const params = new URLSearchParams(location.search);
+    const period = readPeriod(params);
     let hash = '';
     try {
       hash = decodeURIComponent(location.hash.slice(1)).toLowerCase();
     } catch {}
-    const current = links.find((link) => link.id === hash) ?? links[0];
-    for (const link of links) {
-      if (link === current) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    }
+    const current = tags.find((link) => link.id === hash) ?? tags[0];
+    const all = current === tags[0];
+    const grouped = params.get('view') === 'year' || /^year-\d{4}$/.test(hash);
+    topics.dataset.view = grouped ? 'year' : 'list';
+    views.forEach((button) =>
+      button.setAttribute('aria-pressed', String(button.value === topics.dataset.view)),
+    );
 
-    picker.value = current.id;
-    const all = current === links[0];
-    let matches = 0;
-    for (const { row, tags } of entries) {
-      row.hidden = !all && !tags.includes(current.id);
-      if (!row.hidden) matches++;
+    const counts = new Map<string, number>();
+    let inPeriod = 0;
+    let total = 0;
+    for (const { group, count, entries } of groups) {
+      let matches = 0;
+      for (const entry of entries) {
+        const inRange = entry.month >= period.start && entry.month <= period.end;
+        if (inRange) {
+          inPeriod++;
+          for (const tag of entry.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+        }
+        entry.row.hidden = !inRange || (!all && !entry.tags.includes(current.id));
+        if (!entry.row.hidden) matches++;
+      }
+      group.hidden = matches === 0;
+      count.textContent = matches + ' 篇';
+      total += matches;
     }
-    heading.textContent = all ? '全部文章' : current.querySelector('span')!.textContent;
-    count.textContent = matches + ' 篇';
+    for (const [i, tag] of tags.entries()) {
+      if (tag === current) tag.setAttribute('aria-current', 'location');
+      else tag.removeAttribute('aria-current');
+      const size = i === 0 ? inPeriod : (counts.get(tag.id) ?? 0);
+      tag.toggleAttribute('data-empty', size === 0);
+      tag.querySelector('small')!.textContent = String(size);
+      const name = i === 0 ? '全部标签' : tag.querySelector('span')!.textContent;
+      tagPicker.options[i].textContent = name + ' · ' + size + ' 篇';
+    }
+    tagPicker.value = current.id;
+    const title = period.all ? '全部文章' : '筛选结果';
+    heading.textContent = all ? title : current.querySelector('span')!.textContent;
+    count.textContent = total + ' 篇';
+    empty.hidden = total !== 0;
+    reset.disabled = all && period.all;
   }
 
-  picker.addEventListener('change', () => {
-    location.hash = picker.value;
+  // Keep the tag in the fragment so existing tag links preserve the current date range.
+  function update(changes: Record<string, string>, clearTag = false) {
+    const url = new URL(location.href);
+    for (const [key, value] of Object.entries(changes)) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    if (clearTag || url.hash.startsWith('#year-')) url.hash = '';
+    if (url.href !== location.href) history.pushState(null, '', url);
+    filter();
+  }
+
+  function chooseYear(year: string) {
+    update({ year, month: '', from: '', to: '' });
+  }
+  years.forEach((button) => button.addEventListener('click', () => chooseYear(button.value)));
+  yearPicker.addEventListener('change', () => chooseYear(yearPicker.value));
+  for (const select of [from, to]) {
+    select.addEventListener('change', () => {
+      const [start, end] = [from.value, to.value].sort();
+      if (start === first && end === last) chooseYear('');
+      else update({ from: start, to: end, year: '', month: '' });
+    });
+  }
+  views.forEach((button) =>
+    button.addEventListener('click', () => update({ view: button.value === 'year' ? 'year' : '' })),
+  );
+  form.addEventListener('reset', (event) => {
+    event.preventDefault();
+    update({ year: '', month: '', from: '', to: '' }, true);
   });
-  topics.querySelector('nav button')!.addEventListener('click', () => heading.focus());
+  tagPicker.addEventListener('change', () => {
+    location.hash = tagPicker.value;
+  });
+  form.querySelector('.skip-link')!.addEventListener('click', () => heading.focus());
   window.addEventListener('hashchange', filter);
+  window.addEventListener('popstate', filter);
   window.addEventListener('pageshow', filter);
   filter();
 </script>
@@ -127,49 +309,99 @@ const tags = [
   .topics {
     font-variant-numeric: tabular-nums;
   }
-  .archive-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    margin-inline-start: 0.75rem;
-    padding-block: 0.75rem;
-    margin-block: -0.75rem;
-    color: var(--rufous-soft-foreground);
+  .filters {
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
   }
-  nav {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
-    gap: 0.25rem 1rem;
-    padding-block: clamp(1.5rem, 3vw, 2.5rem);
-  }
-  nav a {
-    display: inline-flex;
-    align-items: baseline;
-    justify-self: start;
-    gap: 0.5rem;
-    min-height: 2.75rem;
-    padding-block: 0.5rem;
-    scroll-margin-top: 85vh;
-    line-height: 1.5;
-    font-size: 1rem;
-  }
-  nav small,
-  .results span,
-  time,
+  nav,
+  .years,
   .related {
-    color: var(--muted);
-    font: 0.8125rem/1.5 var(--folio, var(--font-sans));
+    display: none;
   }
-  nav small {
-    position: relative;
-    top: -0.35em;
-    font-size: 0.75rem;
+  .pickers,
+  .dates,
+  .months,
+  .views,
+  .results,
+  .results > div,
+  .dates button,
+  .views button,
+  label {
+    display: flex;
+    align-items: center;
   }
-  nav a[aria-current] {
-    color: var(--rufous);
+  .pickers,
+  .dates {
+    gap: 1rem;
+    padding-block: 0.5rem;
+  }
+  .dates {
+    border-top: 1px solid var(--border);
+    justify-content: space-between;
+    font-size: 0.875rem;
+  }
+  .pickers label {
+    flex: 1;
+    color: var(--rufous-soft-foreground);
     font-weight: 600;
   }
-  nav a[aria-current] span {
+  .pickers label + label {
+    flex: 0 0 42%;
+    padding-left: 1rem;
+    border-left: 1px solid var(--border);
+  }
+  label {
+    min-width: 0;
+    position: relative;
+  }
+  label :global(svg) {
+    position: absolute;
+    right: 0;
+    pointer-events: none;
+  }
+  select {
+    width: 100%;
+    min-height: 2.75rem;
+    appearance: none;
+    padding-right: 1.25rem;
+    background: var(--background);
+    text-overflow: ellipsis;
+  }
+  option {
+    color: var(--foreground);
+  }
+  .months {
+    gap: 0.625rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .months select {
+    font-family: var(--folio);
+    color: var(--foreground);
+  }
+  .dates button,
+  .views button {
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  button:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+  nav a[data-empty] {
+    color: var(--muted);
+  }
+  nav a[aria-current],
+  .views button[aria-pressed='true'],
+  .years button[aria-pressed='true'] {
+    color: var(--rufous-soft-foreground);
+    font-weight: 600;
+  }
+  nav a[aria-current] span,
+  .views button[aria-pressed='true'],
+  .years button[aria-pressed='true'] {
     text-decoration: underline;
     text-underline-offset: 0.5em;
   }
@@ -178,23 +410,55 @@ const tags = [
   }
   nav a:hover,
   .related a:hover,
-  .entry:hover {
+  .entry:hover,
+  .dates button:enabled:hover,
+  .views button:hover,
+  .months select:hover {
     color: var(--accent);
   }
-  .results,
+  .results {
+    gap: 0.5rem;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.625rem;
+  }
+  .results > div:first-child {
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+  .views {
+    gap: 1rem;
+    font-size: 0.875rem;
+  }
+  h2 {
+    font: 600 clamp(1.375rem, 2.6vw, 2.25rem)/1.35 var(--editorial);
+  }
+  nav small,
+  .results span,
+  h3 small,
+  time,
+  .related {
+    color: var(--muted);
+    font: 0.8125rem/1.5 var(--folio);
+  }
+  h3 {
+    font: 600 clamp(1.625rem, 2.4vw, 2rem)/1.25 var(--editorial);
+    letter-spacing: -0.025em;
+    padding-top: 1.75rem;
+  }
+  h3 small {
+    margin-left: 0.5rem;
+    letter-spacing: normal;
+  }
+  .topics:not([data-view='year']) h3,
+  [data-view='year'] time span {
+    display: none;
+  }
   li {
     display: flex;
     align-items: baseline;
     gap: 1rem;
-  }
-  .results {
-    padding-bottom: 0.875rem;
-    border-bottom: 1px solid var(--rule, var(--foreground));
-  }
-  h2 {
-    font: 600 clamp(1.75rem, 2.6vw, 2.25rem)/1.35 var(--editorial);
-  }
-  li {
     border-bottom: 1px solid var(--border);
   }
   .entry {
@@ -205,56 +469,98 @@ const tags = [
     gap: 0.35rem;
     padding-block: 1rem;
   }
-  .entry span {
+  .entry > span {
     font: 600 clamp(1.0625rem, 1.6vw, 1.375rem)/1.6 var(--editorial);
     text-wrap: balance;
     overflow-wrap: anywhere;
   }
-  .picker,
-  .related {
-    display: none;
+  #no-results {
+    padding-block: 2rem;
+    color: var(--muted);
   }
-  @media (width < 48rem) {
-    :global(.js) nav {
+  @media (width < 24rem) {
+    .pickers {
+      gap: 0.75rem;
+      font-size: 0.9375rem;
+    }
+    .pickers label + label {
+      flex-basis: 6.75rem;
+      padding-left: 0.75rem;
+    }
+    .months {
+      gap: 0.375rem;
+    }
+    .months > :global(svg),
+    .views :global(svg) {
       display: none;
     }
-    .picker {
-      display: flex;
-      position: relative;
-      align-items: center;
-    }
-    select {
-      width: 100%;
-      appearance: none;
-      min-height: 4.25rem;
-      padding: 0.625rem 2rem 0.625rem 0;
-      color: var(--rufous);
-      font-weight: 600;
-      background: var(--background);
-      border-bottom: 1px solid var(--rule, var(--foreground));
-    }
-    option {
-      color: var(--foreground);
-    }
-    .picker :global(svg) {
-      position: absolute;
-      right: 0.25rem;
-      pointer-events: none;
-    }
-    .results {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
+    .dates {
+      gap: 0.5rem;
     }
   }
   @media (min-width: 48rem) {
+    .pickers {
+      display: none;
+    }
     nav {
+      display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.25rem 1rem;
+      padding-block: clamp(1rem, 2vw, 1.75rem);
+    }
+    nav a {
+      display: inline-flex;
+      align-items: baseline;
+      justify-self: start;
+      gap: 0.5rem;
+      min-height: 2.75rem;
+      padding-block: 0.5rem;
+      scroll-margin-top: 85vh;
+      line-height: 1.5;
+    }
+    nav small {
+      position: relative;
+      top: -0.35em;
+      font-size: 0.75rem;
+    }
+    .dates {
+      gap: clamp(1rem, 2.75vw, 2.5rem);
+      flex-wrap: wrap;
+      padding-block: 0.75rem;
+    }
+    .years {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 clamp(1rem, 2.5vw, 2rem);
+    }
+    .years button {
+      font-size: 0.9375rem;
+      color: var(--foreground);
+    }
+    .months {
+      margin-left: auto;
     }
     .entry {
       grid-template-columns: clamp(7rem, 10vw, 9rem) 1fr;
+    }
+    [data-view='year'] .year-group {
+      display: grid;
+      grid-template-columns: clamp(7rem, 10vw, 9rem) 1fr;
+      padding-block: 1rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    h3 {
+      padding-top: 0.875rem;
+    }
+    h3 small {
+      display: block;
+      margin: 0.25rem 0 0;
+    }
+    [data-view='year'] li:not(:has(~ li:not([hidden]))) {
+      border-bottom: none;
+    }
+    [data-view='year'] .entry {
+      grid-template-columns: 4.5rem 1fr;
     }
   }
   @media (min-width: 61rem) {

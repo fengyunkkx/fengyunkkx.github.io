@@ -1,6 +1,6 @@
 // Cache only this static blog. Other projects can share its GitHub Pages origin.
 const CACHE = 'foxgeeker-reading-v1';
-const SHELL = ['/', '/archive/', '/offline/', '/offline.html'];
+const SHELL = ['/', '/tags/', '/archive/', '/offline/', '/offline.html'];
 function pagePath(path) {
   if (path === '/offline.html') return path;
   const route = path.replace(/\/index\.html$/, '/').replace(/\/?$/, '/');
@@ -49,7 +49,7 @@ self.addEventListener('fetch', event => {
   const page = request.mode === 'navigate' && pagePath(url.pathname);
   if (!page && !isAsset(url.pathname)) return;
 
-  // The archive filters run on the client, so query strings share one copy.
+  // Tag and date filters run on the client, so query strings share one copy.
   const key = page || url.pathname;
   const network = fetch(request);
   event.waitUntil(network.then(response => {
