@@ -56,7 +56,10 @@ assert.deepEqual(
 const tags = pages.get('tags/index.html').$;
 assert.equal(tags('h1').text(), '标签');
 assert.equal(tags('#navigation a[aria-current]').attr('href'), '/tags/');
-assert.equal(pages.get('archive/index.html').$('link[rel="canonical"]').attr('href'), '/tags/');
+const archive = load(read('archive/index.html'), { scriptingEnabled: false });
+assert.equal(archive('link[rel="canonical"]').attr('href'), '/tags/');
+assert.equal(archive('a').attr('href'), '/tags/');
+assert.equal(archive('noscript meta[http-equiv="refresh"]').attr('content'), '0;url=/tags/');
 assert.equal(home('.expand a[href="/tags/"]').length, 1);
 assert.equal(tags('li[data-month][data-tags]').length, index.length);
 const months = [...new Set(index.map((post) => post.date.slice(0, 7)))].sort();

@@ -255,7 +255,8 @@ const years = [...new Set(posts.map((post) => post.date.slice(0, 4)))].map((year
           for (const tag of entry.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
         }
         const matchesTopic = source
-          ? entry.row.dataset.publication === source[0] && (!source[1] || entry.row.dataset.access === source[1])
+          ? entry.row.dataset.publication === source[0] &&
+            (!source[1] || entry.row.dataset.access === source[1])
           : all || entry.tags.includes(current.id);
         entry.row.hidden = !inRange || !matchesTopic;
         if (!entry.row.hidden) matches++;
@@ -281,7 +282,8 @@ const years = [...new Set(posts.map((post) => post.date.slice(0, 4)))].map((year
     }
     tagPicker.value = source ? hash : current.id;
     const title = period.all ? '全部文章' : '筛选结果';
-    heading.textContent = source?.join(' · ') ?? (all ? title : current.querySelector('span')!.textContent);
+    heading.textContent =
+      source?.join(' · ') ?? (all ? title : current.querySelector('span')!.textContent);
     count.textContent = total + ' 篇';
     empty.hidden = total !== 0;
     reset.disabled = all && period.all;

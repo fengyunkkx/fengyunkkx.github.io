@@ -1,0 +1,22 @@
+---
+import { siteTitle } from '../lib/format';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>标签 · {siteTitle}</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="/tags/" />
+    <script is:inline>
+      location.replace('/tags/' + location.search + location.hash);
+    </script>
+    <noscript>
+      <meta http-equiv="refresh" content="0;url=/tags/" />
+    </noscript>
+  </head>
+  <body>
+    <a href="/tags/">前往标签页</a>
+  </body>
+</html>
