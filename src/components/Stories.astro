@@ -105,19 +105,27 @@ const clauses = (title: string) => title.split(/(?<=，)(?=.)/u);
   let selected = entries;
   let shown = 0;
 
-  // Grid auto-placement fills the shortest column without moving earlier cards on append.
+  // Offset cards within one grid row. Tiny implicit tracks hit Firefox's grid limit on long feeds.
   if ('ResizeObserver' in window) {
-    const rowHeight = 4;
-    const gap = 48;
-    const sizes = new ResizeObserver((changes) => {
-      for (const { target, contentRect } of changes) {
-        if (!contentRect.height || collection.dataset.view !== 'grid') continue;
-        const rows = Math.ceil((contentRect.height + gap) / rowHeight);
-        (target as HTMLElement).style.setProperty('--rows', String(rows));
-      }
+    const sizes = new ResizeObserver(() => {
+      if (collection.dataset.view !== 'grid') return;
+      const style = getComputedStyle(stories);
+      const columns = Number(style.getPropertyValue('--columns'));
+      if (columns < 2) return;
+
+      const gap = parseFloat(style.rowGap);
+      const offsets = Array<number>(columns).fill(0);
+      const cards = selected.slice(0, shown);
+      // Read all natural heights before placing cards in the shortest available column.
+      const heights = cards.map((card) => card.getBoundingClientRect().height);
+      cards.forEach((card, i) => {
+        const top = Math.min(...offsets);
+        const column = offsets.indexOf(top);
+        card.style.setProperty('--cell', '1 / ' + (column + 1));
+        card.style.setProperty('--offset', top + 'px');
+        offsets[column] = top + heights[i] + gap;
+      });
     });
-    stories.style.setProperty('--row-height', rowHeight + 'px');
-    stories.classList.add('masonry');
     entries.forEach((entry) => sizes.observe(entry));
   }
 
@@ -370,8 +378,10 @@ const clauses = (title: string) => title.split(/(?<=，)(?=.)/u);
     margin-left: auto;
   }
   [data-view='grid'] .stories {
+    --columns: 3;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    align-items: start;
     gap: 3.5rem 2rem;
     margin-top: 2rem;
   }
@@ -380,16 +390,9 @@ const clauses = (title: string) => title.split(/(?<=，)(?=.)/u);
     :global(html):has(#stories[data-view='grid']) {
       overflow-anchor: none;
     }
-    [data-view='grid'] .stories.masonry {
-      grid-auto-rows: var(--row-height);
-      row-gap: 0;
-      align-items: start;
-    }
-    [data-view='grid'] .masonry article {
-      grid-row-end: span var(--rows, 120);
-    }
-    [data-view='grid'] .masonry + .expand {
-      margin-top: 0;
+    [data-view='grid'] article {
+      grid-area: var(--cell, auto);
+      margin-top: var(--offset, 0);
     }
   }
   [data-view='grid'] article {
@@ -432,7 +435,7 @@ const clauses = (title: string) => title.split(/(?<=，)(?=.)/u);
   }
   @media (max-width: 60rem) {
     [data-view='grid'] .stories {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      --columns: 2;
     }
     .collection {
       --date: 4.5rem;
@@ -515,7 +518,7 @@ const clauses = (title: string) => title.split(/(?<=，)(?=.)/u);
   }
   @media (max-width: 35rem) {
     [data-view='grid'] .stories {
-      grid-template-columns: 1fr;
+      --columns: 1;
       gap: 2.625rem;
     }
     [data-view='list'] article {
