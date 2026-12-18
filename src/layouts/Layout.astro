@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import sansUrl from '../../theme/fonts/dm-sans-latin-wght-normal.woff2?url';
 import { resolved } from '../../theme/tokens.json';
 import Offline from '../components/Offline.astro';
 import FoxMark from '../components/FoxMark.astro';
@@ -37,7 +38,10 @@ const colors = [resolved.light.background, resolved.dark.background];
 <html lang="zh-CN" class="light" data-theme="light">
   <head>
     <meta charset="UTF-8" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="preload" href={sansUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/noto-serif-sc-titles.woff2" as="font" type="font/woff2" crossorigin />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content="沨沄极客" />
@@ -58,6 +62,7 @@ const colors = [resolved.light.background, resolved.dark.background];
     <script is:inline define:vars={{ colors }}>
       (() => {
         const root = document.documentElement;
+        root.classList.add('js');
         const prefers = matchMedia('(prefers-color-scheme: dark)');
         function apply() {
           let theme;

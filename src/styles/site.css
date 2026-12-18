@@ -4,13 +4,15 @@
   font-family: 'Noto Serif SC';
   src: url('/fonts/noto-serif-sc-headings.woff2') format('woff2');
   font-weight: 600;
-  font-display: swap;
+  font-display: optional;
+  /* Only 号、年、房、浏、览 are absent from the title subset. Avoid a second font swap. */
+  unicode-range: U+53F7, U+5E74, U+623F, U+6D4F, U+89C8;
 }
 @font-face {
   font-family: 'Journal Serif';
   src: url('/fonts/noto-serif-sc-titles.woff2') format('woff2');
   font-weight: 600;
-  font-display: swap;
+  font-display: optional;
 }
 :root {
   --folio: 'SFMono-Regular', Consolas, 'Liberation Mono', var(--font-sans);
@@ -53,6 +55,7 @@ summary {
   background: var(--accent-soft);
   color: var(--accent-soft-foreground);
 }
+html:not(.js) .js-only,
 [hidden] {
   display: none !important;
 }
