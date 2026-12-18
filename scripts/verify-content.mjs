@@ -8,6 +8,9 @@ import { parse } from 'yaml';
 
 const legacy = process.argv[2];
 const read = (...path) => readFileSync(join(...path), 'utf8');
+const localImages = JSON.parse(read('src', 'data', 'local-images.json'));
+const expectedMedia = (url) => normalizeURL(localImages[url]?.src ?? url);
+const localSources = new Set(Object.values(localImages).map(image => image.src));
 const attrs = (nodes, attr) => nodes.toArray().map(node => node.attribs[attr]);
 const source = readdirSync('_posts').filter(name => name.endsWith('.md'));
 const urls = new Set();
@@ -44,7 +47,7 @@ function compareArticle(url, $, body) {
   }
   assert.equal(normalizeText(body.text()), normalizeText(old.text()), 'Body differs at ' + url);
   assert.deepEqual(attrs(body.find('img,source'), 'src').map(normalizeURL),
-    attrs(old.find('img,source'), 'src').map(normalizeURL), 'Media differs at ' + url);
+    attrs(old.find('img,source'), 'src').map(expectedMedia), 'Media differs at ' + url);
   const code = el => el.find('pre code').toArray().map(node => $(node).text());
   assert.deepEqual(code(body), code(old), 'Code sample differs at ' + url);
   const links = new Set(attrs(body.find('a[href]'), 'href').map(normalizeURL));
@@ -56,7 +59,9 @@ function compareArticle(url, $, body) {
 for (const name of source) {
   const raw = read('_posts', name);
   if (legacy) {
-    assert.equal(raw, read(legacy, '..', '_posts', name), 'Modified source ' + name);
+    // Older Windows checkouts may mix LF and CRLF for the same Git blob.
+    assert.equal(raw.replaceAll('\r\n', '\n'), read(legacy, '..', '_posts', name).replaceAll('\r\n', '\n'),
+      'Modified source ' + name);
   }
   const metadata = parse(raw.split(/^---\s*$/m)[1]);
   const date = String(metadata.date).split(/[ T]/)[0].split('-').map(n => n.padStart(2, '0')).join('/');
@@ -69,6 +74,10 @@ for (const name of source) {
   assert.equal(body.length, 1, 'Missing article ' + url);
   assert.ok(body.text().trim(), 'Empty article ' + url);
   assert.equal(body.find('h1').length, 0, 'Duplicate heading ' + url);
+  for (const src of attrs(body.find('img[src]'), 'src')) {
+    assert.ok(!localImages[src], 'Unresolved remote image ' + src);
+    localSources.delete(src);
+  }
   assert.equal(body.find('h2,h3,h4,h5,h6').not('[id]').length, 0, 'Missing heading ID ' + url);
   if (legacy) compareArticle(url, $, body);
   counts.articles++;
@@ -77,6 +86,7 @@ for (const name of source) {
   counts.codeBlocks += body.find('pre code').length;
 }
 
+assert.deepEqual([...localSources], [], 'Unused local image copies');
 const feed = load(read('dist', 'feed.xml'), { xml: true });
 counts.feedEntries = feed('item').length;
 assert.ok(urls.size > 0, 'No posts found');

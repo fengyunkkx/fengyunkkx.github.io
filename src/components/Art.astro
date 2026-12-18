@@ -17,12 +17,12 @@ const editions: Record<string, string> = {
   'This-new-Windows-software-may-be-your-favorite-weapon-Quicker': 'bolt',
 };
 const plate = editions[post.url.split('/').at(-2)!] ?? 'book';
-const hasCover = post.image?.startsWith('/img/');
+const hasCover = post.cover?.startsWith('/img/');
 const branch = 'branch' + index;
 ---
 
 {hasCover ? (
-  <img src={post.image} width="400" height="240" loading="lazy" decoding="async" alt="" />
+  <img src={post.cover} width="400" height="240" loading="lazy" decoding="async" alt="" />
 ) : (
   <svg
     class={plate}

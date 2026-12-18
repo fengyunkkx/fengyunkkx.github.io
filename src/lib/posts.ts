@@ -4,6 +4,9 @@ import { load } from 'cheerio';
 import MarkdownIt, { type PluginSimple } from 'markdown-it';
 import footnote from 'markdown-it-footnote';
 import { parse } from 'yaml';
+import localImages from '../data/local-images.json';
+
+const imageCopies = new Map(Object.entries(localImages));
 
 export interface Heading {
   depth: number;
@@ -24,6 +27,7 @@ export interface Post {
   excerpt: string;
   headings: Heading[];
   readingTime: number;
+  cover?: string;
   image?: string;
 }
 
@@ -79,6 +83,11 @@ function render(source: string, title?: string) {
       .replace(/^https:\/utgd\.net/, 'https://utgd.net')
       .replace(/^(?:weibo|sspai)\.com(?:\/|$)/i, 'https://$&');
     $(node).attr(key, href);
+  });
+  // Apply the same local copies to raw HTML figures, Markdown images and the feed.
+  $('img[src]').each((_, node) => {
+    const copy = imageCopies.get(node.attribs.src);
+    if (copy) $(node).attr({ src: copy.src, width: String(copy.width), height: String(copy.height) });
   });
   $('img').attr({ loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' });
   $('video').attr('preload', 'metadata');
@@ -137,6 +146,8 @@ function parsePost(path: string, source: string): Post {
     year + '-' + month.padStart(2, '0') + '-' + day.padStart(2, '0') + 'T' + time + 'Z',
   ).toISOString();
   const body = render(source.slice(header[0].length), meta.title);
+  // A locally archived screenshot is useful for sharing, but isn't a cover.
+  const headerImage = cover(meta['header-img']);
   return {
     ...body,
     title: meta.title,
@@ -145,7 +156,8 @@ function parsePost(path: string, source: string): Post {
     date,
     url: '/' + date.slice(0, 10).replaceAll('-', '/') + '/' + file[1] + '/',
     tags: meta.tags,
-    image: cover(meta['header-img']) ?? body.image,
+    cover: headerImage,
+    image: headerImage ?? body.image,
   };
 }
 
