@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, ArrowUpRight, ChevronDown, Comments, Envelope, LogoGithub } from '@gravity-ui/icons';
+import { ArrowRight, ArrowUpRight, Envelope, LogoGithub } from '@gravity-ui/icons';
 import Layout from '../layouts/Layout.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import zh from '../content/about/zh.md?raw';
@@ -71,44 +71,6 @@ const friends = [
           ))}
         </section>
       </aside>
-
-      <details id="guestbook">
-        <summary>
-          <Comments width={18} height={18} aria-hidden="true" />
-          <span class="chinese">留言</span>
-          <span class="english" lang="en">
-            Comments
-          </span>
-          <small>LiveRe</small>
-          <span class="chevron">
-            <ChevronDown width={16} height={16} aria-hidden="true" />
-          </span>
-        </summary>
-        <noscript>为正常使用来必力评论功能请激活 JavaScript</noscript>
-        <div role="status">
-          <p id="loading" hidden>
-            <span class="chinese">正在加载留言…</span>
-            <span class="english" lang="en">
-              Loading comments…
-            </span>
-          </p>
-          <p id="failed" hidden>
-            <span class="chinese">
-              暂时无法加载留言。可以<a href={'mailto:' + email}>发邮件给我</a>，或
-            </span>
-            <span class="english" lang="en">
-              Comments are unavailable. <a href={'mailto:' + email}>Email me</a> or{' '}
-            </span>
-            <button type="button">
-              <span class="chinese">重试</span>
-              <span class="english" lang="en">
-                try again
-              </span>
-            </button>
-          </p>
-        </div>
-        <div id="lv-container" data-id="city" data-uid="MTAyMC8zNjYyNC8xMzE1OQ=="></div>
-      </details>
     </div>
   </div>
 </Layout>
@@ -124,45 +86,6 @@ const friends = [
   }
   syncLanguage();
   window.addEventListener('hashchange', syncLanguage);
-
-  // Load the original guestbook only on demand. Its embed script can succeed
-  // while the comment widget itself is blocked, so wait for LiveRe's callback.
-  const book = document.querySelector<HTMLDetailsElement>('#guestbook')!;
-  const loading = book.querySelector<HTMLElement>('#loading')!;
-  const failed = book.querySelector<HTMLElement>('#failed')!;
-  function loadComments() {
-    loading.hidden = false;
-    failed.hidden = true;
-    const script = document.createElement('script');
-    function unavailable() {
-      loading.hidden = true;
-      failed.hidden = false;
-      script.remove();
-    }
-    const timeout = window.setTimeout(unavailable, 10000);
-    Object.assign(window, {
-      livereHooks: {
-        loaded() {
-          clearTimeout(timeout);
-          loading.hidden = failed.hidden = true;
-        },
-      },
-    });
-    script.onerror = () => {
-      clearTimeout(timeout);
-      unavailable();
-    };
-    script.src = 'https://cdn-city.livere.com/js/embed.dist.js';
-    script.async = true;
-    document.head.append(script);
-  }
-  function onOpen() {
-    if (!book.open) return;
-    book.removeEventListener('toggle', onOpen);
-    loadComments();
-  }
-  book.addEventListener('toggle', onOpen);
-  failed.querySelector('button')!.addEventListener('click', loadComments);
 </script>
 
 <style>
@@ -234,14 +157,11 @@ const friends = [
     padding-bottom: 0.75rem;
     border-bottom: 1px solid var(--rule, var(--foreground));
   }
-  aside a,
-  summary {
+  aside a {
     display: flex;
     align-items: center;
     gap: 0.75rem;
     min-height: 2.75rem;
-  }
-  aside a {
     border-bottom: 1px solid var(--border);
   }
   aside a :global(svg) {
@@ -249,54 +169,6 @@ const friends = [
   }
   .friends a {
     justify-content: space-between;
-  }
-  details {
-    border-block: 1px solid var(--rule, var(--foreground));
-    padding-block: 0.75rem;
-  }
-  summary {
-    cursor: pointer;
-    list-style: none;
-    font-weight: 600;
-  }
-  summary::-webkit-details-marker {
-    display: none;
-  }
-  summary small {
-    font-weight: 400;
-    color: var(--muted);
-  }
-  .chevron {
-    margin-inline-start: auto;
-    transition: transform 180ms ease-out;
-  }
-  details[open] .chevron {
-    transform: rotate(180deg);
-  }
-  details p {
-    margin-block: calc(var(--spacing) * 4);
-    color: var(--muted);
-  }
-  details a,
-  details button {
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-  details button {
-    cursor: pointer;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .chevron {
-      transition: none;
-    }
-  }
-  @media (pointer: coarse) {
-    aside a,
-    summary,
-    details button {
-      min-height: calc(var(--spacing) * 11);
-    }
   }
   @media (min-width: 37rem) and (max-width: 52.99rem) {
     aside {
@@ -307,10 +179,6 @@ const friends = [
     .columns {
       grid-template-columns: minmax(0, 46rem) minmax(14rem, 1fr);
       padding-left: clamp(0rem, 12vw - 7rem, 5rem);
-    }
-    aside {
-      grid-column: 2;
-      grid-row: 1 / 3;
     }
     .languages {
       margin-top: -0.5rem;
