@@ -21,7 +21,6 @@ const rss = new Map(feed('item').toArray().map(el => [
   load(feed(el).children('description').text(), {}, false),
 ]));
 assert.deepEqual([...rss.keys()], entries.slice(0, 10).map(item => item.url));
-const archive = load(dist('archive/index.html'));
 const topics = load(dist('tags/index.html'));
 const ids = new Set();
 const media = new Set();
@@ -36,7 +35,8 @@ for (const file of readdirSync('_posts').filter(file => /^\d{4}-\d\d-\d\d-untag-
   const label = id === 20425 ? 'UNTAG 摘要' : paid ? 'UNTAG 试读' : 'UNTAG';
   assert(tags[0] === label && tags.includes('UNTAG'), url);
   counts[id === 20425 ? 'summary' : paid ? 'preview' : 'full']++;
-  for (const index of [archive, topics]) assert.equal(index('a.entry[href="' + url + '"]').length, 1, url);
+  const listing = topics('li[data-publication="UNTAG"] a.entry[href="' + url + '"]');
+  assert.equal(listing.length, 1, url);
   const $ = load(dist(url + 'index.html'));
   const content = $('[data-post-content]');
   assert.equal($('.credits .access-label').text(), id === 20425 ? '摘要' : paid ? '试读' : '', url);

@@ -20,6 +20,7 @@ for (const file of files) {
 }
 let references = 0;
 for (const [file, { $ }] of pages) {
+  assert.equal($('a[href="/archive/"]').length, 0, file + ' links to the old archive');
   for (const el of $('a[href],link[href],img[src],video[src],source[src],script[src]')) {
     const ref = el.attribs.href || el.attribs.src;
     if (!ref) continue;
@@ -42,12 +43,35 @@ const home = pages.get('index.html').$;
 assert.equal(home('title').text(), '沨沄的博客');
 assert.equal(home('h1').text(), '沨沄的博客');
 assert.equal(home('.brand span').text(), '沨沄的博客');
+assert.deepEqual(
+  home('#navigation a')
+    .toArray()
+    .map((link) => [home(link).text().trim(), link.attribs.href]),
+  [
+    ['文章', '/'],
+    ['标签', '/tags/'],
+    ['关于', '/about/'],
+  ],
+);
+const tags = pages.get('tags/index.html').$;
+assert.equal(tags('h1').text(), '标签');
+assert.equal(tags('#navigation a[aria-current]').attr('href'), '/tags/');
+assert.equal(pages.get('archive/index.html').$('link[rel="canonical"]').attr('href'), '/tags/');
+assert.equal(home('.expand a[href="/tags/"]').length, 1);
+assert.equal(tags('li[data-month][data-tags]').length, index.length);
+const months = [...new Set(index.map((post) => post.date.slice(0, 7)))].sort();
+for (const name of ['from', 'to']) {
+  assert.deepEqual(
+    tags(`select[name="${name}"] option`)
+      .toArray()
+      .map((el) => el.attribs.value),
+    months,
+  );
+}
 assert.equal(home('.personal').text().trim(), 'Fengyun');
 assert.equal(home('button.drift[aria-label="随机读一篇"]').length, 1);
 assert.equal(index.length, home('a.story-link').length);
 const bySlug = JSON.parse(readFileSync('src/data/post-topics.json', 'utf8'));
-const tagPage = pages.get('tags/index.html').$;
-const archive = pages.get('archive/index.html').$;
 const curated = index.filter(post => Object.hasOwn(bySlug, post.url.split('/').at(-2)));
 assert.equal(curated.length, Object.keys(bySlug).length, 'Unknown topic mapping');
 assert.equal(new Set(curated.map(entry => entry.title)).size, curated.length, 'Duplicate edition');
@@ -61,16 +85,21 @@ for (const [i, post] of index.entries()) {
   }
   assert(!post.tags.some(t => /试读|少数派|UNTAG|会员|付费|Power\+/.test(t)), post.url);
   assert.equal(row.find('.access-label').text(), post.access ?? '', post.url);
-  for (const listing of [tagPage, archive]) {
-    const link = listing('a.entry[href="' + post.url + '"]');
-    assert.equal(link.length, 1, post.url);
-    assert.equal(link.find('.access-label').text(), post.access ?? '', post.url);
-  }
   assert.equal(row.attr('data-year'), post.date.slice(0, 4));
   assert.equal(row.find('time').attr('datetime'), post.date.slice(0, 10));
   assert.equal(row.find('a.story-link').text(), post.title);
   assert.equal(row.find('a.story-link').attr('href'), post.url);
   assert.equal(row.find('.preview > :is(img,svg)').length, 1, 'Missing cover for ' + post.url);
+  const entry = tags('li[data-month]').eq(i);
+  assert.equal(entry.find('a.entry').length, 1, post.url);
+  assert.equal(entry.find('.entry').attr('href'), post.url);
+  assert.equal(entry.find('.entry .access-label').text(), post.access ?? '', post.url);
+  assert.equal(entry.attr('data-access'), post.access, post.url);
+  assert.equal(entry.attr('data-month'), post.date.slice(0, 7));
+  assert.equal(entry.closest('.year-group').attr('id'), 'year-' + post.date.slice(0, 4));
+  for (const id of entry.attr('data-tags').split(' ').filter(Boolean)) {
+    assert.ok(pages.get('tags/index.html').ids.has(id), 'Missing tag ' + id);
+  }
 }
 for (const post of index) {
   const path = post.url.slice(1) + 'index.html';

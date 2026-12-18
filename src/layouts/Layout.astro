@@ -24,13 +24,15 @@ const {
 } = Astro.props;
 const pageTitle = title ? title + ' · ' + siteTitle : siteTitle;
 const links = [
-  ['/', '首页'],
-  ['/archive/', '归档'],
+  ['/', '文章'],
   ['/tags/', '标签'],
   ['/about/', '关于'],
 ];
 const path = Astro.url.pathname.replace(/\/*$/, '/');
-const current = (href: string) => path === href || (href === '/' && /^\/page\d+\/$/.test(path));
+const current = (href: string) => {
+  if (path === href) return 'page';
+  if (href === '/' && (published || /^\/page\d+\/$/.test(path))) return 'location';
+};
 const colors = [resolved.light.background, resolved.dark.background];
 ---
 
@@ -41,7 +43,13 @@ const colors = [resolved.light.background, resolved.dark.background];
     <meta name="color-scheme" content="light dark" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="preload" href={sansUrl} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/noto-serif-sc-titles.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="/fonts/noto-serif-sc-titles.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content="沨沄极客" />
@@ -85,7 +93,7 @@ const colors = [resolved.light.background, resolved.dark.background];
     </script>
     <noscript>
       <style is:global is:inline>
-        .tools {
+        .topbar .tools {
           display: none;
         }
         .mast .topbar nav {
@@ -116,7 +124,7 @@ const colors = [resolved.light.background, resolved.dark.background];
         </a>
         <nav id="navigation" aria-label="主导航">
           {links.map(([href, label]) => (
-            <a href={href} aria-current={current(href) ? 'page' : undefined}>
+            <a href={href} aria-current={current(href)}>
               {label}
             </a>
           ))}
