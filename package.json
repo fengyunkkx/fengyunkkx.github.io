@@ -1,31 +1,50 @@
 {
-    "name": "fox-blog",
-    "title": "Fox blog",
-    "author": "Fox <fengyunkkx@qq.com>",
-    "version": "1.7.2",
-    "homepage": "http://fengyunkkx.github.io",
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/fengyunkkx/fengyunkkx.github.io"
-    },
-    "bugs": "https://github.com/fengyunkkx/fengyunkkx.github.io",
-    "devDependencies": {
-        "grunt": "^1.6.1",
-        "grunt-contrib-less": "^3.0.0",
-        "grunt-contrib-watch": "^1.1.0",
-        "grunt-banner": "^0.6.0",
-        "grunt-contrib-uglify": "^5.2.2"
-    },
-    "scripts": {
-        "preview": "cd _site; python -m SimpleHTTPServer 8020",
-        "py3view": "cd _site; python3 -m http.server 8020",
-        "watch": "grunt watch & npm run preview & jekyll serve -w",
-        "py3wa": "grunt watch & npm run py3view & jekyll serve -w",
-        "boil": "git push boilerplate boilerplate:master",
-        "push": "git push origin master --tag",
-        "cafe": "git co gitcafe-pages; git merge master; git push gitcafe gitcafe-pages:gitcafe-pages --tag; git co master;"
-    },
-    "overrides": {
-        "minimatch": "^3.1.4"
-    }
+  "name": "foxgeeker-blog",
+  "type": "module",
+  "private": true,
+  "version": "2.0.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "astro check",
+    "preview": "astro preview",
+    "icons": "node scripts/generate-icons.mjs",
+    "test": "npm run check && npm run build && npm run verify",
+    "verify": "node scripts/verify-content.mjs && node scripts/verify-directories.mjs && node scripts/verify-site.mjs",
+    "format": "prettier --write \"src/**/*.{astro,tsx,ts,css}\""
+  },
+  "dependencies": {
+    "@astrojs/react": "5.0.7",
+    "@gravity-ui/icons": "2.23.1",
+    "@heroui/react": "3.2.7",
+    "@heroui/styles": "3.2.7",
+    "astro": "6.4.8",
+    "cheerio": "^1.1.2",
+    "markdown-it": "^14.1.0",
+    "markdown-it-footnote": "^4.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "sharp": "^0.34.5",
+    "yaml": "^2.8.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@tailwindcss/vite": "4.3.4",
+    "@types/markdown-it": "^14.1.2",
+    "@types/markdown-it-footnote": "^3.0.4",
+    "@types/node": "^22.17.1",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "tailwindcss": "4.3.4",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.8"
+  },
+  "overrides": {
+    "unifont": "0.7.4"
+  }
 }

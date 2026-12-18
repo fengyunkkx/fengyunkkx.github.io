@@ -1,0 +1,135 @@
+---
+import { ArrowUpRight, Magnifier, Xmark } from '@gravity-ui/icons';
+
+interface Props {
+  web?: boolean;
+  placeholder: string;
+}
+const { web = false, placeholder } = Astro.props;
+---
+
+<form
+  class="directory-search"
+  role="search"
+  aria-label={placeholder}
+  action={web ? 'https://google.com/search' : undefined}
+  target={web ? '_blank' : undefined}
+  {...{ rel: 'noopener noreferrer' }}
+  data-search-mode={web ? 'web' : 'filter'}
+>
+  <div class="search-field__group min-w-0 grow">
+    <Magnifier width={16} height={16} className="search-field__search-icon" aria-hidden="true" />
+    <input
+      class="search-field__input min-w-0 placeholder:text-muted"
+      aria-label={placeholder}
+      type="search"
+      name="q"
+      autocomplete="off"
+      placeholder={placeholder}
+    />
+    <button class="clear" type="button" aria-label="清空搜索" hidden>
+      <Xmark width={16} height={16} aria-hidden="true" />
+    </button>
+  </div>
+  {web && (
+    <button type="submit" class="button button--primary">
+      Google <ArrowUpRight width={16} height={16} aria-hidden="true" />
+    </button>
+  )}
+  <output class="text-muted text-sm" aria-live="polite" hidden></output>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[data-search-mode]');
+  if (form) {
+    const input = form.querySelector('input')!;
+    const clear = form.querySelector<HTMLButtonElement>('.clear')!;
+    const output = form.querySelector('output')!;
+    const web = form.dataset.searchMode === 'web';
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-engine]')];
+    const sections = [...document.querySelectorAll<HTMLElement>('[data-filter-section]')].map(
+      (section) => ({
+        section,
+        index: document.querySelector<HTMLAnchorElement>(
+          `[data-directory-index] a[href="#${section.id}"]`,
+        ),
+        items: [...section.querySelectorAll<HTMLElement>('[data-filter-item]')].map((item) => ({
+          item,
+          text: [
+            section.querySelector('h2')?.textContent,
+            item.textContent,
+            item.querySelector('a')?.href,
+          ]
+            .join(' ')
+            .toLowerCase(),
+        })),
+      }),
+    );
+
+    function update() {
+      const value = input.value.trim();
+      clear.hidden = !input.value;
+      if (web) {
+        // Real links keep keyboard activation, middle click and "open in new tab" working.
+        for (const link of links) {
+          link.href = value
+            ? link.dataset.engine!.replaceAll('%keyword%', encodeURIComponent(value))
+            : link.dataset.home!;
+        }
+        return;
+      }
+      const query = value.toLowerCase();
+      let total = 0;
+      for (const { section, index, items } of sections) {
+        let matches = 0;
+        for (const { item, text } of items) {
+          item.hidden = !text.includes(query);
+          if (!item.hidden) matches++;
+        }
+        section.hidden = matches === 0;
+        if (index) index.hidden = section.hidden;
+        total += matches;
+      }
+      output.hidden = !value;
+      output.textContent = total ? `找到 ${total} 个结果` : '没有找到匹配的结果，可以试试其他关键词。';
+    }
+
+    if (!web) form.addEventListener('submit', (event) => event.preventDefault());
+    clear.addEventListener('click', () => {
+      input.value = '';
+      update();
+      input.focus();
+    });
+    input.addEventListener('input', update);
+    window.addEventListener('pageshow', update);
+    update();
+  }
+</script>
+
+<style>
+  .directory-search {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: calc(var(--spacing) * 3);
+    max-width: 40rem;
+  }
+  .directory-search > div {
+    flex-basis: 8rem;
+  }
+  .directory-search > output {
+    width: 100%;
+  }
+  .clear {
+    display: inline-grid;
+    place-items: center;
+    width: calc(var(--spacing) * 8);
+    height: calc(var(--spacing) * 8);
+    margin-right: var(--spacing);
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .clear:hover {
+    color: var(--foreground);
+  }
+</style>

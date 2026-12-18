@@ -1,0 +1,86 @@
+---
+import { Globe } from '@gravity-ui/icons';
+import Directory from '../components/Directory.astro';
+import DirectorySearch from '../components/DirectorySearch.astro';
+import engines from '../data/directories/engines.json';
+import sites from '../data/directories/sites.json';
+
+const search: Record<string, { home: string; search: string }> = engines;
+const groups = sites.map((group, i) => ({ ...group, id: 'sites-' + i }));
+---
+
+<Directory
+  title="My Index"
+  description="输入关键词，然后点网站，即在那个网站里搜索。按回车直接搜索 Google。"
+  sections={groups}
+>
+  <DirectorySearch slot="search" web placeholder="输入关键词" />
+  {groups.map(({ id, title, entries }) => (
+    <section class="directory-group" id={id}>
+      <h2>{title}</h2>
+      <ul>
+        {entries.map(({ name, engine, icon }) => (
+          <li>
+            <a
+              href={search[engine].home}
+              data-home={search[engine].home}
+              data-engine={search[engine].search}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {icon ? (
+                <img
+                  width="22"
+                  height="22"
+                  loading="lazy"
+                  decoding="async"
+                  src={'/myindex/icon/' + icon}
+                  alt=""
+                />
+              ) : (
+                <Globe width={18} height={18} aria-hidden="true" />
+              )}
+              <span>{name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Directory>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    gap: var(--spacing) calc(var(--spacing) * 2);
+  }
+  a {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 2.5);
+    min-height: calc(var(--spacing) * 12);
+    padding: calc(var(--spacing) * 2);
+    color: var(--foreground);
+    font-size: 0.9375rem;
+    text-decoration: none;
+    border-radius: var(--radius);
+    line-height: 1.5;
+  }
+  a:hover,
+  a:focus-visible {
+    background: var(--secondary-hover);
+    color: var(--secondary-foreground);
+  }
+  img {
+    width: 1.375rem;
+    height: 1.375rem;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  @media (min-width: 40rem) {
+    ul {
+      grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    }
+  }
+</style>

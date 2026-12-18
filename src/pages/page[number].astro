@@ -1,0 +1,131 @@
+---
+import { ArrowLeft, ArrowRight } from '@gravity-ui/icons';
+import Layout from '../layouts/Layout.astro';
+import { formatDate, tagHref } from '../lib/format';
+import { posts, type Post } from '../lib/posts';
+
+export function getStaticPaths() {
+  const size = 10;
+  const pages = Math.ceil(posts.length / size);
+  return Array.from({ length: pages - 1 }, (_, i) => {
+    const number = i + 2;
+    const articles = posts.slice((number - 1) * size, number * size);
+    return { params: { number: String(number) }, props: { number, pages, articles } };
+  });
+}
+
+interface Props {
+  number: number;
+  pages: number;
+  articles: Post[];
+}
+const { number, pages, articles } = Astro.props;
+const previous = number === 2 ? '/#notes' : '/page' + (number - 1) + '/';
+---
+
+<Layout title={'文章 · 第 ' + number + ' 页'}>
+  <div class="wrap subpage series">
+    <div class="title">
+      <h1 class="page-heading">文章</h1>
+      <span>
+        第 {number} 页，共 {pages} 页
+      </span>
+      <a class="text-link" href="/archive/">
+        查看归档 <ArrowRight width={16} height={16} aria-hidden="true" />
+      </a>
+    </div>
+    {articles.map((post) => (
+      <article>
+        <time datetime={post.date.slice(0, 10)}>{formatDate(post.date)}</time>
+        <h2>
+          <a href={post.url}>{post.title}</a>
+        </h2>
+        <a class="topic" href={tagHref(post.tags[0])}>
+          {post.tags[0]}
+        </a>
+      </article>
+    ))}
+    <nav aria-label="文章分页">
+      <a class="text-link" href={previous} rel="prev">
+        <ArrowLeft width={16} height={16} aria-hidden="true" />
+        上一页
+      </a>
+      {number < pages && (
+        <a class="text-link" href={'/page' + (number + 1) + '/'} rel="next">
+          下一页
+          <ArrowRight width={16} height={16} aria-hidden="true" />
+        </a>
+      )}
+    </nav>
+  </div>
+</Layout>
+<style>
+  .series {
+    max-width: 56rem;
+  }
+  .title,
+  .title a,
+  nav,
+  nav a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .title {
+    gap: 1rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .title span,
+  time {
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+  .title a {
+    margin-left: auto;
+    font-size: 0.875rem;
+  }
+  article {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    flex-wrap: wrap;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--separator);
+  }
+  h2 {
+    font-weight: 500;
+    font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
+    flex: 1 0 100%;
+    order: 1;
+    text-wrap: pretty;
+  }
+  .topic {
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  h2 a:hover,
+  .topic:hover {
+    color: var(--accent);
+  }
+  nav {
+    justify-content: space-between;
+    padding-top: 2rem;
+  }
+  nav a {
+    min-height: 2.75rem;
+    font-size: 0.9375rem;
+  }
+  @media (min-width: 40rem) {
+    article {
+      flex-wrap: nowrap;
+      column-gap: 2rem;
+    }
+    h2 {
+      flex: 1;
+      order: 0;
+    }
+  }
+</style>

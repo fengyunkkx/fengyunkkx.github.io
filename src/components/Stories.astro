@@ -1,0 +1,404 @@
+---
+import {
+  ArrowRight,
+  Calendar,
+  ChevronDown,
+  LayoutCellsLarge,
+  LayoutList,
+  Clock,
+} from '@gravity-ui/icons';
+import { formatDate, tagHref } from '../lib/format';
+import type { Post } from '../lib/posts';
+import Art from './Art.astro';
+interface Props {
+  posts: Post[];
+}
+const { posts } = Astro.props;
+const years = Array.from(new Set(posts.map((p) => p.date.slice(0, 4))));
+---
+
+<section id="notes">
+  <div class="section-bar">
+    <h2 class="editorial" id="list-heading">
+      最新文章
+    </h2>
+    <span aria-live="polite" class="count">
+      {posts.length} 篇
+    </span>
+    <div class="options" hidden>
+      <label class="year">
+        <Calendar width={16} height={16} aria-hidden="true" />
+        <select aria-label="按年份筛选文章">
+          <option value="">全部年份</option>
+          {years.map((year) => (
+            <option value={year}>{year} 年</option>
+          ))}
+        </select>
+        <ChevronDown width={14} height={14} aria-hidden="true" />
+      </label>
+      <div role="group" aria-label="显示方式" class="switcher">
+        <button class="icon" aria-pressed="true" aria-label="列表视图" title="列表视图" data-mode="list">
+          <LayoutList width={18} height={18} aria-hidden="true" />
+        </button>
+        <button class="icon" aria-pressed="false" aria-label="网格视图" title="网格视图" data-mode="grid">
+          <LayoutCellsLarge width={18} height={18} aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="stories" data-view="list">
+    {posts.map((post, i) => (
+      <article data-year={post.date.slice(0, 4)}>
+        <div class="preview">
+          <Art post={post} index={i} />
+        </div>
+        <div class="story">
+          <div class="meta">
+            <time datetime={post.date}>{formatDate(post.date)}</time>
+            <span class="duration">
+              <Clock width={14} height={14} aria-hidden="true" />
+              {post.readingTime} 分钟
+            </span>
+            <a href={tagHref(post.tags[0])}>{post.tags[0]}</a>
+          </div>
+          <h3>
+            <a class="story-link" href={post.url}>
+              {post.title}
+            </a>
+          </h3>
+          <p>{post.excerpt}</p>
+        </div>
+        <span class="open">
+          <ArrowRight width={20} height={20} aria-hidden="true" />
+        </span>
+      </article>
+    ))}
+  </div>
+  <div class="expand">
+    <button hidden id="more" class="button button--outline">
+      加载更多
+      <ChevronDown width={16} height={16} aria-hidden="true" />
+    </button>
+    <a class="all" href="/archive/">
+      查看归档 <ArrowRight width={16} height={16} aria-hidden="true" />
+    </a>
+  </div>
+</section>
+<script>
+  const collection = document.querySelector<HTMLElement>('.stories')!;
+  const selector = document.querySelector<HTMLSelectElement>('.year select')!;
+  const cards = Array.from(collection.querySelectorAll('article'));
+  const viewButtons = document.querySelectorAll<HTMLButtonElement>('.switcher button');
+  const more = document.querySelector<HTMLButtonElement>('#more')!;
+  const counter = document.querySelector('.count')!;
+  const heading = document.querySelector('#list-heading')!;
+  document.querySelector<HTMLElement>('.options')!.hidden = false;
+  const batch = 10;
+  let limit = batch;
+  function apply() {
+    const matches = cards.filter((card) => !selector.value || card.dataset.year === selector.value);
+    const shown = new Set(matches.slice(0, limit));
+    cards.forEach((card) => (card.hidden = !shown.has(card)));
+    counter.textContent = matches.length + ' 篇';
+    heading.textContent = selector.value ? selector.value + ' 年' : '最新文章';
+    more.hidden = matches.length <= limit;
+  }
+  function setMode(mode: string) {
+    collection.dataset.view = mode;
+    viewButtons.forEach((item) => item.setAttribute('aria-pressed', String(mode === item.dataset.mode)));
+  }
+  selector.addEventListener('change', () => {
+    limit = batch;
+    apply();
+  });
+  more.addEventListener('click', () => {
+    const first = cards.filter(
+      (c) => c.hidden && (!selector.value || c.dataset.year === selector.value),
+    )[0];
+    limit += batch;
+    apply();
+    first?.querySelector<HTMLElement>('h3 a')?.focus({ preventScroll: true });
+  });
+  viewButtons.forEach((button) =>
+    button.addEventListener('click', () => {
+      const mode = button.dataset.mode!;
+      setMode(mode);
+      try {
+        localStorage.setItem('fox-view', mode);
+      } catch {}
+    }),
+  );
+  try {
+    if (localStorage.getItem('fox-view') === 'grid') setMode('grid');
+  } catch {}
+  apply();
+  window.addEventListener('pageshow', apply);
+</script>
+<style>
+  .section-bar,
+  .options,
+  .year,
+  .switcher,
+  .meta,
+  .duration,
+  .expand,
+  .all {
+    display: flex;
+    align-items: center;
+  }
+  .section-bar {
+    padding-bottom: 1.125rem;
+    border-bottom: 1px solid var(--border);
+    gap: 1rem;
+  }
+  h2 {
+    font-size: 1.75rem;
+  }
+  .count {
+    font-size: 0.875rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .options {
+    gap: 1.25rem;
+    margin-left: auto;
+  }
+  .year {
+    position: relative;
+    font-size: 0.875rem;
+    color: var(--muted);
+    gap: 0.5rem;
+  }
+  .year:hover,
+  .year:focus-within {
+    color: var(--accent);
+  }
+  .year select {
+    appearance: none;
+    outline-offset: 0;
+    cursor: pointer;
+    background: transparent;
+    padding: 0.5rem 1.375rem 0.5rem 1.5rem;
+    border-radius: var(--radius);
+  }
+  .year option {
+    color: var(--foreground);
+    background: var(--background);
+  }
+  .year svg {
+    position: absolute;
+    left: 0;
+    pointer-events: none;
+  }
+  .year svg:last-child {
+    left: auto;
+    right: 0;
+  }
+  .switcher {
+    gap: 0.25rem;
+  }
+  .switcher::before {
+    content: '';
+    width: 1px;
+    height: 1.25rem;
+    background: var(--border);
+    margin-right: 0.875rem;
+  }
+  .switcher button {
+    color: var(--muted);
+    height: 2rem;
+    min-width: 2rem;
+    width: 2rem;
+  }
+  .switcher button[aria-pressed='true'] {
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  article {
+    position: relative;
+    display: grid;
+    grid-template-columns: 13.5rem minmax(0, 1fr) auto;
+    gap: 2rem;
+    align-items: center;
+    padding: 1.875rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .preview {
+    aspect-ratio: 1.7;
+    overflow: hidden;
+    border-radius: var(--field-radius);
+    background: var(--default);
+  }
+  .meta {
+    gap: 1rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+  .meta a {
+    color: var(--accent-soft-foreground);
+    position: relative;
+    z-index: 1;
+    font-size: 0.8125rem;
+  }
+  .meta a:hover {
+    text-decoration: underline;
+  }
+  .duration {
+    gap: 0.375rem;
+  }
+  .meta a::before {
+    content: '';
+    display: inline-block;
+    height: 0.75rem;
+    width: 1px;
+    background: var(--border);
+    margin-right: 1rem;
+    vertical-align: middle;
+  }
+  h3 {
+    font-size: clamp(1.125rem, 1.65vw, 1.4375rem);
+    line-height: 1.5;
+    font-weight: 600;
+    margin: 0.625rem 0 0.5rem;
+    text-wrap: pretty;
+  }
+  .story-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .story-link:hover,
+  article:has(.story-link:is(:hover, :focus-visible)) .open,
+  .all:hover {
+    color: var(--accent);
+  }
+  .open {
+    color: var(--muted);
+    transition: transform 200ms ease-out;
+  }
+  article:has(.story-link:hover) .open {
+    transform: translateX(0.25rem);
+  }
+  .story p {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.8;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+  .expand {
+    justify-content: center;
+    gap: 2rem;
+    padding-block: 3rem 5rem;
+  }
+  .all {
+    gap: 0.5rem;
+    font-size: 0.875rem;
+  }
+  [data-view='grid'] {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem 2rem;
+    padding-top: 2rem;
+  }
+  [data-view='grid'] article {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+    padding: 0 0 1.5rem;
+  }
+  [data-view='grid'] .open {
+    display: none;
+  }
+  [data-view='grid'] h3 {
+    font-size: 1.25rem;
+  }
+  @media (pointer: coarse) {
+    .switcher button {
+      min-height: 2.75rem;
+      min-width: 2.75rem;
+    }
+    .year select {
+      min-height: 2.75rem;
+    }
+  }
+  @media (max-width: 56rem) {
+    article {
+      grid-template-columns: 11rem 1fr;
+      gap: 1.5rem;
+    }
+    .open {
+      display: none;
+    }
+    [data-view='grid'] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 40rem) {
+    h2 {
+      font-size: 1.375rem;
+    }
+    .count,
+    .switcher::before {
+      display: none;
+    }
+    .section-bar {
+      gap: 0.25rem;
+      padding-bottom: 0.75rem;
+    }
+    .meta,
+    .options {
+      gap: 0.75rem;
+    }
+    .year,
+    .meta,
+    .meta a {
+      font-size: 0.75rem;
+    }
+    .meta a::before {
+      margin-right: 0.75rem;
+    }
+    .switcher {
+      gap: 0;
+    }
+    .switcher button {
+      height: 2.5rem;
+    }
+    article {
+      grid-template-columns: 1fr 26%;
+      gap: 0.875rem;
+      padding: 1.5rem 0;
+    }
+    .preview {
+      order: 2;
+      aspect-ratio: 1.1;
+    }
+    h3 {
+      font-size: 1.0625rem;
+      margin: 0.5rem 0 0;
+      line-height: 1.6;
+    }
+    .story p,
+    [data-view='list'] .duration {
+      display: none;
+    }
+    [data-view='grid'] {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+    [data-view='grid'] .preview {
+      order: 0;
+      aspect-ratio: 1.9;
+    }
+    [data-view='grid'] .story p {
+      display: -webkit-box;
+      margin-top: 0.5rem;
+    }
+  }
+</style>

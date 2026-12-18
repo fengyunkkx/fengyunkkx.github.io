@@ -1,0 +1,213 @@
+---
+/* Original woodcut illustration. Share small tree shapes throughout the landscape. */
+const trees = (left: number, right: number, count: number, base: (x: number) => number, size: number) =>
+  Array.from({ length: count }, (_, i) => {
+    const n = Math.sin((i + 2) * 87.3) * 0.5 + 0.5;
+    const x = Math.round(left + ((right - left) * (i + n * 0.6)) / count);
+    const height = Math.round((0.33 + 0.8 * n) * size);
+    return { x, y: Math.round(base(x)), height };
+  });
+const grove = trees(218, 598, 54, (x) => 207 - 0.00082 * (x - 230) ** 2, 32);
+const bank = trees(55, 200, 23, (x) => 181 + (x - 55) * 0.21, 36);
+const pines = [
+  [447, 228, 80],
+  [486, 199, 126],
+  [502, 204, 93],
+  [529, 217, 155],
+  [569, 213, 197],
+  [607, 218, 138],
+  [636, 239, 103],
+  [655, 249, 64],
+  [547, 246, 116],
+  [505, 260, 89],
+  [93, 200, 62],
+  [125, 205, 44],
+];
+const waves = Array.from({ length: 35 }, (_, i) => [
+  Math.round(76 + ((i * 97) % 248)),
+  215 + ((i * 13) % 56),
+  9 + ((i * 89) % 60),
+]);
+---
+
+<svg
+  class="landscape"
+  viewBox="0 0 690 343"
+  width="690"
+  height="343"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+>
+  <defs>
+    <path
+      id="fir"
+      d="M0 0l-3 13 1-1-5 9 5-2-7 12 6-2-10 12 8-2-7 8 5-1-8 9 11-3-14 15 11-4-6 7 7-1-13 12 11-2-9 9 14-4-1 16h6l-1-16 17 5-10-10 13 3-16-15 11 4-8-9 9 4-12-15 9 4-9-12 5 2-7-9 7 3-9-11 6 2-7-12 4 3-4-9 1 1Z"
+    />
+    <path id="flight" d="M0 0q8-2 14 5 6-7 16-6-11 2-16 10Q9 3 0 0Z" />
+    <g id="frond">
+      <path d="M0 0Q0-34-19-63Q-3-45 1-17L3 0Z" />
+      <path d="M-16-56Q-26-63-23-76Q-12-70-16-56M-12-47Q-8-57-12-64Q-17-55-12-47M-10-41Q-19-54-30-52Q-23-40-10-41M-6-34Q-8-47 1-55Q4-42-6-34M-4-28Q-11-41-24-39Q-18-29-4-28M-1-17Q-2-35 9-40Q11-25-1-17M0-12Q-11-27-23-23Q-15-12 0-12" />
+    </g>
+    <clipPath id="lake">
+      <path d="M60 206H521L409 277H152L112 266L176 262L61 253L100 247L12 242L112 232L60 226L130 220Z" />
+    </clipPath>
+  </defs>
+  <circle class="solar" cx="343" cy="104" r="63" fill="var(--color-gold-200)" />
+  <g fill="var(--background)">
+    <path d="M265 104q15-4 23-3c10-8 21-5 26-1l47 4Z M346 81l20-3q4-6 13-3 12-10 25-2l39 7Z M242 123l48-3 42 3Z" />
+  </g>
+  <g fill="var(--muted)">
+    <use href="#flight" transform="translate(127 97) rotate(10) scale(.72)" />
+    <use href="#flight" transform="translate(158 77) rotate(-14) scale(.92)" />
+    <use href="#flight" transform="translate(194 67) rotate(-8) scale(.49)" />
+  </g>
+  <path
+    fill="var(--far)"
+    d="M34 187L80 153L90 157L119 137L139 145L165 121L179 124L195 108L205 113L249 74L260 86L269 85L303 124L325 115L359 139L417 90L437 106L445 103L495 157L565 192L388 213L94 208Z"
+  />
+  <path
+    fill="var(--background)"
+    d="M174 134L195 108L206 114L249 74L260 86L269 85L306 129L269 105L265 109L249 89L245 105L239 101L215 131L225 108L204 126L200 120Z M375 125L417 90L437 106L445 103L467 130L444 115L450 129L421 104L425 117L415 110L392 128L406 109Z"
+  />
+  <path
+    fill="var(--ridge)"
+    d="M249 82l1 18 13 23-1-13 29 37-10-21 35 29 27 27-69-11-43-31 18 9-4-20 9 13-8-29Z M418 101l23 26 22 7 20 25-43-9-20-19 9 3-6-12 5 1Z M28 190L99 159L118 164L150 143L200 165L225 155L247 163L268 151L330 176L378 157L397 162L449 129L523 176L445 199L337 207L82 203Z"
+  />
+  <path fill="var(--far)" d="M43 195l96-25 66 5 50 14 84-9 70 11-18 16-257 5Z" />
+  <path fill="var(--remote)" d="M190 208C299 196 308 188 365 184S500 113 590 91L581 211Z" />
+  <g fill="var(--remote)">
+    {grove.map(({ x, y, height: h }) => (
+      <use href="#fir" transform={`translate(${x} ${y - h}) scale(${h / 140} ${h / 100})`} />
+    ))}
+  </g>
+  <path fill="var(--tree)" d="M17 187l70-8 115 31-46 3-95-8 36-3Z" />
+  <g fill="var(--tree)">
+    {bank.map(({ x, y, height: h }) => (
+      <use href="#fir" transform={`translate(${x} ${y - h}) scale(${h / 130} ${h / 100})`} />
+    ))}
+  </g>
+  <g clip-path="url(#lake)">
+    <path fill="var(--river)" d="M0 208H520V287H0Z" />
+    <path fill="var(--ridge)" d="M90 211l119 2-42 5 54 4-58 3-137-9Z M323 210l88 44 60-50Z" />
+    {waves.map(([x, y, l], i) => (
+      <path
+        d={`M${x} ${y}l${l} ${i % 2}l-${l} ${1 + (i % 2)}Z`}
+        fill={i % 4 ? 'var(--background)' : 'var(--ridge)'}
+      />
+    ))}
+    <path
+      fill="var(--background)"
+      d="M187 237l146-3-60 4Z M201 250l130-1-82 3Z M81 231l82-1-29 3Z M247 217l78-1-29 2Z M135 261l149-2-90 4Z"
+    />
+  </g>
+  <path fill="var(--tree)" d="M280 221Q427 181 471 176L553 125L625 217L538 263Z" />
+  {pines.map(([x, y, h], i) => (
+    <g transform={`translate(${x} ${y - h}) scale(${((i % 2 ? 1 : -1) * h) / 120} ${h / 100})`}>
+      <use href="#fir" fill={i % 3 === 1 ? 'var(--deep)' : 'var(--tree)'} />
+      {h > 100 && (
+        <path
+          d="M0 32l1.1 56h-2ZM1 50l8 8-8-5Zm0 15l11 8-11-5Zm-2 7-10 6 10-9Zm0-16-8 4 8-7Z"
+          fill="var(--color-sage-400)"
+        />
+      )}
+    </g>
+  ))}
+  <path
+    fill="var(--deep)"
+    d="M123 280L221 270L294 252L333 249L380 229L479 223L574 208L624 223L677 253L632 251L652 265L596 265L624 276L555 280L591 289L535 291L513 302L420 301L455 311L372 310L326 300L225 291L266 285Z"
+  />
+  <path
+    fill="var(--color-sage-500)"
+    d="M175 278L266 264L327 246L356 243L389 226L501 220L536 239L451 242L384 258L317 257L283 273L224 278Z"
+  />
+  <path
+    fill="var(--color-sage-300)"
+    d="M337 250l48-23 95-8 29 12-88 2-16 6-20-3Z M231 275l102-30-38 16Z"
+  />
+  <path
+    fill="var(--background)"
+    d="M320 284l37-18 24-1-25 5Z M358 279l29-12 12-1Z M344 292l77 4 20 3-55-2Z M254 279l32-3-13 4Z M217 291l100 7-36 1Z M275 309l66-1-14 2Z"
+  />
+  <g fill="var(--color-sage-400)">
+    <use href="#frond" transform="translate(544 231) rotate(32) scale(.84)" />
+    <use href="#frond" transform="translate(560 240) rotate(63) scale(.74)" />
+    <use href="#frond" transform="translate(623 247) rotate(65) scale(.6)" />
+  </g>
+  <g fill="var(--color-gold-400)">
+    <use href="#frond" transform="translate(566 250) rotate(43) scale(.82)" />
+    <use href="#frond" transform="translate(345 246) rotate(-26) scale(.48)" />
+    <use href="#frond" transform="translate(609 254) rotate(82) scale(.6)" />
+  </g>
+  <!-- Fox on the near bank -->
+  <g transform="translate(375 122) scale(1.08)">
+    <path fill="var(--color-rufous-700)" d="M94 92C106 98 143 85 159 96Q135 130 92 111L72 103Z" />
+    <path
+      fill="var(--color-rufous-500)"
+      d="M94 90Q124 79 145 88Q154 92 167 87Q151 111 138 112Q115 119 81 99Z"
+    />
+    <path
+      fill="var(--color-paper)"
+      d="M131 85Q146 86 151 89L150 86L160 89L169 86Q158 105 136 113L141 104L134 106L139 100L131 100L135 95L129 94L133 91Z"
+    />
+    <path fill="var(--color-gold-200)" d="M98 95l22-6-12 5 15-1-20 4Z M117 99l13-2-9 4Z" />
+    <path
+      fill="var(--color-throat-950)"
+      d="M24 36L29 4Q43 13 44 25Z M40 83L39 100Q28 99 30 104H47L52 76Z"
+    />
+    <path
+      fill="var(--color-rufous-500)"
+      d="M4 41L19 33L29 21L43 17L55 1L57 27L69 47L63 43Q99 57 100 92L103 90L101 98L107 102H50L47 80L32 65L25 48Z"
+    />
+    <path
+      fill="var(--color-rufous-600)"
+      d="M57 29L69 47L63 43Q99 57 100 92L103 90L100 98L107 103H64L70 93L56 79L62 78L51 61L63 70L49 40L55 43Z"
+    />
+    <path
+      fill="var(--color-throat-950)"
+      d="M40 25L55 1 56 16 54 11 50 23Z M4 41L11 39 8 45Z M22 35L30 30 29 34Z M47 85L54 80 53 101Q58 105 46 105H37Q36 101 45 100Z M60 98Q52 98 53 104H73Z"
+    />
+    <path
+      fill="var(--color-paper)"
+      d="M8 45L27 38L42 33L34 41L46 39L39 47L46 45L39 54L44 54L40 63L46 60L42 69L47 70L45 80L34 68L31 72L30 63L27 64L24 52Z"
+    />
+    <path
+      fill="var(--color-rufous-300)"
+      d="M41 24L51 12L48 21Z M28 26L36 21L30 27Z M51 42L64 60L54 52Z M54 55L60 65L54 59Z M67 55Q91 63 94 87Q89 69 67 55M75 69L83 81L74 73Z M72 75L76 83L71 79Z"
+    />
+    <path fill="var(--color-rufous-800)" d="M65 92Q58 75 76 72Q63 76 70 93L84 100L65 98Z" />
+  </g>
+  <g fill="var(--deep)">
+    <use href="#frond" transform="translate(526 280) rotate(66) scale(.87)" />
+    <use href="#frond" transform="translate(309 278) rotate(6) scale(.47)" />
+  </g>
+  <g fill="var(--color-sage-400)">
+    <use href="#frond" transform="translate(467 295) rotate(45) scale(.72)" />
+    <use href="#frond" transform="translate(501 286) rotate(88) scale(.57)" />
+    <path d="M396 291l-23-9 21 5-9-11 12 10-1-17 6 16 9-14-5 16 15-8-12 13Z" />
+  </g>
+</svg>
+<style>
+  .landscape {
+    --far: var(--color-slate-200);
+    --ridge: var(--color-slate-400);
+    --remote: var(--color-sage-400);
+    --tree: var(--color-sage-600);
+    --deep: var(--color-ink);
+    --river: var(--color-sage-200);
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  :global(.dark) .landscape {
+    --far: var(--color-slate-700);
+    --ridge: var(--color-slate-600);
+    --remote: var(--color-sage-600);
+    --tree: var(--color-sage-700);
+    --deep: var(--color-sage-900);
+    --river: var(--color-slate-800);
+  }
+  :global(.dark) .solar {
+    fill: var(--color-paper);
+  }
+</style>
