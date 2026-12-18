@@ -8,6 +8,7 @@ import { parse } from 'yaml';
 
 const legacy = process.argv[2];
 const read = (...path) => readFileSync(join(...path), 'utf8');
+const redirects = JSON.parse(read('src', 'data', 'post-redirects.json'));
 const localImages = JSON.parse(read('src', 'data', 'local-images.json'));
 const expectedMedia = (url) => normalizeURL(localImages[url]?.src ?? url);
 const localSources = new Set(Object.values(localImages).map(image => image.src));
@@ -17,7 +18,7 @@ const urls = new Set();
 const legacyUrls = new Set();
 const importedMedia = new Set();
 const previews = new Map();
-const search = new Map(JSON.parse(read('dist', 'search.json')).map(post => [post.url, post.text]));
+const search = new Map(JSON.parse(read('dist', 'search.json')).map(post => [post.url, post]));
 const counts = { articles: 0, images: 0, videos: 0, codeBlocks: 0, feedEntries: 0 };
 
 function normalizeText(text) {
@@ -75,6 +76,18 @@ for (const name of source) {
   urls.add(url);
   const $ = load(read('dist', url, 'index.html'));
   const body = $('[data-post-content]');
+  if (Object.hasOwn(redirects, url)) {
+    const target = redirects[url];
+    assert(!search.has(url) && search.has(target), 'Invalid merged edition ' + url);
+    assert.equal(body.length, 0, 'Duplicate body at ' + url);
+    assert.equal($('meta[http-equiv="refresh"]').attr('content'), '0;url=' + target);
+    assert.equal($('a').attr('href'), target);
+    if (fromLegacySite) legacyUrls.add(url);
+    // Retain archived media for re-import and for local copies in the original blog posts.
+    if (metadata['header-img']) importedMedia.add(metadata['header-img']);
+    for (const [, src] of raw.matchAll(/<(?:img|video) [^>]*src="([^"]+)"/g)) importedMedia.add(src);
+    continue;
+  }
   assert.equal($('h1').text().trim(), metadata.title, 'Wrong page title ' + url);
   assert.equal(body.length, 1, 'Missing article ' + url);
   assert.ok(body.text().trim(), 'Empty article ' + url);
@@ -82,7 +95,7 @@ for (const name of source) {
   if (metadata.sspai_id) {
     const original = 'https://sspai.com/post/' + metadata.sspai_id;
     assert.equal(metadata.source, original);
-    assert.ok(attrs($('.credits a'), 'href').includes(original), 'Missing attribution ' + url);
+    if (!metadata.preview) assert.ok(attrs($('.credits a'), 'href').includes(original), 'Missing attribution ' + url);
     assert.ok(metadata.tags.includes('少数派'));
     if (metadata['header-img']) {
       assert.equal($('.banner img').attr('src'), metadata['header-img']);
@@ -96,12 +109,11 @@ for (const name of source) {
     assert.equal(Boolean(metadata.preview), metadata.tags.includes('少数派试读'));
     if (metadata.preview) {
       assert.ok(['official', 'excerpt'].includes(metadata.preview));
-      const links = [original, metadata.prime].filter(Boolean);
-      assert.deepEqual(attrs(body.find('.read-on a'), 'href'), links, 'Wrong original ' + url);
-      const sample = body.clone();
-      sample.find('.read-on').remove();
-      const text = sample.text().replace(/\s+/g, ' ').trim();
-      assert.equal(search.get(url), text, 'Search must contain only the sample ' + url);
+      const links = [metadata.prime ?? original];
+      assert.deepEqual(attrs($('.reading-gate a'), 'href'), links, 'Wrong original ' + url);
+      assert.equal($('.reading-gate p').text().trim(), '全文已发布在 少数派 Power+ 会员内容', url);
+      const text = body.text().replace(/\s+/g, ' ').trim();
+      assert.equal(search.get(url).text, text, 'Search must contain only the sample ' + url);
       previews.set(url, { links, text });
     }
   }
@@ -121,6 +133,9 @@ for (const name of source) {
 }
 
 assert.deepEqual([...localSources], [], 'Unused local image copies');
+for (const url of Object.keys(redirects)) assert(urls.has(url), 'Unknown merged edition ' + url);
+assert.equal(counts.articles, search.size);
+console.log('Merged editions verified', Object.keys(redirects).length);
 const importedDir = 'img/in-post/sspai';
 for (const file of readdirSync(join('dist', importedDir), { recursive: true, withFileTypes: true })) {
   if (!file.isFile()) continue;
@@ -134,11 +149,13 @@ assert.equal(counts.feedEntries, Math.min(10, urls.size));
 for (const node of feed('item')) {
   const item = feed(node);
   const url = new URL(item.children('link').text()).pathname;
-  assert.ok(urls.has(url));
+  assert.ok(search.has(url), 'Feed contains unknown or retired article ' + url);
+  assert.deepEqual(item.children('category').toArray().map(el => feed(el).text()), search.get(url).tags);
   if (previews.has(url)) {
     const sample = load(item.children('description').text(), {}, false);
-    assert.deepEqual(attrs(sample('.read-on a'), 'href'), previews.get(url).links);
-    sample('.read-on').remove();
+    const prompt = sample.root().children().last();
+    assert.deepEqual(attrs(prompt.find('a'), 'href'), previews.get(url).links);
+    prompt.remove();
     assert.equal(sample.root().text().replace(/\s+/g, ' ').trim(), previews.get(url).text);
   }
   assert.ok(item.children('description').text().includes('<p>'));
@@ -152,10 +169,7 @@ if (legacy) {
     const old = previous('item').filter((_, el) =>
       previous(el).children('guid').text() === item.children('guid').text());
     assert.equal(old.length, 1, 'Missing original feed identifier');
-    for (const field of ['title', 'category']) {
-      assert.deepEqual(item.children(field).toArray().map(el => feed(el).text()),
-        old.children(field).toArray().map(el => previous(el).text()));
-    }
+    assert.equal(item.children('title').text(), old.children('title').text());
   }
   const original = load(read(legacy, 'index.html'));
   assert.deepEqual(legacyUrls, new Set(attrs(original('.card-hit'), 'href')), 'Permalinks changed');

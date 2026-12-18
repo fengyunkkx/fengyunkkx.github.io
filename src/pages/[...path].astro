@@ -5,6 +5,8 @@ import Layout from '../layouts/Layout.astro';
 import Masthead from '../components/Masthead.astro';
 import Art from '../components/Art.astro';
 import TitleText from '../components/TitleText.astro';
+import AccessLabel from '../components/AccessLabel';
+import ReadingGate from '../components/ReadingGate.astro';
 import { posts, type Post } from '../lib/posts';
 import { formatDate, tagHref } from '../lib/format';
 
@@ -22,10 +24,6 @@ const { post, idx } = Astro.props;
 const newer = posts[idx - 1];
 const older = posts[idx + 1];
 const contents = post.headings.filter((h) => h.depth <= 4);
-
-// Prefer a clause boundary for longer titles and balance the words within each part.
-const clauses = post.title.split(/(?<=[，？！])(?=.)/u);
-const paired = clauses.length === 2 && clauses.every((part) => part.length >= 8);
 ---
 
 <Layout title={post.title} published={post.date} description={post.excerpt} image={post.image}>
@@ -38,17 +36,19 @@ const paired = clauses.length === 2 && clauses.every((part) => part.length >= 8)
     <header class="headline">
       <div class="title">
         <!-- prettier-ignore -->
-        <h1 id={post.titleId} class:list={['editorial', { paired }]}>{clauses.map(phrase => (
-          <span class="phrase"><TitleText text={phrase} /></span>
-        ))}</h1>
+        <h1 id={post.titleId} class="editorial"><TitleText text={post.title} /></h1>
         {post.subtitle && <p>{post.subtitle}</p>}
         <div class="credits">
           <a href="/about/" rel="author">
             {post.author}
           </a>
           <time datetime={post.date}>{formatDate(post.date)}</time>
-          <span class:list={{ 'sample-time': post.source }}>{post.readingTime} 分钟阅读</span>
-          {post.source && <a href={post.source}>{post.preview ? '少数派试读' : '少数派原文'} ↗</a>}
+          {post.access ? (
+            <AccessLabel label={post.access} />
+          ) : (
+            <span class="reading-time">约 {post.readingTime} 分钟</span>
+          )}
+          {post.publication === '少数派' && !post.membership && <a href={post.source}>少数派原文 ↗</a>}
           <button class="icon share" type="button" aria-label="复制文章链接" title="复制文章链接">
             <Link aria-hidden="true" width={16} height={16} />
             <CircleCheck aria-hidden="true" width={16} height={16} />
@@ -83,6 +83,7 @@ const paired = clauses.length === 2 && clauses.every((part) => part.length >= 8)
           </details>
         )}
         <div class="prose" data-post-content set:html={post.html} />
+        {post.membership && <ReadingGate {...post.membership} />}
         <footer class="endnote">
           <div class="subjects">
             {post.tags.map((tag) => (
@@ -116,7 +117,7 @@ const paired = clauses.length === 2 && clauses.every((part) => part.length >= 8)
             <ArrowLeft width={16} height={16} aria-hidden="true" />
             上一篇
           </small>
-          {older.title}
+          {older.access && <AccessLabel label={older.access} />} {older.title}
         </a>
       )}
       {newer && (
@@ -125,7 +126,7 @@ const paired = clauses.length === 2 && clauses.every((part) => part.length >= 8)
             下一篇
             <ArrowRight width={16} height={16} aria-hidden="true" />
           </small>
-          {newer.title}
+          {newer.access && <AccessLabel label={newer.access} />} {newer.title}
         </a>
       )}
     </nav>
@@ -257,9 +258,9 @@ const paired = clauses.length === 2 && clauses.every((part) => part.length >= 8)
     line-break: strict;
     overflow-wrap: anywhere;
   }
-  .paired .phrase {
-    display: block;
-    text-wrap: balance;
+  .reading-time {
+    font-size: 0.8125rem;
+    color: var(--muted);
   }
   .title p {
     color: var(--muted);
@@ -326,20 +327,6 @@ const paired = clauses.length === 2 && clauses.every((part) => part.length >= 8)
   }
   .prose :global(.footnotes-sep) {
     display: none;
-  }
-  .prose :global(.read-on) {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
-    border-top: 1px solid var(--border);
-    margin-top: 2rem;
-    padding-top: 1.25rem;
-    font-weight: 500;
-  }
-  .prose :global(.read-on a + a) {
-    font-size: 0.9375rem;
-    color: var(--muted);
-    align-self: center;
   }
   .prose :global(:is(h2, h3)) {
     font-family: var(--editorial);
@@ -500,7 +487,7 @@ const paired = clauses.length === 2 && clauses.every((part) => part.length >= 8)
     }
   }
   @media (max-width: 26rem) {
-    .sample-time {
+    .reading-time {
       display: none;
     }
   }

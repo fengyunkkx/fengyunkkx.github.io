@@ -3,6 +3,7 @@ import { ChevronDown } from '@gravity-ui/icons';
 import Layout from '../layouts/Layout.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import TitleText from '../components/TitleText.astro';
+import AccessLabel from '../components/AccessLabel';
 import { posts } from '../lib/posts';
 import { formatDate, tagId, tagHref } from '../lib/format';
 
@@ -57,10 +58,15 @@ const tags = [
       </div>
       <ul>
         {posts.map((post) => (
-          <li data-tags={post.tags.map(tagId).join(' ')}>
+          <li
+            data-tags={post.tags.map(tagId).join(' ')}
+            data-publication={post.publication}
+            data-access={post.access}
+          >
             <a class="entry" href={post.url}>
               <time datetime={post.date.slice(0, 10)}>{formatDate(post.date)}</time>
               <span>
+                {post.access && <AccessLabel label={post.access} />}
                 <TitleText text={post.title} />
               </span>
             </a>
@@ -87,25 +93,46 @@ const tags = [
     tags: row.dataset.tags!.split(' '),
   }));
 
+  // Bookmarks from the original imports still work, without mixing sources into topics.
+  const legacy = new Map([
+    ['untag', ['UNTAG']],
+    ['少数派', ['少数派']],
+    ['untag-试读', ['UNTAG', '试读']],
+    ['untag-摘要', ['UNTAG', '摘要']],
+    ['少数派试读', ['少数派', '试读']],
+  ]);
   function filter() {
     let hash = '';
     try {
       hash = decodeURIComponent(location.hash.slice(1)).toLowerCase();
     } catch {}
+    const source = legacy.get(hash);
     const current = links.find((link) => link.id === hash) ?? links[0];
     for (const link of links) {
-      if (link === current) link.setAttribute('aria-current', 'location');
+      if (!source && link === current) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
 
-    picker.value = current.id;
+    picker.querySelector('option[data-legacy]')?.remove();
+    if (source) {
+      const option = new Option(source.join(' · '), hash);
+      option.dataset.legacy = '';
+      picker.add(option);
+    }
+    picker.value = source ? hash : current.id;
     const all = current === links[0];
     let matches = 0;
     for (const { row, tags } of entries) {
-      row.hidden = !all && !tags.includes(current.id);
+      row.hidden = source
+        ? row.dataset.publication !== source[0] || (!!source[1] && row.dataset.access !== source[1])
+        : !all && !tags.includes(current.id);
       if (!row.hidden) matches++;
     }
-    heading.textContent = all ? '全部文章' : current.querySelector('span')!.textContent;
+    heading.textContent = source
+      ? source.join(' · ')
+      : all
+        ? '全部文章'
+        : current.querySelector('span')!.textContent;
     count.textContent = matches + ' 篇';
   }
 
@@ -191,9 +218,9 @@ const tags = [
     gap: 0.35rem;
     padding-block: 1rem;
   }
-  .entry span {
+  .entry > span {
     font: 600 clamp(1.0625rem, 1.6vw, 1.375rem)/1.6 var(--editorial);
-    text-wrap: balance;
+    text-wrap: pretty;
     overflow-wrap: anywhere;
   }
   .picker,
