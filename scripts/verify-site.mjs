@@ -42,10 +42,13 @@ const home = pages.get('index.html').$;
 assert.equal(home('title').text(), '沨沄的博客');
 assert.equal(home('h1').text(), '沨沄的博客');
 assert.equal(home('.brand span').text(), 'iFoxFactory');
+assert.equal(home('.personal').text().trim(), 'Fengyun');
+assert.equal(home('button.drift[aria-label="随机读一篇"]').length, 1);
 assert.equal(index.length, home('a.story-link').length);
 for (const [i, post] of index.entries()) {
   const row = home('.stories article').eq(i);
-  assert.equal(row.find('.serial').text(), String(index.length - i).padStart(3, '0'));
+  assert.equal(row.attr('data-year'), post.date.slice(0, 4));
+  assert.equal(row.find('time').attr('datetime'), post.date.slice(0, 10));
   assert.equal(row.find('a.story-link').text(), post.title);
   assert.equal(row.find('a.story-link').attr('href'), post.url);
   assert.equal(row.find('.preview > :is(img,svg)').length, 1, 'Missing cover for ' + post.url);

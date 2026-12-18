@@ -1,0 +1,150 @@
+---
+/* Left bank of the lake, in the same coordinates as Hills. */
+const strand = (x0: number, x1: number, n: number, ground: (x: number) => number, tall: number) =>
+  Array.from({ length: n }, (_, i) => {
+    const x = x0 + ((i + 0.25 * Math.sin(i * 132)) / (n - 1)) * (x1 - x0);
+    const h =
+      tall * (0.71 + 0.28 * Math.cos(i * 9.58) + 0.17 * Math.sin(i * 3.52)) * (1 - (0.56 * i) / n);
+    return (
+      'translate(' +
+      x.toFixed(1) +
+      ' ' +
+      (ground(x) - h).toFixed(1) +
+      ') scale(' +
+      (h / 130).toFixed(3) +
+      ' ' +
+      (h / 100).toFixed(3) +
+      ')'
+    );
+  });
+const shore = strand(-403, -228, 36, (x) => 185 + (x + 403) * 0.126, 37);
+const far = strand(-125, 32, 43, (x) => 205 - (x + 125) * 0.08, 19);
+const lines = Array.from({ length: 57 }, (_, i) => {
+  const x = -443 + ((i * 113) % 558);
+  const y = 213 + ((i * 67) % 81);
+  const length = 14 + ((i * 59) % 109);
+  return (
+    'M' + x + ' ' + y + 'l' + length + ' -1 -' + Math.ceil(0.76 * length) + ' ' + ((i % 3) + 2) + 'Z'
+  );
+});
+---
+
+<g class="night-sky" fill="var(--foreground)">
+  {[
+    [13, 76, 1.6],
+    [28, 33, 1],
+    [75, 111, 0.8],
+    [91, 44, 1.3],
+    [141, 16, 1],
+    [177, 36, 1.4],
+    [239, 50, 1],
+    [266, 21, 1.8],
+    [296, 29, 1],
+    [382, 12, 1],
+    [408, 49, 1.25],
+    [461, 20, 1.3],
+    [480, 72, 1],
+    [536, 13, 0.9],
+    [627, 64, 1.2],
+    [613, 32, 1.6],
+    [-66, 58, 1],
+    [-416, 59, 1.3],
+    [-467, 85, 1],
+    [-391, 21, 1.55],
+  ].map(([cx, cy, r]) => (
+    <circle {cx} {cy} {r} />
+  ))}
+</g>
+<defs>
+  <clipPath id="channel">
+    <path d="M-415 205H181L211 275L157 279L286 284L142 288L228 295L24 296L80 303L-26 306L-188 304L-112 296L-332 295L-253 288L-352 282L-441 271L-351 264L-430 250L-393 244L-494 239L-382 226Z" />
+  </clipPath>
+</defs>
+<g clip-path="url(#channel)">
+  <path fill="var(--river)" d="M-505 205H302V315H-505Z" />
+  <path fill="var(--far)" d="M-420 218H130l-162 29-99-6-283 13 119-11Z" />
+  <path
+    fill="var(--background)"
+    d="M-390 230l239 4 65-3 134 6-171 2 90 2-182 3 17-6Z M-410 271l153-1 99 7 163-3-24 3 53 3-118 2-151-8Z M-245 292l141-2 -50 4Z"
+  />
+  <path
+    fill="var(--ridge)"
+    opacity=".7"
+    d="M-75 206h226l-61 8-115 4 52-5Z M-398 209l223 1 -31 5-64-1 72 5-148 5Z M-70 264l83-3 36 2 -79 2Z"
+  />
+  {lines.map((d, i) => (
+    <path d={d} fill={i % 6 ? 'var(--background)' : 'var(--ridge)'} />
+  ))}
+</g>
+<path
+  fill="var(--far)"
+  d="M-473 201l34-11 26-2 39-18 26 5 38-9 67 21 34-6 42 12 23-3 30 1 59-19 23 4 23-9 14 1 29-14 27 4 33-9 26 12 25-12 30 37-34 20-336 1Z"
+/>
+<path
+  fill="var(--ridge)"
+  opacity=".78"
+  d="M-407 186l51-4 15-5 70 14 24 2-13-5 48 10 59 2 76-15 17 4 42-11 25 2 41-13 34 5-14 12 31 14-158 6-204 2Z"
+/>
+<path
+  fill="var(--remote)"
+  d="M-480 192l91-8 85 10 98 11 65 1 94-12 60-1 42-15 36 11 41 14-76 4-208 2-119-2-102 6Z"
+/>
+<g fill="var(--tree)">
+  {shore.map((transform) => (
+    <use href="#fir" transform={transform} />
+  ))}
+  {far.map((transform) => (
+    <use href="#fir" transform={transform} />
+  ))}
+  <path d="M-487 197l97-13 100 13 98 11-99 4 24 3-112-4Z M-161 207l124-13 42 1 38-9 45 6 50 15-65 3 10-4-68 2 21-3Z" />
+</g>
+<path fill="var(--deep)" d="M-474 184l41 7 38 14 34 1 61 12-81-1 36 6-123-10 15-5-43-6 34-2Z" />
+<g fill="var(--deep)">
+  {[-459, -438, -409, -390, -371].map((x, i) => (
+    <use
+      href="#fir"
+      transform={
+        'translate(' +
+        x +
+        ' ' +
+        (199 + i * 4 - [44, 85, 60, 33, 27][i]) +
+        ') scale(' +
+        [0.38, 0.7, 0.45, 0.3, 0.22][i] +
+        ' ' +
+        [0.44, 0.85, 0.6, 0.33, 0.27][i] +
+        ')'
+      }
+    />
+  ))}
+</g>
+<path
+  fill="var(--remote)"
+  d="M-459 264l69-10 95 12 34 14-176-8 34-3ZM-238 314l128-3 32 3Z M-213 287l71-1 -12 3Z"
+/>
+<path fill="var(--tree)" d="M-488 245l50 6 17-2 64 11-20 2 77 7-102 3-70-12 18-2Z" />
+<path fill="var(--deep)" d="M-485 265l59-4 83 10 32-1 38 8 89 8-98 2 38 6-131-6 17-5-91-8 23-3Z" />
+<g class="moonlight" fill="var(--foreground)">
+  <path d="M-25 236l79 1-29 1ZM-3 243l93-2-36 3Z M51 250l26-1-14 2Z M-1 256l59-1-25 2Z M19 265l64-2-34 3Z M30 270l27-1-19 2Z" />
+</g>
+<g fill="var(--tree)">
+  <use href="#frond" transform="translate(-392 270) rotate(-22) scale(.49)" />
+  <use href="#frond" transform="translate(-402 271) rotate(57) scale(.45)" />
+</g>
+<path fill="var(--background)" d="M-409 278l46-4 55 5-56-2Z M-284 283l54 2-13 1Z" />
+<path
+  fill="var(--river)"
+  d="M-330 303l87-2 39 3Z M-171 318l111-2 33 2Z M109 303l82-1 32-2-52 6Z M-484 284l40-2 28 3Z"
+/>
+<style>
+  .night-sky,
+  .moonlight {
+    opacity: 0;
+    transition: opacity 260ms ease;
+  }
+  :global(.dark) .night-sky {
+    opacity: 0.8;
+  }
+  :global(.dark) .moonlight {
+    opacity: 0.44;
+  }
+</style>

@@ -1,4 +1,8 @@
 ---
+interface Props {
+  wide?: boolean;
+}
+const { wide = false } = Astro.props;
 /* Original woodcut illustration. Share small tree shapes throughout the landscape. */
 const trees = (left: number, right: number, count: number, base: (x: number) => number, size: number) =>
   Array.from({ length: count }, (_, i) => {
@@ -32,8 +36,8 @@ const waves = Array.from({ length: 35 }, (_, i) => [
 
 <svg
   class="landscape"
-  viewBox="0 0 690 343"
-  width="690"
+  viewBox={wide ? '-500 0 1190 343' : '0 0 690 343'}
+  width={wide ? 1190 : 690}
   height="343"
   fill="none"
   xmlns="http://www.w3.org/2000/svg"
@@ -53,6 +57,7 @@ const waves = Array.from({ length: 35 }, (_, i) => [
       <path d="M60 206H521L409 277H152L112 266L176 262L61 253L100 247L12 242L112 232L60 226L130 220Z" />
     </clipPath>
   </defs>
+  <slot />
   <circle class="solar" cx="343" cy="104" r="63" fill="var(--color-gold-200)" />
   <g fill="var(--background)">
     <path d="M265 104q15-4 23-3c10-8 21-5 26-1l47 4Z M346 81l20-3q4-6 13-3 12-10 25-2l39 7Z M242 123l48-3 42 3Z" />

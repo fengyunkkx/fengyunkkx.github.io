@@ -15,14 +15,14 @@ npm run dev
 
 ## 本地版本
 
-在 Astro 工作目录内使用 `git switch astro-niltavi` 切回图文列表版，使用 `git switch ifox-editorial` 进入杂志版。两个版本沿用同一份依赖。切换分支后，`npm run dev` 可预览源码，`npm run build` 可更新静态预览目录。
+在 Astro 工作目录下执行 `git switch ifox-journal` 打开当前版本。此前的图文列表版保存在 `astro-niltavi`，杂志版保存在 `ifox-editorial`。切换分支后，`npm run dev` 可以预览源码，`npm run build` 可以更新静态预览目录。
 
-### 杂志版
+### 首页与文章
 
-- 左上角的站点标识位于 `src/layouts/Layout.astro`。首页与内页共用 `src/components/Masthead.astro`，其中山景由 `Hills.astro` 绘制。刊名用五个汉字排版，调整字数时需要同时调整分组和字号。
-- `Stories.astro` 按日期倒序显示文章，编号从最早一篇的 001 开始。鼠标悬停或键盘聚焦文章时，侧栏显示这篇的题图与摘要。随机阅读遵循所选年份。窄屏列表和网格视图把题图放回原文标题旁。
-- `Shelf.astro` 展示文章数最多的六个标签。`TitleText.astro` 在构建时为中文标题分词，以减少换行拆词。
-- 刊名和标题使用本地 Noto Serif SC 子集，Fengyun 字样使用 Mrs Saint Delafield 子集。授权文件位于 `public/fonts/`。
+- 左上角的 iFoxFactory 由 `src/layouts/Layout.astro` 输出。浏览器标签和首页的无障碍标题使用 `src/lib/format.ts` 中的站点名称。
+- `Masthead.astro` 负责花体签名与湖上的纸船。山景和左岸分别由 `Hills.astro` 和 `Shore.astro` 绘制。左岸使用山景的坐标系，向左延伸 500 个单位。
+- `Stories.astro` 按日期倒序显示文章。点击纸船会从当前年份范围内随机打开一篇，包括尚未展开的文章。文章列表和网格共用相同的链接和题图。
+- `TitleText.astro` 在构建时给中文标题分词，英文产品名与专门术语可在该组件中补充。标题使用本地 Noto Serif SC 子集，签名使用 Mrs Saint Delafield 子集，授权文件位于 `public/fonts/`。
 
 ## 发布文章
 
