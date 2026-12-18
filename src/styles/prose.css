@@ -93,6 +93,16 @@
 .prose figcaption {
   text-align: center;
 }
+.prose .original-image {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  cursor: zoom-in;
+}
+.prose .archive-photo img {
+  margin-bottom: 0.625rem;
+}
 .prose pre,
 .prose :not(pre) > code {
   font-family: var(--font-mono);

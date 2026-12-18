@@ -29,6 +29,8 @@ export interface Post {
   readingTime: number;
   cover?: string;
   image?: string;
+  source?: string;
+  preview?: 'official' | 'excerpt';
 }
 
 // The original articles contain trusted HTML figures, captions and video embeds.
@@ -92,6 +94,27 @@ function render(source: string, title?: string) {
   $('img').attr({ loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' });
   $('video').attr('preload', 'metadata');
 
+  // The archive stores captions as a standalone italic paragraph after a photo.
+  $('img[src^="/img/in-post/sspai/"]').each((_, node) => {
+    const photo = $(node);
+    const caption = photo.next('p');
+    const label = caption.children('em:only-child');
+    if (label.length && caption.text() === label.text()) {
+      photo.wrap('<figure class="archive-photo"></figure>');
+      photo.after($('<figcaption>').append(label.contents()));
+      caption.remove();
+    }
+    if (!photo.closest('a').length) {
+      const description = photo.attr('alt') || photo.next('figcaption').text();
+      photo.wrap(
+        $('<a class="original-image">').attr({
+          href: node.attribs.src,
+          'aria-label': description ? '查看原图 · ' + description : '查看原图',
+        }),
+      );
+    }
+  });
+
   $('.footnotes').attr('role', 'doc-endnotes');
   $('.footnote-ref a').attr('role', 'doc-noteref');
   $('.footnote-backref').attr({ role: 'doc-backlink', 'aria-label': '返回正文' });
@@ -146,6 +169,15 @@ function parsePost(path: string, source: string): Post {
     year + '-' + month.padStart(2, '0') + '-' + day.padStart(2, '0') + 'T' + time + 'Z',
   ).toISOString();
   const body = render(source.slice(header[0].length), meta.title);
+  // Only the public preview is stored in Markdown. Keep the original links in
+  // the RSS HTML as well, without including the prompt in search or reading time.
+  if (meta.preview) {
+    const $ = load('<p class="read-on"></p>', {}, false);
+    const footer = $('p');
+    footer.append($('<a>前往少数派阅读全文 ↗</a>').attr('href', meta.source));
+    if (meta.prime) footer.append(' ', $('<a>少数派会员版 ↗</a>').attr('href', meta.prime));
+    body.html += $.html();
+  }
   // A locally archived screenshot is useful for sharing, but isn't a cover.
   const headerImage = cover(meta['header-img']);
   return {
@@ -153,6 +185,8 @@ function parsePost(path: string, source: string): Post {
     title: meta.title,
     subtitle: meta.subtitle ?? '',
     author: meta.author ?? '沨沄极客',
+    source: meta.source,
+    preview: meta.preview,
     date,
     url: '/' + date.slice(0, 10).replaceAll('-', '/') + '/' + file[1] + '/',
     tags: meta.tags,

@@ -40,6 +40,21 @@ tags:
 
 正文支持 Markdown、脚注及可信的 HTML。文章头部可使用 `subtitle` 与 `header-img`。图片放在 `public/img/in-post/` 下，用 `/img/in-post/…` 引用。编辑中英文简介请修改 `src/content/about/`，网址和工具条目在 `src/data/directories/`。
 
+### 少数派归档
+
+2026-12-03 的导出包含 208 份 Markdown。按原文链接中的文章编号合并 47 对内容相同的栏目版和会员版，保留 161 篇。原有博客文章与少数派编辑版分别保留。通过「少数派」和「少数派试读」标签可以筛选。原稿目录应保存在仓库之外。
+
+导入脚本在写入 `_posts` 前截取试读，只复制题图和保留段落引用的媒体。试读页提供原文入口，另有会员版时同时保留会员链接。搜索和 RSS 使用相同的节选。两篇 Vantage Calendar 的 7 张动图在导出中只有失效的图床链接，正文已做说明。
+
+- `preview: official` 按未登录读者可见的试读范围选取，两个入口范围不一致时取较短的一版。少数派另行发布的 DropIt 和 Quicker 节选也按对应的栏目边界截取。仅会员可用的附件链接不随试读导入。
+- `preview: excerpt` 用于未单独划分试读范围的栏目文章及 NAS 栏目介绍。按正文可见字符数取前 20%，保留到分界点所在段落的结尾。标题、网址和图片标记不计入字数。
+
+日常构建无需访问原稿或少数派网站。可用以下命令从本次原始导出复核文章和媒体，去掉 `--check` 只会补齐缺失文件。导出内容发生变化时，须重新核对公开试读范围，脚本会拒绝对新版本套用旧的段落编号。
+
+```sh
+node scripts/import-sspai.mjs "<导出目录>/Markdown/Markdown" --check
+```
+
 ## 外观与资源
 
 - `theme/` 来自 [Niltavi UI](https://github.com/niltavi/niltavi-ui/tree/d773dda28e5251dba55e1713ff5b767d9a7792c0)，保留 MIT 许可。网站样式在 `src/styles/`，插图在 `Hills.astro` 和 `Art.astro`。调整图标母版后运行 `npm run icons`。

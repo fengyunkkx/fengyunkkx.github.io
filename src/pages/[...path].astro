@@ -47,7 +47,8 @@ const paired = clauses.length === 2 && clauses.every((part) => part.length >= 8)
             {post.author}
           </a>
           <time datetime={post.date}>{formatDate(post.date)}</time>
-          <span>{post.readingTime} 分钟阅读</span>
+          <span class:list={{ 'sample-time': post.source }}>{post.readingTime} 分钟阅读</span>
+          {post.source && <a href={post.source}>{post.preview ? '少数派试读' : '少数派原文'} ↗</a>}
           <button class="icon share" type="button" aria-label="复制文章链接" title="复制文章链接">
             <Link aria-hidden="true" width={16} height={16} />
             <CircleCheck aria-hidden="true" width={16} height={16} />
@@ -55,9 +56,15 @@ const paired = clauses.length === 2 && clauses.every((part) => part.length >= 8)
           <span class="status" role="status"></span>
         </div>
       </div>
-      <div class="plate">
-        <Art post={post} index={idx} />
-      </div>
+      {post.source && post.cover ? (
+        <a href={post.cover} class="plate banner" aria-label="查看完整题图">
+          <Art post={post} index={idx} />
+        </a>
+      ) : (
+        <div class="plate">
+          <Art post={post} index={idx} />
+        </div>
+      )}
     </header>
 
     <div class="body-grid">
@@ -233,6 +240,13 @@ const paired = clauses.length === 2 && clauses.every((part) => part.length >= 8)
     overflow: hidden;
     border-radius: var(--radius);
   }
+  .banner {
+    display: block;
+    aspect-ratio: auto;
+  }
+  .banner :global(img) {
+    height: auto;
+  }
   .title {
     container-type: inline-size;
   }
@@ -289,6 +303,9 @@ const paired = clauses.length === 2 && clauses.every((part) => part.length >= 8)
     font-size: 0.875rem;
     color: var(--foreground);
   }
+  .status:empty {
+    display: none;
+  }
   .measure {
     min-width: 0;
   }
@@ -309,6 +326,20 @@ const paired = clauses.length === 2 && clauses.every((part) => part.length >= 8)
   }
   .prose :global(.footnotes-sep) {
     display: none;
+  }
+  .prose :global(.read-on) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    font-weight: 500;
+  }
+  .prose :global(.read-on a + a) {
+    font-size: 0.9375rem;
+    color: var(--muted);
+    align-self: center;
   }
   .prose :global(:is(h2, h3)) {
     font-family: var(--editorial);
@@ -407,6 +438,10 @@ const paired = clauses.length === 2 && clauses.every((part) => part.length >= 8)
     aside {
       display: none;
     }
+    .plate.banner {
+      display: block;
+      margin-top: 1.5rem;
+    }
     .article-index {
       display: block;
       margin-bottom: 1.5rem;
@@ -462,6 +497,11 @@ const paired = clauses.length === 2 && clauses.every((part) => part.length >= 8)
     }
     .siblings a {
       font-size: 1.125rem;
+    }
+  }
+  @media (max-width: 26rem) {
+    .sample-time {
+      display: none;
     }
   }
   @media (max-width: 23rem) {
