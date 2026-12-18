@@ -217,8 +217,7 @@ html:not(.js) .js-only,
   font: 600 0.8125rem/1.25 var(--font-sans);
   letter-spacing: 0.04em;
 }
-.entry .access-label,
-.series .access-label {
+.entry .access-label {
   margin-inline-end: 0.5rem;
 }
 .search-result .access-label {
