@@ -55,6 +55,16 @@ tags:
 node scripts/import-sspai.mjs "<导出目录>/Markdown/Markdown" --check
 ```
 
+### UNTAG 归档
+
+2026-12-18 的公开归档包含 46 篇免费全文、120 篇试读和 1 篇公开摘要。会员文章保留 UNTAG 全文入口。按原日期和文章编号生成网址，同名的博客原稿、UNTAG 版和少数派版各有独立链接。可在 `/tags/#untag` 查看全部 167 篇。
+
+构建只用仓库内的文章和媒体。`npm test` 会一并检查 UNTAG 的原文链接、图片、视频、搜索与 RSS。复核原始归档时，使用已核对过公开范围的 Markdown 目录。脚本会比对正文和媒体的校验值，省略 `--check` 时只模拟导入，使用 `--write` 才会补齐缺失的文件。
+
+```sh
+node scripts/import-untag.mjs "<导出目录>/Markdown/Markdown" --check
+```
+
 ## 外观与资源
 
 - `theme/` 来自 [Niltavi UI](https://github.com/niltavi/niltavi-ui/tree/d773dda28e5251dba55e1713ff5b767d9a7792c0)，保留 MIT 许可。网站样式在 `src/styles/`，插图在 `Hills.astro` 和 `Art.astro`。调整图标母版后运行 `npm run icons`。
