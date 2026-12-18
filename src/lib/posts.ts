@@ -5,6 +5,10 @@ import MarkdownIt, { type PluginSimple } from 'markdown-it';
 import footnote from 'markdown-it-footnote';
 import { parse } from 'yaml';
 import localImages from '../data/local-images.json';
+import topics from '../data/post-topics.json';
+import redirects from '../data/post-redirects.json';
+
+const postTopics = new Map<string, string[]>(Object.entries(topics));
 
 const imageCopies = new Map(Object.entries(localImages));
 
@@ -29,6 +33,10 @@ export interface Post {
   readingTime: number;
   cover?: string;
   image?: string;
+  source?: string;
+  publication?: 'UNTAG' | '少数派';
+  access?: '试读' | '摘要';
+  membership?: { name: string; url: string };
 }
 
 // The original articles contain trusted HTML figures, captions and video embeds.
@@ -92,6 +100,27 @@ function render(source: string, title?: string) {
   $('img').attr({ loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' });
   $('video').attr('preload', 'metadata');
 
+  // The archive stores captions as a standalone italic paragraph after a photo.
+  $('img[src^="/img/in-post/sspai/"]').each((_, node) => {
+    const photo = $(node);
+    const caption = photo.next('p');
+    const label = caption.children('em:only-child');
+    if (label.length && caption.text() === label.text()) {
+      photo.wrap('<figure class="archive-photo"></figure>');
+      photo.after($('<figcaption>').append(label.contents()));
+      caption.remove();
+    }
+    if (!photo.closest('a').length) {
+      const description = photo.attr('alt') || photo.next('figcaption').text();
+      photo.wrap(
+        $('<a class="original-image">').attr({
+          href: node.attribs.src,
+          'aria-label': description ? '查看原图 · ' + description : '查看原图',
+        }),
+      );
+    }
+  });
+
   $('.footnotes').attr('role', 'doc-endnotes');
   $('.footnote-ref a').attr('role', 'doc-noteref');
   $('.footnote-backref').attr({ role: 'doc-backlink', 'aria-label': '返回正文' });
@@ -130,7 +159,7 @@ function cover(image?: string): string | undefined {
   }
 }
 
-function parsePost(path: string, source: string): Post {
+function parsePost(path: string, source: string): Post | undefined {
   const file = path.match(/\/\d{4}-\d{2}-\d{2}-(.+)\.md$/);
   const header = source.match(/^---\r?\n([\s\S]+?)\r?\n---\r?\n/);
   if (!file || !header) throw new Error('Invalid post filename or front matter in ' + path);
@@ -145,17 +174,39 @@ function parsePost(path: string, source: string): Post {
   const date = new Date(
     year + '-' + month.padStart(2, '0') + '-' + day.padStart(2, '0') + 'T' + time + 'Z',
   ).toISOString();
-  const body = render(source.slice(header[0].length), meta.title);
+  const url = '/' + date.slice(0, 10).replaceAll('-', '/') + '/' + file[1] + '/';
+  // Merge only reviewed editions. Different parts of a series often have similar titles.
+  if (Object.hasOwn(redirects, url)) return;
+
+  const membership = meta.preview_only
+    ? { name: 'UNTAG Premium', url: meta.untag_source }
+    : meta.preview
+      ? { name: '少数派 Power+ 会员内容', url: meta.prime ?? meta.source }
+      : undefined;
+
+  // UNTAG exports include their own call to action. Keep it out of the excerpt and search.
+  let markdownBody = source.slice(header[0].length);
+  if (meta.preview_only) {
+    markdownBody = markdownBody.replace(
+      /\r?\n---\r?\n\s*> (?:以上为免费试读|本篇没有免费试读正文)。\[前往 UNTAG 阅读全文\]\(https:\/\/utgd\.net\/article\/\d+\/\)\s*$/,
+      '',
+    );
+  }
+  const body = render(markdownBody, meta.title);
   // A locally archived screenshot is useful for sharing, but isn't a cover.
   const headerImage = cover(meta['header-img']);
   return {
     ...body,
     title: meta.title,
-    subtitle: meta.subtitle ?? '',
+    subtitle: meta.preview_only ? '' : (meta.subtitle ?? ''),
     author: meta.author ?? '沨沄极客',
+    source: meta.source ?? meta.untag_source,
+    publication: meta.untag_id ? 'UNTAG' : meta.sspai_id ? '少数派' : undefined,
+    access: membership ? (meta.untag_id === 20425 ? '摘要' : '试读') : undefined,
+    membership,
     date,
-    url: '/' + date.slice(0, 10).replaceAll('-', '/') + '/' + file[1] + '/',
-    tags: meta.tags,
+    url,
+    tags: postTopics.get(file[1]) ?? meta.tags,
     cover: headerImage,
     image: headerImage ?? body.image,
   };
@@ -164,4 +215,5 @@ function parsePost(path: string, source: string): Post {
 const files = import.meta.glob<string>('/_posts/*.md', { query: '?raw', import: 'default', eager: true });
 export const posts: Post[] = Object.entries(files)
   .map(([file, source]) => parsePost(file, source))
+  .filter((post): post is Post => post !== undefined)
   .sort((a, b) => b.date.localeCompare(a.date));

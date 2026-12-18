@@ -5,6 +5,8 @@ import Layout from '../layouts/Layout.astro';
 import Masthead from '../components/Masthead.astro';
 import Art from '../components/Art.astro';
 import TitleText from '../components/TitleText.astro';
+import AccessLabel from '../components/AccessLabel';
+import ReadingGate from '../components/ReadingGate.astro';
 import { posts, type Post } from '../lib/posts';
 import { formatDate, tagHref } from '../lib/format';
 
@@ -22,10 +24,6 @@ const { post, idx } = Astro.props;
 const newer = posts[idx - 1];
 const older = posts[idx + 1];
 const contents = post.headings.filter((h) => h.depth <= 4);
-
-// Prefer a clause boundary for longer titles and balance the words within each part.
-const clauses = post.title.split(/(?<=[，？！])(?=.)/u);
-const paired = clauses.length === 2 && clauses.every((part) => part.length >= 8);
 ---
 
 <Layout title={post.title} published={post.date} description={post.excerpt} image={post.image}>
@@ -38,16 +36,19 @@ const paired = clauses.length === 2 && clauses.every((part) => part.length >= 8)
     <header class="headline">
       <div class="title">
         <!-- prettier-ignore -->
-        <h1 id={post.titleId} class:list={['editorial', { paired }]}>{clauses.map(phrase => (
-          <span class="phrase"><TitleText text={phrase} /></span>
-        ))}</h1>
+        <h1 id={post.titleId} class="editorial"><TitleText text={post.title} /></h1>
         {post.subtitle && <p>{post.subtitle}</p>}
         <div class="credits">
           <a href="/about/" rel="author">
             {post.author}
           </a>
           <time datetime={post.date}>{formatDate(post.date)}</time>
-          <span>{post.readingTime} 分钟阅读</span>
+          {post.access ? (
+            <AccessLabel label={post.access} />
+          ) : (
+            <span class="reading-time">约 {post.readingTime} 分钟</span>
+          )}
+          {post.publication === '少数派' && !post.membership && <a href={post.source}>少数派原文 ↗</a>}
           <button class="icon share" type="button" aria-label="复制文章链接" title="复制文章链接">
             <Link aria-hidden="true" width={16} height={16} />
             <CircleCheck aria-hidden="true" width={16} height={16} />
@@ -55,9 +56,15 @@ const paired = clauses.length === 2 && clauses.every((part) => part.length >= 8)
           <span class="status" role="status"></span>
         </div>
       </div>
-      <div class="plate">
-        <Art post={post} index={idx} />
-      </div>
+      {post.source && post.cover ? (
+        <a href={post.cover} class="plate banner" aria-label="查看完整题图">
+          <Art post={post} index={idx} />
+        </a>
+      ) : (
+        <div class="plate">
+          <Art post={post} index={idx} />
+        </div>
+      )}
     </header>
 
     <div class="body-grid">
@@ -76,6 +83,7 @@ const paired = clauses.length === 2 && clauses.every((part) => part.length >= 8)
           </details>
         )}
         <div class="prose" data-post-content set:html={post.html} />
+        {post.membership && <ReadingGate {...post.membership} />}
         <footer class="endnote">
           <div class="subjects">
             {post.tags.map((tag) => (
@@ -109,7 +117,7 @@ const paired = clauses.length === 2 && clauses.every((part) => part.length >= 8)
             <ArrowLeft width={16} height={16} aria-hidden="true" />
             上一篇
           </small>
-          {older.title}
+          {older.access && <AccessLabel label={older.access} />} {older.title}
         </a>
       )}
       {newer && (
@@ -118,7 +126,7 @@ const paired = clauses.length === 2 && clauses.every((part) => part.length >= 8)
             下一篇
             <ArrowRight width={16} height={16} aria-hidden="true" />
           </small>
-          {newer.title}
+          {newer.access && <AccessLabel label={newer.access} />} {newer.title}
         </a>
       )}
     </nav>
@@ -233,6 +241,13 @@ const paired = clauses.length === 2 && clauses.every((part) => part.length >= 8)
     overflow: hidden;
     border-radius: var(--radius);
   }
+  .banner {
+    display: block;
+    aspect-ratio: auto;
+  }
+  .banner :global(img) {
+    height: auto;
+  }
   .title {
     container-type: inline-size;
   }
@@ -243,9 +258,9 @@ const paired = clauses.length === 2 && clauses.every((part) => part.length >= 8)
     line-break: strict;
     overflow-wrap: anywhere;
   }
-  .paired .phrase {
-    display: block;
-    text-wrap: balance;
+  .reading-time {
+    font-size: 0.8125rem;
+    color: var(--muted);
   }
   .title p {
     color: var(--muted);
@@ -288,6 +303,9 @@ const paired = clauses.length === 2 && clauses.every((part) => part.length >= 8)
     left: 0;
     font-size: 0.875rem;
     color: var(--foreground);
+  }
+  .status:empty {
+    display: none;
   }
   .measure {
     min-width: 0;
@@ -407,6 +425,10 @@ const paired = clauses.length === 2 && clauses.every((part) => part.length >= 8)
     aside {
       display: none;
     }
+    .plate.banner {
+      display: block;
+      margin-top: 1.5rem;
+    }
     .article-index {
       display: block;
       margin-bottom: 1.5rem;
@@ -462,6 +484,11 @@ const paired = clauses.length === 2 && clauses.every((part) => part.length >= 8)
     }
     .siblings a {
       font-size: 1.125rem;
+    }
+  }
+  @media (max-width: 26rem) {
+    .reading-time {
+      display: none;
     }
   }
   @media (max-width: 23rem) {

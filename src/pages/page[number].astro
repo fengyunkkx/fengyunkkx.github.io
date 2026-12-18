@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight } from '@gravity-ui/icons';
 import Layout from '../layouts/Layout.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import TitleText from '../components/TitleText.astro';
+import AccessLabel from '../components/AccessLabel';
 import { formatDate, tagHref } from '../lib/format';
 import { posts, type Post } from '../lib/posts';
 
@@ -35,6 +36,7 @@ const previous = number === 2 ? '/#notes' : '/page' + (number - 1) + '/';
         <time datetime={post.date.slice(0, 10)}>{formatDate(post.date)}</time>
         <h2>
           <a href={post.url}>
+            {post.access && <AccessLabel label={post.access} />}
             <TitleText text={post.title} />
           </a>
         </h2>

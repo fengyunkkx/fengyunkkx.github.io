@@ -13,7 +13,7 @@
     "preview": "astro preview",
     "icons": "node scripts/generate-icons.mjs",
     "test": "npm run check && npm run build && npm run verify",
-    "verify": "node scripts/verify-content.mjs && node scripts/verify-directories.mjs && node scripts/verify-site.mjs",
+    "verify": "node scripts/verify-content.mjs && node scripts/verify-untag.mjs && node scripts/verify-directories.mjs && node scripts/verify-site.mjs",
     "format": "prettier --write \"src/**/*.{astro,tsx,ts,css}\""
   },
   "dependencies": {
