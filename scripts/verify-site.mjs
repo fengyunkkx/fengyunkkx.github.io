@@ -20,6 +20,7 @@ for (const file of files) {
 }
 let references = 0;
 for (const [file, { $ }] of pages) {
+  assert.equal($('a[href="/archive/"]').length, 0, file + ' links to the old archive');
   for (const el of $('a[href],link[href],img[src],video[src],source[src],script[src]')) {
     const ref = el.attribs.href || el.attribs.src;
     if (!ref) continue;
@@ -52,8 +53,21 @@ assert.deepEqual(
     ['关于', '/about/'],
   ],
 );
-assert.equal(pages.get('tags/index.html').$('main a[href="/archive/"]').length, 1);
-assert.equal(pages.get('archive/index.html').$('#navigation a[aria-current]').attr('href'), '/');
+const tags = pages.get('tags/index.html').$;
+assert.equal(tags('h1').text(), '标签');
+assert.equal(tags('#navigation a[aria-current]').attr('href'), '/tags/');
+assert.equal(pages.get('archive/index.html').$('link[rel="canonical"]').attr('href'), '/tags/');
+assert.equal(home('.expand a[href="/tags/"]').length, 1);
+assert.equal(tags('li[data-month][data-tags]').length, index.length);
+const months = [...new Set(index.map((post) => post.date.slice(0, 7)))].sort();
+for (const name of ['from', 'to']) {
+  assert.deepEqual(
+    tags(`select[name="${name}"] option`)
+      .toArray()
+      .map((el) => el.attribs.value),
+    months,
+  );
+}
 assert.equal(home('.personal').text().trim(), 'Fengyun');
 assert.equal(home('button.drift[aria-label="随机读一篇"]').length, 1);
 assert.equal(index.length, home('a.story-link').length);
@@ -64,6 +78,13 @@ for (const [i, post] of index.entries()) {
   assert.equal(row.find('a.story-link').text(), post.title);
   assert.equal(row.find('a.story-link').attr('href'), post.url);
   assert.equal(row.find('.preview > :is(img,svg)').length, 1, 'Missing cover for ' + post.url);
+  const entry = tags('li[data-month]').eq(i);
+  assert.equal(entry.find('.entry').attr('href'), post.url);
+  assert.equal(entry.attr('data-month'), post.date.slice(0, 7));
+  assert.equal(entry.closest('.year-group').attr('id'), 'year-' + post.date.slice(0, 4));
+  for (const id of entry.attr('data-tags').split(' ').filter(Boolean)) {
+    assert.ok(pages.get('tags/index.html').ids.has(id), 'Missing tag ' + id);
+  }
 }
 for (const post of index) {
   const path = post.url.slice(1) + 'index.html';
