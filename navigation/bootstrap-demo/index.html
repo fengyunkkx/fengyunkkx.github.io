@@ -1,0 +1,684 @@
+<!DOCTYPE html><html lang="zh-CN" class="light" data-theme="light"> <head><meta charset="UTF-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="/_astro/dm-sans-latin-wght-normal.Xz1IZZA0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/noto-serif-sc-titles.woff2" as="font" type="font/woff2" crossorigin><title>Bootswatch: Superhero · 沨沄的博客</title><meta name="description" content="The brave and the blue"><meta name="author" content="沨沄极客"><link rel="canonical" href="https://ifoxfactory.com/navigation/bootstrap-demo/"><link rel="alternate" type="application/rss+xml" href="/feed.xml" title="沨沄的博客"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#F5F1E6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0B1224" media="(prefers-color-scheme: dark)"><meta property="og:type" content="website"><meta property="og:url" content="https://ifoxfactory.com/navigation/bootstrap-demo/"><meta property="og:title" content="Bootswatch: Superhero · 沨沄的博客"><meta property="og:description" content="The brave and the blue"><meta property="og:image" content="https://ifoxfactory.com/icon-512.png"><script>(function(){const colors = ["#F5F1E6","#0B1224"];
+
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        const prefers = matchMedia('(prefers-color-scheme: dark)');
+        function apply() {
+          let theme;
+          try {
+            theme = localStorage.getItem('fox-theme');
+          } catch {}
+          const dark = (theme || (prefers.matches ? 'dark' : 'light')) === 'dark';
+          root.dataset.theme = dark ? 'dark' : 'light';
+          root.classList.toggle('dark', dark);
+          root.classList.toggle('light', !dark);
+          document
+            .querySelectorAll('meta[name=theme-color]')
+            .forEach((el) => (el.content = colors[dark ? 1 : 0]));
+        }
+        apply();
+        prefers.addEventListener('change', apply);
+        window.addEventListener('storage', apply);
+        window.addEventListener('pageshow', apply);
+      })();
+    })();</script><noscript><style is:global>
+        .tools {
+          display: none;
+        }
+        .mast .topbar nav {
+          display: flex;
+          position: static;
+          border: 0;
+          gap: 1rem;
+        }
+        .mast .topbar {
+          height: auto;
+          min-height: 4rem;
+          flex-wrap: wrap;
+          padding-block: 0.5rem;
+        }
+      </style></noscript><link rel="stylesheet" href="/_astro/Hills.CI3DwqL0.css"><style>.prose[data-astro-cid-nfjb7twy]{max-width:46rem}.prose[data-astro-cid-nfjb7twy] kbd{display:inline-block;padding:var(--spacing) calc(var(--spacing) * 2);margin-block:var(--spacing);background:var(--default);color:var(--default-foreground);font-size:.875rem;border-radius:var(--radius)}.prose[data-astro-cid-nfjb7twy] ul{list-style:none;display:flex;gap:calc(var(--spacing) * 4);flex-wrap:wrap;padding:0}.prose[data-astro-cid-nfjb7twy] progress{display:block;accent-color:var(--accent);max-width:100%}
+.directory[data-astro-cid-fir45ca5]{overflow-wrap:anywhere}nav[data-astro-cid-fir45ca5]{display:flex;flex-wrap:wrap;gap:calc(var(--spacing) * 2) calc(var(--spacing) * 5);color:var(--muted);font-size:.875rem}nav[data-astro-cid-fir45ca5] a[data-astro-cid-fir45ca5]{display:inline-flex;align-items:center;gap:var(--spacing);min-height:calc(var(--spacing) * 8);color:inherit;text-decoration:none}nav[data-astro-cid-fir45ca5] a[data-astro-cid-fir45ca5][aria-current],a[data-astro-cid-fir45ca5]:hover,a[data-astro-cid-fir45ca5]:focus-visible{color:var(--accent)}nav[data-astro-cid-fir45ca5] a[data-astro-cid-fir45ca5][aria-current]{font-weight:600;text-decoration:underline;text-underline-offset:.5em}header[data-astro-cid-fir45ca5]{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;padding-bottom:clamp(1.25rem,2vw,1.75rem);border-bottom:1px solid var(--rule)}h1[data-astro-cid-fir45ca5]{font:600 clamp(2rem,3.75vw,3rem) / 1.3 var(--editorial);letter-spacing:.01em}h1[data-astro-cid-fir45ca5].long{font-size:clamp(1.75rem,3vw,2.625rem);line-height:1.3}h1[data-astro-cid-fir45ca5] span[data-astro-cid-fir45ca5]{display:inline-block;max-width:100%}.imprint[data-astro-cid-fir45ca5]{width:min(22vw,16rem);flex:none}.directory-intro[data-astro-cid-fir45ca5]{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:calc(var(--spacing) * 3) calc(var(--spacing) * 6);margin-block:calc(var(--spacing) * 5)}.directory-intro[data-astro-cid-fir45ca5] p[data-astro-cid-fir45ca5]{line-height:1.85;text-wrap:pretty;color:var(--muted)}.directory-body[data-astro-cid-fir45ca5]{margin-top:calc(var(--spacing) * 9)}.directory-index[data-astro-cid-fir45ca5]{margin-bottom:calc(var(--spacing) * 6)}.directory-index[data-astro-cid-fir45ca5] nav[data-astro-cid-fir45ca5]{gap:var(--spacing) calc(var(--spacing) * 4);align-content:start}summary[data-astro-cid-fir45ca5]{display:flex;align-items:center;justify-content:space-between;min-height:calc(var(--spacing) * 11);font-size:.9375rem;font-weight:500;list-style:none}summary[data-astro-cid-fir45ca5]::-webkit-details-marker{display:none}details[data-astro-cid-fir45ca5][open] summary[data-astro-cid-fir45ca5] svg{transform:rotate(180deg)}.directory[data-astro-cid-fir45ca5] .directory-group+.directory-group{margin-top:calc(var(--spacing) * 10)}.directory[data-astro-cid-fir45ca5] .directory-group>h2{font:600 1.375rem / 1.5 var(--editorial);padding-bottom:calc(var(--spacing) * 3);margin-bottom:calc(var(--spacing) * 2);border-bottom:var(--border-width) solid var(--rule)}@media(pointer:coarse){nav[data-astro-cid-fir45ca5] a[data-astro-cid-fir45ca5]{min-height:calc(var(--spacing) * 11)}}@media(max-width:47.999rem){.imprint[data-astro-cid-fir45ca5]{display:none}.directory-intro[data-astro-cid-fir45ca5]{margin-block:calc(var(--spacing) * 4);gap:calc(var(--spacing) * 2)}.directory-links[data-astro-cid-fir45ca5]{column-gap:calc(var(--spacing) * 3)}.directory-body[data-astro-cid-fir45ca5]{margin-top:calc(var(--spacing) * 5)}.directory-index[data-astro-cid-fir45ca5]{border-block:var(--border-width) solid var(--border)}}@media(min-width:48rem){.with-index[data-astro-cid-fir45ca5]{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:calc(var(--spacing) * 8)}.directory-index[data-astro-cid-fir45ca5]{position:sticky;align-self:start;top:calc(var(--spacing) * 7);max-height:calc(100svh - 3.5rem);overflow:auto}details[data-astro-cid-fir45ca5][open] summary[data-astro-cid-fir45ca5]{display:none}.directory-index[data-astro-cid-fir45ca5] nav[data-astro-cid-fir45ca5]{flex-direction:column;flex-wrap:nowrap;gap:0;padding:calc(var(--spacing) * 2)}}
+</style><link rel="stylesheet" href="/_astro/Masthead.C9nE8-S2.css"></head> <body id="top"> <a href="#main" class="skip-link">
+跳到正文
+</a> <header class="mast"> <div class="wrap topbar"> <a class="brand" href="/" aria-label="iFoxFactory 首页"> <svg width="40" height="40" viewBox="212 212 600 600" style="color: var(--rufous)" aria-hidden="true" focusable="false">
+  <path transform="translate(218 218) scale(6)" fill="currentColor" fill-rule="evenodd" d="M2 27 17 24Q20 19 24 17L23 2 36 13 52 1Q53 13 49 24C51 40 69 47 60 69Q79 55 79 22C105 43 100 79 79 91Q68 97 48 97H12Q13 90 21 88L22 68 15 72Q17 54 33 38Q9 39 2 27Z
+       M20 26Q25 20 33 20Q30 32 20 26Z
+       M31 73 30 89H44Q36 82 39 72 41 66 51 59 33 60 31 73Z" />
+</svg> <span>iFoxFactory</span> </a> <nav id="navigation" aria-label="主导航"> <a href="/"> 首页 </a><a href="/archive/"> 归档 </a><a href="/tags/"> 标签 </a><a href="/about/"> 关于 </a> </nav> <div class="tools"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var g=Object.defineProperty;var w=(c,s,d)=>s in c?g(c,s,{enumerable:!0,configurable:!0,writable:!0,value:d}):c[s]=d;var l=(c,s,d)=>w(c,typeof s!="symbol"?s+"":s,d);var E=new Set(["__proto__","constructor","prototype"]);{let c={0:t=>y(t),1:t=>d(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(d(t)),5:t=>new Set(d(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>Number.POSITIVE_INFINITY*t},s=t=>{let[p,e]=t;return p in c?c[p](e):void 0},d=t=>t.map(s),y=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([p,e])=>[p,s(e)]));class f extends HTMLElement{constructor(){super(...arguments);l(this,"Component");l(this,"hydrator");l(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let n=this.querySelectorAll("astro-slot"),r={},i=this.querySelectorAll("template[data-astro-template]");for(let o of i){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("data-astro-template")||"default"]=o.innerHTML,o.remove())}for(let o of n){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("name")||"default"]=o.innerHTML)}let u;try{u=this.hasAttribute("props")?y(JSON.parse(this.getAttribute("props"))):{}}catch(o){let a=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(a+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${a}`,this.getAttribute("props"),o),o}let h;await this.hydrator(this)(this.Component,u,r,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});l(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),n.disconnect(),this.childrenConnectedCallback()},n=new MutationObserver(()=>{var r;((r=this.lastChild)==null?void 0:r.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});n.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}getRetryImportUrl(e){let n=new URL(e,document.baseURI),r=`astro-retry=${Date.now()}`,i=n.hash.replace(/^#/,"");return n.hash=i?`${i}&${r}`:r,n.toString()}async importWithRetry(e){try{return await import(e)}catch(n){return await new Promise(r=>setTimeout(r,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let n=this.getAttribute("component-url"),r=new CustomEvent("astro:hydration-error",{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:n}});this.dispatchEvent(r)&&console.error(`[astro-island] Error hydrating ${n}`,e)}async start(){let e=JSON.parse(this.getAttribute("opts")),n=this.getAttribute("client");if(Astro[n]===void 0){window.addEventListener(`astro:${n}`,()=>this.start(),{once:!0});return}try{await Astro[n](async()=>{let r=this.getAttribute("renderer-url");try{let[i,{default:u}]=await Promise.all([this.importWithRetry(this.getAttribute("component-url")),r?this.importWithRetry(r):Promise.resolve({default:()=>()=>{}})]),h=this.getAttribute("component-export")||"default";if(h.includes(".")){this.Component=i;for(let m of h.split(".")){if(E.has(m)||!this.Component||typeof this.Component!="object"&&typeof this.Component!="function"||!Object.hasOwn(this.Component,m))throw new Error(`Invalid component export path: ${h}`);this.Component=this.Component[m]}}else{if(E.has(h))throw new Error(`Invalid component export path: ${h}`);this.Component=i[h]}return this.hydrator=u,this.hydrate}catch(i){return this.handleHydrationError(i),()=>{}}},e,this)}catch(r){this.handleHydrationError(r)}}attributeChangedCallback(){this.hydrate()}}l(f,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",f)}})();</script><astro-island uid="Zs8YnI" prefix="r7" component-url="/_astro/Controls.BDZRLCx5.js" component-export="default" renderer-url="/_astro/client.CCOBmp9K.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;Controls&quot;,&quot;value&quot;:true}" await-children><div class="header-controls"><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="搜索文章" id="react-aria-_r7R_d_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0m-.82 4.74a6 6 0 1 1 1.06-1.06l2.79 2.79a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd"></path></svg></button><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="切换到深色模式" id="react-aria-_r7R_e_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="day" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 3a.75.75 0 0 1-.75-.75V.75a.75.75 0 0 1 1.5 0v1.5A.75.75 0 0 1 8 3m0 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8m-.75 3.25a.75.75 0 0 0 1.5 0v-1.5a.75.75 0 0 0-1.5 0zM13 8a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5A.75.75 0 0 1 13 8M.75 7.25a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 0-1.5zm10.786-2.786a.75.75 0 0 1 0-1.06l1.06-1.06a.75.75 0 0 1 1.06 1.06l-1.06 1.06a.75.75 0 0 1-1.06 0m-9.193 8.132a.75.75 0 0 0 1.06 1.06l1.062-1.06a.75.75 0 0 0-1.061-1.06zm9.193-1.06a.75.75 0 0 1 1.06 0l1.06 1.06a.75.75 0 0 1-1.06 1.06l-1.06-1.06a.75.75 0 0 1 0-1.06M3.404 2.343a.75.75 0 0 0-1.06 1.06l1.06 1.061a.75.75 0 1 0 1.06-1.06z" clip-rule="evenodd"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="night" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 13.5a5.5 5.5 0 0 0 2.263-10.514 5.5 5.5 0 0 1-7.278 7.278A5.5 5.5 0 0 0 8 13.5M1.045 8.795a7.001 7.001 0 1 0 7.75-7.75l-.028-.003A7 7 0 0 0 8 1c-.527 0-.59.842-.185 1.18a4 4 0 0 1 .342.322A4 4 0 1 1 2.18 7.814C1.842 7.41 1 7.474 1 8a7 7 0 0 0 .045.794" clip-rule="evenodd"></path></svg></button></div><!--astro:end--></astro-island> <button class="icon menu" aria-label="打开导航" aria-controls="navigation" aria-expanded="false"> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 3.25A.75.75 0 0 1 2 2.5h12A.75.75 0 0 1 14 4H2a.75.75 0 0 1-.75-.75m0 4.75A.75.75 0 0 1 2 7.25h12a.75.75 0 0 1 0 1.5H2A.75.75 0 0 1 1.25 8M2 12a.75.75 0 0 0 0 1.5h12a.75.75 0 0 0 0-1.5z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 3.47a.75.75 0 0 1 1.06 0L8 6.94l3.47-3.47a.75.75 0 1 1 1.06 1.06L9.06 8l3.47 3.47a.75.75 0 1 1-1.06 1.06L8 9.06l-3.47 3.47a.75.75 0 0 1-1.06-1.06L6.94 8 3.47 4.53a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </button> </div> </div> </header> <main id="main">  <div class="wrap subpage directory" id="banner" data-astro-cid-fir45ca5> <header data-astro-cid-fir45ca5> <h1 class="page-heading long" data-astro-cid-fir45ca5> <span data-astro-cid-fir45ca5>Bootswatch: Superhero</span> </h1> <div class="imprint" data-astro-cid-fir45ca5> <a class="sign small" href="/" aria-label="沨沄的博客 首页" data-astro-cid-r6zpem2t>
+Fengyun
+</a> </div> </header> <div class="directory-intro" data-astro-cid-fir45ca5> <div data-astro-cid-fir45ca5> <p data-astro-cid-fir45ca5>The brave and the blue</p>  </div> <nav aria-label="导航与工具" class="directory-links" data-astro-cid-fir45ca5> <a href="/navigation/" data-astro-cid-fir45ca5> 时空间 </a><a href="/myindex/" data-astro-cid-fir45ca5> My Index </a><a href="/navigation/tools-real/" data-astro-cid-fir45ca5> 软件下载 </a><a href="/navigation/front/" data-astro-cid-fir45ca5> 前端面试题 </a> </nav> </div>  <div class="directory-body with-index" data-astro-cid-fir45ca5> <details class="directory-index" data-directory-index data-astro-cid-fir45ca5> <summary data-astro-cid-fir45ca5>
+本页目录 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-fir45ca5="true"><path fill="currentColor" fill-rule="evenodd" d="M2.97 5.47a.75.75 0 0 1 1.06 0L8 9.44l3.97-3.97a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </summary> <nav aria-label="本页目录" data-astro-cid-fir45ca5> <a href="#navbar" data-astro-cid-fir45ca5>Navbar</a><a href="#buttons" data-astro-cid-fir45ca5>Buttons</a><a href="#typography" data-astro-cid-fir45ca5>Typography</a><a href="#tables" data-astro-cid-fir45ca5>Tables</a><a href="#forms" data-astro-cid-fir45ca5>Forms</a><a href="#navs" data-astro-cid-fir45ca5>Navs</a><a href="#indicators" data-astro-cid-fir45ca5>Indicators</a><a href="#progress-bars" data-astro-cid-fir45ca5>Progress bars</a><a href="#containers" data-astro-cid-fir45ca5>Containers</a><a href="#dialogs" data-astro-cid-fir45ca5>Dialogs</a><a href="#resources" data-astro-cid-fir45ca5>Bootswatch</a> </nav> </details> <div class="min-w-0" data-astro-cid-fir45ca5>  <p class="text-muted mb-6" data-astro-cid-nfjb7twy>Bootstrap 3.3.7 组件示例存档。下方保留原有示例文字，控件仅作展示。</p> <article lang="en" class="prose" data-astro-cid-nfjb7twy><section>
+<h2 id="navbar">Navbar</h2>
+<kbd>
+Toggle navigation
+</kbd>
+<kbd>Brand</kbd>
+<div id="bs-example-navbar-collapse-1">
+<ul>
+<li><kbd>Link (current)</kbd></li>
+<li><kbd>Link</kbd></li>
+<li>
+<kbd>Dropdown </kbd>
+<ul>
+<li><kbd>Action</kbd></li>
+<li><kbd>Another action</kbd></li>
+<li><kbd>Something else here</kbd></li>
+<li><kbd>Separated link</kbd></li>
+<li><kbd>One more separated link</kbd></li>
+</ul>
+</li>
+</ul>
+<kbd>Search</kbd>
+<kbd>Submit</kbd>
+<ul>
+<li><kbd>Link</kbd></li>
+</ul>
+</div>
+<kbd>
+Toggle navigation
+</kbd>
+<kbd>Brand</kbd>
+<div id="bs-example-navbar-collapse-2">
+<ul>
+<li><kbd>Link (current)</kbd></li>
+<li><kbd>Link</kbd></li>
+<li>
+<kbd>Dropdown </kbd>
+<ul>
+<li><kbd>Action</kbd></li>
+<li><kbd>Another action</kbd></li>
+<li><kbd>Something else here</kbd></li>
+<li><kbd>Separated link</kbd></li>
+<li><kbd>One more separated link</kbd></li>
+</ul>
+</li>
+</ul>
+<kbd>Search</kbd>
+<kbd>Submit</kbd>
+<ul>
+<li><kbd>Link</kbd></li>
+</ul>
+</div>
+<!-- /example -->
+</section>
+<section>
+<h2 id="buttons">Buttons</h2>
+<p>
+<kbd>Default</kbd>
+<kbd>Primary</kbd>
+<kbd>Success</kbd>
+<kbd>Info</kbd>
+<kbd>Warning</kbd>
+<kbd>Danger</kbd>
+<kbd>Link</kbd>
+</p>
+<p>
+<kbd>Default</kbd>
+<kbd>Primary</kbd>
+<kbd>Success</kbd>
+<kbd>Info</kbd>
+<kbd>Warning</kbd>
+<kbd>Danger</kbd>
+<kbd>Link</kbd>
+</p>
+<kbd>Default</kbd>
+<kbd></kbd>
+<ul>
+<li><kbd>Action</kbd></li>
+<li><kbd>Another action</kbd></li>
+<li><kbd>Something else here</kbd></li>
+<li><kbd>Separated link</kbd></li>
+</ul>
+<kbd>Primary</kbd>
+<kbd></kbd>
+<ul>
+<li><kbd>Action</kbd></li>
+<li><kbd>Another action</kbd></li>
+<li><kbd>Something else here</kbd></li>
+<li><kbd>Separated link</kbd></li>
+</ul>
+<kbd>Success</kbd>
+<kbd></kbd>
+<ul>
+<li><kbd>Action</kbd></li>
+<li><kbd>Another action</kbd></li>
+<li><kbd>Something else here</kbd></li>
+<li><kbd>Separated link</kbd></li>
+</ul>
+<kbd>Info</kbd>
+<kbd></kbd>
+<ul>
+<li><kbd>Action</kbd></li>
+<li><kbd>Another action</kbd></li>
+<li><kbd>Something else here</kbd></li>
+<li><kbd>Separated link</kbd></li>
+</ul>
+<kbd>Warning</kbd>
+<kbd></kbd>
+<ul>
+<li><kbd>Action</kbd></li>
+<li><kbd>Another action</kbd></li>
+<li><kbd>Something else here</kbd></li>
+<li><kbd>Separated link</kbd></li>
+</ul>
+<p>
+<kbd>Large button</kbd>
+<kbd>Default button</kbd>
+<kbd>Small button</kbd>
+<kbd>Mini button</kbd>
+</p>
+<p>
+<kbd>Block level button</kbd>
+</p>
+<kbd>Left</kbd>
+<kbd>Middle</kbd>
+<kbd>Right</kbd>
+<kbd>1</kbd>
+<kbd>2</kbd>
+<kbd>3</kbd>
+<kbd>4</kbd>
+<kbd>5</kbd>
+<kbd>6</kbd>
+<kbd>7</kbd>
+<kbd>8</kbd>
+<kbd>
+                      Dropdown
+</kbd>
+<ul>
+<li><kbd>Dropdown link</kbd></li>
+<li><kbd>Dropdown link</kbd></li>
+<li><kbd>Dropdown link</kbd></li>
+</ul>
+<kbd>Button</kbd>
+<kbd>Button</kbd>
+<kbd>Button</kbd>
+<kbd>Button</kbd>
+</section>
+<section>
+<h2 id="typography">Typography</h2>
+<!-- Headings -->
+<h2>Heading 1</h2>
+<h3>Heading 2</h3>
+<h4>Heading 3</h4>
+<h5>Heading 4</h5>
+<h6>Heading 5</h6>
+<h6>Heading 6</h6>
+<p>Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor.</p>
+<h3>Example body text</h3>
+<p>Nullam quis risus eget <kbd>urna mollis ornare</kbd> vel eu leo. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Nullam id dolor id nibh ultricies vehicula.</p>
+<p><small>This line of text is meant to be treated as fine print.</small></p>
+<p>The following snippet of text is <strong>rendered as bold text</strong>.</p>
+<p>The following snippet of text is <em>rendered as italicized text</em>.</p>
+<p>An abbreviation of the word attribute is <abbr title="attribute">attr</abbr>.</p>
+<h3>Emphasis classes</h3>
+<p>Fusce dapibus, tellus ac cursus commodo, tortor mauris nibh.</p>
+<p>Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
+<p>Etiam porta sem malesuada magna mollis euismod.</p>
+<p>Donec ullamcorper nulla non metus auctor fringilla.</p>
+<p>Duis mollis, est non commodo luctus, nisi erat porttitor ligula.</p>
+<p>Maecenas sed diam eget risus varius blandit sit amet non magna.</p>
+<!-- Blockquotes -->
+<h3 id="type-blockquotes">Blockquotes</h3>
+<blockquote>
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.</p>
+<small>Someone famous in <cite title="Source Title">Source Title</cite></small>
+</blockquote>
+<blockquote>
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.</p>
+<small>Someone famous in <cite title="Source Title">Source Title</cite></small>
+</blockquote>
+</section>
+<section>
+<h2 id="tables">Tables</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Column heading</th>
+<th>Column heading</th>
+<th>Column heading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Column content</td>
+<td>Column content</td>
+<td>Column content</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Column content</td>
+<td>Column content</td>
+<td>Column content</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Column content</td>
+<td>Column content</td>
+<td>Column content</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Column content</td>
+<td>Column content</td>
+<td>Column content</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Column content</td>
+<td>Column content</td>
+<td>Column content</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Column content</td>
+<td>Column content</td>
+<td>Column content</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Column content</td>
+<td>Column content</td>
+<td>Column content</td>
+</tr>
+</tbody>
+</table>
+<!-- /example -->
+</section>
+<section>
+<h2 id="forms">Forms</h2>
+<strong>Legend</strong>
+<strong>Email</strong>
+<kbd id="inputEmail">Email</kbd>
+<strong>Password</strong>
+<kbd id="inputPassword">Password</kbd>
+<strong>
+<kbd>checkbox</kbd> Checkbox
+                        </strong>
+<strong>Textarea</strong>
+<kbd id="textArea">Text</kbd>
+A longer block of help text that breaks onto a new line and may extend beyond one line.
+<strong>Radios</strong>
+<strong>
+<kbd id="optionsRadios1">option1</kbd>
+                          Option one is this
+                        </strong>
+<strong>
+<kbd id="optionsRadios2">option2</kbd>
+                          Option two can be something else
+                        </strong>
+<strong>Selects</strong>
+<span id="select">
+1
+2
+3
+4
+5
+</span>
+<br/>
+1
+2
+3
+4
+5
+<kbd>Cancel</kbd>
+<kbd>Submit</kbd>
+<strong>Focused input</strong>
+<kbd id="focusedInput">This is focused...</kbd>
+<strong>Disabled input</strong>
+<kbd id="disabledInput">Disabled input here...</kbd>
+<strong>Input warning</strong>
+<kbd id="inputWarning">text</kbd>
+<strong>Input error</strong>
+<kbd id="inputError">text</kbd>
+<strong>Input success</strong>
+<kbd id="inputSuccess">text</kbd>
+<strong>Large input</strong>
+<kbd id="inputLarge">text</kbd>
+<strong>Default input</strong>
+<kbd id="inputDefault">text</kbd>
+<strong>Small input</strong>
+<kbd id="inputSmall">text</kbd>
+<strong>Input addons</strong>
+$
+<kbd>text</kbd>
+<kbd>Button</kbd>
+</section>
+<section>
+<h2 id="navs">Navs</h2>
+<h3 id="nav-tabs">Tabs</h3>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#profile">Profile</a></li>
+<li><kbd>Disabled</kbd></li>
+<li>
+<kbd>
+                    Dropdown 
+</kbd>
+<ul>
+<li><a href="#dropdown1">Action</a></li>
+<li><a href="#dropdown2">Another action</a></li>
+</ul>
+</li>
+</ul>
+<div id="myTabContent">
+<div id="home">
+<p>Raw denim you probably haven't heard of them jean shorts Austin. Nesciunt tofu stumptown aliqua, retro synth master cleanse. Mustache cliche tempor, williamsburg carles vegan helvetica. Reprehenderit butcher retro keffiyeh dreamcatcher synth. Cosby sweater eu banh mi, qui irure terry richardson ex squid. Aliquip placeat salvia cillum iphone. Seitan aliquip quis cardigan american apparel, butcher voluptate nisi qui.</p>
+</div>
+<div id="profile">
+<p>Food truck fixie locavore, accusamus mcsweeney's marfa nulla single-origin coffee squid. Exercitation +1 labore velit, blog sartorial PBR leggings next level wes anderson artisan four loko farm-to-table craft beer twee. Qui photo booth letterpress, commodo enim craft beer mlkshk aliquip jean shorts ullamco ad vinyl cillum PBR. Homo nostrud organic, assumenda labore aesthetic magna delectus mollit.</p>
+</div>
+<div id="dropdown1">
+<p>Etsy mixtape wayfarers, ethical wes anderson tofu before they sold out mcsweeney's organic lomo retro fanny pack lo-fi farm-to-table readymade. Messenger bag gentrify pitchfork tattooed craft beer, iphone skateboard locavore carles etsy salvia banksy hoodie helvetica. DIY synth PBR banksy irony. Leggings gentrify squid 8-bit cred pitchfork.</p>
+</div>
+<div id="dropdown2">
+<p>Trust fund seitan letterpress, keytar raw denim keffiyeh etsy art party before they sold out master cleanse gluten-free squid scenester freegan cosby sweater. Fanny pack portland seitan DIY, art party locavore wolf cliche high life echo park Austin. Cred vinyl keffiyeh DIY salvia PBR, banh mi before they sold out farm-to-table VHS viral locavore cosby sweater.</p>
+</div>
+</div>
+<h3 id="nav-pills">Pills</h3>
+<ul>
+<li><kbd>Home</kbd></li>
+<li><kbd>Profile</kbd></li>
+<li><kbd>Disabled</kbd></li>
+<li>
+<kbd>
+                    Dropdown 
+</kbd>
+<ul>
+<li><kbd>Action</kbd></li>
+<li><kbd>Another action</kbd></li>
+<li><kbd>Something else here</kbd></li>
+<li><kbd>Separated link</kbd></li>
+</ul>
+</li>
+</ul>
+<br/>
+<ul>
+<li><kbd>Home</kbd></li>
+<li><kbd>Profile</kbd></li>
+<li><kbd>Disabled</kbd></li>
+<li>
+<kbd>
+                    Dropdown 
+</kbd>
+<ul>
+<li><kbd>Action</kbd></li>
+<li><kbd>Another action</kbd></li>
+<li><kbd>Something else here</kbd></li>
+<li><kbd>Separated link</kbd></li>
+</ul>
+</li>
+</ul>
+<h3 id="nav-breadcrumbs">Breadcrumbs</h3>
+<ul>
+<li>Home</li>
+</ul>
+<ul>
+<li><kbd>Home</kbd></li>
+<li>Library</li>
+</ul>
+<ul>
+<li><kbd>Home</kbd></li>
+<li><kbd>Library</kbd></li>
+<li>Data</li>
+</ul>
+<h3 id="pagination">Pagination</h3>
+<ul>
+<li><kbd>«</kbd></li>
+<li><kbd>1</kbd></li>
+<li><kbd>2</kbd></li>
+<li><kbd>3</kbd></li>
+<li><kbd>4</kbd></li>
+<li><kbd>5</kbd></li>
+<li><kbd>»</kbd></li>
+</ul>
+<ul>
+<li><kbd>«</kbd></li>
+<li><kbd>1</kbd></li>
+<li><kbd>2</kbd></li>
+<li><kbd>3</kbd></li>
+<li><kbd>»</kbd></li>
+</ul>
+<ul>
+<li><kbd>«</kbd></li>
+<li><kbd>1</kbd></li>
+<li><kbd>2</kbd></li>
+<li><kbd>3</kbd></li>
+<li><kbd>4</kbd></li>
+<li><kbd>5</kbd></li>
+<li><kbd>»</kbd></li>
+</ul>
+<h3 id="pager">Pager</h3>
+<ul>
+<li><kbd>Previous</kbd></li>
+<li><kbd>Next</kbd></li>
+</ul>
+<ul>
+<li><kbd>← Older</kbd></li>
+<li><kbd>Newer →</kbd></li>
+</ul>
+</section>
+<section>
+<h2 id="indicators">Indicators</h2>
+<h3>Alerts</h3>
+<kbd>×</kbd>
+<h5>Warning!</h5>
+<p>Best check yo self, you're not looking too good. Nulla vitae elit libero, a pharetra augue. Praesent commodo cursus magna, <kbd>vel scelerisque nisl consectetur et</kbd>.</p>
+<kbd>×</kbd>
+<strong>Oh snap!</strong> <kbd>Change a few things up</kbd> and try submitting again.
+<kbd>×</kbd>
+<strong>Well done!</strong> You successfully read <kbd>this important alert message</kbd>.
+<kbd>×</kbd>
+<strong>Heads up!</strong> This <kbd>alert needs your attention</kbd>, but it's not super important.
+<h3>Labels</h3>
+Default
+Primary
+Success
+Warning
+Danger
+Info
+<h3>Badges</h3>
+<ul>
+<li><kbd>Home 42</kbd></li>
+<li><kbd>Profile </kbd></li>
+<li><kbd>Messages 3</kbd></li>
+</ul>
+</section>
+<section>
+<h2 id="progress-bars">Progress bars</h2>
+<h4 id="progress-basic">Basic</h4>
+<progress aria-label="60%" max="100" value="60">60%</progress>
+<h4 id="progress-alternatives">Contextual alternatives</h4>
+<progress aria-label="20%" max="100" value="20">20%</progress>
+<progress aria-label="40%" max="100" value="40">40%</progress>
+<progress aria-label="60%" max="100" value="60">60%</progress>
+<progress aria-label="80%" max="100" value="80">80%</progress>
+<h4 id="progress-striped">Striped</h4>
+<progress aria-label="20%" max="100" value="20">20%</progress>
+<progress aria-label="40%" max="100" value="40">40%</progress>
+<progress aria-label="60%" max="100" value="60">60%</progress>
+<progress aria-label="80%" max="100" value="80">80%</progress>
+<h4 id="progress-animated">Animated</h4>
+<progress aria-label="45%" max="100" value="45">45%</progress>
+<h4 id="progress-stacked">Stacked</h4>
+<progress aria-label="35%" max="100" value="35">35%</progress>
+<progress aria-label="20%" max="100" value="20">20%</progress>
+<progress aria-label="10%" max="100" value="10">10%</progress>
+</section>
+<section>
+<h2 id="containers">Containers</h2>
+<h2>Jumbotron</h2>
+<p>This is a simple hero unit, a simple jumbotron-style component for calling extra attention to featured content or information.</p>
+<p><kbd>Learn more</kbd></p>
+<h3>List groups</h3>
+<ul>
+<li>
+14
+                  Cras justo odio
+                </li>
+<li>
+2
+                  Dapibus ac facilisis in
+                </li>
+<li>
+1
+                  Morbi leo risus
+                </li>
+</ul>
+<kbd>
+                  Cras justo odio
+                </kbd>
+<kbd>Dapibus ac facilisis in
+                </kbd>
+<kbd>Morbi leo risus
+                </kbd>
+<kbd>
+<h5>List group item heading</h5>
+<p>Donec id elit non mi porta gravida at eget metus. Maecenas sed diam eget risus varius blandit.</p>
+</kbd>
+<kbd>
+<h5>List group item heading</h5>
+<p>Donec id elit non mi porta gravida at eget metus. Maecenas sed diam eget risus varius blandit.</p>
+</kbd>
+<h3>Panels</h3>
+                  Basic panel
+Panel heading
+                  Panel content
+                  Panel content
+Panel footer
+<h4>Panel primary</h4>
+                  Panel content
+<h4>Panel success</h4>
+                  Panel content
+<h4>Panel warning</h4>
+                  Panel content
+<h4>Panel danger</h4>
+                  Panel content
+<h4>Panel info</h4>
+                  Panel content
+<h3>Wells</h3>
+                Look, I'm in a well!
+                Look, I'm in a small well!
+                Look, I'm in a large well!
+</section>
+<section>
+<h2 id="dialogs">Dialogs</h2>
+<h3>Modals</h3>
+<kbd>×</kbd>
+<h5>Modal title</h5>
+<p>One fine body…</p>
+<kbd>Close</kbd>
+<kbd>Save changes</kbd>
+<h3>Popovers</h3>
+<kbd title="Vivamus sagittis lacus vel augue laoreet rutrum faucibus.">Left</kbd>
+<kbd title="Vivamus sagittis lacus vel augue laoreet rutrum faucibus.">Top</kbd>
+<kbd title="Vivamus
+              sagittis lacus vel augue laoreet rutrum faucibus.">Bottom</kbd>
+<kbd title="Vivamus sagittis lacus vel augue laoreet rutrum faucibus.">Right</kbd>
+<h3>Tooltips</h3>
+<kbd title="Tooltip on left">Left</kbd>
+<kbd title="Tooltip on top">Top</kbd>
+<kbd title="Tooltip on bottom">Bottom</kbd>
+<kbd title="Tooltip on right">Right</kbd>
+</section>
+<section>
+<h2 id="resources">Bootswatch</h2>
+<a href="https://bootswatch.com/">Bootswatch</a>
+<kbd>
+</kbd>
+<div id="navbar-main">
+<ul>
+<li>
+<kbd>Themes </kbd>
+<ul>
+<li><a href="https://bootswatch.com/default/">Default</a></li>
+<li><a href="https://bootswatch.com/cerulean/">Cerulean</a></li>
+<li><a href="https://bootswatch.com/cosmo/">Cosmo</a></li>
+<li><a href="https://bootswatch.com/cyborg/">Cyborg</a></li>
+<li><a href="https://bootswatch.com/darkly/">Darkly</a></li>
+<li><a href="https://bootswatch.com/flatly/">Flatly</a></li>
+<li><a href="https://bootswatch.com/journal/">Journal</a></li>
+<li><a href="https://bootswatch.com/lumen/">Lumen</a></li>
+<li><a href="https://bootswatch.com/paper/">Paper</a></li>
+<li><a href="https://bootswatch.com/readable/">Readable</a></li>
+<li><a href="https://bootswatch.com/sandstone/">Sandstone</a></li>
+<li><a href="https://bootswatch.com/simplex/">Simplex</a></li>
+<li><a href="https://bootswatch.com/slate/">Slate</a></li>
+<li><a href="https://bootswatch.com/solar/">Solar</a></li>
+<li><a href="https://bootswatch.com/spacelab/">Spacelab</a></li>
+<li><a href="https://bootswatch.com/superhero/">Superhero</a></li>
+<li><a href="https://bootswatch.com/united/">United</a></li>
+<li><a href="https://bootswatch.com/yeti/">Yeti</a></li>
+</ul>
+</li>
+<li>
+<a href="https://bootswatch.com/help/">Help</a>
+</li>
+<li>
+<a href="http://news.bootswatch.com/">Blog</a>
+</li>
+<li>
+<kbd id="download">Superhero </kbd>
+<ul>
+<li><a href="http://jsfiddle.net/bootswatch/9n4nxnqy/">Open Sandbox</a></li>
+<li><a href="https://bootswatch.com/superhero/bootstrap.min.css">bootstrap.min.css</a></li>
+<li><a download="" href="/navigation/bootstrap.css">bootstrap.css</a></li>
+<li><a href="https://bootswatch.com/superhero/variables.less">variables.less</a></li>
+<li><a href="https://bootswatch.com/superhero/bootswatch.less">bootswatch.less</a></li>
+<li><a href="https://bootswatch.com/superhero/_variables.scss">_variables.scss</a></li>
+<li><a href="https://bootswatch.com/superhero/_bootswatch.scss">_bootswatch.scss</a></li>
+</ul>
+</li>
+</ul>
+<ul>
+<li><a href="http://builtwithbootstrap.com/">Built With Bootstrap</a></li>
+<li><a href="https://wrapbootstrap.com/?ref=bsw">WrapBootstrap</a></li>
+</ul>
+</div>
+<ul>
+<li><a href="#banner">Back to top</a></li>
+<li><a href="http://news.bootswatch.com/">Blog</a></li>
+<li><a href="http://feeds.feedburner.com/bootswatch">RSS</a></li>
+<li><a href="https://twitter.com/bootswatch">Twitter</a></li>
+<li><a href="https://github.com/thomaspark/bootswatch/">GitHub</a></li>
+<li><a href="https://bootswatch.com/help/#api">API</a></li>
+<li><a href="https://bootswatch.com/help/#support">Support</a></li>
+</ul>
+<p>Made by <a href="http://thomaspark.co/">Thomas Park</a>. Contact him at <a href="mailto:thomas@bootswatch.com">thomas@bootswatch.com</a>.</p>
+<p>Code released under the <a href="https://github.com/thomaspark/bootswatch/blob/gh-pages/LICENSE">MIT License</a>.</p>
+<p>Based on <a href="http://getbootstrap.com/">Bootstrap</a>. Icons from <a href="http://fortawesome.github.io/Font-Awesome/">Font Awesome</a>. Web fonts from <a href="http://www.google.com/webfonts">Google</a>.</p>
+</section>
+</article>  </div> </div> </div>  </main> <footer class="wrap colophon"> <div class="signature">© 2017–2026 沨沄极客</div> <nav aria-label="页脚"> <a href="/myindex/">My Index</a> <a href="/navigation/">网页导航</a> <a href="/feed.xml">RSS</a> <a href="https://github.com/fengyunkkx/">
+GitHub <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.728 2.521a.75.75 0 0 1 .75.75v5.657a.751.751 0 0 1-1.5 0V5.083l-8.176 8.176a.75.75 0 0 1-1.061-1.06l8.176-8.177H7.07a.75.75 0 0 1 .001-1.5z"></path></svg> </a> </nav> <a class="icon" href="#top" aria-label="返回顶部" title="返回顶部"> <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 14.75a.75.75 0 0 1-.75-.75V3.81L4.53 6.53a.75.75 0 0 1-1.06-1.06l4-4a.75.75 0 0 1 1.06 0l4 4a.75.75 0 0 1-1.06 1.06L8.75 3.81V14a.75.75 0 0 1-.75.75" clip-rule="evenodd"></path></svg> </a> </footer> <script type="module">const n=document.querySelector(".menu"),t=document.querySelector(".mast");function a(e){n.setAttribute("aria-expanded",String(e)),n.setAttribute("aria-label",e?"收起导航":"打开导航"),t.toggleAttribute("data-open",e)}n.addEventListener("click",()=>a(!t.hasAttribute("data-open")));document.addEventListener("keydown",e=>{e.key==="Escape"&&t.hasAttribute("data-open")&&(a(!1),n.focus())});document.addEventListener("pointerdown",e=>{t.contains(e.target)||a(!1)});document.addEventListener("focusin",e=>{t.contains(e.target)||a(!1)});</script> <script>
+  if (
+    'serviceWorker' in navigator &&
+    ['https://ifoxfactory.com', 'https://www.ifoxfactory.com', 'https://fengyunkkx.github.io'].includes(
+      location.origin,
+    )
+  ) {
+    window.addEventListener(
+      'load',
+      async () => {
+        try {
+          const firstVisit = !navigator.serviceWorker.controller;
+          await navigator.serviceWorker.register('/sw.js');
+          if (firstVisit) {
+            const worker = (await navigator.serviceWorker.ready).active;
+            // The first page and its assets loaded before registration.
+            const assets = performance
+              .getEntriesByType('resource')
+              .map((entry) => entry.name)
+              .filter((url) => url.startsWith(location.origin + '/'));
+            worker?.postMessage({ type: 'foxgeeker-initial-page', assets });
+          }
+        } catch (error) {
+          console.warn('离线阅读暂不可用', error);
+        }
+      },
+      { once: true },
+    );
+  }
+</script> </body> </html> <script type="module">const e=document.querySelector("[data-directory-index]");if(e){const t=matchMedia("(min-width: 48rem)"),n=()=>{e.open=t.matches};n(),t.addEventListener("change",n),e.querySelector("nav").addEventListener("click",a=>{!t.matches&&a.target.closest("a")&&(e.open=!1)})}</script>

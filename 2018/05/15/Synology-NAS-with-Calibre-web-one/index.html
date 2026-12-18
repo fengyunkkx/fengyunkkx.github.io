@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="zh-CN" class="light" data-theme="light"> <head><meta charset="UTF-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="/_astro/dm-sans-latin-wght-normal.Xz1IZZA0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/noto-serif-sc-titles.woff2" as="font" type="font/woff2" crossorigin><title>NAS + Calibre-web 折腾记（一）- 初识、体验、安装 · 沨沄的博客</title><meta name="description" content="最近找到了不少电子书，但是如何方便地在手机、Kindle 上阅读就成了一个问题。数据线传输吧，每次只复制一两本书太费劲。网络传输吧，Kindle 的浏览器体验实在不怎么样。邮件传输吧，Kindle 对…"><meta name="author" content="沨沄极客"><link rel="canonical" href="https://ifoxfactory.com/2018/05/15/Synology-NAS-with-Calibre-web-one/"><link rel="alternate" type="application/rss+xml" href="/feed.xml" title="沨沄的博客"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#F5F1E6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0B1224" media="(prefers-color-scheme: dark)"><meta property="og:type" content="article"><meta property="og:url" content="https://ifoxfactory.com/2018/05/15/Synology-NAS-with-Calibre-web-one/"><meta property="og:title" content="NAS + Calibre-web 折腾记（一）- 初识、体验、安装 · 沨沄的博客"><meta property="og:description" content="最近找到了不少电子书，但是如何方便地在手机、Kindle 上阅读就成了一个问题。数据线传输吧，每次只复制一两本书太费劲。网络传输吧，Kindle 的浏览器体验实在不怎么样。邮件传输吧，Kindle 对…"><meta property="og:image" content="https://ifoxfactory.com/img/in-post/2018-05-15-Synology-NAS-with-Calibre-web-one/title-pic.png"><meta property="article:published_time" content="2018-05-15T10:19:45.000Z"><script>(function(){const colors = ["#F5F1E6","#0B1224"];
+
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        const prefers = matchMedia('(prefers-color-scheme: dark)');
+        function apply() {
+          let theme;
+          try {
+            theme = localStorage.getItem('fox-theme');
+          } catch {}
+          const dark = (theme || (prefers.matches ? 'dark' : 'light')) === 'dark';
+          root.dataset.theme = dark ? 'dark' : 'light';
+          root.classList.toggle('dark', dark);
+          root.classList.toggle('light', !dark);
+          document
+            .querySelectorAll('meta[name=theme-color]')
+            .forEach((el) => (el.content = colors[dark ? 1 : 0]));
+        }
+        apply();
+        prefers.addEventListener('change', apply);
+        window.addEventListener('storage', apply);
+        window.addEventListener('pageshow', apply);
+      })();
+    })();</script><noscript><style is:global>
+        .tools {
+          display: none;
+        }
+        .mast .topbar nav {
+          display: flex;
+          position: static;
+          border: 0;
+          gap: 1rem;
+        }
+        .mast .topbar {
+          height: auto;
+          min-height: 4rem;
+          flex-wrap: wrap;
+          padding-block: 0.5rem;
+        }
+      </style></noscript><link rel="stylesheet" href="/_astro/Hills.CI3DwqL0.css"><style>svg[data-astro-cid-vzfs6dvf],img[data-astro-cid-vzfs6dvf]{display:block;width:100%;height:100%;object-fit:cover}svg[data-astro-cid-vzfs6dvf]{--paper: var(--color-paper);--base: var(--color-sage-200);--light: var(--color-sage-100);--mid: var(--color-sage-500);--dark: var(--color-ink);--gold: var(--color-gold-400)}.flight[data-astro-cid-vzfs6dvf],.phone[data-astro-cid-vzfs6dvf],.bolt[data-astro-cid-vzfs6dvf]{--base: var(--color-slate-200);--light: var(--color-slate-300);--mid: var(--color-slate-500);--dark: var(--color-slate-800);--gold: var(--color-gold-200)}.code[data-astro-cid-vzfs6dvf],.film[data-astro-cid-vzfs6dvf],.folder[data-astro-cid-vzfs6dvf]{--base: var(--color-stone-200);--light: var(--color-stone-100);--mid: var(--color-slate-600);--dark: var(--color-slate-800);--gold: var(--color-rufous-400)}.photo[data-astro-cid-vzfs6dvf]{--base: var(--color-rufous-100);--light: var(--color-rufous-200);--mid: var(--color-sage-400);--gold: var(--color-gold-200)}.dark svg[data-astro-cid-vzfs6dvf]{filter:brightness(.88)}
+span[data-astro-cid-n7lyrcop]{white-space:nowrap}
+</style><link rel="stylesheet" href="/_astro/Masthead.C9nE8-S2.css"><link rel="stylesheet" href="/_astro/_..D3BZPZSA.css"></head> <body id="top"> <a href="#main" class="skip-link">
+跳到正文
+</a> <header class="mast"> <div class="wrap topbar"> <a class="brand" href="/" aria-label="iFoxFactory 首页"> <svg width="40" height="40" viewBox="212 212 600 600" style="color: var(--rufous)" aria-hidden="true" focusable="false">
+  <path transform="translate(218 218) scale(6)" fill="currentColor" fill-rule="evenodd" d="M2 27 17 24Q20 19 24 17L23 2 36 13 52 1Q53 13 49 24C51 40 69 47 60 69Q79 55 79 22C105 43 100 79 79 91Q68 97 48 97H12Q13 90 21 88L22 68 15 72Q17 54 33 38Q9 39 2 27Z
+       M20 26Q25 20 33 20Q30 32 20 26Z
+       M31 73 30 89H44Q36 82 39 72 41 66 51 59 33 60 31 73Z" />
+</svg> <span>iFoxFactory</span> </a> <nav id="navigation" aria-label="主导航"> <a href="/"> 首页 </a><a href="/archive/"> 归档 </a><a href="/tags/"> 标签 </a><a href="/about/"> 关于 </a> </nav> <div class="tools"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var g=Object.defineProperty;var w=(c,s,d)=>s in c?g(c,s,{enumerable:!0,configurable:!0,writable:!0,value:d}):c[s]=d;var l=(c,s,d)=>w(c,typeof s!="symbol"?s+"":s,d);var E=new Set(["__proto__","constructor","prototype"]);{let c={0:t=>y(t),1:t=>d(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(d(t)),5:t=>new Set(d(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>Number.POSITIVE_INFINITY*t},s=t=>{let[p,e]=t;return p in c?c[p](e):void 0},d=t=>t.map(s),y=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([p,e])=>[p,s(e)]));class f extends HTMLElement{constructor(){super(...arguments);l(this,"Component");l(this,"hydrator");l(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let n=this.querySelectorAll("astro-slot"),r={},i=this.querySelectorAll("template[data-astro-template]");for(let o of i){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("data-astro-template")||"default"]=o.innerHTML,o.remove())}for(let o of n){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("name")||"default"]=o.innerHTML)}let u;try{u=this.hasAttribute("props")?y(JSON.parse(this.getAttribute("props"))):{}}catch(o){let a=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(a+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${a}`,this.getAttribute("props"),o),o}let h;await this.hydrator(this)(this.Component,u,r,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});l(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),n.disconnect(),this.childrenConnectedCallback()},n=new MutationObserver(()=>{var r;((r=this.lastChild)==null?void 0:r.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});n.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}getRetryImportUrl(e){let n=new URL(e,document.baseURI),r=`astro-retry=${Date.now()}`,i=n.hash.replace(/^#/,"");return n.hash=i?`${i}&${r}`:r,n.toString()}async importWithRetry(e){try{return await import(e)}catch(n){return await new Promise(r=>setTimeout(r,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let n=this.getAttribute("component-url"),r=new CustomEvent("astro:hydration-error",{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:n}});this.dispatchEvent(r)&&console.error(`[astro-island] Error hydrating ${n}`,e)}async start(){let e=JSON.parse(this.getAttribute("opts")),n=this.getAttribute("client");if(Astro[n]===void 0){window.addEventListener(`astro:${n}`,()=>this.start(),{once:!0});return}try{await Astro[n](async()=>{let r=this.getAttribute("renderer-url");try{let[i,{default:u}]=await Promise.all([this.importWithRetry(this.getAttribute("component-url")),r?this.importWithRetry(r):Promise.resolve({default:()=>()=>{}})]),h=this.getAttribute("component-export")||"default";if(h.includes(".")){this.Component=i;for(let m of h.split(".")){if(E.has(m)||!this.Component||typeof this.Component!="object"&&typeof this.Component!="function"||!Object.hasOwn(this.Component,m))throw new Error(`Invalid component export path: ${h}`);this.Component=this.Component[m]}}else{if(E.has(h))throw new Error(`Invalid component export path: ${h}`);this.Component=i[h]}return this.hydrator=u,this.hydrate}catch(i){return this.handleHydrationError(i),()=>{}}},e,this)}catch(r){this.handleHydrationError(r)}}attributeChangedCallback(){this.hydrate()}}l(f,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",f)}})();</script><astro-island uid="14ArJa" prefix="r19" component-url="/_astro/Controls.BDZRLCx5.js" component-export="default" renderer-url="/_astro/client.CCOBmp9K.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;Controls&quot;,&quot;value&quot;:true}" await-children><div class="header-controls"><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="搜索文章" id="react-aria-_r19R_d_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0m-.82 4.74a6 6 0 1 1 1.06-1.06l2.79 2.79a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd"></path></svg></button><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="切换到深色模式" id="react-aria-_r19R_e_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="day" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 3a.75.75 0 0 1-.75-.75V.75a.75.75 0 0 1 1.5 0v1.5A.75.75 0 0 1 8 3m0 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8m-.75 3.25a.75.75 0 0 0 1.5 0v-1.5a.75.75 0 0 0-1.5 0zM13 8a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5A.75.75 0 0 1 13 8M.75 7.25a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 0-1.5zm10.786-2.786a.75.75 0 0 1 0-1.06l1.06-1.06a.75.75 0 0 1 1.06 1.06l-1.06 1.06a.75.75 0 0 1-1.06 0m-9.193 8.132a.75.75 0 0 0 1.06 1.06l1.062-1.06a.75.75 0 0 0-1.061-1.06zm9.193-1.06a.75.75 0 0 1 1.06 0l1.06 1.06a.75.75 0 0 1-1.06 1.06l-1.06-1.06a.75.75 0 0 1 0-1.06M3.404 2.343a.75.75 0 0 0-1.06 1.06l1.06 1.061a.75.75 0 1 0 1.06-1.06z" clip-rule="evenodd"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="night" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 13.5a5.5 5.5 0 0 0 2.263-10.514 5.5 5.5 0 0 1-7.278 7.278A5.5 5.5 0 0 0 8 13.5M1.045 8.795a7.001 7.001 0 1 0 7.75-7.75l-.028-.003A7 7 0 0 0 8 1c-.527 0-.59.842-.185 1.18a4 4 0 0 1 .342.322A4 4 0 1 1 2.18 7.814C1.842 7.41 1 7.474 1 8a7 7 0 0 0 .045.794" clip-rule="evenodd"></path></svg></button></div><!--astro:end--></astro-island> <button class="icon menu" aria-label="打开导航" aria-controls="navigation" aria-expanded="false"> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 3.25A.75.75 0 0 1 2 2.5h12A.75.75 0 0 1 14 4H2a.75.75 0 0 1-.75-.75m0 4.75A.75.75 0 0 1 2 7.25h12a.75.75 0 0 1 0 1.5H2A.75.75 0 0 1 1.25 8M2 12a.75.75 0 0 0 0 1.5h12a.75.75 0 0 0 0-1.5z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 3.47a.75.75 0 0 1 1.06 0L8 6.94l3.47-3.47a.75.75 0 1 1 1.06 1.06L9.06 8l3.47 3.47a.75.75 0 1 1-1.06 1.06L8 9.06l-3.47 3.47a.75.75 0 0 1-1.06-1.06L6.94 8 3.47 4.53a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </button> </div> </div> </header> <main id="main">  <div class="progress" aria-hidden="true" data-astro-cid-iwstzw75></div> <article class="wrap reading" data-astro-cid-iwstzw75> <a href="/#stories" class="back" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+返回文章目录
+</a> <header class="headline" data-astro-cid-iwstzw75> <div class="title" data-astro-cid-iwstzw75> <!-- prettier-ignore --> <h1 id="nas--calibre-web-折腾记一--初识体验安装" class="editorial" data-astro-cid-iwstzw75><span class="phrase" data-astro-cid-iwstzw75>NAS + <span data-astro-cid-n7lyrcop>Calibre-web</span> <span data-astro-cid-n7lyrcop>折腾</span>记（一）- <span data-astro-cid-n7lyrcop>初识</span>、<span data-astro-cid-n7lyrcop>体验</span>、<span data-astro-cid-n7lyrcop>安装</span></span></h1>  <div class="credits" data-astro-cid-iwstzw75> <a href="/about/" rel="author" data-astro-cid-iwstzw75> 沨沄极客 </a> <time datetime="2018-05-15T10:19:45.000Z" data-astro-cid-iwstzw75>2018.05.15</time> <span data-astro-cid-iwstzw75>6 分钟阅读</span> <button class="icon share" type="button" aria-label="复制文章链接" title="复制文章链接" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 6.53a.75.75 0 0 1 1.06 1.061l-.727.727a2.743 2.743 0 0 0 3.879 3.879l.727-.727a.75.75 0 0 1 1.06 1.06l-.726.727a4.243 4.243 0 0 1-6-6zm8 1.879a.75.75 0 0 0 1.06 1.06l.727-.726a4.243 4.243 0 0 0-6-6l-.727.727a.75.75 0 0 0 1.061 1.06l.727-.727a2.743 2.743 0 0 1 3.879 3.879zm-.94-1.879a.75.75 0 1 0-1.06-1.06l-4 4a.75.75 0 1 0 1.06 1.06z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.5 8a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0M15 8A7 7 0 1 1 1 8a7 7 0 0 1 14 0m-3.9-1.55a.75.75 0 1 0-1.2-.9L7.419 8.858 6.03 7.47a.75.75 0 0 0-1.06 1.06l2 2a.75.75 0 0 0 1.13-.08z" clip-rule="evenodd"></path></svg> </button> <span class="status" role="status" data-astro-cid-iwstzw75></span> </div> </div> <div class="plate" data-astro-cid-iwstzw75> <img src="/img/in-post/2018-05-15-Synology-NAS-with-Calibre-web-one/title-pic.png" width="400" height="240" loading="lazy" decoding="async" alt="" data-astro-cid-vzfs6dvf> </div> </header> <div class="body-grid" data-astro-cid-iwstzw75> <div class="measure" data-astro-cid-iwstzw75> <details class="article-index" data-astro-cid-iwstzw75> <summary data-astro-cid-iwstzw75>
+文章目录
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M2.97 5.47a.75.75 0 0 1 1.06 0L8 9.44l3.97-3.97a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </summary> <a href="#电子书管理的需求" data-astro-cid-iwstzw75> 电子书管理的需求 </a><a href="#本地管理工具-calibre寻找在线替代品" data-astro-cid-iwstzw75> 本地管理工具 Calibre，寻找在线替代品 </a><a href="#尝试在-nas-上安装-docker-版本的-calibre-web" data-astro-cid-iwstzw75> 尝试在 NAS 上安装 Docker 版本的 Calibre-web </a><a class="sub" href="#安装-docker" data-astro-cid-iwstzw75> 安装 Docker </a><a class="sub" href="#下载-calibre-web-镜像" data-astro-cid-iwstzw75> 下载 Calibre-web 镜像 </a><a class="sub" href="#新建书库" data-astro-cid-iwstzw75> 新建书库 </a><a class="sub" href="#设置权限" data-astro-cid-iwstzw75> 设置权限 </a><a class="sub" href="#配置容器" data-astro-cid-iwstzw75> 配置容器 </a><a class="sub" href="#配置-calibre-web" data-astro-cid-iwstzw75> 配置 Calibre-web </a> </details> <div class="prose" data-post-content data-astro-cid-iwstzw75>
+<h2 id="电子书管理的需求">电子书管理的需求</h2>
+<p>最近找到了不少电子书，但是如何方便地在手机、Kindle 上阅读就成了一个问题。数据线传输吧，每次只复制一两本书太费劲。网络传输吧，Kindle 的浏览器体验实在不怎么样。邮件传输吧，Kindle 对文件类型有限制，邮件对文件大小有限制。</p>
+<p>目前常用的网上电子书库有亚马逊和小米多看，一个是太花钱，一个是没有想看的书，对个人文档的同步功能均是点到为止，对桌面端的支持都很差。</p>
+<p>最近一直在用 Calibre 在电脑上管理图书，那么有没有什么办法，把 Calibre 搬到网上，成为一个网络书库呢？</p>
+<p>当然是可以的。</p>
+<h2 id="本地管理工具-calibre寻找在线替代品">本地管理工具 Calibre，寻找在线替代品</h2>
+<p>Calibre 作为一款图书管理工具，本身的功能非常齐全，还可以导入豆瓣上的图书元数据，可谓是非常方便了。除了界面有点复古、运行速度比较慢这两个缺点之外，已是图书管理界的佼佼者了。</p>
+<p>我以 Calibre 作为关键词寻找优质的在线图书管理服务，很快找到了两个可供选择的服务：Calibre-web 和 COPS，此外，还有一个 BicBucStriim 也是不错的选择。还有 Calibrecontentserver 和 Calibre2OPDS 等服务，这里暂且不提。</p>
+<p>经过比较，我得出了以下结论——</p>
+<ul>
+<li>
+<p><a href="https://github.com/janeczku/calibre-web">Calibre-web</a> 是用 python 写的服务端，界面美观，功能全面，有原作者提供的现成 Docker 可以用，不过有不少人评论服务不是很稳定。</p>
+</li>
+<li>
+<p><a href="https://github.com/seblucas/cops">COPS</a> 的全称是 Calibre OPDS (and HTML) Php Server，简陋但是功能丰富，支持 OPDS，相比 Calibre-web 不需要 Python 环境，服务相对比较稳定。</p>
+</li>
+<li>
+<p><a href="https://projekte.textmulch.de/bicbucstriim/">BicBusStriim</a> 简洁但对元数据支持一般，作为基础的存储服务足够了。</p>
+</li>
+</ul>
+<p>作为一个颜控，这三款工具中自然是选择颜值最高最好用的 Calibre-web 了。</p>
+<p>NAS 上的 Docker 如果不进行调试，不需要用到任何命令行，全靠 GUI，所以总体而言难度不大。先看看搭建完成后的书库再折腾吧。</p>
+<p><img src="https://i.loli.net/2018/05/15/5afa47d70ef6c.png" alt="12" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<h2 id="尝试在-nas-上安装-docker-版本的-calibre-web">尝试在 NAS 上安装 Docker 版本的 Calibre-web</h2>
+<p>为了避免麻烦，我选择在 NAS 安装 Docker 版本的 Calibre-web。</p>
+<h3 id="安装-docker">安装 Docker</h3>
+<p>首先在套件中心中安装 Docker。</p>
+<p><img src="https://i.loli.net/2018/05/15/5afa443ee5844.png" alt="01" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<h3 id="下载-calibre-web-镜像">下载 Calibre-web 镜像</h3>
+<p>然后再注册表中搜索 calibre，可以找到多个 Calibre-web 的镜像。我们选择 <a href="https://registry.hub.docker.com/u/janeczku/calibre-web/">janeczku/calibre-web</a> 这个镜像（原因后面再提，这个是群晖 NAS 上最好用的镜像了）。</p>
+<p>双击下载镜像，然后等待下载完毕。</p>
+<p><img src="https://i.loli.net/2018/05/15/5afa443fa8aa6.png" alt="02" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<h3 id="新建书库">新建书库</h3>
+<p>在下载镜像的过程中，你可以到「控制面板 - 共享文件夹」中新建一个 books 文件夹。</p>
+<p>然后在「File Station - books」下建立一个 calibre 目录。</p>
+<p>当然你也可以选择建在其他的目录下。不过这里不建议直接用根目录作为书库目录，主要是权限问题。</p>
+<h3 id="设置权限">设置权限</h3>
+<p>建完 books/calibre 目录后，需要给他们分配足够的权限，保证 calibre-web 可以顺利运行。</p>
+<p>依然在「控制面板」中，右键 books 共享文件夹，在「books - 权限」选项卡中，给 http 用户组 777 权限，也就是勾选「管理、读取、写入」，并「应用到这个文件夹、子文件夹及文件」。</p>
+<p><img src="https://i.loli.net/2018/05/15/5afa4443d588c.png" alt="11" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p>然后右键 calibre 目录，在「属性 - 常规」选项卡中，检查一下 http 用户组是否有读写权限。（如果是灰色的，点击「高级选项 - 使继承权限显式化」，就可以修改了。）</p>
+<p>此外，还需要给用户分配权限，在「用户群组」的 http 用户组，点击「编辑 - 权限」，将 books 目录和 docker 目录的权限改为可读写。这一步不是必须的，但是这样不容易碰到额外的问题。</p>
+<p><img src="https://i.loli.net/2018/05/15/5afa4449d0c45.png" alt="10" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p>值得一提的是，如果你曾在套件中心里安装过 COPS 等服务，这个文件夹的「拥有者」可能会变成 root，需要改成你目前登录的用户，并应用到子文件夹。</p>
+<h3 id="配置容器">配置容器</h3>
+<p>这时候镜像应该已经下载完毕了。</p>
+<p>在「映像」里，双击刚刚下载好的「janeczku/calibre-web:latest」会显示创建容器界面。</p>
+<p><img src="https://i.loli.net/2018/05/15/5afa444ac2bf5.png" alt="03" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p>点击高级设置，要配置两个地方，一个是「卷 - 添加文件夹」，选择刚刚建立的 calibre 目录，确定。</p>
+<p><img src="https://i.loli.net/2018/05/15/5afa444cc5db5.png" alt="04" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p>然后在「装载路径」里输入「/books/calibre」，第一个 <code>/</code> 不能省略。</p>
+<p>装载路径代表的是 docker 内的路径，也就是说，把外部的目录映射到 docker 内，从而让 docker 可以读取外部的文件。</p>
+<p><img src="https://i.loli.net/2018/05/15/5afa444f567b7.png" alt="05" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p>还需要在「端口设置」里修改「本地端口」，由于对外的 80 端口通常会被运营商封掉，可以设置为 8083 端口，这样对以后的外网访问也比较方便。</p>
+<p>443 端口是 https，如果你没有 https 证书，这个设不设置都一样。</p>
+<p><img src="https://i.loli.net/2018/05/15/5afa4451a5c31.png" alt="06" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p>「janeczku/calibre-web:latest」这个 Docker 配置起来非常容易，这也是我选择它的一大原因了。然后点击下一步就可以生成容器了。</p>
+<h3 id="配置-calibre-web">配置 Calibre-web</h3>
+<p>当你看到这个容器显示「运行中」，且 CPU 占用逐渐下降，说明已经启动完成了。</p>
+<p><img src="https://i.loli.net/2018/05/15/5afa4454e944b.png" alt="07" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p>你可以访问 <code>「NAS 的内网 IP」:8083</code>，比如 <code>192.168.1.188:8083</code>，就可以进入 Calibre-web 的界面了。</p>
+<p><img src="https://i.loli.net/2018/05/15/5afa445764d9c.png" alt="08" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p>这里会让你填写 Calibre 数据库的位置，如果前面的文件夹权限没有问题，这一步你可以填写 <code>/books/calibre</code>，然后直接下一步（这里的所有选项后面都可以修改）。</p>
+<p>理论上 Calibre-web 会自动新建一个数据库。如果不能新建或者报错，你需要在桌面版的 Calibre 里，在电脑上新建一个空白书库，然后把该目录下的 metadata.db 数据库文件，复制一份到 /books/calibre 目录下，这样应该不会出现问题。</p>
+<p>注意，这里的数据库跟 MySQL 之类的没有半毛钱关系，全靠 Calibre 桌面版生成的 metadata.db 文件，这也会造成同步方面的一些问题，这里暂且不提。</p>
+<p>正常情况下就能进入 Calibre-web 的主界面了，默认账户是 admin，默认密码是 admin123。进入主界面后可以设置新用户等，可以给每个用户分配不同的权限，设置为中文界面，都是图形化操作，非常简单。</p>
+<p><img src="https://i.loli.net/2018/05/15/5afa445aa2f4d.png" alt="09" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p>如果显示 <code>DB location is not valid, please enter correct path </code>，那么问题有点大，你可能需要检查一下文件夹的权限是不是有问题，当前用户是否有该目录的读写权限等（出现这个问题的最大可能是镜像本身的问题，这个问题是我在使用 linuxserver/calibre-web 时出现的，这个镜像无法读取本地文件）。</p>
+<p><img src="https://i.loli.net/2018/05/15/5afa47d70ef6c.png" alt="12" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p>到这里位置，书库应该已经搭建完毕了。总体难度并不是很大，跟着一步一步做就不会出什么问题。</p>
+<p>由于这个书库是我个人使用的，比较担心版权问题，因此不做传播，如果对 Calibre-web 感兴趣，可以看看 <a href="http://book.cnxile.com/">柠檬图书馆</a> 这个网页，也是基于 Calibre-web 搭建的。</p>
+<p>如果还碰到了其他的问题，参考这份 janeczku/calibre-web:latest 的 <a href="https://hub.docker.com/r/janeczku/calibre-web/">Docker 文档</a> 可以解决大部分难题，这篇教程也是在各种英文文档的帮助下写出来的。所以喜欢折腾的人一定不能怕看文档。</p>
+<p>其实相比第一次搭建，Calibre-web 的最大难题是后期的维护工作，这个放在下一章再讲。</p>
+</div> <footer class="endnote" data-astro-cid-iwstzw75> <div class="subjects" data-astro-cid-iwstzw75> <a href="/tags/#nas" data-astro-cid-iwstzw75>#NAS</a><a href="/tags/#%E5%9B%BE%E4%B9%A6" data-astro-cid-iwstzw75>#图书</a><a href="/tags/#%E5%B7%A5%E5%85%B7" data-astro-cid-iwstzw75>#工具</a> </div> <div class="signature" data-astro-cid-iwstzw75> <a class="sign small" href="/" aria-label="沨沄的博客 首页" data-astro-cid-r6zpem2t>
+Fengyun
+</a> </div> </footer> </div> <aside data-astro-cid-iwstzw75> <nav aria-label="本页目录" data-astro-cid-iwstzw75> <h2 data-astro-cid-iwstzw75>文章目录</h2> <a class="anchor" href="#电子书管理的需求" data-astro-cid-iwstzw75> 电子书管理的需求 </a><a class="anchor" href="#本地管理工具-calibre寻找在线替代品" data-astro-cid-iwstzw75> 本地管理工具 Calibre，寻找在线替代品 </a><a class="anchor" href="#尝试在-nas-上安装-docker-版本的-calibre-web" data-astro-cid-iwstzw75> 尝试在 NAS 上安装 Docker 版本的 Calibre-web </a><a class="anchor sub" href="#安装-docker" data-astro-cid-iwstzw75> 安装 Docker </a><a class="anchor sub" href="#下载-calibre-web-镜像" data-astro-cid-iwstzw75> 下载 Calibre-web 镜像 </a><a class="anchor sub" href="#新建书库" data-astro-cid-iwstzw75> 新建书库 </a><a class="anchor sub" href="#设置权限" data-astro-cid-iwstzw75> 设置权限 </a><a class="anchor sub" href="#配置容器" data-astro-cid-iwstzw75> 配置容器 </a><a class="anchor sub" href="#配置-calibre-web" data-astro-cid-iwstzw75> 配置 Calibre-web </a> <a href="#top" class="up" data-astro-cid-iwstzw75>
+回到顶部 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.03 10.53a.75.75 0 0 1-1.06 0L8 6.56l-3.97 3.97a.75.75 0 1 1-1.06-1.06l4.5-4.5a.75.75 0 0 1 1.06 0l4.5 4.5a.75.75 0 0 1 0 1.06" clip-rule="evenodd"></path></svg> </a> </nav> </aside> </div> <nav class="siblings" aria-label="相邻文章" data-astro-cid-iwstzw75> <a href="/2018/05/06/Building-RSS-Services-on-Synology-NAS/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+上一篇
+</small> 除了存文件，你还可以在群晖 NAS 上搭建 RSS 服务 </a> <a class="right" href="/2018/05/15/Smartisan-and-TNT/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75>
+下一篇
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 8A.75.75 0 0 1 2 7.25h10.19L9.47 4.53a.75.75 0 0 1 1.06-1.06l4 4a.75.75 0 0 1 0 1.06l-4 4a.75.75 0 1 1-1.06-1.06l2.72-2.72H2A.75.75 0 0 1 1.25 8" clip-rule="evenodd"></path></svg> </small> 对锤子新品发布会的 TNT，我有一些想法 </a> </nav> </article>  </main> <footer class="wrap colophon"> <div class="signature">© 2017–2026 沨沄极客</div> <nav aria-label="页脚"> <a href="/myindex/">My Index</a> <a href="/navigation/">网页导航</a> <a href="/feed.xml">RSS</a> <a href="https://github.com/fengyunkkx/">
+GitHub <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.728 2.521a.75.75 0 0 1 .75.75v5.657a.751.751 0 0 1-1.5 0V5.083l-8.176 8.176a.75.75 0 0 1-1.061-1.06l8.176-8.177H7.07a.75.75 0 0 1 .001-1.5z"></path></svg> </a> </nav> <a class="icon" href="#top" aria-label="返回顶部" title="返回顶部"> <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 14.75a.75.75 0 0 1-.75-.75V3.81L4.53 6.53a.75.75 0 0 1-1.06-1.06l4-4a.75.75 0 0 1 1.06 0l4 4a.75.75 0 0 1-1.06 1.06L8.75 3.81V14a.75.75 0 0 1-.75.75" clip-rule="evenodd"></path></svg> </a> </footer> <script type="module">const n=document.querySelector(".menu"),t=document.querySelector(".mast");function a(e){n.setAttribute("aria-expanded",String(e)),n.setAttribute("aria-label",e?"收起导航":"打开导航"),t.toggleAttribute("data-open",e)}n.addEventListener("click",()=>a(!t.hasAttribute("data-open")));document.addEventListener("keydown",e=>{e.key==="Escape"&&t.hasAttribute("data-open")&&(a(!1),n.focus())});document.addEventListener("pointerdown",e=>{t.contains(e.target)||a(!1)});document.addEventListener("focusin",e=>{t.contains(e.target)||a(!1)});</script> <script>
+  if (
+    'serviceWorker' in navigator &&
+    ['https://ifoxfactory.com', 'https://www.ifoxfactory.com', 'https://fengyunkkx.github.io'].includes(
+      location.origin,
+    )
+  ) {
+    window.addEventListener(
+      'load',
+      async () => {
+        try {
+          const firstVisit = !navigator.serviceWorker.controller;
+          await navigator.serviceWorker.register('/sw.js');
+          if (firstVisit) {
+            const worker = (await navigator.serviceWorker.ready).active;
+            // The first page and its assets loaded before registration.
+            const assets = performance
+              .getEntriesByType('resource')
+              .map((entry) => entry.name)
+              .filter((url) => url.startsWith(location.origin + '/'));
+            worker?.postMessage({ type: 'foxgeeker-initial-page', assets });
+          }
+        } catch (error) {
+          console.warn('离线阅读暂不可用', error);
+        }
+      },
+      { once: true },
+    );
+  }
+</script> </body> </html> <script type="module">const c=document.querySelector(".share"),s=document.querySelector(".credits .status");c.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href.split("#")[0]),c.dataset.done="true",s.textContent="链接已复制",window.setTimeout(()=>{delete c.dataset.done,s.textContent=""},1800)}catch{s.textContent="请复制浏览器地址栏中的链接"}});document.querySelectorAll("[data-post-content] img").forEach(t=>{const n=()=>{if(!t.isConnected)return;const o=t.closest("a"),e=document.createElement(o?"span":"a");e instanceof HTMLAnchorElement&&(e.href=t.src,e.rel="noopener noreferrer",e.target="_blank"),e.className="missing-image",e.textContent=(t.alt&&!/\.(jpg|png|gif|jpeg|webp)$/i.test(t.alt)?t.alt+" · ":"")+"图片未能载入，打开原图 ↗",t.replaceWith(e)};t.addEventListener("error",n,{once:!0}),t.complete&&!t.naturalWidth&&n()});const r=Array.from(document.querySelectorAll("aside .anchor")),l=r.map(t=>document.getElementById(decodeURIComponent(t.hash.slice(1)))),d=document.querySelector(".progress"),u=document.documentElement;let i=-2;function a(){d.style.transform="scaleX("+Math.min(1,scrollY/Math.max(1,u.scrollHeight-innerHeight))+")";let t=l.length-1;for(;t>=0&&(l[t]?.getBoundingClientRect().top??1/0)>=innerHeight*.25;)t--;if(t!==i){if(r[i]?.removeAttribute("aria-current"),r[t]?.setAttribute("aria-current","location"),t>=0){const n=r[t].parentElement,o=r[t].getBoundingClientRect(),e=n.getBoundingClientRect();(o.bottom>e.bottom||o.top<e.top)&&(n.scrollTop+=o.top-e.top-e.height*.35)}i=t}}window.addEventListener("scroll",a,{passive:!0});window.addEventListener("resize",a);window.addEventListener("load",a);a();</script>

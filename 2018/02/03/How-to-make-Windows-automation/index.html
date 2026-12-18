@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang="zh-CN" class="light" data-theme="light"> <head><meta charset="UTF-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="/_astro/dm-sans-latin-wght-normal.Xz1IZZA0.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/noto-serif-sc-titles.woff2" as="font" type="font/woff2" crossorigin><title>如何在 Windows 上实现自动化？让这些工具帮助你 · 沨沄的博客</title><meta name="description" content="Windows 作为全球覆盖范围最广、个人用户量最高的操作系统。它代表着最广泛的生产力，自动化的工作流程自然是少不了的。这里就为你介绍一些 Windows 上的优质的自动化工具。"><meta name="author" content="沨沄极客"><link rel="canonical" href="https://ifoxfactory.com/2018/02/03/How-to-make-Windows-automation/"><link rel="alternate" type="application/rss+xml" href="/feed.xml" title="沨沄的博客"><link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#F5F1E6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0B1224" media="(prefers-color-scheme: dark)"><meta property="og:type" content="article"><meta property="og:url" content="https://ifoxfactory.com/2018/02/03/How-to-make-Windows-automation/"><meta property="og:title" content="如何在 Windows 上实现自动化？让这些工具帮助你 · 沨沄的博客"><meta property="og:description" content="Windows 作为全球覆盖范围最广、个人用户量最高的操作系统。它代表着最广泛的生产力，自动化的工作流程自然是少不了的。这里就为你介绍一些 Windows 上的优质的自动化工具。"><meta property="og:image" content="https://ifoxfactory.com/img/in-post/2018-01-22-How-to-make-Windows-automation/title-pic.png"><meta property="article:published_time" content="2018-02-03T19:54:21.000Z"><script>(function(){const colors = ["#F5F1E6","#0B1224"];
+
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        const prefers = matchMedia('(prefers-color-scheme: dark)');
+        function apply() {
+          let theme;
+          try {
+            theme = localStorage.getItem('fox-theme');
+          } catch {}
+          const dark = (theme || (prefers.matches ? 'dark' : 'light')) === 'dark';
+          root.dataset.theme = dark ? 'dark' : 'light';
+          root.classList.toggle('dark', dark);
+          root.classList.toggle('light', !dark);
+          document
+            .querySelectorAll('meta[name=theme-color]')
+            .forEach((el) => (el.content = colors[dark ? 1 : 0]));
+        }
+        apply();
+        prefers.addEventListener('change', apply);
+        window.addEventListener('storage', apply);
+        window.addEventListener('pageshow', apply);
+      })();
+    })();</script><noscript><style is:global>
+        .tools {
+          display: none;
+        }
+        .mast .topbar nav {
+          display: flex;
+          position: static;
+          border: 0;
+          gap: 1rem;
+        }
+        .mast .topbar {
+          height: auto;
+          min-height: 4rem;
+          flex-wrap: wrap;
+          padding-block: 0.5rem;
+        }
+      </style></noscript><link rel="stylesheet" href="/_astro/Hills.CI3DwqL0.css"><style>svg[data-astro-cid-vzfs6dvf],img[data-astro-cid-vzfs6dvf]{display:block;width:100%;height:100%;object-fit:cover}svg[data-astro-cid-vzfs6dvf]{--paper: var(--color-paper);--base: var(--color-sage-200);--light: var(--color-sage-100);--mid: var(--color-sage-500);--dark: var(--color-ink);--gold: var(--color-gold-400)}.flight[data-astro-cid-vzfs6dvf],.phone[data-astro-cid-vzfs6dvf],.bolt[data-astro-cid-vzfs6dvf]{--base: var(--color-slate-200);--light: var(--color-slate-300);--mid: var(--color-slate-500);--dark: var(--color-slate-800);--gold: var(--color-gold-200)}.code[data-astro-cid-vzfs6dvf],.film[data-astro-cid-vzfs6dvf],.folder[data-astro-cid-vzfs6dvf]{--base: var(--color-stone-200);--light: var(--color-stone-100);--mid: var(--color-slate-600);--dark: var(--color-slate-800);--gold: var(--color-rufous-400)}.photo[data-astro-cid-vzfs6dvf]{--base: var(--color-rufous-100);--light: var(--color-rufous-200);--mid: var(--color-sage-400);--gold: var(--color-gold-200)}.dark svg[data-astro-cid-vzfs6dvf]{filter:brightness(.88)}
+span[data-astro-cid-n7lyrcop]{white-space:nowrap}
+</style><link rel="stylesheet" href="/_astro/Masthead.C9nE8-S2.css"><link rel="stylesheet" href="/_astro/_..D3BZPZSA.css"></head> <body id="top"> <a href="#main" class="skip-link">
+跳到正文
+</a> <header class="mast"> <div class="wrap topbar"> <a class="brand" href="/" aria-label="iFoxFactory 首页"> <svg width="40" height="40" viewBox="212 212 600 600" style="color: var(--rufous)" aria-hidden="true" focusable="false">
+  <path transform="translate(218 218) scale(6)" fill="currentColor" fill-rule="evenodd" d="M2 27 17 24Q20 19 24 17L23 2 36 13 52 1Q53 13 49 24C51 40 69 47 60 69Q79 55 79 22C105 43 100 79 79 91Q68 97 48 97H12Q13 90 21 88L22 68 15 72Q17 54 33 38Q9 39 2 27Z
+       M20 26Q25 20 33 20Q30 32 20 26Z
+       M31 73 30 89H44Q36 82 39 72 41 66 51 59 33 60 31 73Z" />
+</svg> <span>iFoxFactory</span> </a> <nav id="navigation" aria-label="主导航"> <a href="/"> 首页 </a><a href="/archive/"> 归档 </a><a href="/tags/"> 标签 </a><a href="/about/"> 关于 </a> </nav> <div class="tools"> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var g=Object.defineProperty;var w=(c,s,d)=>s in c?g(c,s,{enumerable:!0,configurable:!0,writable:!0,value:d}):c[s]=d;var l=(c,s,d)=>w(c,typeof s!="symbol"?s+"":s,d);var E=new Set(["__proto__","constructor","prototype"]);{let c={0:t=>y(t),1:t=>d(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(d(t)),5:t=>new Set(d(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>Number.POSITIVE_INFINITY*t},s=t=>{let[p,e]=t;return p in c?c[p](e):void 0},d=t=>t.map(s),y=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([p,e])=>[p,s(e)]));class f extends HTMLElement{constructor(){super(...arguments);l(this,"Component");l(this,"hydrator");l(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let n=this.querySelectorAll("astro-slot"),r={},i=this.querySelectorAll("template[data-astro-template]");for(let o of i){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("data-astro-template")||"default"]=o.innerHTML,o.remove())}for(let o of n){let a=o.closest(this.tagName);a!=null&&a.isSameNode(this)&&(r[o.getAttribute("name")||"default"]=o.innerHTML)}let u;try{u=this.hasAttribute("props")?y(JSON.parse(this.getAttribute("props"))):{}}catch(o){let a=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(a+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${a}`,this.getAttribute("props"),o),o}let h;await this.hydrator(this)(this.Component,u,r,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});l(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),n.disconnect(),this.childrenConnectedCallback()},n=new MutationObserver(()=>{var r;((r=this.lastChild)==null?void 0:r.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});n.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}getRetryImportUrl(e){let n=new URL(e,document.baseURI),r=`astro-retry=${Date.now()}`,i=n.hash.replace(/^#/,"");return n.hash=i?`${i}&${r}`:r,n.toString()}async importWithRetry(e){try{return await import(e)}catch(n){return await new Promise(r=>setTimeout(r,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let n=this.getAttribute("component-url"),r=new CustomEvent("astro:hydration-error",{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:n}});this.dispatchEvent(r)&&console.error(`[astro-island] Error hydrating ${n}`,e)}async start(){let e=JSON.parse(this.getAttribute("opts")),n=this.getAttribute("client");if(Astro[n]===void 0){window.addEventListener(`astro:${n}`,()=>this.start(),{once:!0});return}try{await Astro[n](async()=>{let r=this.getAttribute("renderer-url");try{let[i,{default:u}]=await Promise.all([this.importWithRetry(this.getAttribute("component-url")),r?this.importWithRetry(r):Promise.resolve({default:()=>()=>{}})]),h=this.getAttribute("component-export")||"default";if(h.includes(".")){this.Component=i;for(let m of h.split(".")){if(E.has(m)||!this.Component||typeof this.Component!="object"&&typeof this.Component!="function"||!Object.hasOwn(this.Component,m))throw new Error(`Invalid component export path: ${h}`);this.Component=this.Component[m]}}else{if(E.has(h))throw new Error(`Invalid component export path: ${h}`);this.Component=i[h]}return this.hydrator=u,this.hydrate}catch(i){return this.handleHydrationError(i),()=>{}}},e,this)}catch(r){this.handleHydrationError(r)}}attributeChangedCallback(){this.hydrate()}}l(f,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",f)}})();</script><astro-island uid="14ArJa" prefix="r19" component-url="/_astro/Controls.BDZRLCx5.js" component-export="default" renderer-url="/_astro/client.CCOBmp9K.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;Controls&quot;,&quot;value&quot;:true}" await-children><div class="header-controls"><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="搜索文章" id="react-aria-_r19R_d_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0m-.82 4.74a6 6 0 1 1 1.06-1.06l2.79 2.79a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd"></path></svg></button><button data-slot="button" class="button button--icon-only button--md button--ghost" data-rac="" type="button" tabindex="0" data-react-aria-pressable="true" aria-label="切换到深色模式" id="react-aria-_r19R_e_"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="day" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 3a.75.75 0 0 1-.75-.75V.75a.75.75 0 0 1 1.5 0v1.5A.75.75 0 0 1 8 3m0 7.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8m-.75 3.25a.75.75 0 0 0 1.5 0v-1.5a.75.75 0 0 0-1.5 0zM13 8a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5h-1.5A.75.75 0 0 1 13 8M.75 7.25a.75.75 0 0 0 0 1.5h1.5a.75.75 0 0 0 0-1.5zm10.786-2.786a.75.75 0 0 1 0-1.06l1.06-1.06a.75.75 0 0 1 1.06 1.06l-1.06 1.06a.75.75 0 0 1-1.06 0m-9.193 8.132a.75.75 0 0 0 1.06 1.06l1.062-1.06a.75.75 0 0 0-1.061-1.06zm9.193-1.06a.75.75 0 0 1 1.06 0l1.06 1.06a.75.75 0 0 1-1.06 1.06l-1.06-1.06a.75.75 0 0 1 0-1.06M3.404 2.343a.75.75 0 0 0-1.06 1.06l1.06 1.061a.75.75 0 1 0 1.06-1.06z" clip-rule="evenodd"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 16 16" class="night" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 13.5a5.5 5.5 0 0 0 2.263-10.514 5.5 5.5 0 0 1-7.278 7.278A5.5 5.5 0 0 0 8 13.5M1.045 8.795a7.001 7.001 0 1 0 7.75-7.75l-.028-.003A7 7 0 0 0 8 1c-.527 0-.59.842-.185 1.18a4 4 0 0 1 .342.322A4 4 0 1 1 2.18 7.814C1.842 7.41 1 7.474 1 8a7 7 0 0 0 .045.794" clip-rule="evenodd"></path></svg></button></div><!--astro:end--></astro-island> <button class="icon menu" aria-label="打开导航" aria-controls="navigation" aria-expanded="false"> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 3.25A.75.75 0 0 1 2 2.5h12A.75.75 0 0 1 14 4H2a.75.75 0 0 1-.75-.75m0 4.75A.75.75 0 0 1 2 7.25h12a.75.75 0 0 1 0 1.5H2A.75.75 0 0 1 1.25 8M2 12a.75.75 0 0 0 0 1.5h12a.75.75 0 0 0 0-1.5z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 3.47a.75.75 0 0 1 1.06 0L8 6.94l3.47-3.47a.75.75 0 1 1 1.06 1.06L9.06 8l3.47 3.47a.75.75 0 1 1-1.06 1.06L8 9.06l-3.47 3.47a.75.75 0 0 1-1.06-1.06L6.94 8 3.47 4.53a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </button> </div> </div> </header> <main id="main">  <div class="progress" aria-hidden="true" data-astro-cid-iwstzw75></div> <article class="wrap reading" data-astro-cid-iwstzw75> <a href="/#stories" class="back" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+返回文章目录
+</a> <header class="headline" data-astro-cid-iwstzw75> <div class="title" data-astro-cid-iwstzw75> <!-- prettier-ignore --> <h1 id="如何在-windows-上实现自动化让这些工具帮助你" class="editorial paired" data-astro-cid-iwstzw75><span class="phrase" data-astro-cid-iwstzw75><span data-astro-cid-n7lyrcop>如何</span>在 Windows 上<span data-astro-cid-n7lyrcop>实现</span><span data-astro-cid-n7lyrcop>自动</span>化？</span><span class="phrase" data-astro-cid-iwstzw75>让<span data-astro-cid-n7lyrcop>这些</span><span data-astro-cid-n7lyrcop>工具</span><span data-astro-cid-n7lyrcop>帮助</span>你</span></h1>  <div class="credits" data-astro-cid-iwstzw75> <a href="/about/" rel="author" data-astro-cid-iwstzw75> 沨沄极客 </a> <time datetime="2018-02-03T19:54:21.000Z" data-astro-cid-iwstzw75>2018.02.03</time> <span data-astro-cid-iwstzw75>9 分钟阅读</span> <button class="icon share" type="button" aria-label="复制文章链接" title="复制文章链接" data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M3.47 6.53a.75.75 0 0 1 1.06 1.061l-.727.727a2.743 2.743 0 0 0 3.879 3.879l.727-.727a.75.75 0 0 1 1.06 1.06l-.726.727a4.243 4.243 0 0 1-6-6zm8 1.879a.75.75 0 0 0 1.06 1.06l.727-.726a4.243 4.243 0 0 0-6-6l-.727.727a.75.75 0 0 0 1.061 1.06l.727-.727a2.743 2.743 0 0 1 3.879 3.879zm-.94-1.879a.75.75 0 1 0-1.06-1.06l-4 4a.75.75 0 1 0 1.06 1.06z" clip-rule="evenodd"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.5 8a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0M15 8A7 7 0 1 1 1 8a7 7 0 0 1 14 0m-3.9-1.55a.75.75 0 1 0-1.2-.9L7.419 8.858 6.03 7.47a.75.75 0 0 0-1.06 1.06l2 2a.75.75 0 0 0 1.13-.08z" clip-rule="evenodd"></path></svg> </button> <span class="status" role="status" data-astro-cid-iwstzw75></span> </div> </div> <div class="plate" data-astro-cid-iwstzw75> <img src="/img/in-post/2018-01-22-How-to-make-Windows-automation/title-pic.png" width="400" height="240" loading="lazy" decoding="async" alt="" data-astro-cid-vzfs6dvf> </div> </header> <div class="body-grid" data-astro-cid-iwstzw75> <div class="measure" data-astro-cid-iwstzw75> <details class="article-index" data-astro-cid-iwstzw75> <summary data-astro-cid-iwstzw75>
+文章目录
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M2.97 5.47a.75.75 0 0 1 1.06 0L8 9.44l3.97-3.97a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 0 1 0-1.06" clip-rule="evenodd"></path></svg> </summary> <a href="#简单易上手的自动化工具" data-astro-cid-iwstzw75> 简单易上手的自动化工具 </a><a class="sub" href="#网络服务流microsoft-flow" data-astro-cid-iwstzw75> 网络服务流：Microsoft Flow </a><a class="sub" href="#本地自动化windows-计划任务" data-astro-cid-iwstzw75> 本地自动化：Windows 计划任务 </a><a href="#专用自动化工具" data-astro-cid-iwstzw75> 专用自动化工具 </a><a class="sub" href="#本地效率工具-listary" data-astro-cid-iwstzw75> 本地效率工具 Listary </a><a class="sub" href="#自动化的文件管理方式dropit" data-astro-cid-iwstzw75> 自动化的文件管理方式：DropIt </a><a href="#高度定制的自动化" data-astro-cid-iwstzw75> 高度定制的自动化 </a><a class="sub" href="#windows-批处理" data-astro-cid-iwstzw75> Windows 批处理 </a><a class="sub" href="#自动化操作autoit-gui" data-astro-cid-iwstzw75> 自动化操作：AutoIt GUI </a><a class="sub" href="#自由定制快捷键autohotkey" data-astro-cid-iwstzw75> 自由定制快捷键：AutoHotkey </a><a href="#总结" data-astro-cid-iwstzw75> 总结 </a> </details> <div class="prose" data-post-content data-astro-cid-iwstzw75>
+<p>Windows 作为全球覆盖范围最广、个人用户量最高的操作系统。它代表着最广泛的生产力，自动化的工作流程自然是少不了的。这里就为你介绍一些 Windows 上的优质的自动化工具。</p>
+<p>由于每个人的需求不同，自动化的流程也不尽相同，所以本文不会讨论具体的流程和案例，仅对工具进行介绍。</p>
+<h2 id="简单易上手的自动化工具">简单易上手的自动化工具</h2>
+<p>大多数人选择工具时更倾向于直观的、低门槛的工具，这类工具简单实用且容易上手。Windows 上的选择很多，这里选取两个最有代表性的工具：Microsoft Flow 和 Windows 计划任务，分别负责 <strong>网络服务</strong> 和 <strong>本地自动化</strong> 两个部分。</p>
+<h3 id="网络服务流microsoft-flow">网络服务流：Microsoft Flow</h3>
+<p><img src="https://i.loli.net/2018/02/03/5a75a2a133f07.png" alt="01-MF" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><a href="https://australia.flow.microsoft.com/zh-cn">Microsoft Flow</a> 是微软在 2016 年 6 月份推出的功能，经过一年多的发展，已经成为了相当不错的自动化工具。它的使用方式与 Workflow 和 IFTTT 非常相似，Microsoft Flow 的主要功能是 <strong>串联各种网络服务</strong> ，围绕着 Office 套件、邮件、各类国外网盘、国外社交软件展开的工作流。</p>
+<p>Microsoft Flow 支持 204 项接入服务，IFTTT 则提供了 573 项接入服务。单从数量上来看，后者远超前者，但在实际使用过程中体会不到差别，因为需要用到的常用服务类似，起到决定性作用的是那些「独占」服务。Microsoft Flow 中对于 <strong>微软自身的服务</strong> 提供了非常多的支持，其中不乏 Todoist、Github 等优秀的应用，还有自家的 Outlook、OneNote，并全线支持了微软的 Azure 云计算平台。如果你的全套工作流程都是基于微软的工具，那么 Microsoft Flow 比 IFTTT 更适合你。</p>
+<p><img src="https://i.loli.net/2018/02/03/5a75a2a5cd3c1.png" alt="02-MF" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p>Microsoft Flow 的特点是类似于 Workflow 的 <strong>多步骤操作</strong>，在服务之间可以做到 <strong>顺序结构、条件判断、循环操作</strong>，不像 IFTTT 单个机器人只支持触发条件和具体操作两个步骤。在流程中加入了类似 Magic Variable 的功能，可以将流程中用到的变量直接添加到 Flow 中。这就大大扩展了它能给我们带来的功能。微软希望通过这样的设计使 Flow 达到一种可编程可定制的效果。</p>
+<p>此外，在 Microsoft Flow 中，除了上面提到的常规网络服务，还添加了对文件系统、文本分析、FTP 的支持，还有变量、控件、数据操作等便于用户进行更精细化调整的工具，<strong>将网络服务与本地进行了结合</strong>，使得 PC 本地文件在本地配置网关之后也可以加入 Flow 中，这是它与 IFTTT 最大的区别。</p>
+<p>总体而言，<strong>Microsoft Flow 更像是一个 Workflow 和 IFTTT 的集合体</strong>，将多项网络服务打通、串联，实现一套完整的工作流。</p>
+<h3 id="本地自动化windows-计划任务">本地自动化：Windows 计划任务</h3>
+<p><img src="https://i.loli.net/2018/02/03/5a75a2aa6bf2f.png" alt="02-Microsoft-Flow" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p>其实 Windows 本身自带了自动化功能，这就是 <strong>Windows 计划任务</strong>。</p>
+<p>不过说实话很少有人用到它。一方面是 Windows 没有对这个功能做太多引导，另一方面 Windows 的用户会习惯性关机，导致一些任务无法执行，久而久之也就放弃了它。目前已经沦为软件自动更新的主阵地。</p>
+<p>实际上 <strong>建立计划任务很简单</strong>，设定触发器、设定启动时的操作、设定脚本或者程序，就可以达到想要的效果。比较实用的计划任务有「开机启动 WiFi」「定时关机」「自动备份文件到移动硬盘」等。</p>
+<p>除了基本功能，还可以添加 <strong>更具体的触发条件和限制</strong>，「PC 空闲 10 分钟后再启动任务」「运行时间超过 3 天自动停止」都是一个多选框的事。</p>
+<p>如果对批处理比较熟悉，可以试试 <strong>更高级的使用方法</strong>：写一个 .bat 脚本交给它运行。这样就可以执行一连串的任务，适用的场景会更多。比如实现定时清理各处的缓存文件、关闭后台程序提高运行速度、断网时自动检测网络状态并生成报告等一系列功能。</p>
+<h2 id="专用自动化工具">专用自动化工具</h2>
+<h3 id="本地效率工具-listary">本地效率工具 Listary</h3>
+<p>Windows 中自带搜索功能很慢，为提升效率就需要用到一些额外软件。</p>
+<p><img src="https://i.loli.net/2018/02/03/5a75a2aee8d14.gif" alt="04-1-Listary搜索" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p>Listary 是 <strong>一款集搜索与调用为一体的效率工具</strong>。它的主要功能是 <strong>增强文件浏览和搜索功能</strong>，可以完成在文件资源管理器中快速搜索，收藏常用文件夹，快速切换到当前路径，快捷右键菜单等高效操作。使用方式上类似于 macOS 中的 Spotlight，双击 Ctrl 调出搜索框。</p>
+<p>它可以方便地完成本地搜索、复制路径、网页搜索、应用搜索、快捷使用命令行、快速调用软件等功能。比如我想在某个目录中以管理员身份打开 cmd。原先可能需要鼠标进行多次操作才能打开，然后 cd 到当前目录。有了 Listary 后，只需打开这个目录，双击 Ctrl，输入 <code>cmda</code>，就可以快速进入工作状态。</p>
+<p>Listary 中 <strong>支持高度定制化的关键词设置</strong>，比如添加快速 Google 的功能，只要了解它的搜索规则，就可以随意添加想要的搜索引擎，将来只需输入 <code>gg</code> + 关键词就能打开浏览器搜索。</p>
+<p><img src="https://i.loli.net/2018/02/03/5a75a2b3b9df7.gif" alt="04-Listary搜索" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p>这软件中有个值得一提的小功能：<strong>快速切换到当前路径</strong>，这是替我节省时间最多的一项功能。在保存文件时默认会跳转到上次保存的位置，只要有 Listary 在后台运行，只要在旁边正在运行的窗口中点击一下，就会快速切换到当钱的路径。这个功能可以极大地提升我们保存文件、选择文件的效率。</p>
+<p>Windows 上的效率软件有很多，Listary 实际上是一个国产软件，它对于中文的支持非常好，是最值得推荐的软件之一。除了 Listary，Wox 也是一个不错的选择，两者之间大概是 Alfred 和 LaunchBar 的差别。</p>
+<p><img src="https://i.loli.net/2018/02/03/5a75a2bc0236f.gif" alt="03-Listary快速保存" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<h3 id="自动化的文件管理方式dropit">自动化的文件管理方式：DropIt</h3>
+<p><img src="https://i.loli.net/2018/02/03/5a75a2be42432.png" alt="05-DropIt" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p>Windows 在文件管理方面经常会碰到需要批量处理的情况，如果用计划任务的方式处理会很麻烦。所以就要用到第三方的文件管理工具：DropIt，这款软件简直是专为懒人而生的。</p>
+<p>简单地说，DropIt 是一款将文件自动分类的软件，非常适合不愿意手动整理文件的用户使用。</p>
+<p>它可以 <strong>定时监视某个文件夹中的内容</strong>，并将符合筛选条件的文件 <strong>自动归类</strong> 到另一个位置。比如自动将「下载」目录中的文件归类为「压缩包」「视频」「文档」等。全程不需要手动操作。是一个非常理想的文件管理工具。</p>
+<p>除了自动归类，你还可以通过 DropIt 快速完成 <strong>对文件的流程化操作</strong>——将修改日期为今天的文件筛选出来 → 将这些文件打包 → 发送到移动硬盘。原本一连串的操作在 DropIt 里只需要一步。</p>
+<p>DropIt 明白用户的懒惰，所以为他们打造了自动分类、监视文件夹、各种人性化的功能。同时又把规则的制定权留给了用户自己，让用户方便地建立起自己的文件管理方法。</p>
+<p>尽管它的界面不那么美观，UI 风格不那么统一，但它的功能直切痛点，没有多余的功能，让每一位用户都能够以自己的想法整理自己的电脑，这就足够了。</p>
+<h2 id="高度定制的自动化">高度定制的自动化</h2>
+<p>Windows 的 Power 级功能其实并不少，为了实现高度可定制的的自动化，一些以脚本语言为主的自动化软件因此诞生。</p>
+<h3 id="windows-批处理">Windows 批处理</h3>
+<p><img src="https://i.loli.net/2018/02/03/5a75a2bead56e.png" alt="06-批处理" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p>Windows 中自带的批处理文件（Batch File）是一种简化的脚本语言，本质上就是 DOS 命令的集合。<strong>适合执行重复性的任务</strong>。像是清理系统垃圾、刷新系统缓存等操作都可以用批处理实现。</p>
+<p>如果有编程的基础，学会一些 <strong>简单的批处理语句</strong> 就可以完成不少操作了。这些操作可以方便地调用系统自带的软件，也可以实现对文件、网络、进程的管理。</p>
+<p>它的缺点同样明显，由于运行环境复杂，越复杂的操作就越容易出错，<strong>难以保证所有代码都按照顺序执行</strong>。虽然它支持循环、嵌套甚至是动态变量，依然不推荐用它完成过于复杂的操作。学习使用 Powershell、Python 等语言显然更为合适。</p>
+<p><a href="https://docs.microsoft.com/zh-cn/windows-server/administration/windows-commands/windows-commands">Windows Commands 官方文档</a></p>
+<h3 id="自动化操作autoit-gui">自动化操作：AutoIt GUI</h3>
+<p><img src="https://i.loli.net/2018/02/03/5a75a2c41d68b.png" alt="07-AutoIt" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><a href="https://www.autoitscript.com/site/">AutoIt</a> 是一个使用脚本语言的自动化软件，采用的语言类似于 Basic。它可以模拟键盘按键、鼠标移动、对窗口的控制来实现自动化操作，而在其他语言中很难做到这些操作，这便成为了它最大的亮点。</p>
+<p>AutoIt 中还可以将脚本编译成 .exe 可执行文件，由于 .exe 文件更容易被其他软件调用，可以配合 Windows 计划任务使用。这也使它的功能覆盖面更为广泛。在 AutoIt 的论坛中也有不少人分享利用 AutoIt 制作的小工具，感兴趣的可以去看看。</p>
+<ul>
+<li>
+<p><a href="https://www.autoitscript.com/site/">AutoIt 官网</a></p>
+</li>
+<li>
+<p><a href="http://www.autoit3.cn/Doc/">AutoIt 中文在线文档</a></p>
+</li>
+</ul>
+<h3 id="自由定制快捷键autohotkey">自由定制快捷键：AutoHotkey</h3>
+<p><img src="https://i.loli.net/2018/02/03/5a75a3946d5a1.png" alt="08-AutoHotkey" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p>
+<p><a href="https://www.autohotkey.com/">AutoHotkey</a> 是 Windows 上一款非常强大的脚本工具，可以通过自定义的一个快捷键触发一系列的动作，可以通过命令调用系统接口、其他程序或是编写可视化界面。</p>
+<p>在学习初期，也可以配合 Pulover's Macro Creator 这样的键鼠录制工具来达到想要的效果。</p>
+<p>其实它的功能上与 AutoIt 比较接近，但是两者采用的语法规范并不相同。比如在 AutoHotkey 中的每个功能都以「命令」的形式出现，而 AutoIt 是以「函数」出现的，并不通用。</p>
+<p>至于两个工具如何选择，我个人的意见是：如果你学习过 Basic，可以试试 AutoIt，反之则推荐 AutoHotkey。</p>
+<ul>
+<li>
+<p><a href="https://www.autohotkey.com/">AutoHotkey 官网</a></p>
+</li>
+<li>
+<p><a href="https://wyagd001.github.io/zh-cn/docs/AutoHotkey.htm">AutoHotkey 中文文档</a></p>
+</li>
+</ul>
+<p>AutoIt 和 AutoHotkey 都需要用独立的脚本语言编写，学习成本比较高。这里只做简单介绍并附上官网链接，感兴趣的朋友可以自行学习。</p>
+<h2 id="总结">总结</h2>
+<p>与 Windows 有关的高程度自动化相关软件着实不少，比如文中介绍的 AutoIt、AutoHotkey ，但奇怪的是，与此相关的社区、论坛却在逐渐没落，一篇帖子发出去可能几天后才有人回复。我想，很大程度上与这类工具的门槛高、学习成本高和缺少 GUI 界面有关。有了 Workflow 这类的应用出现之后，大多数人显然更愿意通过拖拽控件和少量配置来实现自己的需求。</p>
+<p>好在 Microsoft Flow 针对这个问题提出了解决方案，让我们将本地的工作和网络服务进行结合，在同类服务中显得很有新意。只是目前支持的服务数量仍然偏少，如果将来微软有心做大，对 Windows 用户而言实在是一件幸事。</p>
+<p>除了这两个极端，Listary 和 DropIt 这类效率工具则是站在普通用户的角度，尽可能简单地解决日常工作中遇到的问题。</p>
+<p>其实这些不同思路的自动化软件都是为了解决可能遇到的问题，减少重复劳动是提高效率的一种重要方式。无论是上手即用的效率软件还是需要学习才能掌握的脚本语言，凡是能为工作提供帮助的都是好工具。</p>
+<p>本文由我撰写，首发于 <a href="https://sspai.com/post/43016">少数派</a>。</p>
+</div> <footer class="endnote" data-astro-cid-iwstzw75> <div class="subjects" data-astro-cid-iwstzw75> <a href="/tags/#windows" data-astro-cid-iwstzw75>#Windows</a><a href="/tags/#%E8%BD%AF%E4%BB%B6" data-astro-cid-iwstzw75>#软件</a> </div> <div class="signature" data-astro-cid-iwstzw75> <a class="sign small" href="/" aria-label="沨沄的博客 首页" data-astro-cid-r6zpem2t>
+Fengyun
+</a> </div> </footer> </div> <aside data-astro-cid-iwstzw75> <nav aria-label="本页目录" data-astro-cid-iwstzw75> <h2 data-astro-cid-iwstzw75>文章目录</h2> <a class="anchor" href="#简单易上手的自动化工具" data-astro-cid-iwstzw75> 简单易上手的自动化工具 </a><a class="anchor sub" href="#网络服务流microsoft-flow" data-astro-cid-iwstzw75> 网络服务流：Microsoft Flow </a><a class="anchor sub" href="#本地自动化windows-计划任务" data-astro-cid-iwstzw75> 本地自动化：Windows 计划任务 </a><a class="anchor" href="#专用自动化工具" data-astro-cid-iwstzw75> 专用自动化工具 </a><a class="anchor sub" href="#本地效率工具-listary" data-astro-cid-iwstzw75> 本地效率工具 Listary </a><a class="anchor sub" href="#自动化的文件管理方式dropit" data-astro-cid-iwstzw75> 自动化的文件管理方式：DropIt </a><a class="anchor" href="#高度定制的自动化" data-astro-cid-iwstzw75> 高度定制的自动化 </a><a class="anchor sub" href="#windows-批处理" data-astro-cid-iwstzw75> Windows 批处理 </a><a class="anchor sub" href="#自动化操作autoit-gui" data-astro-cid-iwstzw75> 自动化操作：AutoIt GUI </a><a class="anchor sub" href="#自由定制快捷键autohotkey" data-astro-cid-iwstzw75> 自由定制快捷键：AutoHotkey </a><a class="anchor" href="#总结" data-astro-cid-iwstzw75> 总结 </a> <a href="#top" class="up" data-astro-cid-iwstzw75>
+回到顶部 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M13.03 10.53a.75.75 0 0 1-1.06 0L8 6.56l-3.97 3.97a.75.75 0 1 1-1.06-1.06l4.5-4.5a.75.75 0 0 1 1.06 0l4.5 4.5a.75.75 0 0 1 0 1.06" clip-rule="evenodd"></path></svg> </a> </nav> </aside> </div> <nav class="siblings" aria-label="相邻文章" data-astro-cid-iwstzw75> <a href="/2018/01/16/Interesting-Switch-games/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M14.75 8a.75.75 0 0 1-.75.75H3.81l2.72 2.72a.75.75 0 1 1-1.06 1.06l-4-4a.75.75 0 0 1 0-1.06l4-4a.75.75 0 0 1 1.06 1.06L3.81 7.25H14a.75.75 0 0 1 .75.75" clip-rule="evenodd"></path></svg>
+上一篇
+</small> Switch 上有哪些好玩的同屏多人游戏？试试这些 </a> <a class="right" href="/2018/03/08/Make-a-navigation-page-yourself/" data-astro-cid-iwstzw75> <small data-astro-cid-iwstzw75>
+下一篇
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true" data-astro-cid-iwstzw75="true"><path fill="currentColor" fill-rule="evenodd" d="M1.25 8A.75.75 0 0 1 2 7.25h10.19L9.47 4.53a.75.75 0 0 1 1.06-1.06l4 4a.75.75 0 0 1 0 1.06l-4 4a.75.75 0 1 1-1.06-1.06l2.72-2.72H2A.75.75 0 0 1 1.25 8" clip-rule="evenodd"></path></svg> </small> 网页导航网站太 low？自己做一个可同步的手机导航网页 </a> </nav> </article>  </main> <footer class="wrap colophon"> <div class="signature">© 2017–2026 沨沄极客</div> <nav aria-label="页脚"> <a href="/myindex/">My Index</a> <a href="/navigation/">网页导航</a> <a href="/feed.xml">RSS</a> <a href="https://github.com/fengyunkkx/">
+GitHub <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M12.728 2.521a.75.75 0 0 1 .75.75v5.657a.751.751 0 0 1-1.5 0V5.083l-8.176 8.176a.75.75 0 0 1-1.061-1.06l8.176-8.177H7.07a.75.75 0 0 1 .001-1.5z"></path></svg> </a> </nav> <a class="icon" href="#top" aria-label="返回顶部" title="返回顶部"> <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="none" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 14.75a.75.75 0 0 1-.75-.75V3.81L4.53 6.53a.75.75 0 0 1-1.06-1.06l4-4a.75.75 0 0 1 1.06 0l4 4a.75.75 0 0 1-1.06 1.06L8.75 3.81V14a.75.75 0 0 1-.75.75" clip-rule="evenodd"></path></svg> </a> </footer> <script type="module">const n=document.querySelector(".menu"),t=document.querySelector(".mast");function a(e){n.setAttribute("aria-expanded",String(e)),n.setAttribute("aria-label",e?"收起导航":"打开导航"),t.toggleAttribute("data-open",e)}n.addEventListener("click",()=>a(!t.hasAttribute("data-open")));document.addEventListener("keydown",e=>{e.key==="Escape"&&t.hasAttribute("data-open")&&(a(!1),n.focus())});document.addEventListener("pointerdown",e=>{t.contains(e.target)||a(!1)});document.addEventListener("focusin",e=>{t.contains(e.target)||a(!1)});</script> <script>
+  if (
+    'serviceWorker' in navigator &&
+    ['https://ifoxfactory.com', 'https://www.ifoxfactory.com', 'https://fengyunkkx.github.io'].includes(
+      location.origin,
+    )
+  ) {
+    window.addEventListener(
+      'load',
+      async () => {
+        try {
+          const firstVisit = !navigator.serviceWorker.controller;
+          await navigator.serviceWorker.register('/sw.js');
+          if (firstVisit) {
+            const worker = (await navigator.serviceWorker.ready).active;
+            // The first page and its assets loaded before registration.
+            const assets = performance
+              .getEntriesByType('resource')
+              .map((entry) => entry.name)
+              .filter((url) => url.startsWith(location.origin + '/'));
+            worker?.postMessage({ type: 'foxgeeker-initial-page', assets });
+          }
+        } catch (error) {
+          console.warn('离线阅读暂不可用', error);
+        }
+      },
+      { once: true },
+    );
+  }
+</script> </body> </html> <script type="module">const c=document.querySelector(".share"),s=document.querySelector(".credits .status");c.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href.split("#")[0]),c.dataset.done="true",s.textContent="链接已复制",window.setTimeout(()=>{delete c.dataset.done,s.textContent=""},1800)}catch{s.textContent="请复制浏览器地址栏中的链接"}});document.querySelectorAll("[data-post-content] img").forEach(t=>{const n=()=>{if(!t.isConnected)return;const o=t.closest("a"),e=document.createElement(o?"span":"a");e instanceof HTMLAnchorElement&&(e.href=t.src,e.rel="noopener noreferrer",e.target="_blank"),e.className="missing-image",e.textContent=(t.alt&&!/\.(jpg|png|gif|jpeg|webp)$/i.test(t.alt)?t.alt+" · ":"")+"图片未能载入，打开原图 ↗",t.replaceWith(e)};t.addEventListener("error",n,{once:!0}),t.complete&&!t.naturalWidth&&n()});const r=Array.from(document.querySelectorAll("aside .anchor")),l=r.map(t=>document.getElementById(decodeURIComponent(t.hash.slice(1)))),d=document.querySelector(".progress"),u=document.documentElement;let i=-2;function a(){d.style.transform="scaleX("+Math.min(1,scrollY/Math.max(1,u.scrollHeight-innerHeight))+")";let t=l.length-1;for(;t>=0&&(l[t]?.getBoundingClientRect().top??1/0)>=innerHeight*.25;)t--;if(t!==i){if(r[i]?.removeAttribute("aria-current"),r[t]?.setAttribute("aria-current","location"),t>=0){const n=r[t].parentElement,o=r[t].getBoundingClientRect(),e=n.getBoundingClientRect();(o.bottom>e.bottom||o.top<e.top)&&(n.scrollTop+=o.top-e.top-e.height*.35)}i=t}}window.addEventListener("scroll",a,{passive:!0});window.addEventListener("resize",a);window.addEventListener("load",a);a();</script>
