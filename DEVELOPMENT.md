@@ -13,6 +13,17 @@ npm run dev
 
 运行 `npm test` 可依次检查 TypeScript、生成静态站点并校验文章、导航、站内链接和锚点。使用 `npm run preview` 查看最近一次构建。构建目录为 `dist/`，线上根域名由 `astro.config.mjs` 和 `public/CNAME` 定义。
 
+## 本地版本
+
+在 Astro 工作目录内使用 `git switch astro-niltavi` 切回图文列表版，使用 `git switch ifox-editorial` 进入杂志版。两个版本沿用同一份依赖。切换分支后，`npm run dev` 可预览源码，`npm run build` 可更新静态预览目录。
+
+### 杂志版
+
+- 左上角的站点标识位于 `src/layouts/Layout.astro`。首页与内页共用 `src/components/Masthead.astro`，其中山景由 `Hills.astro` 绘制。刊名用五个汉字排版，调整字数时需要同时调整分组和字号。
+- `Stories.astro` 按日期倒序显示文章，编号从最早一篇的 001 开始。鼠标悬停或键盘聚焦文章时，侧栏显示这篇的题图与摘要。随机阅读遵循所选年份。窄屏列表和网格视图把题图放回原文标题旁。
+- `Shelf.astro` 展示文章数最多的六个标签。`TitleText.astro` 在构建时为中文标题分词，以减少换行拆词。
+- 刊名和标题使用本地 Noto Serif SC 子集，Fengyun 字样使用 Mrs Saint Delafield 子集。授权文件位于 `public/fonts/`。
+
 ## 发布文章
 
 继续把 Markdown 放在 `_posts/YYYY-MM-DD-slug.md`。保留原有的文件名大小写及元数据格式。构建时按文章头部的日期生成固定链接，修改日期或 slug 会改变访问地址。

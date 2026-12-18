@@ -39,7 +39,17 @@ for (const [file, { $ }] of pages) {
 }
 const index = JSON.parse(read('search.json'));
 const home = pages.get('index.html').$;
+assert.equal(home('title').text(), '沨沄的博客');
+assert.equal(home('h1').text(), '沨沄的博客');
+assert.equal(home('.brand span').text(), 'iFoxFactory');
 assert.equal(index.length, home('a.story-link').length);
+for (const [i, post] of index.entries()) {
+  const row = home('.stories article').eq(i);
+  assert.equal(row.find('.serial').text(), String(index.length - i).padStart(3, '0'));
+  assert.equal(row.find('a.story-link').text(), post.title);
+  assert.equal(row.find('a.story-link').attr('href'), post.url);
+  assert.equal(row.find('.preview > :is(img,svg)').length, 1, 'Missing cover for ' + post.url);
+}
 for (const post of index) {
   const path = post.url.slice(1) + 'index.html';
   assert.equal(pages.get(path).$('h1').text(), post.title);

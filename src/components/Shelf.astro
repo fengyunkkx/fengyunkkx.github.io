@@ -1,0 +1,96 @@
+---
+import { tagHref } from '../lib/format';
+import type { Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+}
+const { posts } = Astro.props;
+const counts = new Map<string, number>();
+for (const { tags } of posts)
+  for (const tag of new Set(tags)) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+const books = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 6);
+---
+
+<nav class="shelf" aria-label="主题书架">
+  <div class="books">
+    {books.map(([name, count]) => (
+      <a href={tagHref(name)} aria-label={name + '，' + count + ' 篇'}>
+        <span>{name}</span>
+        <small>{String(count).padStart(2, '0')}</small>
+      </a>
+    ))}
+  </div>
+  <a class="topics" href="/tags/">
+    主题书架
+  </a>
+</nav>
+<style>
+  .shelf {
+    margin-top: 2.5rem;
+    container-type: inline-size;
+  }
+  .books {
+    display: flex;
+    gap: 2cqw;
+    border-bottom: 2px solid var(--foreground);
+    align-items: end;
+    padding: 0 1.75cqw;
+  }
+  .books a {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: 68cqw;
+    padding-block: 5cqw 2.5cqw;
+    background: var(--foreground);
+    color: var(--background);
+    transition: transform 0.25s ease;
+  }
+  .books a:nth-child(2n) {
+    height: 58cqw;
+    background: var(--default);
+    color: var(--foreground);
+    border: 1px solid var(--rule);
+    border-bottom: 0;
+  }
+  .books a:nth-child(3) {
+    height: 63cqw;
+    background: var(--rufous);
+    color: var(--rufous-foreground);
+  }
+  .books a:nth-child(4) {
+    height: 72cqw;
+  }
+  .books a:nth-child(5) {
+    height: 60cqw;
+  }
+  .books a:nth-child(6) {
+    height: 65cqw;
+  }
+  .books a:is(:hover, :focus-visible) {
+    transform: translateY(-0.65rem);
+  }
+  .books span {
+    writing-mode: vertical-rl;
+    letter-spacing: 0.15em;
+    font: 600 clamp(0.85rem, 5.5cqw, 1.05rem)/1 var(--editorial);
+  }
+  .books small {
+    font: 400 4.1cqw/1 var(--folio);
+    border-top: 1px solid currentColor;
+    padding: 2cqw 1cqw 1cqw;
+  }
+  .topics {
+    display: block;
+    text-align: center;
+    font-size: 0.8125rem;
+    letter-spacing: 0.18em;
+    margin-top: 0.8rem;
+  }
+  .topics:hover {
+    color: var(--accent);
+  }
+</style>

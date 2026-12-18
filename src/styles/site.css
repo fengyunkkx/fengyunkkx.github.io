@@ -6,8 +6,16 @@
   font-weight: 600;
   font-display: swap;
 }
+@font-face {
+  font-family: 'Journal Serif';
+  src: url('/fonts/noto-serif-sc-titles.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
 :root {
-  --editorial: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+  --folio: 'SFMono-Regular', Consolas, 'Liberation Mono', var(--font-sans);
+  --rule: color-mix(in oklab, var(--foreground) 73%, var(--background));
+  --editorial: 'Journal Serif', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
   --gutter: clamp(1.25rem, 5vw, 4rem);
 }
 html {
@@ -49,7 +57,7 @@ summary {
   display: none !important;
 }
 .wrap {
-  width: min(69rem, 100% - var(--gutter) * 2);
+  width: min(76rem, 100% - var(--gutter) * 2);
   margin-inline: auto;
 }
 .subpage {
@@ -80,7 +88,6 @@ summary {
 .mast {
   position: relative;
   z-index: 4;
-  border-bottom: 1px solid var(--border);
 }
 .topbar,
 .brand,
@@ -97,6 +104,7 @@ summary {
 .topbar {
   height: 4.5rem;
   gap: 2rem;
+  border-bottom: 1px solid var(--rule);
 }
 .brand {
   gap: 0.5rem;
@@ -111,11 +119,11 @@ summary {
 }
 .topbar nav {
   height: 100%;
-  gap: 2rem;
+  gap: clamp(1.5rem, 3.2vw, 3rem);
 }
 .topbar nav a {
   position: relative;
-  display: grid;
+  display: flex;
   align-items: center;
   height: 100%;
   font-size: 0.9375rem;
@@ -129,22 +137,25 @@ summary {
 .text-link:hover {
   color: var(--accent);
 }
-.topbar nav a[aria-current]::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 2px;
-  background: currentColor;
+.topbar nav sup {
+  font: 400 0.65rem/1 var(--folio);
+  top: -0.65em;
+  margin-right: 0.35rem;
+  color: var(--muted);
+}
+.topbar nav a:is(:hover, [aria-current]) sup {
+  color: currentColor;
 }
 .tools {
+  margin-left: auto;
   gap: 0.25rem;
 }
-.tools::before {
+.header-controls::before {
   content: '';
   height: 1.25rem;
   width: 1px;
   background: var(--border);
-  margin-right: 1rem;
+  margin-inline: 0.625rem;
 }
 .header-controls {
   gap: 0.25rem;
@@ -218,6 +229,12 @@ summary {
     width: 2.75rem;
   }
 }
+@media (max-width: 56rem) {
+  .tools .social,
+  .header-controls::before {
+    display: none;
+  }
+}
 @media (max-width: 46rem) {
   .topbar {
     height: 3.875rem;
@@ -241,7 +258,7 @@ summary {
   .mast[data-open] nav {
     display: flex;
   }
-  .tools::before {
+  .topbar nav sup {
     display: none;
   }
   .brand {

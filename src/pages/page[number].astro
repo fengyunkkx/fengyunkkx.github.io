@@ -1,6 +1,8 @@
 ---
 import { ArrowLeft, ArrowRight } from '@gravity-ui/icons';
 import Layout from '../layouts/Layout.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import TitleText from '../components/TitleText.astro';
 import { formatDate, tagHref } from '../lib/format';
 import { posts, type Post } from '../lib/posts';
 
@@ -25,20 +27,16 @@ const previous = number === 2 ? '/#notes' : '/page' + (number - 1) + '/';
 
 <Layout title={'文章 · 第 ' + number + ' 页'}>
   <div class="wrap subpage series">
-    <div class="title">
-      <h1 class="page-heading">文章</h1>
-      <span>
-        第 {number} 页，共 {pages} 页
-      </span>
-      <a class="text-link" href="/archive/">
-        查看归档 <ArrowRight width={16} height={16} aria-hidden="true" />
-      </a>
-    </div>
+    <SectionTitle title="文章目录">
+      第 {number} 页，共 {pages} 页
+    </SectionTitle>
     {articles.map((post) => (
       <article>
         <time datetime={post.date.slice(0, 10)}>{formatDate(post.date)}</time>
         <h2>
-          <a href={post.url}>{post.title}</a>
+          <a href={post.url}>
+            <TitleText text={post.title} />
+          </a>
         </h2>
         <a class="topic" href={tagHref(post.tags[0])}>
           {post.tags[0]}
@@ -50,6 +48,9 @@ const previous = number === 2 ? '/#notes' : '/page' + (number - 1) + '/';
         <ArrowLeft width={16} height={16} aria-hidden="true" />
         上一页
       </a>
+      <a class="text-link" href="/archive/">
+        查看归档
+      </a>
       {number < pages && (
         <a class="text-link" href={'/page' + (number + 1) + '/'} rel="next">
           下一页
@@ -60,32 +61,15 @@ const previous = number === 2 ? '/#notes' : '/page' + (number - 1) + '/';
   </div>
 </Layout>
 <style>
-  .series {
-    max-width: 56rem;
-  }
-  .title,
-  .title a,
   nav,
   nav a {
     display: flex;
     align-items: center;
     gap: 0.5rem;
   }
-  .title {
-    gap: 1rem;
-    padding-bottom: 2rem;
-    border-bottom: 1px solid var(--border);
-    flex-wrap: wrap;
-  }
-  .title span,
   time {
-    font-size: 0.875rem;
-    font-variant-numeric: tabular-nums;
+    font: 400 0.875rem/1.5 var(--folio);
     color: var(--muted);
-  }
-  .title a {
-    margin-left: auto;
-    font-size: 0.875rem;
   }
   article {
     display: flex;
@@ -93,11 +77,10 @@ const previous = number === 2 ? '/#notes' : '/page' + (number - 1) + '/';
     gap: 0.5rem 1rem;
     flex-wrap: wrap;
     padding-block: 1.5rem;
-    border-bottom: 1px solid var(--separator);
+    border-bottom: 1px solid var(--field-border);
   }
   h2 {
-    font-weight: 500;
-    font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
+    font: 600 clamp(1.0625rem, 1.65vw, 1.5rem)/1.5 var(--editorial);
     flex: 1 0 100%;
     order: 1;
     text-wrap: pretty;

@@ -4,7 +4,7 @@ import { resolved } from '../../theme/tokens.json';
 import Offline from '../components/Offline.astro';
 import FoxMark from '../components/FoxMark.astro';
 import Controls from '../components/Controls';
-import { Bars, Xmark, ArrowUpRight, ArrowUp } from '@gravity-ui/icons';
+import { Bars, Xmark, ArrowUpRight, ArrowUp, LogoGithub, BroadcastSignal } from '@gravity-ui/icons';
 import { siteTitle, github, siteDescription } from '../lib/format';
 
 interface Props {
@@ -21,7 +21,7 @@ const {
   published,
   image,
 } = Astro.props;
-const pageTitle = title ? title + ' · ' + siteTitle : siteTitle + ' | iFoxFactory';
+const pageTitle = title ? title + ' · ' + siteTitle : siteTitle;
 const links = [
   ['/', '首页'],
   ['/archive/', '归档'],
@@ -110,13 +110,20 @@ const colors = [resolved.light.background, resolved.dark.background];
           <span>iFoxFactory</span>
         </a>
         <nav id="navigation" aria-label="主导航">
-          {links.map(([href, label]) => (
+          {links.map(([href, label], index) => (
             <a href={href} aria-current={current(href) ? 'page' : undefined}>
+              <sup aria-hidden="true">0{index + 1}</sup>
               {label}
             </a>
           ))}
         </nav>
         <div class="tools">
+          <a class="icon social" href={github} aria-label="GitHub" title="GitHub">
+            <LogoGithub width={18} height={18} aria-hidden="true" />
+          </a>
+          <a class="icon social" href="/feed.xml" aria-label="RSS 订阅" title="RSS 订阅">
+            <BroadcastSignal width={19} height={19} aria-hidden="true" />
+          </a>
           <Controls client:load />
           <button
             class="icon menu"
