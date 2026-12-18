@@ -42,6 +42,18 @@ const home = pages.get('index.html').$;
 assert.equal(home('title').text(), '沨沄的博客');
 assert.equal(home('h1').text(), '沨沄的博客');
 assert.equal(home('.brand span').text(), 'iFoxFactory');
+assert.deepEqual(
+  home('#navigation a')
+    .toArray()
+    .map((link) => [home(link).text().trim(), link.attribs.href]),
+  [
+    ['文章', '/'],
+    ['标签', '/tags/'],
+    ['关于', '/about/'],
+  ],
+);
+assert.equal(pages.get('tags/index.html').$('main a[href="/archive/"]').length, 1);
+assert.equal(pages.get('archive/index.html').$('#navigation a[aria-current]').attr('href'), '/');
 assert.equal(home('.personal').text().trim(), 'Fengyun');
 assert.equal(home('button.drift[aria-label="随机读一篇"]').length, 1);
 assert.equal(index.length, home('a.story-link').length);
