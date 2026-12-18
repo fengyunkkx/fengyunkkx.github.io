@@ -4,13 +4,13 @@ import { tagHref } from '../lib/format';
 import type { Post } from '../lib/posts';
 import Art from './Art.astro';
 import TitleText from './TitleText.astro';
+import AccessLabel from './AccessLabel';
 interface Props {
   posts: Post[];
 }
 const { posts } = Astro.props;
 const batch = 10;
 const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
-const clauses = (title: string) => title.split(/(?<=，)(?=.)/u);
 ---
 
 <section id="notes" aria-labelledby="list-heading">
@@ -54,21 +54,26 @@ const clauses = (title: string) => title.split(/(?<=，)(?=.)/u);
       {posts.map((post, i) => (
         <article
           data-year={post.date.slice(0, 4)}
+          data-access={post.access}
           data-lead={i === 0 ? '' : undefined}
           data-deferred={i >= batch ? '' : undefined}
         >
-          <time datetime={post.date.slice(0, 10)} aria-label={post.date.slice(0, 10)}>
-            <span class="month-day">{post.date.slice(5, 10).replace('-', '.')}</span>
-            <span class="stamp">{post.date.slice(0, 4)}</span>
-          </time>
+          <div class="dateline">
+            <time datetime={post.date.slice(0, 10)} aria-label={post.date.slice(0, 10)}>
+              <span class="month-day">{post.date.slice(5, 10).replace('-', '.')}</span>
+              <span class="stamp">{post.date.slice(0, 4)}</span>
+            </time>
+            {post.access && <AccessLabel label={post.access} />}
+          </div>
           <div class="story">
             <!-- prettier-ignore -->
-            <h3><a class="story-link" href={post.url}>{clauses(post.title).map(phrase => <span class="phrase"><TitleText text={phrase} /></span>)}</a></h3>
+            <h3><a class="story-link" href={post.url}><TitleText text={post.title} /></a></h3>
             <p>{post.excerpt}</p>
           </div>
           <div class="meta">
-            <a href={tagHref(post.tags[0])}>{post.tags[0]}</a>
-            <span>{post.readingTime} 分钟</span>
+            {post.tags.map((tag) => (
+              <a href={tagHref(tag)}>#{tag}</a>
+            ))}
           </div>
           <div class="preview">
             <Art post={post} index={i} />
@@ -220,9 +225,14 @@ const clauses = (title: string) => title.split(/(?<=，)(?=.)/u);
     border-bottom: 1px solid var(--border);
     align-items: start;
   }
-  time {
+  .dateline {
     grid-row: 1/3;
-    align-self: start;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  time {
     display: flex;
     flex-direction: column;
     color: var(--muted);
@@ -247,7 +257,7 @@ const clauses = (title: string) => title.split(/(?<=，)(?=.)/u);
   h3 {
     font: 600 clamp(1.35rem, 2vw, 1.75rem)/1.43 var(--editorial);
     letter-spacing: 0.005em;
-    text-wrap: balance;
+    text-wrap: pretty;
     line-break: strict;
     overflow-wrap: anywhere;
   }
@@ -276,7 +286,8 @@ const clauses = (title: string) => title.split(/(?<=，)(?=.)/u);
     overflow: hidden;
   }
   .meta {
-    gap: 0.85rem;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.85rem;
     font-size: 0.84375rem;
     color: var(--muted);
     margin-top: 1.25rem;
@@ -285,16 +296,7 @@ const clauses = (title: string) => title.split(/(?<=，)(?=.)/u);
   .meta a {
     position: relative;
     z-index: 1;
-    color: var(--foreground);
-  }
-  .meta span:before {
-    content: '';
-    display: inline-block;
-    vertical-align: middle;
-    width: 0.875rem;
-    height: 1px;
-    margin-right: 0.85rem;
-    background: var(--rule);
+    color: var(--muted);
   }
   .preview {
     grid-area: 1/3/3;
@@ -313,11 +315,6 @@ const clauses = (title: string) => title.split(/(?<=，)(?=.)/u);
   [data-view='list'] article[data-lead] h3 {
     font-size: clamp(1.625rem, 2.5vw, 2.125rem);
     line-height: 1.42;
-  }
-  @container (min-width: 21rem) {
-    article[data-lead] .phrase {
-      display: block;
-    }
   }
   .expand {
     justify-content: space-between;
@@ -354,7 +351,7 @@ const clauses = (title: string) => title.split(/(?<=，)(?=.)/u);
   }
   [data-view='grid'] h3 {
     font-size: clamp(1.125rem, 1.5vw, 1.375rem);
-    text-wrap: balance;
+    text-wrap: pretty;
   }
   [data-view='grid'] .story p {
     font-size: 0.9375rem;
@@ -366,9 +363,14 @@ const clauses = (title: string) => title.split(/(?<=，)(?=.)/u);
   [data-view='grid'] time .month-day:before {
     content: '.';
   }
+  [data-view='grid'] .dateline {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 0.65rem;
+    min-height: 1.45rem;
+  }
   [data-view='grid'] time {
     flex-direction: row-reverse;
-    margin-bottom: 0.65rem;
   }
   [data-view='grid'] time span {
     font: 400 0.875rem/1.5 var(--font-sans);
@@ -423,11 +425,14 @@ const clauses = (title: string) => title.split(/(?<=，)(?=.)/u);
       grid-area: 1/3/3;
       border-radius: calc(var(--radius) * 0.75);
     }
-    [data-view='list'] time {
+    [data-view='list'] .dateline {
       grid-area: 1/1;
-      flex-direction: row-reverse;
+      flex-direction: row;
+      gap: 0.625rem;
       align-items: center;
-      align-self: end;
+    }
+    [data-view='list'] time {
+      flex-direction: row-reverse;
     }
     [data-view='list'] .month-day:before {
       content: '.';
@@ -438,8 +443,12 @@ const clauses = (title: string) => title.split(/(?<=，)(?=.)/u);
       color: inherit;
       margin: 0;
     }
+    [data-view='list'] .meta a + a {
+      display: none;
+    }
     [data-view='list'] .meta {
       margin: 0;
+      align-self: center;
       grid-area: 1/2;
       font-size: 0.8125rem;
       white-space: nowrap;
@@ -478,18 +487,13 @@ const clauses = (title: string) => title.split(/(?<=，)(?=.)/u);
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    [data-view='list'] .meta span {
-      flex: none;
-    }
-    [data-view='list'] .meta span:before {
-      margin-right: 0.5rem;
-      width: 0.625rem;
+  }
+  @media (max-width: 27rem) {
+    [data-view='list'] article[data-access] .meta {
+      display: none;
     }
   }
   @media (max-width: 24rem) {
-    [data-view='list'] .meta span {
-      display: none;
-    }
     .browse {
       gap: 0.375rem;
     }

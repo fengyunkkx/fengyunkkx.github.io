@@ -41,12 +41,31 @@ const index = JSON.parse(read('search.json'));
 const home = pages.get('index.html').$;
 assert.equal(home('title').text(), '沨沄的博客');
 assert.equal(home('h1').text(), '沨沄的博客');
-assert.equal(home('.brand span').text(), 'iFoxFactory');
+assert.equal(home('.brand span').text(), '沨沄的博客');
 assert.equal(home('.personal').text().trim(), 'Fengyun');
 assert.equal(home('button.drift[aria-label="随机读一篇"]').length, 1);
 assert.equal(index.length, home('a.story-link').length);
+const bySlug = JSON.parse(readFileSync('src/data/post-topics.json', 'utf8'));
+const tagPage = pages.get('tags/index.html').$;
+const archive = pages.get('archive/index.html').$;
+const curated = index.filter(post => Object.hasOwn(bySlug, post.url.split('/').at(-2)));
+assert.equal(curated.length, Object.keys(bySlug).length, 'Unknown topic mapping');
+assert.equal(new Set(curated.map(entry => entry.title)).size, curated.length, 'Duplicate edition');
+assert.equal(home('.stories .meta').text().includes('分钟'), false);
 for (const [i, post] of index.entries()) {
   const row = home('.stories article').eq(i);
+  const slug = post.url.split('/').at(-2);
+  if (Object.hasOwn(bySlug, slug)) {
+    assert.deepEqual(post.tags, bySlug[slug]);
+    assert.ok(post.tags.length >= 1 && post.tags.length <= 2, post.url);
+  }
+  assert(!post.tags.some(t => /试读|少数派|UNTAG|会员|付费|Power\+/.test(t)), post.url);
+  assert.equal(row.find('.access-label').text(), post.access ?? '', post.url);
+  for (const listing of [tagPage, archive]) {
+    const link = listing('a.entry[href="' + post.url + '"]');
+    assert.equal(link.length, 1, post.url);
+    assert.equal(link.find('.access-label').text(), post.access ?? '', post.url);
+  }
   assert.equal(row.attr('data-year'), post.date.slice(0, 4));
   assert.equal(row.find('time').attr('datetime'), post.date.slice(0, 10));
   assert.equal(row.find('a.story-link').text(), post.title);
@@ -55,7 +74,11 @@ for (const [i, post] of index.entries()) {
 }
 for (const post of index) {
   const path = post.url.slice(1) + 'index.html';
-  assert.equal(pages.get(path).$('h1').text(), post.title);
+  const page = pages.get(path).$;
+  assert.equal(page('h1').text(), post.title);
+  assert.equal(page('.reading-gate').length, post.access ? 1 : 0, path);
+  assert.equal(page('.credits .access-label').text(), post.access ?? '', path);
+  assert.deepEqual(page('.subjects a').toArray().map(el => page(el).text()), post.tags.map(t => '#' + t));
   assert.ok(post.text.length > 0, post.title);
 }
 if (legacy) {
@@ -74,9 +97,7 @@ if (legacy) {
       readFileSync(join('src/content/about', file), 'utf8'),
     );
   }
-  const old = load(readFileSync(join(legacy, 'tags', 'index.html'), 'utf8'));
-  for (const tag of old('.tag-chip'))
-    assert.ok(pages.get('tags/index.html').ids.has(tag.attribs.id), 'Missing tag ' + tag.attribs.id);
+  // The topic index intentionally replaces the legacy tag list.
   const oldRoutes = paths(legacy).filter((p) => p.endsWith('.html'));
   for (const path of oldRoutes) assert.ok(pages.has(path), 'Missing legacy URL ' + path);
   console.log('Original media, about text, tag anchors and ' + oldRoutes.length + ' HTML paths verified');

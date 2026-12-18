@@ -29,9 +29,11 @@ export const GET: APIRoute = ({ site }) => {
     const permalink = new URL(post.url, base).href;
     // Existing subscriptions rely on these original, stable HTTP identifiers.
     const guid = 'http://ifoxfactory.com' + post.url;
+    const link = post.membership;
+    const more = link ? `<p>全文已发布在 <a href="${link.url}">${link.name}</a></p>` : '';
     return `<item>
       <title>${xml(post.title)}</title>
-      <description>${xml(absoluteLinks(post.html, permalink))}</description>
+      <description>${xml(absoluteLinks(post.html + more, permalink))}</description>
       <pubDate>${new Date(post.date).toUTCString()}</pubDate>
       <link>${xml(permalink)}</link>
       <guid isPermaLink="true">${xml(guid)}</guid>

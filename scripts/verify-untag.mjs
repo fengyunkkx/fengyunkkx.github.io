@@ -39,26 +39,39 @@ for (const file of readdirSync('_posts').filter(file => /^\d{4}-\d\d-\d\d-untag-
   for (const index of [archive, topics]) assert.equal(index('a.entry[href="' + url + '"]').length, 1, url);
   const $ = load(dist(url + 'index.html'));
   const content = $('[data-post-content]');
-  if (paid) assert.equal($('.headline .title p').text(),
-    'UNTAG 会员文章 · ' + (id === 20425 ? '公开摘要' : '免费试读'), url);
+  assert.equal($('.credits .access-label').text(), id === 20425 ? '摘要' : paid ? '试读' : '', url);
+  if (paid) assert.equal($('.reading-gate p').text().trim(), '全文已发布在 UNTAG Premium', url);
   if (id === 20230) assert(content.text().includes('使用 `、*、**'), 'Notion Markdown example');
   const expected = load(md.render(body), {}, false);
+  if (paid) {
+    // The archive's final quote becomes the membership link outside the rendered body.
+    const quote = expected.root().children().last();
+    assert(quote.is('blockquote') && quote.prev().is('hr'), url);
+    assert.equal(quote.find('a').attr('href'), source);
+    quote.prev().remove();
+    quote.remove();
+  }
   const plain = text(expected.root());
   assert.equal(text(content), plain, url);
   assert.equal(search.get(url)?.text, plain, 'Search differs at ' + url);
-  assert.deepEqual(search.get(url)?.tags, tags);
+  assert.equal(search.get(url)?.access, id === 20425 ? '摘要' : paid ? '试读' : undefined);
   assert.equal(search.get(url)?.title, title);
   assert.equal(content.find('script,object,embed,iframe,form').length, 0, url);
   assert.equal($('.credits a[href*="sspai.com"]').length, 0, url);
-  const cta = paid ? '前往 UNTAG 阅读全文' : '在 UNTAG 阅读原文';
+  const cta = paid ? '阅读全文' : '在 UNTAG 阅读原文';
   const checkLink = root => assert(root.find('a[href="' + source + '"]').toArray()
-    .some(el => $(el).text() === cta), 'Source link missing at ' + url);
-  checkLink(content);
+    .some(el => $(el).text().trim() === cta), 'Source link missing at ' + url);
+  checkLink(paid ? $('.reading-gate') : content);
   if (rss.has(url)) {
     counts.rss++;
     if (paid) counts.rssPaid++;
     const item = rss.get(url).root();
-    checkLink(item);
+    if (paid) {
+      const prompt = item.children().last();
+      assert.equal(prompt.find('a').attr('href'), source);
+      assert.equal(text(prompt), '全文已发布在 UNTAG Premium');
+      prompt.remove();
+    } else checkLink(item);
     assert.equal(text(item), plain, 'RSS differs at ' + url);
     for (const el of item.find('img,video')) assert(el.attribs.src.startsWith('https://ifoxfactory.com/img/in-post/untag/'), url);
   }

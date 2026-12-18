@@ -7,7 +7,7 @@ const { text } = Astro.props;
 const words = new Intl.Segmenter('zh-CN', { granularity: 'word' });
 // The default segmenter can split technical terms such as 验证码 into two tokens.
 const terms =
-  /(验证码|接入|高效率|多任务|云端|抽认卡|文件夹|小白点|网盘|双十一|同屏|支付宝?|正则表达式|初识|互传|重构|群晖|投屏|发布会|之旅|斗图|优化|生产力|谷歌地图|阅后即焚|中国版|初体验|文件分享|新方法|日记模板|Windows 10|Google Photos|Calibre-web)/u;
+  /(加密货币|编辑器|短链接|提示词|验证码|接入|高效率|多任务|云端|抽认卡|文件夹|小白点|网盘|双十一|同屏|支付宝?|正则表达式|初识|互传|重构|群晖|投屏|发布会|之旅|斗图|优化|生产力|谷歌地图|阅后即焚|中国版|初体验|文件分享|新方法|日记模板|Windows 10|Google Photos|Calibre-web)/u;
 const parts = text
   .split(terms)
   .flatMap((part, i) => (i % 2 ? [part] : Array.from(words.segment(part), ({ segment }) => segment)));

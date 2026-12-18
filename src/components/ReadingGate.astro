@@ -1,0 +1,109 @@
+---
+import { ArrowUpRight, Lock } from '@gravity-ui/icons';
+
+interface Props {
+  name: string;
+  url: string;
+}
+const { name, url } = Astro.props;
+---
+
+<section class="reading-gate" aria-label="阅读全文">
+  <!-- A fading pattern of strokes continues the page rhythm without obscuring the preview. -->
+  <div class="fade" aria-hidden="true">
+    <i></i>
+    <i></i>
+    <i></i>
+  </div>
+  <div class="divider" aria-hidden="true">
+    <Lock width={24} height={24} />
+  </div>
+  <p>
+    全文已发布在 <strong>{name}</strong>
+  </p>
+  <a href={url} aria-label={'前往' + name + '阅读全文'}>
+    阅读全文 <ArrowUpRight width={17} height={17} aria-hidden="true" />
+  </a>
+</section>
+
+<style>
+  .reading-gate {
+    text-align: center;
+    padding-block: 0.35rem 1rem;
+  }
+  .fade {
+    display: grid;
+    gap: 1.15rem;
+    color: var(--foreground);
+    mask-image: linear-gradient(black, transparent);
+    opacity: 0.29;
+    overflow: hidden;
+    padding-block: 0.35rem;
+  }
+  .fade i {
+    height: 0.95rem;
+    background: repeating-linear-gradient(
+      90deg,
+      currentColor 0 0.9rem,
+      transparent 0.9rem 1.2rem,
+      currentColor 1.2rem 2.2rem,
+      transparent 2.2rem 2.5rem,
+      currentColor 2.5rem 5.8rem,
+      transparent 5.8rem 6.3rem,
+      currentColor 6.3rem 7.2rem,
+      transparent 7.2rem 7.6rem
+    );
+    filter: blur(3px);
+  }
+  .fade i:nth-child(2) {
+    width: 96%;
+    background-position: 3rem;
+    filter: blur(4px);
+  }
+  .fade i:last-child {
+    width: 72%;
+    filter: blur(5px);
+  }
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    color: var(--rufous);
+    margin-bottom: 1rem;
+  }
+  .divider::before,
+  .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rule));
+  }
+  .divider::after {
+    transform: rotate(180deg);
+  }
+  p {
+    font: 500 clamp(1rem, 2vw, 1.25rem)/1.65 var(--editorial);
+    text-wrap: balance;
+  }
+  strong {
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.25rem;
+    margin-top: 1.25rem;
+    border-radius: var(--radius);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--rufous-foreground);
+    background: var(--rufous);
+  }
+  a:hover {
+    background: var(--rufous-soft-foreground);
+  }
+</style>
