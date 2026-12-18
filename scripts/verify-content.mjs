@@ -63,7 +63,8 @@ function compareArticle(url, $, body) {
 for (const name of source) {
   const raw = read('_posts', name);
   const metadata = parse(raw.split(/^---\s*$/m)[1]);
-  if (legacy && !metadata.sspai_id) {
+  const fromLegacySite = !metadata.sspai_id && !metadata.untag_id;
+  if (legacy && fromLegacySite) {
     // Older Windows checkouts may mix LF and CRLF for the same Git blob.
     assert.equal(raw.replaceAll('\r\n', '\n'), read(legacy, '..', '_posts', name).replaceAll('\r\n', '\n'),
       'Modified source ' + name);
@@ -109,7 +110,7 @@ for (const name of source) {
     localSources.delete(src);
   }
   assert.equal(body.find('h2,h3,h4,h5,h6').not('[id]').length, 0, 'Missing heading ID ' + url);
-  if (legacy && !metadata.sspai_id) {
+  if (legacy && fromLegacySite) {
     compareArticle(url, $, body);
     legacyUrls.add(url);
   }
