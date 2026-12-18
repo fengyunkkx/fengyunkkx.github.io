@@ -45,8 +45,20 @@ assert.equal(home('.brand span').text(), 'iFoxFactory');
 assert.equal(home('.personal').text().trim(), 'Fengyun');
 assert.equal(home('button.drift[aria-label="随机读一篇"]').length, 1);
 assert.equal(index.length, home('a.story-link').length);
+const batch = Number(home('#stories').attr('data-batch'));
+assert.equal(batch, 10, 'Keep the original page boundaries for bookmarked links');
+assert.equal(home('#stories article[hidden]').length, 0, 'All stories should be readable without JS');
+assert.equal(home('#stories #more, #stories a[rel="next"]').length, 0);
+assert.equal(home('#stories [role="status"]').length, 1);
 for (const [i, post] of index.entries()) {
   const row = home('.stories article').eq(i);
+  assert.equal(row.is('[data-deferred]'), i >= batch, 'Unexpected initial visibility of ' + post.url);
+  if (i > 0 && i % batch === 0) {
+    const page = 'page' + (i / batch + 1);
+    assert.equal(row.attr('id'), page);
+    const redirect = pages.get(page + '/index.html').$('meta[http-equiv="refresh"]');
+    assert.equal(redirect.attr('content'), '0;url=/#' + page);
+  }
   assert.equal(row.attr('data-year'), post.date.slice(0, 4));
   assert.equal(row.find('time').attr('datetime'), post.date.slice(0, 10));
   assert.equal(row.find('a.story-link').text(), post.title);
