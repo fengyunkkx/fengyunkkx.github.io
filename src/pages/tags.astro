@@ -1,5 +1,5 @@
 ---
-import { ChevronDown } from '@gravity-ui/icons';
+import { ArrowRight, ChevronDown } from '@gravity-ui/icons';
 import Layout from '../layouts/Layout.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import TitleText from '../components/TitleText.astro';
@@ -23,7 +23,12 @@ const tags = [
   description={`按主题浏览沨沄的博客，共 ${counts.size} 个标签、${posts.length} 篇文章。`}
 >
   <div class="wrap subpage topics">
-    <SectionTitle title="标签索引">共 {counts.size} 个标签</SectionTitle>
+    <SectionTitle title="标签索引">
+      共 {counts.size} 个标签
+      <a class="archive-link text-link" href="/archive/">
+        查看归档 <ArrowRight width={16} height={16} aria-hidden="true" />
+      </a>
+    </SectionTitle>
 
     <nav aria-label="按标签筛选文章">
       <button class="skip-link" type="button">
@@ -121,6 +126,15 @@ const tags = [
 <style>
   .topics {
     font-variant-numeric: tabular-nums;
+  }
+  .archive-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-inline-start: 0.75rem;
+    padding-block: 0.75rem;
+    margin-block: -0.75rem;
+    color: var(--rufous-soft-foreground);
   }
   nav {
     display: grid;
