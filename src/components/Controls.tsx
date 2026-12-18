@@ -1,9 +1,17 @@
 import { useEffect, useState } from 'react';
 import { Button, Modal, SearchField, Tooltip } from '@heroui/react';
 import { ArrowUpRight, Magnifier, Moon, Sun } from '@gravity-ui/icons';
+import AccessLabel from './AccessLabel';
 import { formatDate } from '../lib/format';
 
-type Entry = { title: string; date: string; url: string; text: string; tags: string[] };
+type Entry = {
+  title: string;
+  date: string;
+  url: string;
+  text: string;
+  tags: string[];
+  access?: '试读' | '摘要';
+};
 const isDark = () => document.documentElement.dataset.theme === 'dark';
 
 export default function Controls() {
@@ -155,7 +163,8 @@ export default function Controls() {
                 <a key={post.url} href={post.url} className="search-result">
                   <span>
                     <small>
-                      {formatDate(post.date)}　{post.tags[0]}
+                      {formatDate(post.date)}　{post.tags[0]}{' '}
+                      {post.access && <AccessLabel label={post.access} />}
                     </small>
                     {post.title}
                   </span>

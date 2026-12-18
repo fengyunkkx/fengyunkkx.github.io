@@ -110,9 +110,9 @@ const colors = [resolved.light.background, resolved.dark.background];
     </a>
     <header class="mast">
       <div class="wrap topbar">
-        <a class="brand" href="/" aria-label="iFoxFactory 首页">
+        <a class="brand" href="/" aria-label={siteTitle + ' 首页'}>
           <FoxMark />
-          <span>iFoxFactory</span>
+          <span>{siteTitle}</span>
         </a>
         <nav id="navigation" aria-label="主导航">
           {links.map(([href, label]) => (
