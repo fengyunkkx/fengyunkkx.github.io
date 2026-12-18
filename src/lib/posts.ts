@@ -12,6 +12,9 @@ const postTopics = new Map<string, string[]>(Object.entries(topics));
 
 const imageCopies = new Map(Object.entries(localImages));
 
+// The homepage and legacy /pageN/ links share the original ten-post boundaries.
+export const storyBatchSize = 10;
+
 export interface Heading {
   depth: number;
   slug: string;

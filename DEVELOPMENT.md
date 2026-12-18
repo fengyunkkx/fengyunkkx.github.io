@@ -15,13 +15,15 @@ npm run dev
 
 ## 本地版本
 
-在 Astro 工作目录下执行 `git switch ifox-journal` 打开当前版本。此前的图文列表版保存在 `astro-niltavi`，杂志版保存在 `ifox-editorial`。切换分支后，`npm run dev` 可以预览源码，`npm run build` 可以更新静态预览目录。
+在当前分支直接运行 `npm run dev` 预览整合后的站点。此前的图文列表版保存在 `astro-niltavi`，杂志版保存在 `ifox-editorial`，导入文章前的版本保存在 `ifox-journal`。
 
 ### 首页与文章
 
 - 左上角、浏览器标签和首页的无障碍标题统一使用 `src/lib/format.ts` 中的站点名称。
 - `Masthead.astro` 负责花体签名与湖上的纸船。山景和左岸分别由 `Hills.astro` 和 `Shore.astro` 绘制。左岸使用山景的坐标系，向左延伸 500 个单位。
-- `Stories.astro` 按日期倒序显示文章。点击纸船会从当前年份范围内随机打开一篇，包括尚未展开的文章。文章列表和网格共用相同的链接和题图。
+- `Stories.astro` 按日期倒序输出全部文章。首页默认使用瀑布流，也可切换到列表。两种视图在接近底部时都会自动显示下 10 篇，切换年份后从该年的首批文章开始。禁用 JavaScript 或浏览器不支持 `IntersectionObserver` 时直接显示全部文章。
+- 旧的 `/page2/` 等地址跳转到首页对应批次的第一篇。点击纸船会从当前年份范围内随机打开一篇，包括尚未展开的文章。
+- 首页底部的「按标签和日期筛选」会带上当前年份。`/tags/` 支持按标签和月份交叉筛选，也可按年分组。旧的 `/archive/` 链接会保留日期参数和书签，跳转到标签页。
 - `TitleText.astro` 在构建时给中文标题分词，英文产品名与专门术语可在该组件中补充。标题使用本地 Noto Serif SC 子集，签名使用 Mrs Saint Delafield 子集，授权文件位于 `public/fonts/`。
 
 ## 发布文章
