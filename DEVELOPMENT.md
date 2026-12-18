@@ -21,7 +21,8 @@ npm run dev
 
 - 左上角的 iFoxFactory 由 `src/layouts/Layout.astro` 输出。浏览器标签和首页的无障碍标题使用 `src/lib/format.ts` 中的站点名称。
 - `Masthead.astro` 负责花体签名与湖上的纸船。山景和左岸分别由 `Hills.astro` 和 `Shore.astro` 绘制。左岸使用山景的坐标系，向左延伸 500 个单位。
-- `Stories.astro` 按日期倒序显示文章。点击纸船会从当前年份范围内随机打开一篇，包括尚未展开的文章。文章列表和网格共用相同的链接和题图。
+- `Stories.astro` 按日期倒序输出全部文章。首页默认使用瀑布流，也可切换到列表。两种视图在接近底部时都会自动显示下 10 篇，切换年份后从该年的首批文章开始。禁用 JavaScript 或浏览器不支持 `IntersectionObserver` 时直接显示全部文章。
+- 旧的 `/page2/` 等地址跳转到首页对应批次的第一篇。点击纸船会从当前年份范围内随机打开一篇，包括尚未展开的文章。
 - `TitleText.astro` 在构建时给中文标题分词，英文产品名与专门术语可在该组件中补充。标题使用本地 Noto Serif SC 子集，签名使用 Mrs Saint Delafield 子集，授权文件位于 `public/fonts/`。
 
 ## 发布文章

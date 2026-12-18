@@ -1,25 +1,24 @@
 ---
 import { ArrowRight, ChevronDown, LayoutCellsLarge, LayoutList } from '@gravity-ui/icons';
 import { tagHref } from '../lib/format';
-import type { Post } from '../lib/posts';
+import { storyBatchSize as batch, type Post } from '../lib/posts';
 import Art from './Art.astro';
 import TitleText from './TitleText.astro';
 interface Props {
   posts: Post[];
 }
 const { posts } = Astro.props;
-const batch = 10;
 const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
 const clauses = (title: string) => title.split(/(?<=，)(?=.)/u);
 ---
 
 <section id="notes" aria-labelledby="list-heading">
-  <div class="collection" id="stories" data-view="list" data-batch={batch}>
+  <div class="collection" id="stories" data-view="grid" data-batch={batch}>
     <script is:inline>
       // Restore the layout before the parser reaches the first story.
       try {
-        if (localStorage.getItem('fox-view') === 'grid')
-          document.getElementById('stories').dataset.view = 'grid';
+        if (localStorage.getItem('fox-view') === 'list')
+          document.getElementById('stories').dataset.view = 'list';
       } catch {}
     </script>
     <div class="browse">
@@ -42,10 +41,16 @@ const clauses = (title: string) => title.split(/(?<=，)(?=.)/u);
         {posts.length} 篇
       </span>
       <div class="switcher js-only" role="group" aria-label="显示方式">
-        <button class="icon" aria-pressed="true" aria-label="列表视图" title="列表视图" data-mode="list">
+        <button class="icon" aria-pressed="false" aria-label="列表视图" title="列表视图" data-mode="list">
           <LayoutList width={18} height={18} aria-hidden="true" />
         </button>
-        <button class="icon" aria-pressed="false" aria-label="网格视图" title="网格视图" data-mode="grid">
+        <button
+          class="icon"
+          aria-pressed="true"
+          aria-label="瀑布流视图"
+          title="瀑布流视图"
+          data-mode="grid"
+        >
           <LayoutCellsLarge width={18} height={18} aria-hidden="true" />
         </button>
       </div>
@@ -53,6 +58,7 @@ const clauses = (title: string) => title.split(/(?<=，)(?=.)/u);
     <div class="stories">
       {posts.map((post, i) => (
         <article
+          id={i % batch === 0 ? 'page' + (i / batch + 1) : undefined}
           data-year={post.date.slice(0, 4)}
           data-lead={i === 0 ? '' : undefined}
           data-deferred={i >= batch ? '' : undefined}
@@ -77,9 +83,7 @@ const clauses = (title: string) => title.split(/(?<=，)(?=.)/u);
       ))}
     </div>
     <div class="expand">
-      <button class="js-only" hidden={posts.length <= batch} id="more" type="button">
-        加载更多 <ChevronDown width={16} height={16} aria-hidden="true" />
-      </button>
+      <span class="js-only" role="status"></span>
       <a class="all" href="/archive/">
         查看归档 <ArrowRight width={16} height={16} aria-hidden="true" />
       </a>
@@ -90,25 +94,66 @@ const clauses = (title: string) => title.split(/(?<=，)(?=.)/u);
 <script>
   const collection = document.querySelector<HTMLElement>('.collection')!;
   const selector = collection.querySelector<HTMLSelectElement>('.year select')!;
-  const entries = Array.from(collection.querySelectorAll('article'));
+  const stories = collection.querySelector<HTMLElement>('.stories')!;
+  const entries = Array.from(stories.querySelectorAll('article'));
   const views = collection.querySelectorAll<HTMLButtonElement>('.switcher button');
-  const more = collection.querySelector<HTMLButtonElement>('#more')!;
+  const progress = collection.querySelector<HTMLElement>('[role="status"]')!;
   const count = collection.querySelector('.count')!;
   const period = collection.querySelector('.period')!;
   const random = document.querySelector<HTMLButtonElement>('.drift')!;
   const batch = Number(collection.dataset.batch);
-  let limit = batch;
-  const matches = (entry: HTMLElement) => !selector.value || entry.dataset.year === selector.value;
-  function apply() {
-    const selected = entries.filter(matches);
-    const shown = new Set(selected.slice(0, limit));
+  let selected = entries;
+  let shown = 0;
+
+  // Grid auto-placement fills the shortest column without moving earlier cards on append.
+  if ('ResizeObserver' in window) {
+    const rowHeight = 4;
+    const gap = 48;
+    const sizes = new ResizeObserver((changes) => {
+      for (const { target, contentRect } of changes) {
+        if (!contentRect.height || collection.dataset.view !== 'grid') continue;
+        const rows = Math.ceil((contentRect.height + gap) / rowHeight);
+        (target as HTMLElement).style.setProperty('--rows', String(rows));
+      }
+    });
+    stories.style.setProperty('--row-height', rowHeight + 'px');
+    stories.classList.add('masonry');
+    entries.forEach((entry) => sizes.observe(entry));
+  }
+
+  const observer =
+    'IntersectionObserver' in window
+      ? new IntersectionObserver(
+          ([entry]) => {
+            if (entry.isIntersecting) reveal(shown + batch);
+          },
+          { rootMargin: '0px 0px 480px' },
+        )
+      : null;
+
+  function reveal(limit: number) {
+    observer?.disconnect();
+    const end = observer ? Math.min(limit, selected.length) : selected.length;
+    for (const entry of selected.slice(shown, end)) entry.hidden = false;
+    shown = end;
+    progress.textContent =
+      shown < selected.length ? `已显示 ${shown} / ${selected.length} 篇` : `已显示全部 ${shown} 篇`;
+    // Recheck even if a tall viewport still contains the end of the new batch.
+    if (shown < selected.length) observer?.observe(progress);
+    history.replaceState({ ...history.state, stories: { year: selector.value, shown } }, '');
+  }
+
+  function filter(limit = batch) {
+    observer?.takeRecords();
+    selected = entries.filter((entry) => !selector.value || entry.dataset.year === selector.value);
+    shown = 0;
     entries.forEach((entry) => {
-      entry.hidden = !shown.has(entry);
+      entry.hidden = true;
       entry.toggleAttribute('data-lead', entry === selected[0]);
     });
     period.textContent = selector.value ? selector.value + ' 年' : '全部文章';
     count.textContent = selected.length + ' 篇';
-    more.hidden = selected.length <= limit;
+    reveal(limit);
   }
 
   function setMode(mode: string) {
@@ -116,21 +161,10 @@ const clauses = (title: string) => title.split(/(?<=，)(?=.)/u);
     views.forEach((item) => item.setAttribute('aria-pressed', String(mode === item.dataset.mode)));
   }
   random.addEventListener('click', () => {
-    const pool = entries.filter(matches);
-    const link =
-      pool[Math.floor(Math.random() * pool.length)].querySelector<HTMLAnchorElement>('.story-link')!;
-    location.assign(link.href);
+    const entry = selected[Math.floor(Math.random() * selected.length)];
+    location.assign(entry.querySelector<HTMLAnchorElement>('.story-link')!.href);
   });
-  selector.addEventListener('change', () => {
-    limit = batch;
-    apply();
-  });
-  more.addEventListener('click', () => {
-    const first = entries.find((entry) => entry.hidden && matches(entry));
-    limit += batch;
-    apply();
-    first?.querySelector<HTMLElement>('.story-link')?.focus({ preventScroll: true });
-  });
+  selector.addEventListener('change', () => filter());
   views.forEach((button) =>
     button.addEventListener('click', () => {
       const mode = button.dataset.mode!;
@@ -141,9 +175,12 @@ const clauses = (title: string) => title.split(/(?<=，)(?=.)/u);
     }),
   );
   setMode(collection.dataset.view!);
-  apply();
+  // Restore enough articles for browser back navigation and old /pageN/ bookmarks.
+  const saved = history.state?.stories;
+  const target = entries.findIndex((entry) => entry.id && '#' + entry.id === location.hash);
+  selector.value = saved?.year ?? '';
+  filter(saved?.shown ?? Math.max(batch, target + batch));
   entries.forEach((entry) => entry.removeAttribute('data-deferred'));
-  window.addEventListener('pageshow', apply);
 </script>
 <style>
   .collection {
@@ -260,7 +297,7 @@ const clauses = (title: string) => title.split(/(?<=，)(?=.)/u);
   .story-link:focus-visible,
   .meta a:hover,
   .year:hover,
-  .expand > :hover {
+  .all:hover {
     color: var(--rufous-soft-foreground);
   }
   .story p {
@@ -337,6 +374,23 @@ const clauses = (title: string) => title.split(/(?<=，)(?=.)/u);
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 3.5rem 2rem;
     margin-top: 2rem;
+  }
+  @media (width > 35rem) {
+    /* Keep the restored scroll offset while the grid measures its cards on back navigation. */
+    :global(html):has(#stories[data-view='grid']) {
+      overflow-anchor: none;
+    }
+    [data-view='grid'] .stories.masonry {
+      grid-auto-rows: var(--row-height);
+      row-gap: 0;
+      align-items: start;
+    }
+    [data-view='grid'] .masonry article {
+      grid-row-end: span var(--rows, 120);
+    }
+    [data-view='grid'] .masonry + .expand {
+      margin-top: 0;
+    }
   }
   [data-view='grid'] article {
     display: flex;
