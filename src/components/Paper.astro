@@ -31,6 +31,28 @@ import { siteTitle } from '../lib/format';
   [data-view='paper'] .paper {
     display: flex;
   }
+
+  /* The newspaper fills the first screen: the scenery moves to the About page, the footer steps aside,
+     and pages turn sideways instead of the page scrolling. Short windows keep the scrolling page. */
+  html:has(#stories[data-view='paper']) .cover {
+    display: none;
+  }
+  @media (min-height: 30rem) {
+    html:has(#stories[data-view='paper']),
+    html:has(#stories[data-view='paper']) body {
+      overflow: hidden;
+    }
+    html:has(#stories[data-view='paper']) body > .colophon {
+      display: none;
+    }
+    html:has(#stories[data-view='paper']) #notes {
+      padding-top: clamp(0.75rem, 2vh, 1.5rem);
+    }
+    html:has(#stories[data-view='paper']) .paper {
+      height: max(22rem, 100dvh - var(--paper-top, 10rem) - 0.5rem);
+      margin-top: 1rem;
+    }
+  }
   .paper-viewport {
     flex: 1;
     min-height: 0;
@@ -163,6 +185,9 @@ import { siteTitle } from '../lib/format';
   .paper-lead .paper-art {
     aspect-ratio: 16 / 9;
     max-height: calc(var(--paper-grid-h, 600px) * 0.4);
+  }
+  .paper[data-short] .paper-lead .paper-art {
+    max-height: calc(var(--paper-grid-h, 600px) * 0.28);
   }
   .paper-art > * {
     transition: transform 300ms ease;

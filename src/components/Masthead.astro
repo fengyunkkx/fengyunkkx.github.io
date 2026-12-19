@@ -4,8 +4,11 @@ import Hills from './Hills.astro';
 import Shore from './Shore.astro';
 interface Props {
   compact?: boolean;
+  /** Scenery only, for the top of another page: no site heading, and the boat is not a button. */
+  scenery?: boolean;
 }
-const { compact = false } = Astro.props;
+const { compact = false, scenery = false } = Astro.props;
+const Boat = scenery ? 'div' : 'button';
 ---
 
 {compact ? (
@@ -14,7 +17,7 @@ const { compact = false } = Astro.props;
   </a>
 ) : (
   <header class="land">
-    <h1 class="sr-only">{siteTitle}</h1>
+    {!scenery && <h1 class="sr-only">{siteTitle}</h1>}
     <div class="panorama">
       <Hills wide>
         <Shore />
@@ -22,7 +25,10 @@ const { compact = false } = Astro.props;
       <div class="sign personal" aria-hidden="true">
         Fengyun
       </div>
-      <button class="drift js-only" aria-label="随机读一篇" type="button">
+      <Boat
+        class:list={['drift', !scenery && 'js-only']}
+        {...(scenery ? { 'aria-hidden': 'true' } : { 'aria-label': '随机读一篇', type: 'button' })}
+      >
         <svg viewBox="0 0 76 44" aria-hidden="true" fill="currentColor">
           <g class="wake">
             <path d="M13 33l-12 1 5 1Z M58 32l18-1-5 2Z M26 37l-15 1 7 1Z M55 36l12 1-8 1Z" />
@@ -38,8 +44,8 @@ const { compact = false } = Astro.props;
             <path d="M2 13l36 9-21 7Z" fill="var(--background)" opacity=".22" />
           </g>
         </svg>
-        <span>随机读一篇</span>
-      </button>
+        {!scenery && <span>随机读一篇</span>}
+      </Boat>
     </div>
   </header>
 )}
