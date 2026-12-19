@@ -130,6 +130,8 @@ export class Paper {
   private next: HTMLButtonElement;
   private name: string;
   private logo: Element | null;
+  /** The top bar's site links, copied onto every page. */
+  private links: HTMLElement | null;
   private stories = new Map<HTMLElement, Story>();
   private queue: Story[] = [];
   private pages: HTMLElement[] = [];
@@ -157,6 +159,7 @@ export class Paper {
     this.next = root.querySelector('[data-turn="1"]')!;
     this.name = root.dataset.name ?? '';
     this.logo = root.querySelector<HTMLTemplateElement>('.paper-logo')?.content.firstElementChild ?? null;
+    this.links = document.getElementById('navigation');
 
     this.prev.addEventListener('click', () => this.turn(-1));
     this.next.addEventListener('click', () => this.turn(1));
@@ -254,6 +257,9 @@ export class Paper {
       '--paper-top',
       Math.round(this.root.getBoundingClientRect().top + scrollY) + 'px',
     );
+    // On narrow windows the search and theme buttons stay over the masthead; it leaves them room.
+    const tools = document.querySelector<HTMLElement>('.mast .tools');
+    if (tools) this.root.style.setProperty('--tools-w', tools.offsetWidth + 'px');
   }
 
   get active() {
@@ -369,11 +375,15 @@ export class Paper {
     const mast = el('header', 'paper-mast');
     const name = el('span', 'paper-mast-name', this.name);
     if (this.logo) name.prepend(this.logo.cloneNode(true));
-    mast.append(
-      name,
-      el('span', 'paper-mast-date'),
-      el('span', 'paper-mast-no', `第 ${number} 版`),
-    );
+    mast.append(name);
+    // The site links are printed on every page, so they turn with it instead of staying put.
+    if (this.links) {
+      const nav = el('nav', 'paper-mast-nav');
+      nav.setAttribute('aria-label', this.links.getAttribute('aria-label') ?? '');
+      nav.append(...Array.from(this.links.children, (link) => link.cloneNode(true)));
+      mast.append(nav);
+    }
+    mast.append(el('span', 'paper-mast-date'), el('span', 'paper-mast-no', `第 ${number} 版`));
     section.append(mast);
     return section;
   }
