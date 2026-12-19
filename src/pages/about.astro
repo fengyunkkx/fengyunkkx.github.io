@@ -30,6 +30,7 @@ const friends = [
           <a id="en" href="#en" hreflang="en" lang="en">
             English
           </a>
+          <span id="self-introduction" hidden></span>
         </nav>
         <div class="prose chinese" lang="zh-CN" set:html={renderMarkdown(zh)} />
         <div class="prose english" lang="en" set:html={renderMarkdown(en)} />
@@ -78,7 +79,7 @@ const friends = [
 <script>
   const languageLinks = document.querySelectorAll<HTMLAnchorElement>('.languages a');
   function syncLanguage() {
-    const selected = ['#en', '#self-introduction'].includes(location.hash) ? '#en' : '#zh';
+    const selected = ['#en', '#about-me', '#self-introduction'].includes(location.hash) ? '#en' : '#zh';
     for (const link of languageLinks) {
       if (link.hash === selected) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
@@ -128,8 +129,8 @@ const friends = [
   aside a:hover {
     color: var(--accent);
   }
-  .about:not(:has(#en:target, #self-introduction:target)) .english,
-  .about:has(#en:target, #self-introduction:target) .chinese {
+  .about:not(:has(#en:target, #about-me:target, #self-introduction:target)) .english,
+  .about:has(#en:target, #about-me:target, #self-introduction:target) .chinese {
     display: none;
   }
   article {
