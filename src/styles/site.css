@@ -11,6 +11,8 @@
   --rule: color-mix(in oklab, var(--foreground) 26%, var(--background));
   --editorial: 'Journal Serif', 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
   --gutter: clamp(1.25rem, 5vw, 4rem);
+  /* Images are surfaces in Niltavi UI: every photo, cover and preview takes --radius (8px). */
+  --image-radius: var(--radius);
 }
 html {
   scroll-padding-top: 1.75rem;
