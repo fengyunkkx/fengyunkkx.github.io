@@ -21,10 +21,6 @@ Outside of work, I'm tinkering with a few projects I love:
 - [**#UNTAG**](https://utgd.net) — a content community I co-founded with friends in 2021 and still help run. Together we explore how to work more efficiently, think better, and master the art of solving problems.
 - [**niltavi**](https://niltavi.com) — every now and then, you may want to escape the city like a little niltava. Here are a few small things that might come in handy along the way.
 
-<p align="center">
-  <img src="https://spine.stv.pm/shelf.svg?s=art:ego-lite&amp;s=art:claude&amp;s=art:chatgpt&amp;s=art:dify&amp;s=art:typescript&amp;s=art:javascript&amp;s=art:python&amp;s=art:go&amp;s=art:vuedotjs&amp;s=art:nuxt&amp;s=art:tailwindcss&amp;s=art:vite&amp;s=art:tauri&amp;s=art:nodedotjs&amp;s=art:docker&amp;s=art:cloudflare&amp;s=art:apple&amp;layout=row&amp;size=360" alt="ego lite, Claude, ChatGPT, Dify, TypeScript, JavaScript, Python, Go, Vue, Nuxt, Tailwind, Vite, Tauri, Node.js, Docker, Cloudflare, Apple" />
-</p>
-
 ---
 
 ### Writing
@@ -40,3 +36,7 @@ During that time I wrote two paid tutorial series on my own, [Everyone Should Le
 In recent years I've put more of my energy into independent product development, team collaboration, personal knowledge management, and applying AI to real work. I used to spend a lot of time figuring out how to make computers finish work automatically by following predefined rules. Now I have the chance to rethink which parts of that work still need a person at all.
 
 This blog records those experiments, along with some not-yet-mature ideas from building products, using tools and managing teams.
+
+<p align="center">
+  <img src="https://spine.stv.pm/shelf.svg?s=art:ego-lite&amp;s=art:claude&amp;s=art:chatgpt&amp;s=art:dify&amp;s=art:typescript&amp;s=art:javascript&amp;s=art:python&amp;s=art:go&amp;s=art:vuedotjs&amp;s=art:nuxt&amp;s=art:tailwindcss&amp;s=art:vite&amp;s=art:tauri&amp;s=art:nodedotjs&amp;s=art:docker&amp;s=art:cloudflare&amp;s=art:apple&amp;layout=row&amp;size=360" alt="ego lite, Claude, ChatGPT, Dify, TypeScript, JavaScript, Python, Go, Vue, Nuxt, Tailwind, Vite, Tauri, Node.js, Docker, Cloudflare, Apple" />
+</p>
