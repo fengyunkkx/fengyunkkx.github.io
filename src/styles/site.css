@@ -312,13 +312,6 @@ html:not(.js) .js-only,
     gap: 1rem;
     justify-content: space-between;
   }
-  .colophon nav {
-    order: 3;
-    width: 100%;
-    margin: 0;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,
