@@ -49,19 +49,19 @@ assert.deepEqual(
     .map((link) => [home(link).text().trim(), link.attribs.href]),
   [
     ['文章', '/'],
-    ['标签', '/tags/'],
+    ['档案室', '/tags/'],
     ['关于', '/about/'],
   ],
 );
 const tags = pages.get('tags/index.html').$;
-assert.equal(tags('h1').text(), '标签');
+assert.equal(tags('h1').text(), '档案室');
 assert.equal(tags('#navigation a[aria-current]').attr('href'), '/tags/');
 const archive = load(read('archive/index.html'), { scriptingEnabled: false });
 assert.equal(archive('link[rel="canonical"]').attr('href'), '/tags/');
 assert.equal(archive('a').attr('href'), '/tags/');
 assert.equal(archive('noscript meta[http-equiv="refresh"]').attr('content'), '0;url=/tags/');
 assert.equal(home('.expand a[href="/tags/"]').length, 1);
-assert.equal(tags('li[data-month][data-tags]').length, index.length);
+assert.equal(tags('article[data-month][data-tags]').length, index.length);
 const months = [...new Set(index.map((post) => post.date.slice(0, 7)))].sort();
 for (const name of ['from', 'to']) {
   assert.deepEqual(
@@ -107,10 +107,11 @@ for (const [i, post] of index.entries()) {
   assert.equal(row.find('a.story-link').text(), post.title);
   assert.equal(row.find('a.story-link').attr('href'), post.url);
   assert.equal(row.find('.preview > :is(img,svg)').length, 1, 'Missing cover for ' + post.url);
-  const entry = tags('li[data-month]').eq(i);
-  assert.equal(entry.find('a.entry').length, 1, post.url);
-  assert.equal(entry.find('.entry').attr('href'), post.url);
-  assert.equal(entry.find('.entry .access-label').text(), post.access ?? '', post.url);
+  const entry = tags('article[data-month]').eq(i);
+  assert.equal(entry.find('a.story-link').length, 1, post.url);
+  assert.equal(entry.find('a.story-link').attr('href'), post.url);
+  assert.equal(entry.find('.access-label').text(), post.access ?? '', post.url);
+  assert.equal(entry.find('.preview > :is(img,svg)').length, 1, 'Missing tags page cover for ' + post.url);
   assert.equal(entry.attr('data-access'), post.access, post.url);
   assert.equal(entry.attr('data-month'), post.date.slice(0, 7));
   assert.equal(entry.closest('.year-group').attr('id'), 'year-' + post.date.slice(0, 4));

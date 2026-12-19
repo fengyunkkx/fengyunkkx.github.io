@@ -35,7 +35,7 @@ for (const file of readdirSync('_posts').filter(file => /^\d{4}-\d\d-\d\d-untag-
   const label = id === 20425 ? 'UNTAG 摘要' : paid ? 'UNTAG 试读' : 'UNTAG';
   assert(tags[0] === label && tags.includes('UNTAG'), url);
   counts[id === 20425 ? 'summary' : paid ? 'preview' : 'full']++;
-  const listing = topics('li[data-publication="UNTAG"] a.entry[href="' + url + '"]');
+  const listing = topics('article[data-publication="UNTAG"] a.story-link[href="' + url + '"]');
   assert.equal(listing.length, 1, url);
   const $ = load(dist(url + 'index.html'));
   const content = $('[data-post-content]');
