@@ -1,0 +1,58 @@
+---
+import { LayoutCellsLarge, LayoutList, ListTimeline } from '@gravity-ui/icons';
+
+const views = {
+  year: { label: '按年分组', icon: ListTimeline },
+  list: { label: '列表视图', icon: LayoutList },
+  titles: { label: '列表视图', icon: LayoutList },
+  grid: { label: '瀑布流视图', icon: LayoutCellsLarge },
+};
+interface Props {
+  modes: (keyof typeof views)[];
+  current: keyof typeof views;
+}
+const { modes, current } = Astro.props;
+---
+
+<div class="switcher js-only" role="group" aria-label="显示方式">
+  {modes.map((mode) => {
+    const { label, icon: Icon } = views[mode];
+    return (
+      <button
+        type="button"
+        class="icon"
+        aria-pressed={mode === current ? 'true' : 'false'}
+        aria-label={label}
+        title={label}
+        data-mode={mode}
+      >
+        <Icon width={18} height={18} aria-hidden="true" />
+      </button>
+    );
+  })}
+</div>
+
+<style>
+  .switcher {
+    display: flex;
+    align-items: center;
+    order: 1;
+    margin-right: -0.5rem;
+    gap: 0.25rem;
+  }
+  button {
+    color: var(--muted);
+  }
+  /* Follow the container so a layout restored before hydration is marked at once. */
+  :global([data-view='year']) [data-mode='year'],
+  :global([data-view='list']) [data-mode='list'],
+  :global([data-view='titles']) [data-mode='titles'],
+  :global([data-view='grid']) [data-mode='grid'] {
+    color: var(--rufous);
+  }
+  @media (max-width: 46rem) {
+    .switcher {
+      gap: 0;
+    }
+  }
+</style>
