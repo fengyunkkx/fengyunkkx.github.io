@@ -49,12 +49,12 @@ assert.deepEqual(
     .map((link) => [home(link).text().trim(), link.attribs.href]),
   [
     ['文章', '/'],
-    ['标签', '/tags/'],
+    ['档案室', '/tags/'],
     ['关于', '/about/'],
   ],
 );
 const tags = pages.get('tags/index.html').$;
-assert.equal(tags('h1').text(), '标签');
+assert.equal(tags('h1').text(), '档案室');
 assert.equal(tags('#navigation a[aria-current]').attr('href'), '/tags/');
 const archive = load(read('archive/index.html'), { scriptingEnabled: false });
 assert.equal(archive('link[rel="canonical"]').attr('href'), '/tags/');

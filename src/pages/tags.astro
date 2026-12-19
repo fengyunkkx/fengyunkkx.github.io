@@ -26,11 +26,11 @@ const tagLink = (tag: string) => '#' + encodeURIComponent(tagId(tag));
 ---
 
 <Layout
-  title="标签"
+  title="档案室"
   description={`按标签和日期筛选沨沄的博客文章，共 ${counts.size} 个标签、${posts.length} 篇文章。`}
 >
   <div class="wrap subpage topics" data-view="year">
-    <SectionTitle title="标签">共 {counts.size} 个标签</SectionTitle>
+    <SectionTitle title="档案室">共 {counts.size} 个标签</SectionTitle>
 
     <form class="filters js-only" aria-label="筛选文章">
       <button class="skip-link" type="button">
