@@ -6,6 +6,8 @@
 const GRID = 24;
 const ROW = 8;
 const LOOKAHEAD = 6;
+/** Stories measured together, in one layout, when a page needs a story not measured yet. */
+const BATCH = 40;
 
 const lanesFor = (width: number) => (width < 560 ? 1 : width < 860 ? 2 : width < 1240 ? 3 : 4);
 /** Pages set ahead of the open one. */
@@ -133,6 +135,8 @@ export class Paper {
   /** The top bar's site links, copied onto every page. */
   private links: HTMLElement | null;
   private stories = new Map<HTMLElement, Story>();
+  /** Story sizes at the current page size; cleared when the stories are set again. */
+  private plans = new Map<Story, Plan>();
   private queue: Story[] = [];
   private pages: HTMLElement[] = [];
   private index = 0;
@@ -282,6 +286,7 @@ export class Paper {
       if (!this.stories.has(entry)) this.stories.set(entry, readStory(entry));
       return this.stories.get(entry)!;
     });
+    this.plans.clear();
     this.pages = [];
     this.track.replaceChildren();
     this.settled();
@@ -412,13 +417,15 @@ export class Paper {
     };
   }
 
-  private measure(node: HTMLElement, width: number) {
-    node.style.width = width + 'px';
-    this.measurer.append(node);
-    const height = node.getBoundingClientRect().height;
-    node.remove();
-    node.style.width = '';
-    return Math.ceil(height / ROW);
+  // Every reading of a size makes the browser lay out the page again, so blocks are measured in
+  // batches: all of them go in, all heights are read in one layout, then they come out.
+  private measure(nodes: HTMLElement[], width: number) {
+    nodes.forEach((node) => (node.style.width = width + 'px'));
+    this.measurer.append(...nodes);
+    const heights = nodes.map((node) => Math.ceil(node.getBoundingClientRect().height / ROW));
+    this.measurer.replaceChildren();
+    nodes.forEach((node) => (node.style.width = ''));
+    return heights;
   }
 
   private block(
@@ -453,12 +460,29 @@ export class Paper {
     return item;
   }
 
-  private plan(story: Story, g: Geometry): Plan {
-    const width = g.laneWidth;
-    const plain = this.measure(this.block(story, { w: 1, art: false }), width);
-    const rows = story.photo ? this.measure(this.block(story, { w: 1 }), width) : plain;
-    const head = this.measure(this.block(story, { w: 1, art: false, body: false }), width);
-    return { story, w: 1, rows, plain, min: Math.min(plain, head), head, art: story.photo };
+  /** Size these stories as single-lane blocks, all in one layout. */
+  private plan(stories: Story[], g: Geometry) {
+    const nodes = stories.flatMap((story) => [
+      this.block(story, { w: 1, art: false }),
+      this.block(story, { w: 1, art: false, body: false }),
+      ...(story.photo ? [this.block(story, { w: 1 })] : []),
+    ]);
+    const heights = this.measure(nodes, g.laneWidth);
+    let i = 0;
+    for (const story of stories) {
+      const plain = heights[i++];
+      const head = heights[i++];
+      const rows = story.photo ? heights[i++] : plain;
+      this.plans.set(story, {
+        story,
+        w: 1,
+        rows,
+        plain,
+        min: Math.min(plain, head),
+        head,
+        art: story.photo,
+      });
+    }
   }
 
   // Pages take turns: lead on the left, lead on the right, lead across the top.
@@ -466,8 +490,13 @@ export class Paper {
     const banner = variant === 2 && g.lanes >= 3;
     const w = banner ? g.lanes : g.lanes >= 3 ? 2 : g.lanes;
     const width = g.laneWidth * w;
-    const rows = this.measure(this.block(story, { w, lead: true, banner }), width);
-    const head = this.measure(this.block(story, { w, lead: true, banner, body: false }), width);
+    const [rows, head] = this.measure(
+      [
+        this.block(story, { w, lead: true, banner }),
+        this.block(story, { w, lead: true, banner, body: false }),
+      ],
+      width,
+    );
     // On a short or single-column page the lead leaves more room, so the page still holds several stories.
     const share = banner ? 0.55 : g.lanes === 1 || g.height < 600 ? 0.6 : 0.75;
     const cap = Math.max(Math.floor(g.rows * share), head);
@@ -502,16 +531,20 @@ export class Paper {
       for (let x = lead.x!; x < lead.x! + lead.w; x++) sky[x] = lead.rows;
     }
 
-    const plans = new Map<Story, Plan>();
-    const planFor = (story: Story) => {
-      if (!plans.has(story)) plans.set(story, this.plan(story, g));
-      return plans.get(story)!;
+    // A plan is copied, since placing a story changes it.
+    const planFor = (k: number) => {
+      if (!this.plans.has(rest[k]))
+        this.plan(
+          rest.slice(k, k + BATCH).filter((story) => !this.plans.has(story)),
+          g,
+        );
+      return { ...this.plans.get(rest[k])! };
     };
 
     for (;;) {
       let done = true;
       for (let k = 0; k < Math.min(LOOKAHEAD, rest.length); k++) {
-        const entry = planFor(rest[k]);
+        const entry = planFor(k);
         let best: { x: number; y: number } | null = null;
         for (let x = 0; x + entry.w <= g.lanes; x++) {
           const y = Math.max(...sky.slice(x, x + entry.w));
