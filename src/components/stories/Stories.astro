@@ -137,6 +137,37 @@ const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
     collection.dataset.view = mode;
     views.forEach((item) => item.setAttribute('aria-pressed', String(mode === item.dataset.mode)));
   }
+  // Newspaper on a wide window with a mouse: show each corner of the turner line only while the pointer
+  // is within reach of it. The styles live in Paper.astro.
+  const near = 96;
+  const corners = {
+    left: () => [collection.querySelector('.year'), collection.querySelector('.feed')],
+    right: () => [collection.querySelector('.switcher'), document.querySelector('.tools')],
+  };
+  const hover = matchMedia('(hover: hover) and (pointer: fine)');
+  function reach(event: PointerEvent | null) {
+    const html = document.documentElement;
+    if (!event || !hover.matches || collection.dataset.view !== 'paper') {
+      html.removeAttribute('data-near');
+      return;
+    }
+    const sides = Object.entries(corners)
+      .filter(([, items]) =>
+        items().some((item) => {
+          if (!item) return false;
+          const box = item.getBoundingClientRect();
+          const dx = Math.max(box.left - event.clientX, 0, event.clientX - box.right);
+          const dy = Math.max(box.top - event.clientY, 0, event.clientY - box.bottom);
+          return box.width > 0 && Math.hypot(dx, dy) < near;
+        }),
+      )
+      .map(([side]) => side);
+    if (sides.length) html.dataset.near = sides.join(' ');
+    else html.removeAttribute('data-near');
+  }
+  document.addEventListener('pointermove', reach, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => reach(null));
+
   random.addEventListener('click', () => {
     const entry = selected[Math.floor(Math.random() * selected.length)];
     location.assign(entry.querySelector<HTMLAnchorElement>('.story-link')!.href);

@@ -370,4 +370,21 @@ import FoxMark from '../layout/FoxMark.astro';
       --sheet-inset: calc(var(--gutter) * 0.5 + 1.25rem);
     }
   }
+
+  /* Wide windows with a mouse: the corners of the page-turner line (filter and RSS on the left, view,
+     search and theme buttons on the right) fade in only while the pointer comes near them, or while
+     they hold keyboard focus. `data-near` is set by the script in Stories.astro. */
+  @media (min-width: 56rem) and (min-height: 30rem) and (hover: hover) and (pointer: fine) {
+    html:has(#stories[data-view='paper']) :is(.browse .year, .browse .feed, .browse .switcher, .tools) {
+      opacity: 0;
+      transition: opacity 200ms ease;
+    }
+    html:has(#stories[data-view='paper'])[data-near~='left'] :is(.browse .year, .browse .feed),
+    html:has(#stories[data-view='paper'])[data-near~='right'] :is(.browse .switcher, .tools),
+    html:has(#stories[data-view='paper']) :is(.browse, .tools):focus-within :is(.year, .feed, .switcher),
+    html:has(#stories[data-view='paper']) .tools:focus-within,
+    html:has(#stories[data-view='paper']) .browse:has(.switcher :focus-visible) .switcher {
+      opacity: 1;
+    }
+  }
 </style>
