@@ -1,11 +1,12 @@
 ---
-import { LayoutCellsLarge, LayoutList, ListTimeline } from '@gravity-ui/icons';
+import { LayoutCellsLarge, LayoutHeaderCellsLarge, LayoutList, ListTimeline } from '@gravity-ui/icons';
 
 const views = {
   year: { label: '按年分组', icon: ListTimeline },
   list: { label: '列表视图', icon: LayoutList },
   titles: { label: '列表视图', icon: LayoutList },
   grid: { label: '瀑布流视图', icon: LayoutCellsLarge },
+  paper: { label: '报纸视图', icon: LayoutHeaderCellsLarge },
 };
 interface Props {
   modes: (keyof typeof views)[];
@@ -47,7 +48,8 @@ const { modes, current } = Astro.props;
   :global([data-view='year']) [data-mode='year'],
   :global([data-view='list']) [data-mode='list'],
   :global([data-view='titles']) [data-mode='titles'],
-  :global([data-view='grid']) [data-mode='grid'] {
+  :global([data-view='grid']) [data-mode='grid'],
+  :global([data-view='paper']) [data-mode='paper'] {
     color: var(--rufous);
   }
   @media (max-width: 46rem) {

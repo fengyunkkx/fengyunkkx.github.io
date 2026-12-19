@@ -1,6 +1,7 @@
 ---
 import { ArrowRight, ChevronDown } from '@gravity-ui/icons';
 import { storyBatchSize as batch, type Post } from '../lib/posts';
+import Paper from './Paper.astro';
 import StoryCard from './StoryCard.astro';
 import ViewSwitcher from './ViewSwitcher.astro';
 interface Props {
@@ -13,11 +14,16 @@ const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
 <section id="notes" aria-labelledby="list-heading">
   <div class="collection" id="stories" data-view="grid" data-batch={batch}>
     <script is:inline>
-      // Restore the layout before the parser reaches the first story.
-      try {
-        if (localStorage.getItem('fox-view') === 'list')
-          document.getElementById('stories').dataset.view = 'list';
-      } catch {}
+      // Restore the layout before the parser reaches the first story. With scripts, the newspaper is the default.
+      (() => {
+        let view = 'paper';
+        try {
+          view = localStorage.getItem('fox-view') || view;
+        } catch {}
+        document.getElementById('stories').dataset.view = ['list', 'grid'].includes(view)
+          ? view
+          : 'paper';
+      })();
     </script>
     <div class="browse">
       <h2 id="list-heading" class="sr-only">
@@ -38,8 +44,9 @@ const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
       <span aria-live="polite" class="count">
         {posts.length} 篇
       </span>
-      <ViewSwitcher modes={['list', 'grid']} current="grid" />
+      <ViewSwitcher modes={['paper', 'list', 'grid']} current="grid" />
     </div>
+    <Paper />
     <div class="stories">
       {posts.map((post, i) => (
         <StoryCard
@@ -63,6 +70,7 @@ const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
 
 <script>
   import { placeMasonry } from '../lib/masonry';
+  import { Paper } from '../lib/paper';
 
   const collection = document.querySelector<HTMLElement>('.collection')!;
   const selector = collection.querySelector<HTMLSelectElement>('.year select')!;
@@ -77,6 +85,9 @@ const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
   const batch = Number(collection.dataset.batch);
   let selected = entries;
   let shown = 0;
+  const paper = new Paper(collection.querySelector<HTMLElement>('.paper')!, (first) =>
+    history.replaceState({ ...history.state, paper: first }, ''),
+  );
 
   if ('ResizeObserver' in window) {
     const sizes = new ResizeObserver(() => {
@@ -107,7 +118,7 @@ const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
     history.replaceState({ ...history.state, stories: { year: selector.value, shown } }, '');
   }
 
-  function filter(limit = batch) {
+  function filter(limit = batch, at = '') {
     observer?.takeRecords();
     selected = entries.filter((entry) => !selector.value || entry.dataset.year === selector.value);
     shown = 0;
@@ -119,6 +130,7 @@ const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
     filters.href = selector.value ? '/tags/?year=' + selector.value : '/tags/';
     count.textContent = selected.length + ' 篇';
     reveal(limit);
+    paper.show(selected, at);
   }
 
   function setMode(mode: string) {
@@ -134,6 +146,7 @@ const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
     button.addEventListener('click', () => {
       const mode = button.dataset.mode!;
       setMode(mode);
+      if (mode === 'paper') paper.show(selected);
       try {
         localStorage.setItem('fox-view', mode);
       } catch {}
@@ -144,7 +157,8 @@ const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
   const saved = history.state?.stories;
   const target = entries.findIndex((entry) => entry.id && '#' + entry.id === location.hash);
   selector.value = saved?.year ?? '';
-  filter(saved?.shown ?? Math.max(batch, target + batch));
+  const anchor = target >= 0 ? entries[target].querySelector('.story-link')!.getAttribute('href')! : '';
+  filter(saved?.shown ?? Math.max(batch, target + batch), history.state?.paper ?? anchor);
   entries.forEach((entry) => entry.removeAttribute('data-deferred'));
 </script>
 <style>
@@ -215,6 +229,10 @@ const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
   }
   .all {
     margin-left: auto;
+  }
+  [data-view='paper'] .stories,
+  [data-view='paper'] .expand [role='status'] {
+    display: none;
   }
   [data-view='grid'] .stories {
     --columns: 3;
