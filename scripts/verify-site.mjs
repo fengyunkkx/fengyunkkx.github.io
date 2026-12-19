@@ -60,7 +60,7 @@ const archive = load(read('archive/index.html'), { scriptingEnabled: false });
 assert.equal(archive('link[rel="canonical"]').attr('href'), '/tags/');
 assert.equal(archive('a').attr('href'), '/tags/');
 assert.equal(archive('noscript meta[http-equiv="refresh"]').attr('content'), '0;url=/tags/');
-assert.equal(home('.expand a[href="/tags/"]').length, 1);
+assert.equal(home('.expand a').length, 0);
 assert.equal(tags('article[data-month][data-tags]').length, index.length);
 const months = [...new Set(index.map((post) => post.date.slice(0, 7)))].sort();
 for (const name of ['from', 'to']) {

@@ -7,7 +7,7 @@ const GRID = 24;
 const ROW = 8;
 const LOOKAHEAD = 6;
 
-const lanesFor = (width: number) => (width < 560 ? 1 : width < 860 ? 2 : 3);
+const lanesFor = (width: number) => (width < 560 ? 1 : width < 860 ? 2 : width < 1240 ? 3 : 4);
 
 interface Story {
   entry: HTMLElement;
