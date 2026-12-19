@@ -157,6 +157,19 @@ const layout = layouts[seed % layouts.length];
   </article>
 </Layout>
 <script>
+  // Coming straight from the homepage, the back link steps back in history, so the reader lands on the
+  // page of the newspaper, or the spot in the list, they left. Otherwise the homepage reopens the last
+  // page this tab saw (see Stories.astro).
+  document.querySelector<HTMLAnchorElement>('a.back')?.addEventListener('click', (event) => {
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    let from: URL | null = null;
+    try {
+      from = new URL(document.referrer);
+    } catch {}
+    if (from?.origin !== location.origin || from.pathname !== '/' || history.length < 2) return;
+    event.preventDefault();
+    history.back();
+  });
   const share = document.querySelector<HTMLButtonElement>('.share')!;
   const status = document.querySelector<HTMLElement>('.credits .status')!;
   share.addEventListener('click', async () => {

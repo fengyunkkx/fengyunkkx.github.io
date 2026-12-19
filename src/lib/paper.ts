@@ -289,6 +289,7 @@ export class Paper {
     this.go(target, false);
     this.track.getBoundingClientRect();
     this.track.style.transition = '';
+    this.onTurn(this.first);
   }
 
   /** Turn one page forward or back, unless the paper is still sliding to the open page. */
