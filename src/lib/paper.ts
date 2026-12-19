@@ -150,11 +150,13 @@ export class Paper {
     this.viewport.addEventListener(
       'wheel',
       (event) => {
-        if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+        // While the paper fills the window the page doesn't scroll, so a vertical wheel turns pages too.
+        const sideways = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+        if (!sideways && !this.fills) return;
         event.preventDefault();
         const now = Date.now();
         if (now < lock) return;
-        sum += event.deltaX;
+        sum += sideways ? event.deltaX : event.deltaY;
         if (Math.abs(sum) > 40) {
           this.go(this.index + Math.sign(sum));
           sum = 0;
@@ -187,12 +189,28 @@ export class Paper {
     );
 
     // Set everything again when the paper changes size, keeping the story at the top of the open page.
+    addEventListener('resize', () => this.fit());
     new ResizeObserver(() => {
       const size = `${this.viewport.clientWidth}x${this.viewport.clientHeight}`;
       if (!this.active || size === this.size) return;
       this.size = size;
       this.show(this.entries, this.first);
     }).observe(this.viewport);
+  }
+
+  /** True when the page is locked to the window and the paper takes the rest of it. */
+  get fills() {
+    return getComputedStyle(document.documentElement).overflowY === 'hidden';
+  }
+
+  // The paper runs from where it starts to the foot of the window.
+  private fit() {
+    if (!this.active) return;
+    if (this.fills) scrollTo(0, 0);
+    this.root.style.setProperty(
+      '--paper-top',
+      Math.round(this.root.getBoundingClientRect().top + scrollY) + 'px',
+    );
   }
 
   get active() {
@@ -208,6 +226,7 @@ export class Paper {
   show(entries: HTMLElement[], at = '') {
     this.entries = entries;
     if (!this.active) return;
+    this.fit();
     this.size = `${this.viewport.clientWidth}x${this.viewport.clientHeight}`;
     this.geometry = this.measureGeometry();
     this.queue = entries.map((entry) => {
@@ -271,6 +290,8 @@ export class Paper {
     const height = grid.clientHeight;
     probe.remove();
     this.root.style.setProperty('--paper-grid-h', height + 'px');
+    // Short pages get a smaller lead picture, leaving room for more stories.
+    this.root.toggleAttribute('data-short', height < 600);
     const lanes = lanesFor(width);
     return {
       width,
@@ -338,7 +359,9 @@ export class Paper {
     const width = g.laneWidth * w;
     const rows = this.measure(this.block(story, { w, lead: true, banner }), width);
     const head = this.measure(this.block(story, { w, lead: true, banner, body: false }), width);
-    const cap = Math.max(Math.floor(g.rows * (banner ? 0.55 : 0.75)), head);
+    // On a short or single-column page the lead leaves more room, so the page still holds several stories.
+    const share = banner ? 0.55 : g.lanes === 1 || g.height < 600 ? 0.6 : 0.75;
+    const cap = Math.max(Math.floor(g.rows * share), head);
     const x = variant === 1 && !banner ? g.lanes - w : 0;
     // A lead too tall for its share of the page trims its excerpt, or drops it rather than show a sliver.
     const cut = rows > cap;
@@ -364,7 +387,7 @@ export class Paper {
     const placed: Placed[] = [];
     const rest = this.queue;
 
-    if (g.lanes >= 2) {
+    {
       const lead = this.leadPlan(rest.shift()!, g, (number - 1) % 3);
       placed.push({ ...lead, full: lead.rows, x: lead.x!, y: 0 });
       for (let x = lead.x!; x < lead.x! + lead.w; x++) sky[x] = lead.rows;

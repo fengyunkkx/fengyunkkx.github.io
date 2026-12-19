@@ -1,6 +1,7 @@
 ---
 import { ArrowUpRight, Envelope, LogoGithub } from '@gravity-ui/icons';
 import Layout from '../layouts/Layout.astro';
+import Masthead from '../components/Masthead.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import zh from '../content/about/zh.md?raw';
 import en from '../content/about/en.md?raw';
@@ -15,6 +16,9 @@ const friends = [
 ---
 
 <Layout title="关于" description="沨沄极客的自我介绍、联系方式与友情链接。">
+  <div class="wrap scenery">
+    <Masthead scenery />
+  </div>
   <div class="wrap subpage about">
     <SectionTitle title="沨沄极客">生命不息，折腾不止</SectionTitle>
     <div class="columns">
@@ -176,5 +180,11 @@ const friends = [
     .languages {
       margin-top: -0.5rem;
     }
+  }
+  .scenery {
+    margin-top: clamp(1.75rem, 3.2vw, 2.625rem);
+  }
+  .scenery + .about {
+    padding-top: clamp(1.25rem, 2.4vw, 2rem);
   }
 </style>
