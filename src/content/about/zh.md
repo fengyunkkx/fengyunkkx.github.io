@@ -21,10 +21,6 @@
 - [**#UNTAG**](https://utgd.net) — 2021 年和朋友们共同创办的内容社区，至今仍在参与运营。我们一起探索如何提升效率、更好地思考，以及解决问题的艺术。
 - [**niltavi**](https://niltavi.com) — 偶尔，你也会想像一只小仙鹟一样，逃离城市。这里有几样小东西，或许能在路上派上用场。
 
-<p align="center">
-  <img src="https://spine.stv.pm/shelf.svg?s=art:ego-lite&amp;s=art:claude&amp;s=art:chatgpt&amp;s=art:dify&amp;s=art:typescript&amp;s=art:javascript&amp;s=art:python&amp;s=art:go&amp;s=art:vuedotjs&amp;s=art:nuxt&amp;s=art:tailwindcss&amp;s=art:vite&amp;s=art:tauri&amp;s=art:nodedotjs&amp;s=art:docker&amp;s=art:cloudflare&amp;s=art:apple&amp;layout=row&amp;size=360" alt="ego lite, Claude, ChatGPT, Dify, TypeScript, JavaScript, Python, Go, Vue, Nuxt, Tailwind, Vite, Tauri, Node.js, Docker, Cloudflare, Apple" />
-</p>
-
 ---
 
 ### 内容创作
@@ -40,3 +36,7 @@
 近年来，我将更多的精力放在了独立产品开发、团队协作、个人知识管理，以及 AI 在实际工作中的应用上。过去花了不少时间研究如何让计算机按照预先设定的规则自动完成工作，如今则有机会重新思考，这些工作中究竟有哪些还需要人来完成。
 
 这个博客用来记录这些尝试，以及在开发产品、使用工具和管理团队的过程中，产生的一些不一定成熟的想法。
+
+<p align="center">
+  <img src="https://spine.stv.pm/shelf.svg?s=art:ego-lite&amp;s=art:claude&amp;s=art:chatgpt&amp;s=art:dify&amp;s=art:typescript&amp;s=art:javascript&amp;s=art:python&amp;s=art:go&amp;s=art:vuedotjs&amp;s=art:nuxt&amp;s=art:tailwindcss&amp;s=art:vite&amp;s=art:tauri&amp;s=art:nodedotjs&amp;s=art:docker&amp;s=art:cloudflare&amp;s=art:apple&amp;layout=row&amp;size=360" alt="ego lite, Claude, ChatGPT, Dify, TypeScript, JavaScript, Python, Go, Vue, Nuxt, Tailwind, Vite, Tauri, Node.js, Docker, Cloudflare, Apple" />
+</p>
