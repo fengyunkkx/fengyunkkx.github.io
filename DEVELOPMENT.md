@@ -103,4 +103,8 @@ node scripts/verify-directories.mjs ../fengyunkkx.github.io/_site
 node scripts/verify-site.mjs ../fengyunkkx.github.io/_site
 ```
 
-GitHub Pages 可发布 `dist/` 的内容。仓库根目录是 Astro 源码，部署时需使用 Node 构建。
+## 部署
+
+推送到 `main` 后，GitHub Actions（`.github/workflows/deploy.yml`）会用 Node 22 执行 `npm ci` 和 `npm run build`，再把 `dist/` 发布到 GitHub Pages。也可以在 Actions 页面手动运行这个工作流。
+
+不需要再把构建产物提交到其他分支。原来存放构建产物的 `master` 分支已归档为标签 `archive/master`。
