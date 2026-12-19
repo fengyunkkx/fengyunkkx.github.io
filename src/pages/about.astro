@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, ArrowUpRight, Envelope, LogoGithub } from '@gravity-ui/icons';
+import { ArrowUpRight, Envelope, LogoGithub } from '@gravity-ui/icons';
 import Layout from '../layouts/Layout.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import zh from '../content/about/zh.md?raw';
@@ -9,11 +9,7 @@ import { github } from '../lib/format';
 
 const email = 'fengyunkkx@qq.com';
 const friends = [
-  ['少数派', 'https://www.sspai.com/'],
-  ['沨沄的 Notion Blog', 'https://www.notion.so/Blog-de5f395f032443b8af3287d02d419e55'],
-  ['MyIndex', '/myindex/'],
-  ['沨沄的时空间', '/navigation/'],
-  ['我的 Windows 常用软件', 'https://fengyunkkx.gitbooks.io/rapid-deployment-toolbox/'],
+  ['UNTAG', 'https://utgd.net/'],
   ['Thoxvi Blog', 'http://blog.thoxvi.com/'],
 ];
 ---
@@ -62,11 +58,7 @@ const friends = [
           {friends.map(([name, url]) => (
             <a href={url}>
               {name}
-              {url.startsWith('/') ? (
-                <ArrowRight width={16} height={16} aria-hidden="true" />
-              ) : (
-                <ArrowUpRight width={16} height={16} aria-hidden="true" />
-              )}
+              <ArrowUpRight width={16} height={16} aria-hidden="true" />
             </a>
           ))}
         </section>

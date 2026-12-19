@@ -23,7 +23,7 @@ npm run dev
 - `Masthead.astro` 负责花体签名与湖上的纸船。山景和左岸分别由 `Hills.astro` 和 `Shore.astro` 绘制。左岸使用山景的坐标系，向左延伸 500 个单位。
 - `Stories.astro` 按日期倒序输出全部文章。首页默认使用瀑布流，也可切换到列表。两种视图在接近底部时都会自动显示下 10 篇，切换年份后从该年的首批文章开始。禁用 JavaScript 或浏览器不支持 `IntersectionObserver` 时直接显示全部文章。
 - 旧的 `/page2/` 等地址跳转到首页对应批次的第一篇。点击纸船会从当前年份范围内随机打开一篇，包括尚未展开的文章。
-- 首页底部的「按标签和日期筛选」会带上当前年份。`/tags/` 支持按标签和月份交叉筛选，也可按年分组。旧的 `/archive/` 链接会保留日期参数和书签，跳转到标签页。
+- 首页底部的「按标签和日期筛选」会带上当前年份。`/tags/` 支持按标签和月份交叉筛选，年份和月份在桌面端位于文章左侧。文章默认按年分组，也可切换到列表或两列瀑布流，`?view=list` 和 `?view=grid` 对应后两种。选定年份或月份后，结果标题显示所选标签和时间段。旧的 `/archive/` 链接会保留日期参数和书签，跳转到标签页。
 - `TitleText.astro` 在构建时给中文标题分词，英文产品名与专门术语可在该组件中补充。标题使用本地 Noto Serif SC 子集，签名使用 Mrs Saint Delafield 子集，授权文件位于 `public/fonts/`。
 
 ## 发布文章
@@ -78,8 +78,15 @@ node scripts/import-untag.mjs "<导出目录>/Markdown/Markdown" --check
 ## 外观与资源
 
 - `theme/` 来自 [Niltavi UI](https://github.com/niltavi/niltavi-ui/tree/d773dda28e5251dba55e1713ff5b767d9a7792c0)，保留 MIT 许可。网站样式在 `src/styles/`，插图在 `Hills.astro` 和 `Art.astro`。调整图标母版后运行 `npm run icons`。
-- 签名字体随 `Masthead.astro` 样式内嵌。首屏预加载 DM Sans 和文章标题字库，均使用 `font-display: optional` 避免显示后重新断行。更新主题时保留 `theme/fonts/dm-sans.css` 的这一设置。更换中文字体子集时，同步检查 `site.css` 中补充字库的 `unicode-range`。
-- DM Sans 和标题使用的 Noto Serif SC 子集随站点提供，字体目录附有 OFL 许可。新添中文标题可使用系统宋体回退。
+- 签名字体随 `Masthead.astro` 样式内嵌。首屏预加载 DM Sans 和文章标题字库，均使用 `font-display: optional` 避免显示后重新断行。更新主题时保留 `theme/fonts/dm-sans.css` 的这一设置。
+- DM Sans 和标题使用的 Noto Serif SC 子集随站点提供，字体目录附有 OFL 许可。标题中缺字会改用系统宋体，同一行的字会高低不齐，所以 `npm test` 会检查所有标题用字都在子集内。新文章的标题用到新字时，用 Python 的 fontTools 从 [Noto Serif SC 可变字体](https://github.com/google/fonts/tree/main/ofl/notoserifsc) 重新生成子集：
+
+  ```sh
+  npm run build
+  node scripts/title-glyphs.mjs --write
+  fonttools varLib.instancer "NotoSerifSC[wght].ttf" wght=600 --update-name-table -o NotoSerifSC-SemiBold.ttf
+  pyftsubset NotoSerifSC-SemiBold.ttf --text-file=public/fonts/noto-serif-sc-titles.txt --flavor=woff2 --output-file=public/fonts/noto-serif-sc-titles.woff2
+  ```
 - RSS 在 `/feed.xml`，保留最新十篇的公开内容及旧条目标识。两篇 Quicker 文章的 19 张原始配图保存在 `public/img/in-post/` 中。构建时通过 `src/data/local-images.json` 将旧链接替换为站内路径并标明原始尺寸，原文 Markdown 保持不变。少数派的 17 张图取自 `cdnfile.sspai.com` 上的同名路径，其余 2 张取自原图床。
 - 离线脚本只在生产构建与指定正式域名下注册。本地预览不注册。离线阅读不包含第三方资源。
 
