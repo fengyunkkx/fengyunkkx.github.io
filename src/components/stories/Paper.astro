@@ -331,4 +331,43 @@ import FoxMark from '../layout/FoxMark.astro';
       height: 1.75rem;
     }
   }
+
+  /* Newspaper on a narrow window: the top bar moves onto the sheet and takes the masthead's place,
+     so the site name shows once and the double rule runs right under the bar. Pages slide beneath it.
+     `--sheet-inset` lines the bar up with the sheet's text; `--paper-top` comes from src/lib/paper.ts. */
+  @media (max-width: 56rem) and (min-height: 30rem) {
+    html:has(#stories[data-view='paper']) {
+      --sheet-inset: calc(var(--gutter) + 2.25rem);
+    }
+    html:has(#stories[data-view='paper']) .mast {
+      position: absolute;
+      inset: 0.5rem 0 auto;
+    }
+    html:has(#stories[data-view='paper']) .topbar {
+      width: auto;
+      height: 4rem;
+      margin-inline: var(--sheet-inset);
+    }
+    html:has(#stories[data-view='paper']) #notes {
+      padding-top: 0;
+    }
+    html:has(#stories[data-view='paper']) .paper {
+      margin-top: 0.5rem;
+    }
+    html:has(#stories[data-view='paper']) .paper-page {
+      padding-top: max(0.5rem, 0.5rem + 4rem - var(--paper-top, 0.5rem));
+    }
+    html:has(#stories[data-view='paper']) .paper-mast {
+      margin-bottom: 0.5rem;
+      padding: 0;
+    }
+    html:has(#stories[data-view='paper']) .paper-mast > * {
+      display: none;
+    }
+  }
+  @media (max-width: 46rem) and (min-height: 30rem) {
+    html:has(#stories[data-view='paper']) {
+      --sheet-inset: calc(var(--gutter) * 0.5 + 1.25rem);
+    }
+  }
 </style>
