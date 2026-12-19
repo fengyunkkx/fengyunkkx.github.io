@@ -26,20 +26,22 @@ const newer = posts[idx - 1];
 const older = posts[idx + 1];
 const contents = post.headings.filter((h) => h.depth <= 4);
 const topDepth = Math.min(...contents.map((h) => h.depth));
-const chapters = contents.filter((h) => h.depth === topDepth).length;
-// The cover spans the full reading width. Wide banners keep their full frame,
-// taller ones are trimmed to a cinematic band so the title stays near the fold.
+// Each article gets its own arrangement of title and cover, picked from the slug so it
+// stays the same between builds. The cover sits beside the title instead of spanning
+// the page: most are screenshots or small banners that do not hold up at full width.
 const coverSize = post.cover?.startsWith('/img/')
   ? await sharp('public' + decodeURI(post.cover)).metadata()
   : undefined;
-const heroStyle =
-  coverSize?.width && coverSize.height
-    ? [
-        '--ratio:' + Math.max(coverSize.width / coverSize.height, 2.1).toFixed(3),
-        '--ratio-sm:' + Math.max(coverSize.width / coverSize.height, 1.5).toFixed(3),
-        "--cover:url('" + post.cover + "')",
-      ].join(';')
-    : undefined;
+const seed = [...post.url].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
+const layouts = coverSize ? ['margin', 'split', 'rise', 'band'] : ['margin', 'split'];
+const layout = layouts[seed % layouts.length];
+const natural = coverSize?.width && coverSize.height ? coverSize.width / coverSize.height : 1.7;
+const ratio = {
+  margin: Math.min(Math.max(natural, 1.25), 1.8),
+  split: Math.min(Math.max(natural, 1.35), 1.9),
+  rise: Math.min(Math.max(natural, 1), 1.2),
+  band: Math.max(natural, 3),
+}[layout]!;
 ---
 
 <Layout title={post.title} published={post.date} description={post.excerpt} image={post.image}>
@@ -49,7 +51,7 @@ const heroStyle =
       <ArrowLeft width={16} height={16} aria-hidden="true" />
       返回文章目录
     </a>
-    <header class="headline">
+    <header class="headline" data-layout={layout} style={'--ratio:' + ratio.toFixed(3)}>
       <div class="title">
         <!-- prettier-ignore -->
         <h1 id={post.titleId} class="editorial"><TitleText text={post.title} /></h1>
@@ -72,25 +74,25 @@ const heroStyle =
           <span class="status" role="status"></span>
         </div>
       </div>
+      <figure class="cover">
+        {coverSize ? (
+          <a class="frame" href={post.cover} aria-label="查看完整题图">
+            <img
+              src={post.cover}
+              width={coverSize.width}
+              height={coverSize.height}
+              alt=""
+              decoding="async"
+              fetchpriority="high"
+            />
+          </a>
+        ) : (
+          <div class="frame">
+            <Art post={post} index={idx} />
+          </div>
+        )}
+      </figure>
     </header>
-    <figure class:list={['hero', coverSize ? 'photo' : 'art']} style={heroStyle}>
-      {coverSize ? (
-        <a href={post.cover} class:list={['plate', { banner: post.source }]} aria-label="查看完整题图">
-          <img
-            src={post.cover}
-            width={coverSize.width}
-            height={coverSize.height}
-            alt=""
-            decoding="async"
-            fetchpriority="high"
-          />
-        </a>
-      ) : (
-        <div class="plate">
-          <Art post={post} index={idx} />
-        </div>
-      )}
-    </figure>
 
     <div class="body-grid">
       <div class="measure">
@@ -101,7 +103,7 @@ const heroStyle =
               <ChevronDown width={16} height={16} aria-hidden="true" />
             </summary>
             {contents.map((h) => (
-              <a class:list={{ sub: h.depth > 2 }} href={'#' + h.slug}>
+              <a class:list={{ sub: h.depth > topDepth }} href={'#' + h.slug}>
                 {h.text}
               </a>
             ))}
@@ -121,43 +123,21 @@ const heroStyle =
         </footer>
       </div>
       <aside>
-        <div class="tracker">
-          <div class="meter">
-            <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
-              <circle cx="20" cy="20" r="17" pathLength="100" />
-              <circle class="ring" cx="20" cy="20" r="17" pathLength="100" />
-            </svg>
-            <div>
-              <strong data-percent>0%</strong>
-              <span data-left data-minutes={post.readingTime}>
-                约 {post.readingTime} 分钟读完
-              </span>
+        {contents.length > 0 && (
+          <nav aria-label="本页目录">
+            <h2>
+              文章目录
+              <span data-percent aria-hidden="true"></span>
+            </h2>
+            <div class="toc">
+              {contents.map((h) => (
+                <a class:list={['anchor', { sub: h.depth > topDepth }]} href={'#' + h.slug}>
+                  {h.text}
+                </a>
+              ))}
             </div>
-          </div>
-          {contents.length > 0 && (
-            <nav aria-label="本页目录">
-              <h2>
-                文章目录
-                <span data-step>0 / {chapters}</span>
-              </h2>
-              <div class="toc">
-                <span class="rail" aria-hidden="true">
-                  <span class="fill"></span>
-                </span>
-                <span class="marker" aria-hidden="true"></span>
-                {contents.map((h) => (
-                  <a
-                    class:list={['anchor', { sub: h.depth > 2 }]}
-                    data-chapter={h.depth === topDepth ? '' : undefined}
-                    href={'#' + h.slug}
-                  >
-                    {h.text}
-                  </a>
-                ))}
-              </div>
-            </nav>
-          )}
-        </div>
+          </nav>
+        )}
       </aside>
     </div>
 
@@ -220,66 +200,37 @@ const heroStyle =
   });
   const anchors = Array.from(document.querySelectorAll<HTMLAnchorElement>('aside .anchor'));
   const targets = anchors.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
-  const chapters = anchors.filter((a) => a.hasAttribute('data-chapter'));
   const toc = document.querySelector<HTMLElement>('aside .toc');
-  const fill = toc?.querySelector<HTMLElement>('.fill');
-  const marker = toc?.querySelector<HTMLElement>('.marker');
-  const step = document.querySelector<HTMLElement>('[data-step]');
-  const tracker = document.querySelector<HTMLElement>('aside .tracker')!;
-  const percent = document.querySelector<HTMLElement>('[data-percent]')!;
-  const left = document.querySelector<HTMLElement>('[data-left]')!;
-  const minutes = Number(left.dataset.minutes) || 1;
+  const percent = document.querySelector<HTMLElement>('[data-percent]');
   const content = document.querySelector<HTMLElement>('[data-post-content]')!;
   const progress = document.querySelector<HTMLElement>('.progress')!;
   const doc = document.documentElement;
-  const clamp = (n: number) => Math.min(1, Math.max(0, n));
-  // Dots sit on the first line of each entry. The rail ends below the last one.
-  const dot = (a: HTMLElement) => a.offsetTop + 17;
   let previous = -2;
   let frame = 0;
   function update() {
     frame = 0;
     progress.style.transform =
       'scaleX(' + Math.min(1, scrollY / Math.max(1, doc.scrollHeight - innerHeight)) + ')';
-    // Read from a line a quarter down the screen, so a heading counts once it reaches the eye.
+    // A heading counts as reached once it passes a line a quarter down the screen.
     const line = innerHeight * 0.25;
     const box = content.getBoundingClientRect();
-    // Done once the end of the article is in view, even if the page cannot scroll that far.
-    const read = clamp((line - box.top) / Math.max(1, box.height - innerHeight * 0.75));
-    const shown = Math.round(read * 100);
-    percent.textContent = shown + '%';
-    tracker.style.setProperty('--read', String(read * 100));
-    left.textContent =
-      read >= 0.995 ? '已读完' : '剩余约 ' + Math.max(1, Math.ceil(minutes * (1 - read))) + ' 分钟';
-    const tops = targets.map((t) => t?.getBoundingClientRect().top ?? Infinity);
-    let at = tops.length - 1;
-    while (at >= 0 && tops[at] >= line) at--;
-    if (toc && fill) {
-      // The rail fills smoothly between dots as the reader moves through each section.
-      const start = at < 0 ? box.top : tops[at];
-      const end = at + 1 < tops.length ? tops[at + 1] : box.bottom;
-      const part = clamp((line - start) / Math.max(1, end - start));
-      const from = at < 0 ? 0 : dot(anchors[at]);
-      const to = at + 1 < anchors.length ? dot(anchors[at + 1]) : toc.scrollHeight;
-      fill.style.height = from + (to - from) * part + 'px';
-    }
-    if (at === previous) return;
-    anchors.forEach((a, i) => {
-      if (i < at) a.dataset.state = 'read';
-      else delete a.dataset.state;
-    });
+    const read = Math.min(
+      1,
+      Math.max(0, (line - box.top) / Math.max(1, box.height - innerHeight * 0.75)),
+    );
+    if (percent) percent.textContent = read > 0 ? Math.round(read * 100) + '%' : '';
+    let at = targets.length - 1;
+    while (at >= 0 && (targets[at]?.getBoundingClientRect().top ?? Infinity) >= line) at--;
+    if (at === previous || !toc) return;
+    anchors.forEach((a, i) => a.toggleAttribute('data-read', i < at));
     anchors[previous]?.removeAttribute('aria-current');
-    if (step) {
-      const chapter = at < 0 ? 0 : chapters.filter((a) => anchors.indexOf(a) <= at).length;
-      step.textContent = chapter + ' / ' + chapters.length;
-    }
-    if (marker) marker.toggleAttribute('hidden', at < 0);
+    toc.toggleAttribute('data-active', at >= 0);
     if (at >= 0) {
       const current = anchors[at];
       current.setAttribute('aria-current', 'location');
-      marker!.style.transform = 'translateY(' + current.offsetTop + 'px)';
-      marker!.style.height = current.offsetHeight + 'px';
-      const nav = toc!.parentElement!;
+      toc.style.setProperty('--y', current.offsetTop + 'px');
+      toc.style.setProperty('--h', current.offsetHeight + 'px');
+      const nav = toc.parentElement!;
       const item = current.getBoundingClientRect();
       const view = nav.getBoundingClientRect();
       if (item.bottom > view.bottom || item.top < view.top)
@@ -331,6 +282,7 @@ const heroStyle =
   .reading a:hover {
     color: var(--accent);
   }
+  .headline,
   .body-grid {
     display: grid;
     grid-template-columns: minmax(0, 44rem) clamp(12rem, 21vw, 15rem);
@@ -338,70 +290,57 @@ const heroStyle =
     column-gap: clamp(3rem, 6vw, 6rem);
   }
   .headline {
-    max-width: 44rem;
-    margin-bottom: clamp(2rem, 3.6vw, 3rem);
+    align-items: center;
+    margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
   }
-  /* The cover breaks out of the text column and spans the whole reading width. */
-  .hero {
-    --lift: clamp(0.625rem, 1.2vw, 1rem);
+  .cover {
+    margin: 0;
     position: relative;
-    isolation: isolate;
-    margin: 0 var(--lift) clamp(2.75rem, 5.5vw, 4.75rem) 0;
-    animation: hero-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
-  /* An offset hairline mount, as if the print sat on a slightly larger card. */
-  .hero::after {
-    content: '';
-    position: absolute;
-    inset: var(--lift) calc(var(--lift) * -1) calc(var(--lift) * -1) var(--lift);
-    z-index: -1;
-    border: 1px solid var(--rule);
-    border-radius: calc(var(--radius) * 2);
-    pointer-events: none;
-  }
-  /* A soft halo of the cover's own colours. */
-  .hero.photo::before {
-    content: '';
-    position: absolute;
-    inset: 12% 6% -8%;
-    z-index: -2;
-    background: var(--cover) center / cover;
-    filter: blur(56px) saturate(1.5);
-    opacity: 0.32;
-    pointer-events: none;
-  }
-  /* Drawn plates are decorations, so they stay with the text column. */
-  .hero.art {
-    max-width: 44rem;
-    --ratio: 2.4;
-    --ratio-sm: 2;
-  }
-  :global(.dark) .hero.photo::before {
-    opacity: 0.5;
-  }
-  .plate {
+  .frame {
     display: block;
     aspect-ratio: var(--ratio);
     overflow: hidden;
-    border-radius: calc(var(--radius) * 2);
+    border-radius: var(--radius);
     background: var(--surface, var(--background));
-    box-shadow: 0 1.5rem 3rem -1.75rem rgb(0 0 0 / 0.45);
   }
-  .plate :global(:is(img, svg)) {
+  .frame :global(:is(img, svg)) {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  a.plate:hover :global(img) {
-    transform: scale(1.025);
+  /* Split: a larger print beside the title, mounted on an offset hairline. */
+  .headline[data-layout='split'] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr);
+    column-gap: clamp(2.5rem, 5vw, 4.5rem);
   }
-  @keyframes hero-in {
-    from {
-      opacity: 0;
-      transform: translateY(1rem);
-    }
+  [data-layout='split'] .cover {
+    isolation: isolate;
+    margin: 0 0.75rem 0.75rem 0;
+  }
+  [data-layout='split'] .cover::after {
+    content: '';
+    position: absolute;
+    inset: 0.75rem -0.75rem -0.75rem 0.75rem;
+    z-index: -1;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+  }
+  /* Rise: a narrow upright print that starts level with the back link and ends on the byline. */
+  .headline[data-layout='rise'] {
+    grid-template-columns: minmax(0, 44rem) clamp(12rem, 21vw, 15rem);
+    align-items: end;
+  }
+  [data-layout='rise'] .cover {
+    margin-top: -3.5rem;
+  }
+  /* Band: a low strip under the title, no wider than the text. */
+  .headline[data-layout='band'] {
+    grid-template-columns: minmax(0, 44rem);
+  }
+  [data-layout='band'] .cover {
+    margin-top: clamp(1.75rem, 3vw, 2.5rem);
   }
   .title {
     container-type: inline-size;
@@ -498,50 +437,10 @@ const heroStyle =
     width: 8rem;
     margin-left: auto;
   }
-  .tracker {
+  aside nav {
     position: sticky;
     top: 3rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
     max-height: calc(100svh - 6rem);
-  }
-  .meter {
-    display: flex;
-    align-items: center;
-    gap: 0.875rem;
-    padding-bottom: 1.25rem;
-    border-bottom: 1px solid var(--rule);
-  }
-  .meter svg {
-    flex: none;
-    transform: rotate(-90deg);
-  }
-  .meter circle {
-    fill: none;
-    stroke: color-mix(in oklab, var(--foreground) 12%, transparent);
-    stroke-width: 3;
-  }
-  .meter .ring {
-    stroke: var(--rufous);
-    stroke-linecap: round;
-    stroke-dasharray: 100;
-    stroke-dashoffset: calc(100 - var(--read, 0));
-    transition: stroke-dashoffset 160ms linear;
-  }
-  .meter strong {
-    display: block;
-    font-size: 1.125rem;
-    font-weight: 600;
-    line-height: 1.2;
-    font-variant-numeric: tabular-nums;
-  }
-  .meter span {
-    font-size: 0.8125rem;
-    color: var(--muted);
-  }
-  aside nav {
-    min-height: 0;
     overflow: auto;
     scrollbar-width: thin;
     font-size: 0.875rem;
@@ -566,94 +465,52 @@ const heroStyle =
     color: var(--muted);
     font-variant-numeric: tabular-nums;
   }
-  /* A rail with one stop per heading. It fills continuously with the reading position. */
+  /* A hairline on the left. A short mark slides along it to the section being read. */
   .toc {
     position: relative;
-    padding-left: 1.25rem;
   }
-  .rail {
+  .toc::before,
+  .toc::after {
+    content: '';
     position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 5px;
+    left: 0;
     width: 2px;
     border-radius: 1px;
-    background: color-mix(in oklab, var(--foreground) 12%, transparent);
   }
-  .fill {
-    display: block;
-    width: 100%;
-    height: 0;
-    border-radius: inherit;
-    background: linear-gradient(color-mix(in oklab, var(--rufous) 55%, transparent), var(--rufous));
-    transition: height 120ms linear;
+  .toc::before {
+    inset-block: 0;
+    background: color-mix(in oklab, var(--foreground) 9%, transparent);
   }
-  .marker {
-    position: absolute;
+  .toc::after {
     top: 0;
-    left: 1.25rem;
-    right: 0;
-    border-radius: var(--radius);
-    background: color-mix(in oklab, var(--rufous) 12%, transparent);
+    height: var(--h, 0);
+    transform: translateY(var(--y, 0));
+    background: var(--rufous);
+    opacity: 0;
     transition:
-      transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      height 380ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      height 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 200ms;
+  }
+  .toc[data-active]::after {
+    opacity: 1;
   }
   .anchor {
-    position: relative;
     display: block;
     color: var(--muted);
     overflow-wrap: anywhere;
-    padding: 0.375rem 0.5rem 0.375rem 0.625rem;
-    transition:
-      color 240ms,
-      transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .anchor::before {
-    content: '';
-    position: absolute;
-    top: 12px;
-    left: -19px;
-    width: 10px;
-    height: 10px;
-    box-sizing: border-box;
-    border-radius: 50%;
-    border: 2px solid color-mix(in oklab, var(--foreground) 38%, var(--background));
-    background: var(--background);
-    transition:
-      background-color 240ms,
-      border-color 240ms,
-      box-shadow 240ms,
-      transform 240ms;
+    padding: 0.3125rem 0 0.3125rem 1rem;
+    transition: color 200ms;
   }
   .anchor.sub {
-    padding-left: 1.375rem;
+    padding-left: 1.875rem;
     font-size: 0.8125rem;
   }
-  .anchor.sub::before {
-    top: 14px;
-    left: -17px;
-    width: 6px;
-    height: 6px;
-    border-width: 1.5px;
-  }
-  .anchor[data-state='read'] {
-    color: color-mix(in oklab, var(--foreground) 62%, var(--background));
-  }
-  .anchor[data-state='read']::before {
-    border-color: var(--rufous);
-    background: var(--rufous);
+  .anchor[data-read] {
+    color: color-mix(in oklab, var(--muted) 62%, var(--background));
   }
   .anchor[aria-current] {
-    color: var(--rufous);
-    font-weight: 500;
-    transform: translateX(0.125rem);
-  }
-  .anchor[aria-current]::before {
-    border-color: var(--rufous);
-    background: var(--background);
-    box-shadow: 0 0 0 4px color-mix(in oklab, var(--rufous) 22%, transparent);
-    transform: scale(1.2);
+    color: var(--foreground);
   }
   .article-index .sub {
     padding-left: 1rem;
@@ -695,14 +552,20 @@ const heroStyle =
     .body-grid {
       display: block;
     }
-    .headline {
+    .headline,
+    .headline[data-layout] {
+      display: block;
       margin-bottom: 1.75rem;
     }
-    .hero {
-      margin-bottom: 2.25rem;
+    .headline .cover {
+      margin: 1.5rem 0 0;
     }
-    .plate {
-      aspect-ratio: var(--ratio-sm);
+    .cover::after,
+    .cover:has(svg) {
+      display: none;
+    }
+    .frame {
+      aspect-ratio: max(var(--ratio), 2);
     }
     aside {
       display: none;
@@ -729,13 +592,6 @@ const heroStyle =
     }
   }
   @media (max-width: 46rem) {
-    .hero {
-      --lift: 0.5rem;
-    }
-    .plate,
-    .hero::after {
-      border-radius: var(--radius);
-    }
     .reading {
       padding-block: 1.75rem 3rem;
     }
