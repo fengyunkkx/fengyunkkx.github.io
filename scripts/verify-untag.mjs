@@ -76,7 +76,7 @@ for (const file of readdirSync('_posts').filter(file => /^\d{4}-\d\d-\d\d-untag-
     for (const el of item.find('img,video')) assert(el.attribs.src.startsWith('https://ifoxfactory.com/img/in-post/untag/'), url);
   }
   const prefix = '/img/in-post/untag/' + id + '/';
-  const refs = [$('.plate img').attr('src'), ...content.find('img,video').toArray().map(el => el.attribs.src)];
+  const refs = [$('.cover img').attr('src'), ...content.find('img,video').toArray().map(el => el.attribs.src)];
   assert.equal(refs[0], prefix + 'banner.webp', url);
   assert.deepEqual(refs.slice(1), expected('img,video').toArray().map(el => el.attribs.src), url);
   assert.equal(content.find('video').length, content.find('video[controls]').length, url);
