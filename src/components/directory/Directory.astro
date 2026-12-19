@@ -176,6 +176,9 @@ const selected = current === '/navigation/tools/' ? '/navigation/tools-real/' : 
   details[open] summary :global(svg) {
     transform: rotate(180deg);
   }
+  .directory :global(img) {
+    border-radius: var(--image-radius);
+  }
   .directory :global(.directory-group + .directory-group) {
     margin-top: calc(var(--spacing) * 10);
   }

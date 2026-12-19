@@ -119,7 +119,7 @@ const { post, index, tagLink = tagHref, ...attrs } = Astro.props;
   .preview {
     aspect-ratio: 1.7;
     overflow: hidden;
-    border-radius: var(--radius);
+    border-radius: var(--image-radius);
   }
   .preview :global(svg),
   .preview :global(img) {
@@ -234,7 +234,6 @@ const { post, index, tagLink = tagHref, ...attrs } = Astro.props;
     }
     :global([data-view='list']) .preview {
       grid-area: 1/3/3;
-      border-radius: calc(var(--radius) * 0.75);
     }
     :global([data-view='list']) .dateline {
       grid-area: 1/1;

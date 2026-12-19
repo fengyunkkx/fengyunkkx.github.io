@@ -80,7 +80,7 @@
   object-fit: contain;
   display: block;
   margin: 2em auto;
-  border-radius: var(--radius);
+  border-radius: var(--image-radius);
 }
 .prose :is(iframe, embed) {
   max-width: 100%;
@@ -150,7 +150,7 @@
   padding: 1rem;
   margin: 1.5rem auto;
   border: 1px dashed var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--image-radius);
   font-size: 0.875rem;
   text-align: center;
 }
