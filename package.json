@@ -11,9 +11,9 @@
     "build": "astro build",
     "check": "astro check",
     "preview": "astro preview",
-    "icons": "node scripts/generate-icons.mjs",
+    "icons": "node scripts/icons.mjs",
     "test": "npm run check && npm run build && npm run verify",
-    "verify": "node scripts/verify-content.mjs && node scripts/verify-untag.mjs && node scripts/verify-directories.mjs && node scripts/verify-site.mjs && node scripts/title-glyphs.mjs --check",
+    "verify": "node scripts/verify/content.mjs && node scripts/verify/untag.mjs && node scripts/verify/directories.mjs && node scripts/verify/site.mjs && node scripts/title-glyphs.mjs --check",
     "format": "prettier --write \"src/**/*.{astro,tsx,ts,css}\""
   },
   "dependencies": {

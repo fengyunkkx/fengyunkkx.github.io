@@ -1,76 +1,141 @@
-# 欢迎来到沨沄写博客的地方
+# 沨沄的博客
 
+当前版本使用 Astro 6、React、HeroUI 3 与 Tailwind CSS 4。页面构建成静态文件，全文搜索在浏览器内完成。原版博客介绍是站内的一篇文章，源文件为 `_posts/2017/2017-01-02-README.md`。
 
-这里是沨沄的博客 → [传送门](http://www.ifoxfactory.com)
+## 目录结构
 
-这个基于 Jekyll ，搭建在 Github Pages 上的博客，是我于 2017 年经历了不少曲折才搭建出来的。之前尝试的平台和网站，都无法让我满意，前者不够稳定，后者过于拘谨。
+```text
+_posts/YYYY/           按年份存放的文章原稿，网址由文章头部日期和文件名生成
+public/                原样发布的静态文件，路径即网址
+  img/in-post/         文章配图（含 sspai/、untag/ 导入的媒体）
+  myindex/ navigation/ 导航页的图标与旧资源
+  fonts/               标题与签名字体子集及授权
+src/
+  pages/               路由页面
+  layouts/             页面外框
+  components/
+    layout/            站点外框：顶栏控件、狐狸标志、离线提示、通知页、栏目标题
+    masthead/          刊头：签名、山景、左岸
+    stories/           文章列表：列表/瀑布流/报纸视图、文章卡片、视图切换
+    post/              文章页：配图、标题分词、试读标记与渐隐
+    directory/         导航页与软件下载页
+  lib/                 文章解析、排版与格式化
+  data/                跳转表、主题标签、本地图片、导航数据
+  content/about/       中英文简介
+  styles/              网站样式
+  assets/              构建时引用的字体与图标母版
+theme/                 Niltavi UI 主题（MIT）
+.github/workflows/     推送到 main 后构建并发布到 GitHub Pages
+scripts/
+  import/              少数派、UNTAG 归档导入
+  verify/              构建后的内容、导航、链接校验
+  icons.mjs            生成站点图标
+  title-glyphs.mjs     检查和更新标题字体用字
+```
 
-这是我在这片新鲜的土壤上写下的第一篇日志。之前有价值的日志，我也会慢慢的迁移过来——这也是为什么在这篇 First Journal 之前还有文章的原因。
+## 本地运行
 
-现在，这是一个令现在的我感到满意的博客，将来有很长一段时间都会在这里写写自己的心得。
+使用 Node.js 22.12 或更高的受支持版本。在项目目录执行以下命令。
 
-## 你能在这里看到什么
+```sh
+npm ci
+npm run dev
+```
 
-- 我探索事物的经历
+运行 `npm test` 可依次检查 TypeScript、生成静态站点并校验文章、导航、站内链接和锚点。使用 `npm run preview` 查看最近一次构建。构建目录为 `dist/`，线上根域名由 `astro.config.mjs` 和 `public/CNAME` 定义。
 
-我一步步走到这里，依靠的是那些有资历，有经验的前辈们写下的有价值的帖子。正所谓前人栽树后人乘凉，我希望在这方面尽到我自己的一份力，尽管我资历尚浅，但是这并不影响我将我的经历分享给各位。
+## 本地版本
 
-- 我喜欢的应用和游戏
+在当前分支直接运行 `npm run dev` 预览整合后的站点。此前的图文列表版保存在 `astro-niltavi`，杂志版保存在 `ifox-editorial`，导入文章前的版本保存在 `ifox-journal`。
 
-我本人很喜欢各种有意思的应用、游戏。我分享在这里的应用，都是我非常喜欢、自己在用、我认为值得推荐给大家的。
+### 首页与文章
 
-- 我的看法
+- 左上角、浏览器标签和首页的无障碍标题统一使用 `src/lib/format.ts` 中的站点名称。
+- `Masthead.astro` 负责花体签名与湖上的纸船。山景和左岸分别由 `Hills.astro` 和 `Shore.astro` 绘制。左岸使用山景的坐标系，向左延伸 500 个单位。
+- 文章卡片 `StoryCard.astro`、视图切换 `ViewSwitcher.astro` 和瀑布流排布 `src/lib/masonry.ts` 由首页和档案室共用。卡片的样式由外层的 `data-view` 决定：`list` 为带缩略图的行，`grid` 为瀑布流卡片。档案室的按年和列表视图使用同一张卡片的紧凑行。
+- `Stories.astro` 按日期倒序输出全部文章。首页默认使用报纸视图，也可切换到列表或瀑布流。读者的选择保存在 `fox-home-view`，此前保存在 `fox-view` 的旧选择会被清除，因此所有读者首次打开时都看到报纸视图。列表和瀑布流在接近底部时会自动显示下 10 篇，切换年份后从该年的首批文章开始。禁用 JavaScript 或浏览器不支持 `IntersectionObserver` 时直接显示全部文章，并使用瀑布流。
+- 报纸视图移植自 [Niltavi FreshRSS Theme](https://github.com/niltavi/niltavi-freshrss-theme) 的 Paper 视图。`Paper.astro` 提供版面框架和样式，`src/lib/paper.ts` 把当前年份的文章按版排在 24 列网格上：每版以一篇头条开头，依次放在左侧、右侧或通栏，其余文章逐栏填满。版面放不下时先去掉配图，再截短摘要，只剩标题。报纸视图比正文栏宽，最宽 96rem，两侧保留页边距。栏数随宽度变化（窄于 560px 1 栏，窄于 860px 2 栏，窄于 1240px 3 栏，否则 4 栏）。报纸视图下首页不上下滚动：顶部的山景插图和页脚隐去，版面占满窗口余下的高度，用左右按钮、方向键、鼠标滚轮、触控板滑动或手机左右滑动翻页。窗口矮于 30rem 时恢复普通滚动。较矮的版面会缩小头条配图并让头条少占一些高度，单栏时每版第一篇也按头条排。切换到列表或瀑布流时，山景插图重新出现在顶部，页面恢复滚动。山景插图同时放在「关于」页面顶部。窗口大小变化后重新排版并停在原来的文章。
+- 旧的 `/page2/` 等地址跳转到首页对应批次的第一篇。点击纸船会从当前年份范围内随机打开一篇，包括尚未展开的文章。
+- 档案室（`/tags/`）支持按标签和月份交叉筛选，年份和月份在桌面端位于文章左侧。文章默认按年分组，也可切换到列表或瀑布流，`?view=list` 和 `?view=grid` 对应后两种。选定年份或月份后，结果标题显示所选标签和时间段。旧的 `/archive/` 链接会保留日期参数和书签，跳转到档案室。
+- `TitleText.astro` 在构建时给中文标题分词，英文产品名与专门术语可在该组件中补充。标题使用本地 Noto Serif SC 子集，签名使用 Mrs Saint Delafield 子集，授权文件位于 `public/fonts/`。
 
-我会把对一些事物的看法写在这里，这个范围就比较宽了，可能是我对最近热门事物的感想，也可能是我一时兴起对一件事情的评价。有时也会对生活中的一些事情发表一下感想。当然，大部分都是与科技有关的。
+## 发布文章
 
-## 2024-03-21 更新
+继续把 Markdown 放在对应年份的目录，即 `_posts/YYYY/YYYY-MM-DD-slug.md`。保留原有的文件名大小写及元数据格式。年份目录只用于整理，不影响网址。构建时按文章头部的日期生成固定链接，修改日期或 slug 会改变访问地址。
 
-你可能会注意到，我已经很久没有更新我的 Blog 了。这是因为我这两年在跟朋友们建立了一个网站 [#UNTAG](https://utgd.net)。
+```yaml
+---
+title: 文章标题
+date: 2026-01-01 12:00:00
+author: 沨沄极客
+tags:
+  - 工具
+---
+```
 
-🔗 [#UNTAG](https://utgd.net)
+正文支持 Markdown、脚注及可信的 HTML。文章头部可使用 `subtitle` 与 `header-img`。图片放在 `public/img/in-post/` 下，用 `/img/in-post/…` 引用。编辑中英文简介请修改 `src/content/about/`，网址和工具条目在 `src/data/directories/`。
 
-网站的产品设计由 [@Hum](https://twitter.com/JailbreakHum) 完成，开发由我完成。网站已经经历了多次迭代，从 WordPress 搭建的原型开始，又采用 Vue 进行了完整功能重构，又进一步改善了 SEO，改善搜索功能。
+### 文章合并与主题标签
 
-经过长达一年的开发和测试，现在的 #UNTAG 已经具备了令人舒适的用户界面、美观的文章样式（[在 Github 开源](https://github.com/UntagTeam/Untag-CSS-Style)），还更完善的作者系统、评论系统以及讨论社区。
+`_posts` 保留原稿。站点用 `src/data/post-redirects.json` 记录逐篇核对过的重复稿，旧网址直接跳到保留版。新旧网址都要用文章头部日期生成。优先保留 UNTAG，其次为本站稿，最后为少数派。试读与转载节选重合时保留正式试读。相同主题的系列文章、不同用途的教程仍各自保留。
 
-我个人未来更新的内容都会放在 #UNTAG 发布。
+本次 368 份原稿中，37 个旧网址改成跳转，331 篇进入首页、归档、搜索和订阅候选列表。用 `src/data/post-topics.json` 按文章 slug 配置一至两个本站主题，未配置的文章沿用头部标签。平台名和试读状态不作主题标签。原来的 `/tags/#untag` 和 `/tags/#少数派` 等书签仍可筛选来源。
 
-🔗 [沨沄极客 | 作者主页 - #UNTAG](https://utgd.net/author/10003)
+试读和仅有摘要的文章在列表中单独标注。锁下的入口优先使用会员原文地址，没有单独会员链接时使用原文地址。渐隐部分只绘制装饰线，不存放额外正文。RSS 保留原文入口，搜索只取公开正文。
 
-## #UNTAG 网站介绍
+### 少数派归档
 
-网站的英文名为 #UNTAG，缩写为 UTGD。UNTAG 一词取“移除标签”之意向。本站不从内容上限制自己，作者们也不从思想和立场上限制自己。
+2026-12-03 的导出包含 208 份 Markdown。按原文链接中的文章编号合并 47 对内容相同的栏目版和会员版，保留 161 篇。合并重复稿后站内展示其中 125 篇。原稿目录应保存在仓库之外。
 
-#UNTAG 在成立之初所希望提供的价值有二。其一，提供一个“解决问题”之处；其二，提供思维框架的基本组成单元。
+导入脚本在写入 `_posts` 前截取试读，只复制题图和保留段落引用的媒体。试读页提供会员版或原文入口。搜索和 RSS 使用相同的节选。Vantage Calendar 合并后的文章仍有 7 张失效动图，正文已做说明。
 
-互联网上，总能搜到答案；人工智能时代，也许答案更加唾手可得。但哪怕是认真撰写的内容，也难逃有效期限。遇到一个问题，搜索一个答案，明明就是自己问题的解决方案，但怎么也不 work。也许只是因为一个参数、也许只是因为一个系统版本更新的小改变。原文的作者可以轻松解决问题，或者早就迭代了解决方案，但你却在屏幕前抓耳挠腮。很难有机会，或不好意思找作者询问。
+- `preview: official` 按未登录读者可见的试读范围选取，两个入口范围不一致时取较短的一版。少数派另行发布的 DropIt 和 Quicker 节选也按对应的栏目边界截取。仅会员可用的附件链接不随试读导入。
+- `preview: excerpt` 用于未单独划分试读范围的栏目文章及 NAS 栏目介绍。按正文可见字符数取前 20%，保留到分界点所在段落的结尾。标题、网址和图片标记不计入字数。
 
-这就是我们希望提供的价值。在我们写作的主要出发点之一便是解决问题。故而以读者群的形式来运营。读者有问题，可进群爽快提问，我们对自己产生的内容长期负责。如果看了文章，希望交流背后的思想；或者想把某个方法结合到自己的生活之中来实践，但一些隐私细节不便公开讨论甚至不想留下文字，皆可提出预约，通过语音与主笔交流，一对一解决问题。
+日常构建无需访问原稿或少数派网站。可用以下命令从本次原始导出复核文章和媒体，去掉 `--check` 只会补齐缺失文件。导出内容发生变化时，须重新核对公开试读范围，脚本会拒绝对新版本套用旧的段落编号。
 
-而所谓“思维框架的基本组成单元”，所对应的是当代急功急利浮躁心态下的话术。本站的发起人相信，真正的思维框架来源于掌握基本组成单元后，基于个人情况的再组装。也就是说，我们不相信直接扔给读者一个思维框架后他可以照搬套用。我们不认可读起来爽但无实践价值、不能解决实际问题的文章。我们相信的是，在读者掌握够了足够的细节后，他将能够根据掌握的细节/工具，也就是基本单元，结合自己的情况发展出自己的理解框架，找到属于自己的最优解。
+```sh
+node scripts/import/sspai.mjs "<导出目录>/Markdown/Markdown" --check
+```
 
-#UNTAG 的发起人为 Hum、Minja、文刀、极客。四人各有擅长领域，有代表性的作品和不错的口碑。
+### UNTAG 归档
 
-### Hum
+2026-12-18 的公开归档包含 46 篇免费全文、120 篇试读和 1 篇公开摘要。会员文章保留 UNTAG 全文入口。按原日期和文章编号生成网址，同名稿通过上面的跳转表指向保留版。可在 `/tags/#untag` 查看全部 167 篇。
 
-Hum 从越狱时代便关注苹果设备在效率领域的应用和自动化，在捷径（原 Workflow）发布伊始即持续保持关注并跟踪写作教程，获得捷径作者之一在 Twitter 上的感谢。
+构建只用仓库内的文章和媒体。`npm test` 会一并检查 UNTAG 的原文链接、图片、视频、搜索与 RSS。复核原始归档时，使用已核对过公开范围的 Markdown 目录。脚本会比对正文和媒体的校验值，省略 `--check` 时只模拟导入，使用 `--write` 才会补齐缺失的文件。
 
-设备：iPhone, iPad, iMac, MacBook Air, Apple Watch, Amazon Alexa, Google Home 等智能家居设备。
+```sh
+node scripts/import/untag.mjs "<导出目录>/Markdown/Markdown" --check
+```
 
-### Minja
+## 外观与资源
 
-Minja 有十年以上的 iOS & macOS 自动化经验，发表过近五百篇文章，著有多部书籍或教程，阅读量超千万。这一切只是他的业余爱好。
+- `theme/` 来自 [Niltavi UI](https://github.com/niltavi/niltavi-ui/tree/d773dda28e5251dba55e1713ff5b767d9a7792c0)，保留 MIT 许可。网站样式在 `src/styles/`，插图在 `Hills.astro` 和 `Art.astro`。图标母版在 `src/assets/icon/`，调整后运行 `npm run icons`。
+- 签名字体随 `Masthead.astro` 样式内嵌。首屏预加载 DM Sans 和文章标题字库，均使用 `font-display: optional` 避免显示后重新断行。更新主题时保留 `theme/fonts/dm-sans.css` 的这一设置。
+- DM Sans 和标题使用的 Noto Serif SC 子集随站点提供，字体目录附有 OFL 许可。标题中缺字会改用系统宋体，同一行的字会高低不齐，所以 `npm test` 会检查所有标题用字都在子集内。新文章的标题用到新字时，用 Python 的 fontTools 从 [Noto Serif SC 可变字体](https://github.com/google/fonts/tree/main/ofl/notoserifsc) 重新生成子集：
 
-设备：MacBook Air, iPhone, Kindle，没有其他任何带屏幕的电子设备。
+  ```sh
+  npm run build
+  node scripts/title-glyphs.mjs --write
+  fonttools varLib.instancer "NotoSerifSC[wght].ttf" wght=600 --update-name-table -o NotoSerifSC-SemiBold.ttf
+  pyftsubset NotoSerifSC-SemiBold.ttf --text-file=public/fonts/noto-serif-sc-titles.txt --flavor=woff2 --output-file=public/fonts/noto-serif-sc-titles.woff2
+  ```
+- RSS 在 `/feed.xml`，保留最新十篇的公开内容及旧条目标识。两篇 Quicker 文章的 19 张原始配图保存在 `public/img/in-post/` 中。构建时通过 `src/data/local-images.json` 将旧链接替换为站内路径并标明原始尺寸，原文 Markdown 保持不变。少数派的 17 张图取自 `cdnfile.sspai.com` 上的同名路径，其余 2 张取自原图床。
+- 离线脚本只在生产构建与指定正式域名下注册。本地预览不注册。离线阅读不包含第三方资源。
 
-### 沨沄极客
+## 迁移复核
 
-沨沄极客，全栈开发者，#UNTAG 技术担当，独立完成网站开发工作。擅长 Windows 内容、NAS 领域，曾推出畅销五年的付费教程。重视开源、可本地部署、全平台可用的工具和解决方案。
+保留旧版 Jekyll 生成目录时，可以做完整比对。把路径换成对应的旧站目录，确保它和旧版源文件位于同一项目中。
 
-设备：主力组合是 Windows + iOS，对智能家居、游戏主机、小众设备亦有研究。
+```sh
+npm run build
+node scripts/verify/content.mjs ../fengyunkkx.github.io/_site
+node scripts/verify/directories.mjs ../fengyunkkx.github.io/_site
+node scripts/verify/site.mjs ../fengyunkkx.github.io/_site
+```
 
-### 文刀漢三
+## 部署
 
-文刀漢三，手机行业从业人士，多年苹果生态浸泡经历，从生活视角观察科技产品。
+推送到 `main` 后，GitHub Actions（`.github/workflows/deploy.yml`）会用 Node 22 执行 `npm ci` 和 `npm run build`，再把 `dist/` 发布到 GitHub Pages。也可以在 Actions 页面手动运行这个工作流。
 
-设备：iPhone, iPad, Mac, Apple Watch, 以及 HomePod, Apple TV 等智能家居设备。
+不需要再把构建产物提交到其他分支。原来存放构建产物的 `master` 分支已归档为标签 `archive/master`。

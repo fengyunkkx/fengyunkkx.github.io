@@ -1,0 +1,234 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Masthead from '../masthead/Masthead.astro';
+import { ChevronDown } from '@gravity-ui/icons';
+
+interface Props {
+  title: string;
+  description: string;
+  titleId?: string;
+  sections?: { id: string; title: string }[];
+}
+
+const { title, description, titleId, sections = [] } = Astro.props;
+const links = [
+  ['/navigation/', '时空间'],
+  ['/myindex/', 'My Index'],
+  ['/navigation/tools-real/', '软件下载'],
+  ['/navigation/front/', '前端面试题'],
+];
+const current = Astro.url.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/');
+const selected = current === '/navigation/tools/' ? '/navigation/tools-real/' : current;
+---
+
+<Layout title={title} description={description}>
+  <div class="wrap subpage directory" id="banner">
+    <header>
+      <h1 id={titleId} class:list={['page-heading', { long: title.length > 10 }]}>
+        {title.split(/(?=（)/).map((part) => (
+          <span>{part}</span>
+        ))}
+      </h1>
+      <div class="imprint">
+        <Masthead compact />
+      </div>
+    </header>
+    <div class="directory-intro">
+      <div>
+        <p>{description}</p>
+        <slot name="intro" />
+      </div>
+      <nav aria-label="导航与工具" class="directory-links">
+        {links.map(([href, label]) => (
+          <a
+            href={href}
+            aria-current={current === href ? 'page' : selected === href ? 'location' : undefined}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+    </div>
+    <slot name="search" />
+    <div class:list={['directory-body', { 'with-index': sections.length }]}>
+      {sections.length > 0 && (
+        <details class="directory-index" data-directory-index>
+          <summary>
+            本页目录 <ChevronDown width={16} height={16} aria-hidden="true" />
+          </summary>
+          <nav aria-label="本页目录">
+            {sections.map(({ id, title }) => (
+              <a href={'#' + id}>{title}</a>
+            ))}
+          </nav>
+        </details>
+      )}
+      <div class="min-w-0">
+        <slot />
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const index = document.querySelector<HTMLDetailsElement>('[data-directory-index]');
+  if (index) {
+    const sidebar = matchMedia('(min-width: 48rem)');
+    const resize = () => {
+      index.open = sidebar.matches;
+    };
+    resize();
+    sidebar.addEventListener('change', resize);
+    index.querySelector('nav')!.addEventListener('click', (event) => {
+      if (!sidebar.matches && (event.target as Element).closest('a')) index.open = false;
+    });
+  }
+</script>
+
+<style>
+  .directory {
+    overflow-wrap: anywhere;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--spacing) * 2) calc(var(--spacing) * 5);
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing);
+    min-height: calc(var(--spacing) * 8);
+    color: inherit;
+    text-decoration: none;
+  }
+  nav a[aria-current],
+  a:hover,
+  a:focus-visible {
+    color: var(--accent);
+  }
+  nav a[aria-current] {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.5em;
+  }
+  header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: clamp(1.25rem, 2vw, 1.75rem);
+    border-bottom: 1px solid var(--rule);
+  }
+  h1 {
+    font: 600 clamp(2rem, 3.75vw, 3rem) / 1.3 var(--editorial);
+    letter-spacing: 0.01em;
+  }
+  h1.long {
+    font-size: clamp(1.75rem, 3vw, 2.625rem);
+    line-height: 1.3;
+  }
+  h1 span {
+    display: inline-block;
+    max-width: 100%;
+  }
+  .imprint {
+    width: min(22vw, 16rem);
+    flex: none;
+  }
+  .directory-intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: calc(var(--spacing) * 3) calc(var(--spacing) * 6);
+    margin-block: calc(var(--spacing) * 5);
+  }
+  .directory-intro p {
+    line-height: 1.85;
+    text-wrap: pretty;
+    color: var(--muted);
+  }
+  .directory-body {
+    margin-top: calc(var(--spacing) * 9);
+  }
+  .directory-index {
+    margin-bottom: calc(var(--spacing) * 6);
+  }
+  .directory-index nav {
+    gap: var(--spacing) calc(var(--spacing) * 4);
+    align-content: start;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: calc(var(--spacing) * 11);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  details[open] summary :global(svg) {
+    transform: rotate(180deg);
+  }
+  .directory :global(.directory-group + .directory-group) {
+    margin-top: calc(var(--spacing) * 10);
+  }
+  .directory :global(.directory-group > h2) {
+    font: 600 1.375rem / 1.5 var(--editorial);
+    padding-bottom: calc(var(--spacing) * 3);
+    margin-bottom: calc(var(--spacing) * 2);
+    border-bottom: var(--border-width) solid var(--rule);
+  }
+  @media (pointer: coarse) {
+    nav a {
+      min-height: calc(var(--spacing) * 11);
+    }
+  }
+  @media (max-width: 47.999rem) {
+    .imprint {
+      display: none;
+    }
+    .directory-intro {
+      margin-block: calc(var(--spacing) * 4);
+      gap: calc(var(--spacing) * 2);
+    }
+    .directory-links {
+      column-gap: calc(var(--spacing) * 3);
+    }
+    .directory-body {
+      margin-top: calc(var(--spacing) * 5);
+    }
+    .directory-index {
+      border-block: var(--border-width) solid var(--border);
+    }
+  }
+  @media (min-width: 48rem) {
+    .with-index {
+      display: grid;
+      grid-template-columns: 10rem minmax(0, 1fr);
+      gap: calc(var(--spacing) * 8);
+    }
+    .directory-index {
+      position: sticky;
+      align-self: start;
+      top: calc(var(--spacing) * 7);
+      max-height: calc(100svh - 3.5rem);
+      overflow: auto;
+    }
+    details[open] summary {
+      display: none;
+    }
+    .directory-index nav {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 0;
+      padding: calc(var(--spacing) * 2);
+    }
+  }
+</style>

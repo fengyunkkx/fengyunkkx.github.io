@@ -1,0 +1,75 @@
+---
+import { ArrowLeft, ArrowRight } from '@gravity-ui/icons';
+import Layout from '../../layouts/Layout.astro';
+import Hills from '../masthead/Hills.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+}
+const { title, description, canonical } = Astro.props;
+---
+
+<Layout {title} {description} {canonical}>
+  <meta slot="head" name="robots" content="noindex" />
+  <div class="wrap subpage notice">
+    <div>
+      <h1>{title}</h1>
+      <p>{description}</p>
+      <div class="links">
+        <a class="button button--primary" href="/">
+          <ArrowLeft width={16} height={16} aria-hidden="true" />
+          回到首页
+        </a>
+        <a class="text-link" href="/tags/">
+          浏览标签
+          <ArrowRight width={16} height={16} aria-hidden="true" />
+        </a>
+      </div>
+    </div>
+    <div class="land">
+      <Hills />
+    </div>
+  </div>
+</Layout>
+<style>
+  .notice {
+    display: grid;
+    align-items: center;
+    gap: 2.5rem;
+    min-height: 65svh;
+  }
+  h1 {
+    font-family: var(--editorial);
+    font-size: clamp(3.75rem, 7vw, 6rem);
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+    font-weight: 600;
+  }
+  p {
+    font-size: clamp(1rem, 1.5vw, 1.125rem);
+    color: var(--muted);
+    margin-top: 1rem;
+    text-wrap: pretty;
+  }
+  .links,
+  .links a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .links {
+    margin-top: 2rem;
+    gap: 1.5rem;
+    font-size: 0.9375rem;
+  }
+  .land {
+    max-width: 35rem;
+  }
+  @media (min-width: 48rem) {
+    .notice {
+      grid-template-columns: 5fr 7fr;
+    }
+  }
+</style>
