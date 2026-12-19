@@ -47,7 +47,7 @@ if (process.argv.includes('--write')) {
   assert.equal(
     missing,
     '',
-    `Titles use characters missing from the title font. Run node scripts/title-glyphs.mjs --write and subset the font again (see DEVELOPMENT.md).`,
+    `Titles use characters missing from the title font. Run node scripts/title-glyphs.mjs --write and subset the font again (see README.md).`,
   );
 } else {
   console.log(chars);

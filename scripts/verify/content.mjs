@@ -2,7 +2,7 @@
 // migration checks without making the previous renderer a build dependency.
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { load } from 'cheerio';
 import { parse } from 'yaml';
 
@@ -13,7 +13,9 @@ const localImages = JSON.parse(read('src', 'data', 'local-images.json'));
 const expectedMedia = (url) => normalizeURL(localImages[url]?.src ?? url);
 const localSources = new Set(Object.values(localImages).map(image => image.src));
 const attrs = (nodes, attr) => nodes.toArray().map(node => node.attribs[attr]);
-const source = readdirSync('_posts').filter(name => name.endsWith('.md'));
+// Posts sit in one folder per year: _posts/YYYY/YYYY-MM-DD-slug.md.
+const source = readdirSync('_posts', { recursive: true }).map(path => path.replaceAll('\\', '/'))
+  .filter(path => path.endsWith('.md'));
 const urls = new Set();
 const legacyUrls = new Set();
 const importedMedia = new Set();
@@ -61,8 +63,9 @@ function compareArticle(url, $, body) {
   }
 }
 
-for (const name of source) {
-  const raw = read('_posts', name);
+for (const path of source) {
+  const name = basename(path);
+  const raw = read('_posts', path);
   const metadata = parse(raw.split(/^---\s*$/m)[1]);
   const fromLegacySite = !metadata.sspai_id && !metadata.untag_id;
   if (legacy && fromLegacySite) {

@@ -215,7 +215,7 @@ function parsePost(path: string, source: string): Post | undefined {
   };
 }
 
-const files = import.meta.glob<string>('/_posts/*.md', { query: '?raw', import: 'default', eager: true });
+const files = import.meta.glob<string>('/_posts/*/*.md', { query: '?raw', import: 'default', eager: true });
 export const posts: Post[] = Object.entries(files)
   .map(([file, source]) => parsePost(file, source))
   .filter((post): post is Post => post !== undefined)

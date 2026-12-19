@@ -1,5 +1,5 @@
 ---
-import { siteTitle } from '../lib/format';
+import { siteTitle } from '../../lib/format';
 import Hills from './Hills.astro';
 import Shore from './Shore.astro';
 interface Props {
@@ -52,7 +52,7 @@ const Boat = scenery ? 'div' : 'button';
 <style>
   @font-face {
     font-family: 'Fox Signature';
-    src: url('../assets/signature.woff2?inline') format('woff2');
+    src: url('../../assets/signature.woff2?inline') format('woff2');
     font-display: block;
   }
   .sign {

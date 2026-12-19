@@ -1,4 +1,4 @@
-// Run in the iFoxFactory Astro source root. See DEVELOPMENT.md.
+// Run in the iFoxFactory Astro source root. See README.md.
 // The only input is the reviewed public Markdown export, never the editorial database.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -9,7 +9,7 @@ import sharp from 'sharp';
 
 const [archive, mode = '--dry-run'] = process.argv.slice(2);
 assert(archive && ['--dry-run', '--write', '--check'].includes(mode) && process.argv.length <= 4,
-  'node scripts/import-untag.mjs "<archive>/Markdown/Markdown" [--dry-run|--write|--check]');
+  'node scripts/import/untag.mjs "<archive>/Markdown/Markdown" [--dry-run|--write|--check]');
 assert(existsSync('_posts') && existsSync('src/lib/posts.ts') && existsSync('public/CNAME'),
   'Run from the Astro blog source root.');
 const read = file => readFileSync(file, 'utf8').replace(/^\uFEFF/, '').replaceAll('\r\n', '\n');
@@ -102,7 +102,7 @@ for (const [id, { meta, body, assets }] of posts) {
   if (id === 20230) text = text.replace('**Markdown 标记**：使用 ` 、', '**Markdown 标记**：使用 <code>&#96;</code>、');
   assert(text && !/\]\((images\/|media\/|file:)/.test(text), meta.title);
   if (!meta.paid) text += '\n\n---\n\n[在 UNTAG 阅读原文](' + meta.untag_source + ')';
-  const file = '_posts/' + meta.date.slice(0, 10) + '-untag-' + id + '.md';
+  const file = '_posts/' + meta.date.slice(0, 4) + '/' + meta.date.slice(0, 10) + '-untag-' + id + '.md';
   plan(file, '---\n' + stringify(meta, { lineWidth: 0 }) + '---\n\n' + text + '\n');
 }
 

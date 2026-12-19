@@ -1,5 +1,5 @@
 ---
-import Directory from '../../components/Directory.astro';
+import Directory from '../../components/directory/Directory.astro';
 import questions from '../../data/directories/front.html?raw';
 
 const sections = Array.from(questions.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g), ([, id, title]) => ({

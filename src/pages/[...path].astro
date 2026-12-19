@@ -2,11 +2,11 @@
 import type { GetStaticPaths } from 'astro';
 import { ArrowLeft, ArrowRight, ChevronDown, Link, CircleCheck } from '@gravity-ui/icons';
 import Layout from '../layouts/Layout.astro';
-import Masthead from '../components/Masthead.astro';
-import Art from '../components/Art.astro';
-import TitleText from '../components/TitleText.astro';
-import AccessLabel from '../components/AccessLabel';
-import ReadingGate from '../components/ReadingGate.astro';
+import Masthead from '../components/masthead/Masthead.astro';
+import Art from '../components/post/Art.astro';
+import TitleText from '../components/post/TitleText.astro';
+import AccessLabel from '../components/post/AccessLabel';
+import ReadingGate from '../components/post/ReadingGate.astro';
 import { posts, type Post } from '../lib/posts';
 import { formatDate, tagHref } from '../lib/format';
 import sharp from 'sharp';

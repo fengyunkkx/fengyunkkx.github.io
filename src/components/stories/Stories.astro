@@ -1,6 +1,6 @@
 ---
 import { ChevronDown } from '@gravity-ui/icons';
-import { storyBatchSize as batch, type Post } from '../lib/posts';
+import { storyBatchSize as batch, type Post } from '../../lib/posts';
 import Paper from './Paper.astro';
 import StoryCard from './StoryCard.astro';
 import ViewSwitcher from './ViewSwitcher.astro';
@@ -68,8 +68,8 @@ const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
 </section>
 
 <script>
-  import { placeMasonry } from '../lib/masonry';
-  import { Paper } from '../lib/paper';
+  import { placeMasonry } from '../../lib/masonry';
+  import { Paper } from '../../lib/paper';
 
   const collection = document.querySelector<HTMLElement>('.collection')!;
   const selector = collection.querySelector<HTMLSelectElement>('.year select')!;

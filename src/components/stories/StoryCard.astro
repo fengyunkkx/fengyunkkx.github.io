@@ -1,10 +1,10 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
-import { tagHref } from '../lib/format';
-import type { Post } from '../lib/posts';
-import Art from './Art.astro';
-import TitleText from './TitleText.astro';
-import AccessLabel from './AccessLabel';
+import { tagHref } from '../../lib/format';
+import type { Post } from '../../lib/posts';
+import Art from '../post/Art.astro';
+import TitleText from '../post/TitleText.astro';
+import AccessLabel from '../post/AccessLabel';
 
 // One article in a feed. The container's data-view picks the layout:
 // `list` shows a row with a thumbnail, `grid` shows a masonry card with the image on top.

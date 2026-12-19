@@ -4,8 +4,8 @@ import sharp from 'sharp';
 const read = path => readFile(new URL(path, import.meta.url), 'utf8');
 const save = (file, data) => writeFile(new URL('../public/' + file, import.meta.url), data);
 const { resolved: { light, dark } } = JSON.parse(await read('../theme/tokens.json'));
-const foreground = (await read('icon/foreground.svg')).match(/<path[\s\S]*?\/>/)[0];
-const paper = (await read('icon/background.svg')).match(/<rect[^>]*\/>/)[0];
+const foreground = (await read('../src/assets/icon/foreground.svg')).match(/<path[\s\S]*?\/>/)[0];
+const paper = (await read('../src/assets/icon/background.svg')).match(/<rect[^>]*\/>/)[0];
 
 // Smooth 22.5% corners on the unmasked 1024px canvas.
 const tile = '<path class="tile" d="M352 0H672C963 0 1024 61 1024 352V672C1024 963 963 1024 672 1024H352C61 1024 0 963 0 672V352C0 61 61 0 352 0Z"/>';

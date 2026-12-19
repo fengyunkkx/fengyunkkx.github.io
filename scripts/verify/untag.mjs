@@ -26,7 +26,8 @@ const ids = new Set();
 const media = new Set();
 const counts = { full: 0, preview: 0, summary: 0, images: 0, videos: 0, rss: 0, rssPaid: 0 };
 
-for (const file of readdirSync('_posts').filter(file => /^\d{4}-\d\d-\d\d-untag-\d+\.md$/.test(file))) {
+for (const file of readdirSync('_posts', { recursive: true }).map(path => path.replaceAll('\\', '/'))
+  .filter(path => /(^|\/)\d{4}-\d\d-\d\d-untag-\d+\.md$/.test(path))) {
   const [, header, body] = read(join('_posts', file)).match(/^---\n([\s\S]+?)\n---\n([\s\S]+)$/);
   const { title, date, untag_id: id, untag_source: source, paid, tags } = parse(header);
   const url = '/' + date.slice(0, 10).replaceAll('-', '/') + '/untag-' + id + '/';

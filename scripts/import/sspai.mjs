@@ -10,7 +10,7 @@ import sharp from 'sharp';
 import { parse, stringify } from 'yaml';
 
 const root = process.argv[2];
-assert(root, 'Usage: node scripts/import-sspai.mjs <path to private Markdown export> [--check]');
+assert(root, 'Usage: node scripts/import/sspai.mjs <path to private Markdown export> [--check]');
 const check = process.argv.includes('--check');
 const sha = () => createHash('sha256');
 const md = new MarkdownIt();
@@ -199,7 +199,7 @@ for (const article of articles.values()) {
     text = text.replace(match, '<video controls playsinline src="' + src + '"></video>');
   }
   assert(!/\]\((images\/|media\/|file:)/.test(text), 'Unresolved path: ' + id);
-  const file = '_posts/' + m.date.slice(0, 10) + '-sspai-' + id + '.md';
+  const file = '_posts/' + m.date.slice(0, 4) + '/' + m.date.slice(0, 10) + '-sspai-' + id + '.md';
   save(file, '---\n' + stringify(header, { lineWidth: 0 }) + '---\n\n' + text.trim() + '\n');
 }
 console.log({ sources: sources.length, ...counts, media: media.size });

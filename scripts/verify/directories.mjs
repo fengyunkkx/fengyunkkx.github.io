@@ -1,4 +1,4 @@
-// node scripts/verify-directories.mjs [path-to-old-_site]
+// node scripts/verify/directories.mjs [path-to-old-_site]
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';

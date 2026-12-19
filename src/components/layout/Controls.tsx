@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Button, Modal, SearchField, Tooltip } from '@heroui/react';
 import { ArrowUpRight, Magnifier, Moon, Sun } from '@gravity-ui/icons';
-import AccessLabel from './AccessLabel';
-import { formatDate } from '../lib/format';
+import AccessLabel from '../post/AccessLabel';
+import { formatDate } from '../../lib/format';
 
 type Entry = {
   title: string;
