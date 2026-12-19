@@ -1,17 +1,36 @@
-# Self introduction
+# About Me
 
-I love technology and all kinds of new things.
+I'm 沨沄极客 (FoxGeeker) — project manager, full-stack developer and tech writer.
 
-Haunt [blog](http://iFoxFactory.com), [weibo](weibo.com/FoxGeeker), [Zhihu](https://www.zhihu.com/people/fengyunkkx/pins/posts), [Twitter](https://twitter.com/fengyunkkx/), [Github](http://github.com/fengyunkkx/) and other sites.
+I've long been interested in software design, personal productivity, data management and automation. I enjoy digging into all kinds of tools, and I often build tools and platforms of my own.
 
-Good at Photoshop, illustrator, video production and editing. And still learning Python,
+I've worked on enterprise software across the internet, manufacturing and biopharma industries, covering the whole process from technical architecture and data governance to product design and project management.
 
-Usually like to visit the V2EX and minority sites, and is also a contracting author of the [Sspai.com](sspai.com).
+---
 
-I love to explore all kinds of software, familiar with iOS, Android, brush, Root, jailbreak and so on. Familiar with Windows, macOS.
+I'm currently working with a world-class team on ego(𝘭𝘪𝘵𝘦), a browser built for the AI era. Within 3 months of launch it reached #1 on GitHub's weekly trending list, and it passed 30k stars within 6 months.
 
-For science and technology, the Internet has long been concerned about. My Steam library hundreds of games and I support genuine.
+- [Fastest browser for AI agents to run web automation \| ego(lite)](https://lite.ego.app/)
 
-I am a serious user of Evernote, notice time management and diary habits, pay attention to the details of life.
+---
 
-I'm also an interesting person.  :-)
+If you read [SSPAI](https://sspai.com/u/yarinzhang/posts), the name 沨沄极客 may already sound familiar.
+
+I was a contracted author and content editor at SSPAI, helped plan and produce the paid column [Power+](https://sspai.com/series/70), and was the editors' go-to person for Windows.
+
+Later, as a co-founder of [UNTAG](https://utgd.net), I single-handedly built the entire site, integrated the store and payments, and kept it running — back before AI made this kind of work easy. I also kept writing high-quality paid content, sharing my thinking and experience in the AI era. I've published around 300 articles in total, with more than 120 million full-text reads.
+
+---
+
+During that time I wrote two paid tutorial series on my own:
+
+- [Everyone Should Learn to Manage Files Properly](https://utgd.net/product/7)
+- [A Beginner's Guide to Home NAS](https://utgd.net/product/2)
+
+I also helped produce and record the NetEase Cloud Classroom course [Say Goodbye to Inefficiency: Smart Working Methods for Everyone](https://study.163.com/course/courseMain.htm?courseId=1006216001), and worked as an editor on the book *Smart Factory: From Design to Operation*.
+
+---
+
+In recent years I've put more of my energy into independent product development, team collaboration, personal knowledge management, and applying AI to real work. I used to spend a lot of time figuring out how to make computers finish work automatically by following predefined rules. Now I have the chance to rethink which parts of that work still need a person at all.
+
+This blog records those experiments, along with some not-yet-mature ideas from building products, using tools and managing teams.
