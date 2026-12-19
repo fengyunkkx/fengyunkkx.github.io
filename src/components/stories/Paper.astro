@@ -16,6 +16,9 @@ import { siteTitle } from '../../lib/format';
     <button type="button" class="icon" data-turn="1" aria-label="下一版" title="下一版">
       <ChevronRight width={18} height={18} aria-hidden="true" />
     </button>
+    <a class="paper-feed" href="/feed.xml">
+      RSS
+    </a>
   </nav>
   <div class="paper-measure" aria-hidden="true"></div>
 </div>
@@ -256,6 +259,7 @@ import { siteTitle } from '../../lib/format';
 
   /* Page turner */
   .paper-nav {
+    position: relative;
     display: flex;
     flex: none;
     align-items: center;
@@ -280,6 +284,24 @@ import { siteTitle } from '../../lib/format';
     min-width: 4.5rem;
     text-align: center;
   }
+  /* The footer's RSS link, set at the right end of the page turner while the footer is hidden.
+     Taken out of the flow so the turner stays centred. */
+  .paper-feed {
+    display: none;
+    position: absolute;
+    top: 50%;
+    right: 0.5rem;
+    transform: translateY(-50%);
+    color: var(--muted);
+  }
+  .paper-feed:hover {
+    color: var(--accent);
+  }
+  @media (min-height: 30rem) {
+    .paper-feed {
+      display: block;
+    }
+  }
 
   @media (max-width: 46rem) {
     .paper {
@@ -296,6 +318,9 @@ import { siteTitle } from '../../lib/format';
     }
     .paper-mast-name {
       font-size: 1.0625rem;
+    }
+    .paper-feed {
+      right: 0.25rem;
     }
   }
 </style>
