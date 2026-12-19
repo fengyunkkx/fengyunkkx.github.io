@@ -5,8 +5,8 @@ import { resolved } from '../../theme/tokens.json';
 import Offline from '../components/Offline.astro';
 import FoxMark from '../components/FoxMark.astro';
 import Controls from '../components/Controls';
-import { Bars, Xmark, ArrowUpRight, ArrowUp } from '@gravity-ui/icons';
-import { siteTitle, github, siteDescription } from '../lib/format';
+import { Bars, Xmark } from '@gravity-ui/icons';
+import { siteTitle, siteDescription } from '../lib/format';
 
 interface Props {
   title?: string;
@@ -149,16 +149,8 @@ const colors = [resolved.light.background, resolved.dark.background];
     <footer class="wrap colophon">
       <div class="signature">© 2017–{new Date().getFullYear()} 沨沄极客</div>
       <nav aria-label="页脚">
-        <a href="/myindex/">My Index</a>
-        <a href="/navigation/">网页导航</a>
         <a href="/feed.xml">RSS</a>
-        <a href={github}>
-          GitHub <ArrowUpRight aria-hidden="true" width={14} height={14} />
-        </a>
       </nav>
-      <a class="icon" href="#top" aria-label="返回顶部" title="返回顶部">
-        <ArrowUp aria-hidden="true" width={17} height={17} />
-      </a>
     </footer>
     <script>
       const menu = document.querySelector<HTMLButtonElement>('.menu')!;
