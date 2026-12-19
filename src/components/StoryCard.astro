@@ -1,0 +1,296 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { tagHref } from '../lib/format';
+import type { Post } from '../lib/posts';
+import Art from './Art.astro';
+import TitleText from './TitleText.astro';
+import AccessLabel from './AccessLabel';
+
+// One article in a feed. The container's data-view picks the layout:
+// `list` shows a row with a thumbnail, `grid` shows a masonry card with the image on top.
+interface Props extends HTMLAttributes<'article'> {
+  post: Post;
+  /** Unique on the page; keeps the illustration's SVG ids apart. */
+  index: number;
+  tagLink?: (tag: string) => string;
+}
+const { post, index, tagLink = tagHref, ...attrs } = Astro.props;
+---
+
+<article data-access={post.access} {...attrs}>
+  <div class="dateline">
+    <time datetime={post.date.slice(0, 10)} aria-label={post.date.slice(0, 10)}>
+      <span class="month-day">{post.date.slice(5, 10).replace('-', '.')}</span>
+      <span class="stamp">{post.date.slice(0, 4)}</span>
+    </time>
+    {post.access && <AccessLabel label={post.access} />}
+  </div>
+  <div class="story">
+    <!-- prettier-ignore -->
+    <h3><a class="story-link" href={post.url}><TitleText text={post.title} /></a></h3>
+    <p>{post.excerpt}</p>
+  </div>
+  <div class="meta">
+    {post.tags.map((tag) => (
+      <a href={tagLink(tag)}>#{tag}</a>
+    ))}
+  </div>
+  <div class="preview">
+    <Art post={post} index={index} />
+  </div>
+</article>
+
+<style>
+  article {
+    position: relative;
+  }
+  .dateline,
+  .meta {
+    display: flex;
+    align-items: center;
+  }
+  .dateline {
+    gap: 0.75rem;
+  }
+  time {
+    display: flex;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.35;
+  }
+  .month-day {
+    font: 600 clamp(1.375rem, 1.82vw, 1.675rem)/1.5 var(--editorial);
+    color: var(--foreground);
+    letter-spacing: -0.025em;
+  }
+  .stamp {
+    font: 400 0.875rem/1.5 var(--font-sans);
+    letter-spacing: 0.06em;
+    margin-top: 0.35rem;
+  }
+  .story {
+    min-width: 0;
+    container-type: inline-size;
+  }
+  h3 {
+    font: 600 clamp(1.35rem, 2vw, 1.75rem)/1.43 var(--editorial);
+    letter-spacing: 0.005em;
+    text-wrap: pretty;
+    line-break: strict;
+    overflow-wrap: anywhere;
+  }
+  .story-link::after {
+    position: absolute;
+    content: '';
+    inset: 0;
+  }
+  .story-link:hover,
+  .story-link:focus-visible,
+  .meta a:hover {
+    color: var(--rufous-soft-foreground);
+  }
+  .story p {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.85;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+    margin-top: 0.8rem;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .meta {
+    flex-wrap: wrap;
+    gap: 0.35rem 0.85rem;
+    font-size: 0.84375rem;
+    color: var(--muted);
+    margin-top: 1.25rem;
+  }
+  .meta a {
+    position: relative;
+    z-index: 1;
+    color: var(--muted);
+  }
+  .preview {
+    aspect-ratio: 1.7;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+  .preview :global(svg),
+  .preview :global(img) {
+    transition: transform 300ms ease;
+  }
+  article:has(.story-link:is(:hover, :focus-visible)) .preview > :global(*) {
+    transform: scale(1.035);
+  }
+
+  /* Rows */
+  :global([data-view='list']) article {
+    display: grid;
+    grid-template-columns: var(--date) minmax(0, 1fr) 23%;
+    column-gap: var(--space);
+    padding: clamp(1.75rem, 2.65vw, 2.5rem) 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+  :global([data-view='list']) .dateline {
+    grid-row: 1/3;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  :global([data-view='list']) time {
+    flex-direction: column;
+  }
+  :global([data-view='list']) .story {
+    align-self: center;
+  }
+  :global([data-view='list']) .meta {
+    align-self: end;
+  }
+  :global([data-view='list']) .preview {
+    grid-area: 1/3/3;
+    align-self: center;
+  }
+  :global([data-view='list']) article[data-lead] h3 {
+    font-size: clamp(1.625rem, 2.5vw, 2.125rem);
+    line-height: 1.42;
+  }
+
+  /* Masonry cards */
+  :global([data-view='grid']) article {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    border: 0;
+  }
+  @media (width > 35rem) {
+    :global([data-view='grid']) article {
+      grid-area: var(--cell, auto);
+      margin-top: var(--offset, 0);
+    }
+  }
+  :global([data-view='grid']) .preview {
+    order: -1;
+    width: 100%;
+    margin-bottom: 1.2rem;
+  }
+  :global([data-view='grid']) .story {
+    width: 100%;
+  }
+  :global([data-view='grid']) h3 {
+    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  }
+  :global([data-view='grid']) .story p {
+    font-size: 0.9375rem;
+    line-height: 1.75;
+  }
+  :global([data-view='grid']) time .month-day:before {
+    content: '.';
+  }
+  :global([data-view='grid']) .dateline {
+    margin-bottom: 0.65rem;
+    min-height: 1.45rem;
+  }
+  :global([data-view='grid']) time {
+    flex-direction: row-reverse;
+  }
+  :global([data-view='grid']) time span {
+    font: 400 0.875rem/1.5 var(--font-sans);
+    margin: 0;
+    letter-spacing: 0;
+    color: inherit;
+  }
+
+  @media (max-width: 60rem) {
+    :global([data-view='list']) article {
+      grid-template-columns: var(--date) minmax(0, 1fr) 22%;
+    }
+    .meta {
+      margin-top: 0.85rem;
+    }
+    :global([data-view='list']) article[data-lead] h3 {
+      font-size: clamp(1.35rem, 5.55cqw, 1.625rem);
+    }
+    .story p {
+      font-size: 0.9375rem;
+      margin-top: 0.6rem;
+    }
+  }
+  @media (max-width: 46rem) {
+    :global([data-view='list']) article {
+      grid-template-columns: auto minmax(0, 1fr) 25%;
+      gap: 0.625rem 1rem;
+      padding-block: 1.75rem;
+      align-items: end;
+    }
+    :global([data-view='list']) .story {
+      grid-area: 2/1/3/3;
+      align-self: start;
+    }
+    :global([data-view='list']) .preview {
+      grid-area: 1/3/3;
+      border-radius: calc(var(--radius) * 0.75);
+    }
+    :global([data-view='list']) .dateline {
+      grid-area: 1/1;
+      flex-direction: row;
+      gap: 0.625rem;
+      align-items: center;
+    }
+    :global([data-view='list']) time {
+      flex-direction: row-reverse;
+    }
+    :global([data-view='list']) .month-day:before {
+      content: '.';
+    }
+    :global([data-view='list']) time span {
+      font: 400 0.8125rem/1.5 var(--font-sans);
+      letter-spacing: 0.02em;
+      color: inherit;
+      margin: 0;
+    }
+    :global([data-view='list']) .meta a + a {
+      display: none;
+    }
+    :global([data-view='list']) .meta {
+      margin: 0;
+      align-self: center;
+      grid-area: 1/2;
+      font-size: 0.8125rem;
+      white-space: nowrap;
+      line-height: 1.5;
+      min-width: 0;
+    }
+    :global([data-view='list']) h3,
+    :global([data-view='list']) article[data-lead] h3 {
+      font-size: clamp(1.15rem, 5.7cqw, 1.375rem);
+      line-height: 1.5;
+    }
+    :global([data-view='list']) .story p {
+      display: none;
+    }
+  }
+  @media (max-width: 35rem) {
+    :global([data-view='list']) article {
+      gap: 0.5rem 0.85rem;
+      padding-block: 1.4rem;
+    }
+    :global([data-view='list']) .preview {
+      aspect-ratio: 1.4;
+    }
+    :global([data-view='list']) .meta {
+      gap: 0.5rem;
+    }
+    :global([data-view='list']) .meta a {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+  @media (max-width: 27rem) {
+    :global([data-view='list']) article[data-access] .meta {
+      display: none;
+    }
+  }
+</style>
