@@ -41,6 +41,54 @@ import FoxMark from '../layout/FoxMark.astro';
   html:has(#stories[data-view='paper']) .cover {
     display: none;
   }
+
+  /* While the newspaper is being set, the scenery from the top of the About page waits in the middle of
+     the window and everything else stays out of sight. Once the first page is ready, the scenery fades
+     away and the paper, the top bar and the turner line fade in. `data-loading` and `data-loaded` are
+     set by the scripts in Stories.astro. */
+  html:has(#stories[data-view='paper']:is([data-loading], [data-loaded])) .cover {
+    display: block;
+    position: fixed;
+    top: 47%;
+    left: 50%;
+    z-index: 5;
+    width: min(64rem, 100vw - var(--gutter) * 2, (100dvh - 10rem) * 1190 / 343);
+    margin: 0;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  html:has(#stories[data-view='paper'][data-loading]) .cover {
+    animation: paper-cover-in 600ms ease both;
+  }
+  html:has(#stories[data-view='paper'][data-loading]) .cover .drift svg {
+    animation: paper-cover-bob 2.4s ease-in-out infinite;
+  }
+  html:has(#stories[data-view='paper'][data-loaded]) .cover {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 360ms ease,
+      visibility 0s 360ms;
+  }
+  html:has(#stories[data-view='paper'][data-loading]) :is(.mast, .tools),
+  #stories[data-view='paper'][data-loading] :is(.browse, .paper) {
+    opacity: 0;
+  }
+  html:has(#stories[data-view='paper'][data-loaded]) :is(.mast, .tools),
+  #stories[data-view='paper'][data-loaded] :is(.browse, .paper) {
+    transition: opacity 480ms ease 160ms;
+  }
+  @keyframes paper-cover-in {
+    from {
+      opacity: 0;
+      transform: translate(-50%, calc(-50% + 0.75rem));
+    }
+  }
+  @keyframes paper-cover-bob {
+    50% {
+      transform: translateY(-0.25rem) rotate(-2deg);
+    }
+  }
   @media (min-height: 30rem) {
     html:has(#stories[data-view='paper']),
     html:has(#stories[data-view='paper']) body {
