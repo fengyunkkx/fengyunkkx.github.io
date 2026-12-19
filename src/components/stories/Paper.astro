@@ -1,5 +1,5 @@
 ---
-import { ChevronLeft, ChevronRight } from '@gravity-ui/icons';
+import { ChevronLeft, ChevronRight, Funnel, Gear } from '@gravity-ui/icons';
 import { siteTitle } from '../../lib/format';
 import FoxMark from '../layout/FoxMark.astro';
 // The frame of the newspaper view. `src/lib/paper.ts` sets the pages inside it.
@@ -19,6 +19,8 @@ import FoxMark from '../layout/FoxMark.astro';
       <ChevronRight width={18} height={18} aria-hidden="true" />
     </button>
   </nav>
+  <span class="paper-hint" data-side="left" aria-hidden="true"><Funnel width={16} height={16} /></span>
+  <span class="paper-hint" data-side="right" aria-hidden="true"><Gear width={16} height={16} /></span>
   <div class="paper-measure" aria-hidden="true"></div>
 </div>
 
@@ -433,6 +435,36 @@ import FoxMark from '../layout/FoxMark.astro';
     html:has(#stories[data-view='paper']) .tools:focus-within,
     html:has(#stories[data-view='paper']) .browse:has(.switcher :focus-visible) .switcher {
       opacity: 1;
+    }
+    /* While a corner is hidden, a small icon marks it: a funnel for the filter, a gear for the settings. */
+    .paper-hint {
+      position: absolute;
+      bottom: 0;
+      align-items: center;
+      height: 3.25rem;
+      color: var(--muted);
+      pointer-events: none;
+      transition: opacity 200ms ease;
+    }
+    .paper-hint[data-side='left'] {
+      left: 2.25rem;
+    }
+    .paper-hint[data-side='right'] {
+      right: 2.25rem;
+    }
+    html[data-near~='left'] .paper-hint[data-side='left'],
+    html[data-near~='right'] .paper-hint[data-side='right'],
+    html:has(.browse .year:focus-within, .browse .feed:focus-visible) .paper-hint[data-side='left'],
+    html:has(.browse .switcher :focus-visible, .tools:focus-within) .paper-hint[data-side='right'] {
+      opacity: 0;
+    }
+  }
+  .paper-hint {
+    display: none;
+  }
+  @media (min-width: 56rem) and (min-height: 30rem) and (hover: hover) and (pointer: fine) {
+    [data-view='paper'] .paper-hint {
+      display: flex;
     }
   }
 </style>
