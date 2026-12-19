@@ -30,6 +30,8 @@ import { siteTitle } from '../../lib/format';
     flex-direction: column;
     height: clamp(32rem, 100svh - 7rem, 54rem);
     margin-top: 1.5rem;
+    /* One corner for the sheet and the pictures on it. */
+    --paper-radius: calc(var(--radius) * 2);
   }
   [data-view='paper'] .paper {
     display: flex;
@@ -87,7 +89,8 @@ import { siteTitle } from '../../lib/format';
     background-clip: padding-box;
     border: solid transparent;
     border-width: 0 0.5rem;
-    border-radius: calc(var(--radius) * 3 + 0.5rem);
+    /* Widen the corner by the side border so the visible sheet keeps a round --paper-radius. */
+    border-radius: calc(var(--paper-radius) + 0.5rem) / var(--paper-radius);
   }
   .paper-mast {
     display: flex;
@@ -186,7 +189,7 @@ import { siteTitle } from '../../lib/format';
     aspect-ratio: 16 / 10;
     max-height: calc(var(--paper-grid-h, 600px) * 0.3);
     overflow: hidden;
-    border-radius: var(--radius);
+    border-radius: var(--paper-radius);
   }
   .paper-lead .paper-art {
     aspect-ratio: 16 / 9;
@@ -314,7 +317,7 @@ import { siteTitle } from '../../lib/format';
     .paper-page {
       padding: 0.875rem 1rem 1rem;
       border-width: 0 0.25rem;
-      border-radius: calc(var(--radius) * 2 + 0.25rem);
+      border-radius: calc(var(--paper-radius) + 0.25rem) / var(--paper-radius);
     }
     .paper-mast-date {
       display: none;
