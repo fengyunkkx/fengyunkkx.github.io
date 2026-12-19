@@ -79,10 +79,13 @@ const { post, index, tagLink = tagHref, ...attrs } = Astro.props;
     line-break: strict;
     overflow-wrap: anywhere;
   }
+  /* z-index keeps the cover above the picture while it zooms: a transformed picture would otherwise
+     paint over it, take the hover away and stop zooming, over and over. */
   .story-link::after {
     position: absolute;
     content: '';
     inset: 0;
+    z-index: 1;
   }
   .story-link:hover,
   .story-link:focus-visible,
