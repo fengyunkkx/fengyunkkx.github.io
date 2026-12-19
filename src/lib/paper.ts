@@ -140,6 +140,9 @@ export class Paper {
   private moving = false;
   private settle = 0;
   private preloading = 0;
+  private quieting = 0;
+  /** When the last wheel event arrived; preloading waits for the wheel to go quiet. */
+  private wheeled = -Infinity;
   private onTurn: (first: string) => void;
 
   constructor(root: HTMLElement, onTurn: (first: string) => void) {
@@ -189,6 +192,7 @@ export class Paper {
           sum = 0;
         }
         last = event.timeStamp;
+        this.wheeled = performance.now();
         if (!armed || this.moving) return;
         const scale = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : 1;
         const delta = (sideways ? event.deltaX : event.deltaY) * scale;
@@ -323,8 +327,15 @@ export class Paper {
   // time when the browser is idle, so turning never waits for layout or images.
   private preload() {
     cancelIdle(this.preloading);
+    clearTimeout(this.quieting);
     const step = () => {
       if (this.moving || !this.active) return;
+      // Laying out a page blocks for a moment; doing it mid-swipe would stall the swipe's momentum.
+      const quiet = GESTURE_GAP - (performance.now() - this.wheeled);
+      if (quiet > 0) {
+        this.quieting = window.setTimeout(() => (this.preloading = whenIdle(step)), quiet + 20);
+        return;
+      }
       const want = this.index + PRELOAD;
       if (this.pages.length <= want && this.queue.length) {
         this.ensure(this.pages.length);
