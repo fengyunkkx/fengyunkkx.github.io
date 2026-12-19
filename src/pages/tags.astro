@@ -1,7 +1,6 @@
 ---
 import { ArrowRotateLeft, Calendar, ChevronDown } from '@gravity-ui/icons';
 import Layout from '../layouts/Layout.astro';
-import SectionTitle from '../components/layout/SectionTitle.astro';
 import StoryCard from '../components/stories/StoryCard.astro';
 import ViewSwitcher from '../components/stories/ViewSwitcher.astro';
 import { posts } from '../lib/posts';
@@ -30,7 +29,28 @@ const tagLink = (tag: string) => '#' + encodeURIComponent(tagId(tag));
   description={`按标签和日期筛选沨沄的博客文章，共 ${counts.size} 个标签、${posts.length} 篇文章。`}
 >
   <div class="wrap subpage topics" data-view="year">
-    <SectionTitle title="档案室">共 {counts.size} 个标签</SectionTitle>
+    <header class="hero">
+      <div>
+        <p class="kicker">索引 · Archive</p>
+        <h1>档案室</h1>
+      </div>
+      <dl class="figures">
+        <div>
+          <dt>文章</dt>
+          <dd>{posts.length}</dd>
+        </div>
+        <div>
+          <dt>标签</dt>
+          <dd>{counts.size}</dd>
+        </div>
+        <div>
+          <dt>年份</dt>
+          <dd>
+            {years.at(-1)!.year}–{years[0].year}
+          </dd>
+        </div>
+      </dl>
+    </header>
 
     <form class="filters js-only" aria-label="筛选文章">
       <button class="skip-link" type="button">
@@ -372,6 +392,45 @@ const tagLink = (tag: string) => '#' + encodeURIComponent(tagId(tag));
 <style>
   .topics {
     font-variant-numeric: tabular-nums;
+  }
+  /* The masthead of the index: its name on the left, the size of the archive on the right. */
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-bottom: clamp(1rem, 2vw, 1.5rem);
+    border-bottom: 3px double var(--foreground);
+  }
+  .kicker {
+    color: var(--rufous-soft-foreground);
+    font: 600 0.8125rem/1.5 var(--font-sans);
+    letter-spacing: 0.12em;
+  }
+  .hero h1 {
+    margin-top: 0.25rem;
+    font: 600 clamp(2.5rem, 5.5vw, 4.5rem)/1.15 var(--editorial);
+    letter-spacing: 0.04em;
+  }
+  .figures {
+    display: flex;
+    gap: clamp(1.25rem, 3vw, 3rem);
+    margin: 0;
+  }
+  .figures div {
+    display: flex;
+    flex-direction: column-reverse;
+    padding-left: clamp(1rem, 2vw, 1.5rem);
+    border-left: 1px solid var(--border);
+  }
+  .figures dt {
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+  .figures dd {
+    margin: 0;
+    font: 600 clamp(1.5rem, 2.6vw, 2.25rem)/1.2 var(--editorial);
   }
   .filters {
     border-bottom: 1px solid var(--rule);
@@ -731,6 +790,27 @@ const tagLink = (tag: string) => '#' + encodeURIComponent(tagId(tag));
   @media (min-width: 74rem) {
     nav {
       grid-template-columns: repeat(9, minmax(0, 1fr));
+    }
+  }
+  /* Wide sheets: each year is set as a two-column index, read across, with a rule between the
+     columns as in the newspaper. */
+  @media (min-width: 80rem) {
+    [data-view='year'] .entries {
+      --time: 3.75rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(2.5rem, 4vw, 4rem);
+      background: linear-gradient(var(--border), var(--border)) center / 1px 100% no-repeat;
+    }
+    [data-view='year'] .entries :global(.meta) {
+      display: none !important;
+    }
+    [data-view='year'] .entries :global(h3) {
+      font-size: 1.1875rem;
+    }
+    [data-view='year'] .year-group h3 {
+      border-bottom: 1px solid var(--foreground);
+      padding-bottom: 0.5rem;
     }
   }
 </style>

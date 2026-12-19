@@ -100,6 +100,7 @@ const layout = layouts[seed % layouts.length];
           </figure>
         </header>
       </div>
+      <div class="opening-space" aria-hidden="true"></div>
 
       <div class="body-grid">
         <div class="measure">
@@ -584,6 +585,9 @@ const layout = layouts[seed % layouts.length];
   .measure {
     min-width: 0;
   }
+  .opening-space {
+    display: none;
+  }
   .prose {
     font-family: var(--font-sans);
     font-size: clamp(1.125rem, 1.6vw, 1.1875rem);
@@ -843,6 +847,7 @@ const layout = layouts[seed % layouts.length];
     }
     :global(html.js .paged) .reading {
       --columns: 2;
+      --span: 2;
       --column-gap: clamp(2.5rem, 3.6vw, 3.5rem);
       flex: 1;
       box-sizing: border-box;
@@ -862,61 +867,46 @@ const layout = layouts[seed % layouts.length];
       column-rule: 1px solid var(--border);
       transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
     }
+    /* The opening keeps the cover with the title set on it, and lies over the first two columns of
+       the first page (the whole first page when there are two). A spacer as tall as those columns
+       keeps the text out from under it. */
+    :global(html.js .paged) .flow {
+      position: relative;
+    }
     :global(html.js .paged) .opening {
+      --column: calc((100cqw - (var(--columns) - 1) * var(--column-gap)) / var(--columns));
+      position: absolute;
+      inset: 0 auto 0 0;
+      z-index: 1;
       display: flex;
       flex-direction: column;
-      height: 100cqh;
-      break-after: column;
-      break-inside: avoid;
+      width: calc(var(--column) * var(--span) + (var(--span) - 1) * var(--column-gap));
+      background: var(--surface);
+    }
+    :global(html.js .paged) .opening-space {
+      display: block;
+      height: calc(var(--span) * 100cqh);
     }
     :global(html.js .paged) .back {
       flex: none;
       margin-bottom: 1rem;
     }
     :global(html.js .paged) .headline {
-      display: flex;
       flex: 1;
-      flex-direction: column;
-      gap: 1.5rem;
+      grid-template-rows: minmax(0, 1fr);
       min-height: 0;
       margin: 0;
     }
     :global(html.js .paged) .headline .cover {
-      flex: 1 1 0;
-      order: -1;
-      min-height: 7rem;
+      align-self: stretch;
       height: auto;
-      margin: 0;
+      min-height: 0;
     }
-    :global(html.js .paged) .headline .cover::after {
-      display: none;
-    }
-    :global(html.js .paged) .headline .title {
-      flex: none;
-      z-index: auto;
-      width: auto;
-      padding: 0;
-      color: var(--foreground);
-      text-align: start;
-      background: none;
-      pointer-events: auto;
-      place-self: auto;
+    :global(html.js .paged) .headline[data-layout='card'] .cover {
+      margin-bottom: clamp(6rem, 18cqh, 9rem);
     }
     :global(html.js .paged) .headline .title h1 {
-      font-size: clamp(1.5rem, 7.5cqi, 2.375rem);
-    }
-    :global(html.js .paged) .headline :is(.title p, .credits, .reading-time) {
-      color: var(--muted);
-    }
-    :global(html.js .paged) .headline .credits {
-      justify-content: flex-start;
-    }
-    :global(html.js .paged) .headline .credits a {
-      color: var(--foreground);
-    }
-    :global(html.js .paged) .headline .status:not(:empty) {
-      left: 0;
-      translate: none;
+      font-size: clamp(1.875rem, 3.4cqw, 3rem);
     }
     :global(html.js .paged) .body-grid {
       display: block;

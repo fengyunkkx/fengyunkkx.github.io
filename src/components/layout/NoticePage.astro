@@ -2,28 +2,34 @@
 import { ArrowLeft, ArrowRight } from '@gravity-ui/icons';
 import Layout from '../../layouts/Layout.astro';
 import Hills from '../masthead/Hills.astro';
+import TitleText from '../post/TitleText.astro';
+import { posts } from '../../lib/posts';
 
 interface Props {
   title: string;
   description: string;
   canonical: string;
+  /** The line over the headline, like the edition line of a newspaper. */
+  kicker: string;
 }
-const { title, description, canonical } = Astro.props;
+const { title, description, canonical, kicker } = Astro.props;
+const latest = posts.slice(0, 4);
 ---
 
 <Layout {title} {description} {canonical}>
   <meta slot="head" name="robots" content="noindex" />
-  <div class="wrap subpage notice">
-    <div>
+  <div class="notice">
+    <div class="lead">
+      <p class="kicker">{kicker}</p>
       <h1>{title}</h1>
-      <p>{description}</p>
+      <p class="deck">{description}</p>
       <div class="links">
         <a class="button button--primary" href="/">
           <ArrowLeft width={16} height={16} aria-hidden="true" />
           回到首页
         </a>
         <a class="text-link" href="/tags/">
-          浏览标签
+          浏览档案室
           <ArrowRight width={16} height={16} aria-hidden="true" />
         </a>
       </div>
@@ -31,26 +37,57 @@ const { title, description, canonical } = Astro.props;
     <div class="land">
       <Hills />
     </div>
+    <section class="latest" aria-labelledby="latest-heading">
+      <h2 id="latest-heading">最新文章</h2>
+      <ol>
+        {latest.map((post) => (
+          <li>
+            <time datetime={post.date}>{post.date.slice(0, 10).replaceAll('-', '.')}</time>
+            <a href={post.url}>
+              <TitleText text={post.title} />
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
   </div>
 </Layout>
 <style>
+  /* A newspaper extra: the headline and the scenery share the top of the sheet, the latest
+     articles run along the foot in ruled columns. */
   .notice {
     display: grid;
-    align-items: center;
-    gap: 2.5rem;
-    min-height: 65svh;
+    align-content: safe center;
+    gap: 2rem 3rem;
+    min-height: 100%;
+    box-sizing: border-box;
+    padding-block: clamp(1.5rem, 3vw, 2.5rem) 1rem;
+  }
+  :global(.sheet-body):has(.notice) {
+    display: flex;
+    flex-direction: column;
+  }
+  :global(.sheet-body):has(.notice) > .notice {
+    flex: 1;
+  }
+  .kicker {
+    padding-bottom: 0.625rem;
+    color: var(--rufous-soft-foreground);
+    font: 600 0.8125rem/1.5 var(--font-sans);
+    letter-spacing: 0.12em;
+    border-bottom: 3px double var(--foreground);
   }
   h1 {
+    margin-top: 1rem;
     font-family: var(--editorial);
-    font-size: clamp(3.75rem, 7vw, 6rem);
-    line-height: 1.1;
+    font-size: clamp(4.5rem, 10vw, 8rem);
+    line-height: 1;
     letter-spacing: -0.045em;
     font-weight: 600;
   }
-  p {
-    font-size: clamp(1rem, 1.5vw, 1.125rem);
-    color: var(--muted);
-    margin-top: 1rem;
+  .deck {
+    margin-top: 1.25rem;
+    font: 500 clamp(1.125rem, 1.8vw, 1.375rem)/1.6 var(--editorial);
     text-wrap: pretty;
   }
   .links,
@@ -65,11 +102,62 @@ const { title, description, canonical } = Astro.props;
     font-size: 0.9375rem;
   }
   .land {
-    max-width: 35rem;
+    align-self: center;
+  }
+  .latest {
+    grid-column: 1 / -1;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--foreground);
+  }
+  h2 {
+    margin-bottom: 0.5rem;
+    color: var(--muted);
+    font: 600 0.8125rem/1.5 var(--font-sans);
+    letter-spacing: 0.12em;
+  }
+  ol {
+    display: grid;
+    gap: 0 2rem;
+  }
+  li {
+    display: grid;
+    gap: 0.25rem;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  time {
+    color: var(--muted);
+    font: 0.8125rem/1.5 var(--folio);
+  }
+  li a {
+    font: 600 1.0625rem/1.55 var(--editorial);
+    text-wrap: pretty;
+  }
+  li a:hover {
+    color: var(--rufous-soft-foreground);
   }
   @media (min-width: 48rem) {
     .notice {
-      grid-template-columns: 5fr 7fr;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+    ol {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  /* Wide sheets: four ruled columns, as on the front page. */
+  @media (min-width: 64rem) {
+    ol {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+    }
+    li {
+      padding-inline: 1.25rem;
+      border-bottom: 0;
+      border-left: 1px solid var(--border);
+    }
+    li:first-child {
+      padding-inline-start: 0;
+      border-left: 0;
     }
   }
 </style>

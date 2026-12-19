@@ -192,7 +192,7 @@ export class Folio {
   /** The first block that starts on the open page. */
   private anchor() {
     const blocks = this.parts.flow.querySelectorAll(
-      '.opening, .prose > *, .reading-gate, .endnote, .siblings',
+      '.opening-space, .prose > *, .reading-gate, .endnote, .siblings',
     );
     for (const block of blocks) if (this.pageOf(block) >= this.index) return block;
     return null;

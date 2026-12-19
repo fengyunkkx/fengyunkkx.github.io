@@ -719,3 +719,13 @@ html:not(.js) .js-only,
 .toc-panel a[aria-current] small {
   color: inherit;
 }
+
+/* A paged article's first paragraph opens with a drop cap, as a magazine feature does. */
+@media (min-width: 48rem) and (min-height: 30rem) {
+  html.js .paged [data-post-content] > p:first-of-type::first-letter {
+    float: left;
+    margin: 0.1em 0.14em 0 0;
+    color: var(--rufous-soft-foreground);
+    font: 600 3.4em/1 var(--editorial);
+  }
+}
