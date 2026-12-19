@@ -1,6 +1,6 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import { ArrowLeft, ArrowRight, ChevronDown, Link, CircleCheck, ChevronUp } from '@gravity-ui/icons';
+import { ArrowLeft, ArrowRight, ChevronDown, Link, CircleCheck } from '@gravity-ui/icons';
 import Layout from '../layouts/Layout.astro';
 import Masthead from '../components/Masthead.astro';
 import Art from '../components/Art.astro';
@@ -103,9 +103,6 @@ const contents = post.headings.filter((h) => h.depth <= 4);
               {h.text}
             </a>
           ))}
-          <a href="#top" class="up">
-            回到顶部 <ChevronUp width={15} height={15} aria-hidden="true" />
-          </a>
         </nav>
       </aside>
     </div>
@@ -209,7 +206,6 @@ const contents = post.headings.filter((h) => h.depth <= 4);
     padding-block: clamp(2rem, 3vw, 3rem) 5rem;
   }
   .back,
-  .up,
   .siblings small {
     display: flex;
     align-items: center;
@@ -376,10 +372,6 @@ const contents = post.headings.filter((h) => h.depth <= 4);
   .sub {
     padding-left: 1rem;
     font-size: 0.875rem;
-  }
-  .up {
-    margin-top: 1.5rem;
-    color: var(--muted);
   }
   .siblings {
     margin-top: 4rem;
