@@ -98,7 +98,7 @@ for (const name of source) {
     if (!metadata.preview) assert.ok(attrs($('.credits a'), 'href').includes(original), 'Missing attribution ' + url);
     assert.ok(metadata.tags.includes('少数派'));
     if (metadata['header-img']) {
-      assert.equal($('.banner img').attr('src'), metadata['header-img']);
+      assert.equal($('.cover img').attr('src'), metadata['header-img']);
       importedMedia.add(metadata['header-img']);
     }
     for (const src of attrs(body.find('img,video'), 'src')) {
