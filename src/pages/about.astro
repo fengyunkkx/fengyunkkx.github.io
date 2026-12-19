@@ -2,13 +2,23 @@
 import { ArrowUpRight, Envelope, LogoGithub } from '@gravity-ui/icons';
 import Layout from '../layouts/Layout.astro';
 import Masthead from '../components/masthead/Masthead.astro';
-import SectionTitle from '../components/layout/SectionTitle.astro';
 import zh from '../content/about/zh.md?raw';
 import en from '../content/about/en.md?raw';
 import { renderMarkdown } from '../lib/posts';
 import { github } from '../lib/format';
 
 const email = 'fengyunkkx@qq.com';
+// The introduction is set as a spread: its first line is the deck, and each part between rules is a
+// block of its own, so the reader never scrolls back up to continue a column.
+function spread(source: string) {
+  const [head, ...rest] = source.split(/^---$/m);
+  const match = head.match(/^#[^\n]*\n+([^\n]+)\n+([\s\S]*)$/);
+  return {
+    deck: renderMarkdown(match ? match[1] : ''),
+    parts: [match ? match[2] : head, ...rest].map((part) => renderMarkdown(part)),
+  };
+}
+const intro = { zh: spread(zh), en: spread(en) };
 const friends = [
   ['UNTAG', 'https://utgd.net/'],
   ['Thoxvi Blog', 'http://blog.thoxvi.com/'],
@@ -16,13 +26,12 @@ const friends = [
 ---
 
 <Layout title="关于" description="沨沄极客的自我介绍、联系方式与友情链接。">
-  <div class="wrap scenery">
-    <Masthead scenery />
-  </div>
-  <div class="wrap subpage about">
-    <SectionTitle title="沨沄极客">生命不息，折腾不止</SectionTitle>
-    <div class="columns">
-      <article>
+  <div class="about">
+    <header class="hero">
+      <div class="intro">
+        <p class="kicker">人物 · Profile</p>
+        <h1 class="name">沨沄极客</h1>
+        <p class="motto">生命不息，折腾不止</p>
         <nav aria-label="自我介绍语言" class="languages">
           <a id="zh" href="#zh" hreflang="zh-CN">
             中文
@@ -32,8 +41,24 @@ const friends = [
           </a>
           <span id="self-introduction" hidden></span>
         </nav>
-        <div class="prose chinese" lang="zh-CN" set:html={renderMarkdown(zh)} />
-        <div class="prose english" lang="en" set:html={renderMarkdown(en)} />
+      </div>
+      <div class="scene">
+        <Masthead scenery />
+      </div>
+    </header>
+    <div class="columns">
+      <article>
+        {(['zh', 'en'] as const).map((lang) => (
+          <div
+            class:list={['spread', lang === 'zh' ? 'chinese' : 'english']}
+            lang={lang === 'zh' ? 'zh-CN' : 'en'}
+          >
+            <div class="deck" set:html={intro[lang].deck} />
+            {intro[lang].parts.map((html) => (
+              <section class="prose part" set:html={html} />
+            ))}
+          </div>
+        ))}
       </article>
 
       <aside>
@@ -86,17 +111,39 @@ const friends = [
 </script>
 
 <style>
-  .columns {
+  /* A profile spread: name and motto beside the scenery, the introduction set in newspaper columns
+     with contacts and links in a rail on the right. Narrow windows stack it all in one column. */
+  .about {
+    padding-block: clamp(1.25rem, 2.5vw, 2rem) 1rem;
+  }
+  .hero {
     display: grid;
-    padding-top: clamp(1.5rem, 3.5vw, 3rem);
-    align-items: start;
-    gap: 2.5rem clamp(3rem, 8vw, 7rem);
+    gap: 1rem 2.5rem;
+    padding-bottom: clamp(1.25rem, 2.5vw, 2rem);
+    border-bottom: 3px double var(--foreground);
+  }
+  .kicker {
+    color: var(--rufous-soft-foreground);
+    font: 600 0.8125rem/1.5 var(--font-sans);
+    letter-spacing: 0.12em;
+  }
+  .name {
+    margin-top: 0.5rem;
+    font: 600 clamp(2.75rem, 6vw, 5rem)/1.15 var(--editorial);
+    letter-spacing: 0.04em;
+  }
+  .motto {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    color: var(--muted);
+    font: 500 clamp(1.0625rem, 1.5vw, 1.25rem)/1.6 var(--editorial);
+    border-top: 1px solid var(--rule);
   }
   .languages {
     display: flex;
     align-items: center;
     min-height: 2.75rem;
-    margin-bottom: 1.5rem;
+    margin-top: 1rem;
     color: var(--muted);
     font: 0.875rem/1.5 var(--folio, var(--font-sans));
   }
@@ -129,20 +176,47 @@ const friends = [
   .about:has(#en:target, #about-me:target, #self-introduction:target) .chinese {
     display: none;
   }
+  .columns {
+    display: grid;
+    align-items: start;
+    gap: 2.5rem clamp(2rem, 4vw, 3.5rem);
+    padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  }
   article {
     min-width: 0;
   }
-  article :global(.prose > h2:first-child) {
-    font: 600 clamp(1.75rem, 3vw, 2.5rem)/1.35 var(--editorial);
-    margin: 0 0 0.75em;
+  .deck :global(p) {
+    margin: 0;
+    font: 600 clamp(1.25rem, 2vw, 1.75rem)/1.6 var(--editorial);
   }
-  article :global(.prose > p:first-of-type) {
-    font: 600 clamp(1.25rem, 1.8vw, 1.5rem)/1.7 var(--editorial);
+  .spread {
+    display: grid;
+    gap: 0 clamp(2rem, 3.5vw, 3rem);
+  }
+  .deck {
+    grid-column: 1 / -1;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .part {
+    padding-top: 1.5rem;
+  }
+  .part > :global(:first-child) {
     margin-top: 0;
   }
+  .part :global(h3) {
+    margin: 0 0 0.75em;
+    font: 600 1.25rem/1.5 var(--editorial);
+  }
+  .part :global(:is(p, ul)) {
+    margin-block: 0 1em;
+  }
+  .part :global(p[align] img) {
+    margin: 0.5rem 0 0;
+  }
   .prose {
-    font-size: clamp(1rem, 1.375vw, 1.125rem);
-    line-height: 1.95;
+    font-size: 1rem;
+    line-height: 1.9;
   }
   aside {
     display: grid;
@@ -152,7 +226,7 @@ const friends = [
   aside h2 {
     font: 600 1.125rem/1.5 var(--editorial);
     padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--rule, var(--foreground));
+    border-bottom: 3px double var(--foreground);
   }
   aside a {
     display: flex;
@@ -167,24 +241,45 @@ const friends = [
   .friends a {
     justify-content: space-between;
   }
-  @media (min-width: 37rem) and (max-width: 52.99rem) {
+  @media (min-width: 37rem) and (max-width: 63.99rem) {
     aside {
       grid-template-columns: 1fr 1fr;
     }
   }
-  @media (min-width: 53rem) {
+  @media (min-width: 46rem) {
+    .hero {
+      grid-template-columns: minmax(16rem, 1fr) minmax(0, 2fr);
+      align-items: end;
+    }
+    .spread {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    /* A hairline between the blocks side by side, as between newspaper columns. */
+    .part:nth-of-type(even) {
+      position: relative;
+    }
+    .part:nth-of-type(even)::before {
+      position: absolute;
+      inset: 1.5rem auto 1rem calc(clamp(2rem, 3.5vw, 3rem) / -2);
+      width: 1px;
+      content: '';
+      background: var(--border);
+    }
+  }
+  @media (min-width: 64rem) {
     .columns {
-      grid-template-columns: minmax(0, 46rem) minmax(14rem, 1fr);
-      padding-left: clamp(0rem, 12vw - 7rem, 5rem);
+      grid-template-columns: minmax(0, 1fr) minmax(14rem, 17rem);
     }
-    .languages {
-      margin-top: -0.5rem;
+    aside {
+      position: sticky;
+      top: 1.5rem;
+      padding-left: clamp(2rem, 3.5vw, 3rem);
+      border-left: 1px solid var(--border);
     }
   }
-  .scenery {
-    margin-top: clamp(1.75rem, 3.2vw, 2.625rem);
-  }
-  .scenery + .about {
-    padding-top: clamp(1.25rem, 2.4vw, 2rem);
+  @media (max-width: 45.99rem) {
+    .scene {
+      order: -1;
+    }
   }
 </style>

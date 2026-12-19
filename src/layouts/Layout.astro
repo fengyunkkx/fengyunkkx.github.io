@@ -14,6 +14,10 @@ interface Props {
   canonical?: string;
   published?: string;
   image?: string;
+  /** The homepage keeps its own frame: the newspaper in Stories.astro. Every other page is set on a
+   * sheet of the same paper, with the same masthead. `paged` pages turn sideways on wide windows. */
+  home?: boolean;
+  paged?: boolean;
 }
 const {
   title,
@@ -21,6 +25,8 @@ const {
   canonical = Astro.url.pathname,
   published,
   image,
+  home = false,
+  paged = false,
 } = Astro.props;
 const pageTitle = title ? title + ' · ' + siteTitle : siteTitle;
 const links = [
@@ -93,8 +99,12 @@ const colors = [resolved.light.background, resolved.dark.background];
     </script>
     <noscript>
       <style is:global is:inline>
-        .topbar .tools {
+        .topbar .tools,
+        .sheet-mast .tools {
           display: none;
+        }
+        .sheet-mast .paper-mast-nav {
+          display: flex !important;
         }
         .mast .topbar nav {
           display: flex;
@@ -112,46 +122,90 @@ const colors = [resolved.light.background, resolved.dark.background];
     </noscript>
     <slot name="head" />
   </head>
-  <body id="top">
+  <body id="top" class:list={{ 'sheet-site': !home }}>
     <a href="#main" class="skip-link">
       跳到正文
     </a>
-    <header class="mast">
-      <div class="wrap topbar">
-        <a class="brand" href="/" aria-label={siteTitle + ' 首页'}>
-          <FoxMark />
-          <span>{siteTitle}</span>
-        </a>
-        <nav id="navigation" aria-label="主导航">
-          {links.map(([href, label]) => (
-            <a href={href} aria-current={current(href)}>
-              {label}
+    {home ? (
+      <>
+        <header class="mast">
+          <div class="wrap topbar">
+            <a class="brand" href="/" aria-label={siteTitle + ' 首页'}>
+              <FoxMark />
+              <span>{siteTitle}</span>
             </a>
-          ))}
-        </nav>
-        <div class="tools">
-          <Controls client:load />
-          <button
-            class="icon menu"
-            aria-label="打开导航"
-            aria-controls="navigation"
-            aria-expanded="false"
-          >
-            <Bars width={19} height={19} aria-hidden="true" />
-            <Xmark width={19} height={19} aria-hidden="true" />
-          </button>
+            <nav id="navigation" aria-label="主导航">
+              {links.map(([href, label]) => (
+                <a href={href} aria-current={current(href)}>
+                  {label}
+                </a>
+              ))}
+            </nav>
+            <div class="tools">
+              <Controls client:load />
+              <button
+                class="icon menu"
+                aria-label="打开导航"
+                aria-controls="navigation"
+                aria-expanded="false"
+              >
+                <Bars width={19} height={19} aria-hidden="true" />
+                <Xmark width={19} height={19} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </header>
+        <main id="main">
+          <slot />
+        </main>
+        <footer class="wrap colophon">
+          <div class="signature">© 2017–{new Date().getFullYear()} 沨沄极客</div>
+          <nav aria-label="页脚">
+            <a href="/feed.xml">RSS</a>
+          </nav>
+        </footer>
+      </>
+    ) : (
+      <div class:list={['sheet', { paged }]}>
+        <div class="sheet-page">
+          <header class="mast sheet-mast paper-mast">
+            <a class="paper-mast-name" href="/" aria-label={siteTitle + ' 首页'}>
+              <FoxMark />
+              <span>{siteTitle}</span>
+            </a>
+            <nav id="navigation" class="paper-mast-nav" aria-label="主导航">
+              {links.map(([href, label]) => (
+                <a href={href} aria-current={current(href)}>
+                  {label}
+                </a>
+              ))}
+            </nav>
+            <div class="tools">
+              <Controls client:load />
+              <button
+                class="icon menu"
+                aria-label="打开导航"
+                aria-controls="navigation"
+                aria-expanded="false"
+              >
+                <Bars width={19} height={19} aria-hidden="true" />
+                <Xmark width={19} height={19} aria-hidden="true" />
+              </button>
+            </div>
+          </header>
+          <main id="main" class="sheet-body" tabindex="-1">
+            <slot />
+            <footer class="colophon">
+              <div class="signature">© 2017–{new Date().getFullYear()} 沨沄极客</div>
+              <nav aria-label="页脚">
+                <a href="/feed.xml">RSS</a>
+              </nav>
+            </footer>
+          </main>
         </div>
+        <slot name="turner" />
       </div>
-    </header>
-    <main id="main">
-      <slot />
-    </main>
-    <footer class="wrap colophon">
-      <div class="signature">© 2017–{new Date().getFullYear()} 沨沄极客</div>
-      <nav aria-label="页脚">
-        <a href="/feed.xml">RSS</a>
-      </nav>
-    </footer>
+    )}
     <script>
       const menu = document.querySelector<HTMLButtonElement>('.menu')!;
       const header = document.querySelector<HTMLElement>('.mast')!;
@@ -173,6 +227,24 @@ const colors = [resolved.light.background, resolved.dark.background];
       document.addEventListener('focusin', (event) => {
         if (!header.contains(event.target as Node)) expand(false);
       });
+
+      // On sheet pages the text scrolls inside the sheet, which the browser doesn't restore on its own
+      // when the reader comes back. Keep the spot for this tab.
+      const sheet = document.querySelector<HTMLElement>('.sheet-body');
+      if (sheet) {
+        const key = 'fox-sheet:' + location.pathname;
+        const back = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming)?.type;
+        try {
+          const top = Number(sessionStorage.getItem(key));
+          if (top && (back === 'back_forward' || back === 'reload') && !location.hash)
+            sheet.scrollTop = top;
+        } catch {}
+        addEventListener('pagehide', () => {
+          try {
+            sessionStorage.setItem(key, String(Math.round(sheet.scrollTop)));
+          } catch {}
+        });
+      }
     </script>
     <Offline />
   </body>
