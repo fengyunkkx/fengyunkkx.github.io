@@ -15,10 +15,12 @@ const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
   <div class="collection" id="stories" data-view="grid" data-batch={batch}>
     <script is:inline>
       // Restore the layout before the parser reaches the first story. With scripts, the newspaper is the default.
+      // Choices saved before it existed, under `fox-view`, are dropped so every reader starts on the newspaper.
       (() => {
         let view = 'paper';
         try {
-          view = localStorage.getItem('fox-view') || view;
+          localStorage.removeItem('fox-view');
+          view = localStorage.getItem('fox-home-view') || view;
         } catch {}
         document.getElementById('stories').dataset.view = ['list', 'grid'].includes(view)
           ? view
@@ -44,7 +46,7 @@ const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
       <span aria-live="polite" class="count">
         {posts.length} 篇
       </span>
-      <ViewSwitcher modes={['paper', 'list', 'grid']} current="grid" />
+      <ViewSwitcher modes={['paper', 'list', 'grid']} current="paper" />
     </div>
     <Paper />
     <div class="stories">
@@ -143,7 +145,7 @@ const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
       setMode(mode);
       if (mode === 'paper') paper.show(selected);
       try {
-        localStorage.setItem('fox-view', mode);
+        localStorage.setItem('fox-home-view', mode);
       } catch {}
     }),
   );
