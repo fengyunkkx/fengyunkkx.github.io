@@ -8,6 +8,26 @@ const ROW = 8;
 const LOOKAHEAD = 6;
 
 const lanesFor = (width: number) => (width < 560 ? 1 : width < 860 ? 2 : width < 1240 ? 3 : 4);
+/** Pages set ahead of the open one. */
+const PRELOAD = 2;
+/** A pause between wheel events, in milliseconds, that ends one swipe. */
+const GESTURE_GAP = 180;
+
+/** The length of the page slide in milliseconds, 0 when motion is reduced. */
+const slideTime = (track: HTMLElement) => {
+  const { transitionDuration, transitionDelay } = getComputedStyle(track);
+  const ms = (value: string) =>
+    Math.max(
+      ...value.split(',').map((part) => parseFloat(part) * (part.trim().endsWith('ms') ? 1 : 1000)),
+    );
+  return ms(transitionDuration) + ms(transitionDelay);
+};
+
+// Safari has no idle callbacks; a short timeout stands in for them.
+const idle = typeof requestIdleCallback === 'function';
+const whenIdle = (task: () => void): number =>
+  idle ? requestIdleCallback(task, { timeout: 300 }) : window.setTimeout(task, 50);
+const cancelIdle = (handle: number) => (idle ? cancelIdleCallback(handle) : clearTimeout(handle));
 
 interface Story {
   entry: HTMLElement;
@@ -116,6 +136,10 @@ export class Paper {
   private geometry: Geometry | null = null;
   private entries: HTMLElement[] = [];
   private size = '';
+  /** True while the track slides to the open page; turns wait until it settles. */
+  private moving = false;
+  private settle = 0;
+  private preloading = 0;
   private onTurn: (first: string) => void;
 
   constructor(root: HTMLElement, onTurn: (first: string) => void) {
@@ -129,8 +153,11 @@ export class Paper {
     this.next = root.querySelector('[data-turn="1"]')!;
     this.name = root.dataset.name ?? '';
 
-    this.prev.addEventListener('click', () => this.go(this.index - 1));
-    this.next.addEventListener('click', () => this.go(this.index + 1));
+    this.prev.addEventListener('click', () => this.turn(-1));
+    this.next.addEventListener('click', () => this.turn(1));
+    this.track.addEventListener('transitionend', (event) => {
+      if (event.target === this.track) this.settled();
+    });
 
     // Arrow keys turn pages while the paper fills most of the window, unless a field has focus.
     document.addEventListener('keydown', (event) => {
@@ -141,11 +168,14 @@ export class Paper {
       const box = this.viewport.getBoundingClientRect();
       if (box.bottom < innerHeight * 0.4 || box.top > innerHeight * 0.6) return;
       event.preventDefault();
-      this.go(this.index + step);
+      this.turn(step);
     });
 
-    // A sideways trackpad swipe turns one page per gesture; vertical scrolling still moves the page.
-    let lock = 0;
+    // A swipe or a burst of wheel clicks turns one page. Wheel events that follow each other closely,
+    // including a trackpad's momentum after the fingers lift, belong to the same gesture, so a long or
+    // hard swipe never runs on to the page after next. A pause starts a new gesture.
+    let last = -Infinity;
+    let armed = true;
     let sum = 0;
     this.viewport.addEventListener(
       'wheel',
@@ -154,13 +184,20 @@ export class Paper {
         const sideways = Math.abs(event.deltaX) > Math.abs(event.deltaY);
         if (!sideways && !this.fills) return;
         event.preventDefault();
-        const now = Date.now();
-        if (now < lock) return;
-        sum += sideways ? event.deltaX : event.deltaY;
-        if (Math.abs(sum) > 40) {
-          this.go(this.index + Math.sign(sum));
+        if (event.timeStamp - last > GESTURE_GAP) {
+          armed = true;
           sum = 0;
-          lock = now + 650;
+        }
+        last = event.timeStamp;
+        if (!armed || this.moving) return;
+        const scale = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16 : 1;
+        const delta = (sideways ? event.deltaX : event.deltaY) * scale;
+        if (Math.sign(delta) !== Math.sign(sum)) sum = 0;
+        sum += delta;
+        if (Math.abs(sum) > 40) {
+          armed = false;
+          sum = 0;
+          this.turn(Math.sign(delta));
         }
       },
       { passive: false },
@@ -182,8 +219,7 @@ export class Paper {
         const dx = event.changedTouches[0].clientX - start.x;
         const dy = event.changedTouches[0].clientY - start.y;
         start = null;
-        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5)
-          this.go(this.index + (dx < 0 ? 1 : -1));
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) this.turn(dx < 0 ? 1 : -1);
       },
       { passive: true },
     );
@@ -235,6 +271,7 @@ export class Paper {
     });
     this.pages = [];
     this.track.replaceChildren();
+    this.settled();
     let target = 0;
     if (at && this.queue.some((story) => story.id === at)) {
       const holds = (page: HTMLElement) => page.dataset.ids!.split(' ').includes(at);
@@ -247,15 +284,60 @@ export class Paper {
     this.track.style.transition = '';
   }
 
+  /** Turn one page forward or back, unless the paper is still sliding to the open page. */
+  private turn(step: number) {
+    if (this.moving) return;
+    const target = this.index + step;
+    // The next page is normally set already; set it now if the reader got there first.
+    this.ensure(target);
+    if (target < 0 || target >= this.pages.length) return;
+    this.go(target);
+  }
+
   go(target: number, notify = true) {
-    this.ensure(target + 1);
-    this.index = Math.max(0, Math.min(this.pages.length - 1, target));
+    this.ensure(target);
+    const index = Math.max(0, Math.min(this.pages.length - 1, target));
+    const turned = index !== this.index;
+    this.index = index;
     this.track.style.transform = `translateX(${-100 * this.index}%)`;
     this.pages.forEach((page, i) => page.toggleAttribute('inert', i !== this.index));
     this.counter.textContent = this.pages.length ? `第 ${this.index + 1} 版` : '';
     this.prev.disabled = this.index === 0;
-    this.next.disabled = this.index >= this.pages.length - 1;
+    this.next.disabled = this.index >= this.pages.length - 1 && !this.queue.length;
+    // Hold further turns until the slide ends, so the reader sees every page go by.
+    const duration = turned && notify ? slideTime(this.track) : 0;
+    clearTimeout(this.settle);
+    this.moving = duration > 0;
+    if (this.moving) this.settle = window.setTimeout(() => this.settled(), duration + 80);
+    else this.preload();
     if (notify) this.onTurn(this.first);
+  }
+
+  private settled() {
+    clearTimeout(this.settle);
+    this.moving = false;
+    this.preload();
+  }
+
+  // Set the next two pages and fetch their pictures while the reader looks at this one, a page at a
+  // time when the browser is idle, so turning never waits for layout or images.
+  private preload() {
+    cancelIdle(this.preloading);
+    const step = () => {
+      if (this.moving || !this.active) return;
+      const want = this.index + PRELOAD;
+      if (this.pages.length <= want && this.queue.length) {
+        this.ensure(this.pages.length);
+        this.next.disabled = this.index >= this.pages.length - 1 && !this.queue.length;
+        this.preloading = whenIdle(step);
+        return;
+      }
+      for (const page of this.pages.slice(this.index, want + 1))
+        page
+          .querySelectorAll('img[loading="lazy"]')
+          .forEach((img) => img.setAttribute('loading', 'eager'));
+    };
+    this.preloading = whenIdle(step);
   }
 
   /** Set pages until page `n` exists or the stories run out. */
