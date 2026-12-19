@@ -92,8 +92,26 @@ const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
   const batch = Number(collection.dataset.batch);
   let selected = entries;
   let shown = 0;
+  // The open page and year live in the history entry, so the browser's back button returns to them, and
+  // in this tab's session storage, so the article's back link, a fresh visit to /#stories, does too.
+  const memory = 'fox-home-place';
+  function remember(state: Record<string, unknown>) {
+    const next = { ...history.state, ...state };
+    history.replaceState(next, '');
+    try {
+      sessionStorage.setItem(memory, JSON.stringify(next));
+    } catch {}
+  }
+  function recall() {
+    if (history.state?.stories || location.hash !== '#stories') return history.state;
+    try {
+      return JSON.parse(sessionStorage.getItem(memory) ?? 'null');
+    } catch {
+      return null;
+    }
+  }
   const paper = new Paper(collection.querySelector<HTMLElement>('.paper')!, (first) =>
-    history.replaceState({ ...history.state, paper: first }, ''),
+    remember({ paper: first }),
   );
 
   if ('ResizeObserver' in window) {
@@ -122,7 +140,7 @@ const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
       shown < selected.length ? `已显示 ${shown} / ${selected.length} 篇` : `已显示全部 ${shown} 篇`;
     // Recheck even if a tall viewport still contains the end of the new batch.
     if (shown < selected.length) observer?.observe(progress);
-    history.replaceState({ ...history.state, stories: { year: selector.value, shown } }, '');
+    remember({ stories: { year: selector.value, shown } });
   }
 
   function filter(limit = batch, at = '') {
@@ -191,11 +209,12 @@ const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
   );
   setMode(collection.dataset.view!);
   // Restore enough articles for browser back navigation and old /pageN/ bookmarks.
-  const saved = history.state?.stories;
+  const place = recall();
+  const saved = place?.stories;
   const target = entries.findIndex((entry) => entry.id && '#' + entry.id === location.hash);
   selector.value = saved?.year ?? '';
   const anchor = target >= 0 ? entries[target].querySelector('.story-link')!.getAttribute('href')! : '';
-  filter(saved?.shown ?? Math.max(batch, target + batch), history.state?.paper ?? anchor);
+  filter(saved?.shown ?? Math.max(batch, target + batch), place?.paper ?? anchor);
   entries.forEach((entry) => entry.removeAttribute('data-deferred'));
 
   // The first page is set: wait briefly for its pictures, then let the scenery give way to the paper.
