@@ -22,9 +22,15 @@ const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
           localStorage.removeItem('fox-view');
           view = localStorage.getItem('fox-home-view') || view;
         } catch {}
-        document.getElementById('stories').dataset.view = ['list', 'grid'].includes(view)
-          ? view
-          : 'paper';
+        const stories = document.getElementById('stories');
+        stories.dataset.view = ['list', 'grid'].includes(view) ? view : 'paper';
+        // The newspaper is set once the whole page has arrived. Until then the scenery from the top of
+        // the About page stands in for it (styles in Paper.astro). Should the script never run, the
+        // empty paper shows after a while instead of the scenery staying for good.
+        if (stories.dataset.view === 'paper') {
+          stories.dataset.loading = '';
+          setTimeout(() => stories.removeAttribute('data-loading'), 8000);
+        }
       })();
     </script>
     <div class="browse">
@@ -86,8 +92,26 @@ const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
   const batch = Number(collection.dataset.batch);
   let selected = entries;
   let shown = 0;
+  // The open page and year live in the history entry, so the browser's back button returns to them, and
+  // in this tab's session storage, so the article's back link, a fresh visit to /#stories, does too.
+  const memory = 'fox-home-place';
+  function remember(state: Record<string, unknown>) {
+    const next = { ...history.state, ...state };
+    history.replaceState(next, '');
+    try {
+      sessionStorage.setItem(memory, JSON.stringify(next));
+    } catch {}
+  }
+  function recall() {
+    if (history.state?.stories || location.hash !== '#stories') return history.state;
+    try {
+      return JSON.parse(sessionStorage.getItem(memory) ?? 'null');
+    } catch {
+      return null;
+    }
+  }
   const paper = new Paper(collection.querySelector<HTMLElement>('.paper')!, (first) =>
-    history.replaceState({ ...history.state, paper: first }, ''),
+    remember({ paper: first }),
   );
 
   if ('ResizeObserver' in window) {
@@ -116,7 +140,7 @@ const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
       shown < selected.length ? `已显示 ${shown} / ${selected.length} 篇` : `已显示全部 ${shown} 篇`;
     // Recheck even if a tall viewport still contains the end of the new batch.
     if (shown < selected.length) observer?.observe(progress);
-    history.replaceState({ ...history.state, stories: { year: selector.value, shown } }, '');
+    remember({ stories: { year: selector.value, shown } });
   }
 
   function filter(limit = batch, at = '') {
@@ -185,12 +209,30 @@ const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
   );
   setMode(collection.dataset.view!);
   // Restore enough articles for browser back navigation and old /pageN/ bookmarks.
-  const saved = history.state?.stories;
+  const place = recall();
+  const saved = place?.stories;
   const target = entries.findIndex((entry) => entry.id && '#' + entry.id === location.hash);
   selector.value = saved?.year ?? '';
   const anchor = target >= 0 ? entries[target].querySelector('.story-link')!.getAttribute('href')! : '';
-  filter(saved?.shown ?? Math.max(batch, target + batch), history.state?.paper ?? anchor);
+  filter(saved?.shown ?? Math.max(batch, target + batch), place?.paper ?? anchor);
   entries.forEach((entry) => entry.removeAttribute('data-deferred'));
+
+  // The first page is set: wait briefly for its pictures, then let the scenery give way to the paper.
+  // `data-loaded` carries the fade and is dropped afterwards, so switching views later doesn't replay it.
+  if (collection.hasAttribute('data-loading')) {
+    const pictures = Array.from(
+      collection.querySelectorAll<HTMLImageElement>('.paper-page:not([inert]) img'),
+    );
+    pictures.forEach((img) => img.setAttribute('loading', 'eager'));
+    Promise.race([
+      Promise.allSettled(pictures.map((img) => img.decode())),
+      new Promise((done) => setTimeout(done, 1200)),
+    ]).then(() => {
+      collection.removeAttribute('data-loading');
+      collection.dataset.loaded = '';
+      setTimeout(() => collection.removeAttribute('data-loaded'), 700);
+    });
+  }
 </script>
 <style>
   .collection {
