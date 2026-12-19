@@ -129,6 +129,7 @@ export class Paper {
   private prev: HTMLButtonElement;
   private next: HTMLButtonElement;
   private name: string;
+  private logo: Element | null;
   private stories = new Map<HTMLElement, Story>();
   private queue: Story[] = [];
   private pages: HTMLElement[] = [];
@@ -155,6 +156,7 @@ export class Paper {
     this.prev = root.querySelector('[data-turn="-1"]')!;
     this.next = root.querySelector('[data-turn="1"]')!;
     this.name = root.dataset.name ?? '';
+    this.logo = root.querySelector<HTMLTemplateElement>('.paper-logo')?.content.firstElementChild ?? null;
 
     this.prev.addEventListener('click', () => this.turn(-1));
     this.next.addEventListener('click', () => this.turn(1));
@@ -247,7 +249,8 @@ export class Paper {
   private fit() {
     if (!this.active) return;
     if (this.fills) scrollTo(0, 0);
-    this.root.style.setProperty(
+    // Set on the page so the top bar, laid over the paper on wide windows, can line up with it.
+    document.documentElement.style.setProperty(
       '--paper-top',
       Math.round(this.root.getBoundingClientRect().top + scrollY) + 'px',
     );
@@ -364,8 +367,10 @@ export class Paper {
     const section = el('section', 'paper-page');
     section.setAttribute('aria-label', `第 ${number} 版`);
     const mast = el('header', 'paper-mast');
+    const name = el('span', 'paper-mast-name', this.name);
+    if (this.logo) name.prepend(this.logo.cloneNode(true));
     mast.append(
-      el('span', 'paper-mast-name', this.name),
+      name,
       el('span', 'paper-mast-date'),
       el('span', 'paper-mast-no', `第 ${number} 版`),
     );

@@ -35,6 +35,9 @@ const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
         <span class="period" aria-hidden="true">
           全部文章
         </span>
+        <span aria-live="polite" class="count">
+          {posts.length} 篇
+        </span>
         <select class="js-only" aria-label="按年份筛选文章">
           <option value="">全部年份</option>
           {years.map((year) => (
@@ -43,9 +46,9 @@ const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
         </select>
         <ChevronDown width={15} height={15} aria-hidden="true" />
       </label>
-      <span aria-live="polite" class="count">
-        {posts.length} 篇
-      </span>
+      <a class="feed" href="/feed.xml">
+        RSS
+      </a>
       <ViewSwitcher modes={['paper', 'list', 'grid']} current="paper" />
     </div>
     <Paper />
@@ -205,10 +208,22 @@ const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
   :global(.js) .stories > :global(article[data-deferred]) {
     display: none;
   }
+  /* After the chevron, as before; the newspaper puts it before (全部文章 · 331 篇 ⌄). */
   .count {
+    order: 1;
+    margin-inline-start: 0.4rem;
+    color: var(--muted);
+    font: 400 0.875rem/1.5 var(--font-sans);
+    font-variant-numeric: tabular-nums;
+  }
+  /* The footer's RSS link, shown beside the filter while the newspaper hides the footer. */
+  .feed {
+    display: none;
     color: var(--muted);
     font-size: 0.875rem;
-    font-variant-numeric: tabular-nums;
+  }
+  .feed:hover {
+    color: var(--accent);
   }
   .year:hover {
     color: var(--rufous-soft-foreground);
@@ -239,6 +254,69 @@ const years = Array.from(new Set(posts.map((post) => post.date.slice(0, 4))));
     align-items: start;
     gap: 3.5rem 2rem;
     margin-top: 2rem;
+  }
+  /* In the newspaper the filter sits at the bottom left and the view buttons at the bottom right,
+     on the same line as the page turner. */
+  .collection[data-view='paper'] {
+    position: relative;
+    padding-bottom: 0;
+  }
+  [data-view='paper'] .browse {
+    position: absolute;
+    inset: auto calc(0.5rem + 1.75rem) 0;
+    z-index: 1;
+    gap: 0.75rem;
+    height: 3.25rem;
+    min-height: 0;
+    pointer-events: none;
+  }
+  [data-view='paper'] .browse > :global(*) {
+    pointer-events: auto;
+  }
+  [data-view='paper'] .browse:after {
+    order: 0;
+    visibility: hidden;
+  }
+  /* A quiet filter in the turner's own type: 全部文章 · 331 篇 ⌄ */
+  [data-view='paper'] .year {
+    gap: 0.25rem;
+    margin-inline-start: -0.625rem;
+    padding: 0.375rem 0.625rem;
+    color: var(--muted);
+    font: 400 0.875rem/1.5 var(--font-sans);
+    border-radius: var(--radius);
+  }
+  [data-view='paper'] .year:hover {
+    color: var(--foreground);
+    background: var(--default);
+  }
+  [data-view='paper'] .count {
+    order: 0;
+    margin: 0;
+    color: inherit;
+  }
+  [data-view='paper'] .count::before {
+    content: '· ';
+  }
+  @media (min-height: 30rem) {
+    [data-view='paper'] .feed {
+      display: block;
+    }
+  }
+  /* Wide windows: the top bar's search and theme buttons sit after the view buttons, so leave them room. */
+  @media (min-width: 56rem) and (min-height: 30rem) {
+    [data-view='paper'] .browse {
+      right: calc(0.5rem + 1.75rem + var(--paper-tools, 6.5rem));
+    }
+  }
+  @media (max-width: 46rem) {
+    [data-view='paper'] .browse {
+      inset-inline: calc(var(--gutter) * -0.5 + 0.25rem + 1rem);
+    }
+    [data-view='paper'] .count,
+    [data-view='paper'] .feed {
+      display: none;
+    }
   }
   @media (width > 35rem) {
     /* Keep the restored scroll offset while the grid measures its cards on back navigation. */
