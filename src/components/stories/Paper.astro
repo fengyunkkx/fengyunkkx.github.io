@@ -6,7 +6,9 @@ import FoxMark from '../layout/FoxMark.astro';
 ---
 
 <div class="paper js-only" data-name={siteTitle}>
-  <template class="paper-logo"><FoxMark /></template>
+  <template class="paper-logo">
+    <FoxMark />
+  </template>
   <div class="paper-viewport">
     <div class="paper-track"></div>
   </div>
@@ -153,8 +155,9 @@ import FoxMark from '../layout/FoxMark.astro';
     font-variant-numeric: tabular-nums;
     border-bottom: 3px double var(--foreground);
   }
-  /* The site name and fox move here from the top bar, which keeps only its navigation. */
+  /* The site name, fox and links move here from the top bar and turn with the page. */
   .paper-mast {
+    position: relative;
     align-items: center;
   }
   .paper-mast-name {
@@ -173,6 +176,41 @@ import FoxMark from '../layout/FoxMark.astro';
     flex: none;
     width: 2.25rem;
     height: 2.25rem;
+  }
+  /* The links sit in the middle of the masthead line, styled as in the top bar. */
+  .paper-mast-nav {
+    position: absolute;
+    top: 0;
+    bottom: 0.625rem;
+    left: 50%;
+    display: flex;
+    gap: clamp(1.5rem, 2.5vw, 2.375rem);
+    color: var(--foreground);
+    transform: translateX(-50%);
+  }
+  .paper-mast-nav a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.025em;
+    white-space: nowrap;
+  }
+  .paper-mast-nav a:hover {
+    color: var(--accent);
+  }
+  .paper-mast-nav a[aria-current] {
+    color: var(--rufous-soft-foreground);
+  }
+  .paper-mast-nav a[aria-current]::after {
+    position: absolute;
+    top: calc(50% + 0.75rem);
+    width: 100%;
+    height: 0.25rem;
+    content: '';
+    background: var(--rufous);
+    clip-path: polygon(0 65%, 15% 33%, 68% 0%, 98% 15%, 100% 50%, 62% 44%, 14% 93%);
   }
   .paper-grid {
     display: grid;
@@ -382,21 +420,29 @@ import FoxMark from '../layout/FoxMark.astro';
     }
   }
 
-  /* Newspaper on a narrow window: the top bar moves onto the sheet and takes the masthead's place,
-     so the site name shows once and the double rule runs right under the bar. Pages slide beneath it.
-     `--sheet-inset` lines the bar up with the sheet's text; `--paper-top` comes from src/lib/paper.ts. */
+  /* Newspaper on a narrow window: the masthead takes the top bar's place, with the site name and links
+     on every page so they turn with it, and the double rule right under them. Only the search, theme and
+     menu buttons stay put, laid over the masthead's right end, which leaves them `--tools-w` of room.
+     `--sheet-inset` lines the bar up with the sheet's text; `--paper-top` and `--tools-w` come from
+     src/lib/paper.ts. */
   @media (max-width: 56rem) and (min-height: 30rem) {
     html:has(#stories[data-view='paper']) {
       --sheet-inset: calc(var(--gutter) + 2.25rem);
     }
     html:has(#stories[data-view='paper']) .mast {
       position: absolute;
-      inset: 0.5rem 0 auto;
+      inset: calc(var(--paper-top, 0.5rem) + 0.5rem) 0 auto;
     }
     html:has(#stories[data-view='paper']) .topbar {
       width: auto;
       height: 4rem;
       margin-inline: var(--sheet-inset);
+    }
+    html:has(#stories[data-view='paper']) .brand {
+      display: none;
+    }
+    html:has(#stories[data-view='paper']) .tools {
+      margin-inline-start: auto;
     }
     html:has(#stories[data-view='paper']) #notes {
       padding-top: 0;
@@ -405,13 +451,36 @@ import FoxMark from '../layout/FoxMark.astro';
       margin-top: 0.5rem;
     }
     html:has(#stories[data-view='paper']) .paper-page {
-      padding-top: max(0.5rem, 0.5rem + 4rem - var(--paper-top, 0.5rem));
+      padding-top: 0.5rem;
     }
     html:has(#stories[data-view='paper']) .paper-mast {
+      gap: 1rem;
+      height: 4rem;
+      box-sizing: content-box;
       margin-bottom: 0.5rem;
-      padding: 0;
+      padding: 0 calc(var(--tools-w, 5rem) + 1rem) 0 0;
     }
-    html:has(#stories[data-view='paper']) .paper-mast > * {
+    html:has(#stories[data-view='paper']) :is(.paper-mast-date, .paper-mast-no) {
+      display: none;
+    }
+    html:has(#stories[data-view='paper']) .paper-mast-nav {
+      position: static;
+      height: 100%;
+      gap: clamp(1rem, 3.6vw, 1.625rem);
+      transform: none;
+    }
+    html:has(#stories[data-view='paper']) .paper-mast-nav a {
+      font-size: 0.875rem;
+    }
+  }
+  /* The top bar's own links give way to the masthead's, except in the menu on the narrowest windows. */
+  @media (min-width: 33rem) and (max-width: 56rem) and (min-height: 30rem) {
+    html:has(#stories[data-view='paper']) .topbar nav {
+      display: none;
+    }
+  }
+  @media (width < 33rem) {
+    .paper-mast-nav {
       display: none;
     }
   }

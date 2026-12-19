@@ -314,9 +314,8 @@ html:not(.js) .js-only,
   }
 }
 /* Newspaper on a wide window: the top bar's row gives way and the paper rises to the top. The site name
-   is already in the paper's masthead, the links sit in the middle of that masthead line and stay put as
-   pages turn, and search and the theme switch join the view buttons at the bottom right.
-   `--paper-top` comes from src/lib/paper.ts. */
+   and the links are printed in every page's masthead (src/components/stories/Paper.astro), so they turn
+   with the page, and search and the theme switch join the view buttons at the bottom right. */
 @media (min-width: 56rem) and (min-height: 30rem) {
   html:has(#stories[data-view='paper']) {
     --paper-inset: calc(max(var(--gutter), (100vw - 96rem) / 2) + 0.5rem);
@@ -332,14 +331,7 @@ html:not(.js) .js-only,
     display: none;
   }
   html:has(#stories[data-view='paper']) .topbar nav {
-    position: fixed;
-    top: calc(var(--paper-top, 6rem) + 1.125rem);
-    left: 50%;
-    height: 2.25rem;
-    transform: translateX(-50%);
-  }
-  html:has(#stories[data-view='paper']) .topbar nav a[aria-current]::after {
-    top: calc(50% + 0.75rem);
+    display: none;
   }
   html:has(#stories[data-view='paper']) .tools {
     position: fixed;
