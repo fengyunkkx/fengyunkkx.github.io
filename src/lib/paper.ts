@@ -337,8 +337,11 @@ export class Paper {
     const w = banner ? g.lanes : g.lanes >= 3 ? 2 : g.lanes;
     const width = g.laneWidth * w;
     const rows = this.measure(this.block(story, { w, lead: true, banner }), width);
-    const cap = Math.floor(g.rows * (banner ? 0.55 : 0.75));
+    const head = this.measure(this.block(story, { w, lead: true, banner, body: false }), width);
+    const cap = Math.max(Math.floor(g.rows * (banner ? 0.55 : 0.75)), head);
     const x = variant === 1 && !banner ? g.lanes - w : 0;
+    // A lead too tall for its share of the page trims its excerpt, or drops it rather than show a sliver.
+    const cut = rows > cap;
     return {
       story,
       w,
@@ -346,10 +349,12 @@ export class Paper {
       lead: true,
       banner,
       art: true,
-      rows: Math.min(rows, Math.max(cap, 1)),
+      rows: Math.min(rows, cap),
       plain: rows,
       min: rows,
-      head: rows,
+      head,
+      cut,
+      body: !cut || cap - head >= 7,
     };
   }
 
@@ -401,14 +406,27 @@ export class Paper {
       if (done || !rest.length) break;
     }
 
+    const overlaps = (p: Placed, x: number, y: number, rows: number) =>
+      placed.some((q) => q !== p && q.x <= x && x < q.x + q.w && q.y < y + rows && y < q.y + q.rows);
     // Each block grows down to the block below it, or to the foot of the page.
-    placed.forEach((p) => {
-      let limit = g.rows;
-      placed.forEach((q) => {
-        if (q !== p && q.x < p.x + p.w && p.x < q.x + q.w && q.y >= p.y + p.rows)
-          limit = Math.min(limit, q.y);
+    const grow = () =>
+      placed.forEach((p) => {
+        let limit = g.rows;
+        placed.forEach((q) => {
+          if (q !== p && q.x < p.x + p.w && p.x < q.x + q.w && q.y >= p.y + p.rows)
+            limit = Math.min(limit, q.y);
+        });
+        p.rows = limit - p.y;
       });
-      p.rows = limit - p.y;
+    grow();
+    // Then it widens into empty lanes beside it, so no column is left blank under a lead.
+    placed.forEach((p) => {
+      if (p.lead) return;
+      while (p.x + p.w < g.lanes && !overlaps(p, p.x + p.w, p.y, p.rows)) p.w++;
+      while (p.x > 0 && !overlaps(p, p.x - 1, p.y, p.rows)) [p.x, p.w] = [p.x - 1, p.w + 1];
+    });
+    grow();
+    placed.forEach((p) => {
       // A block that grew enough gets back what it gave up to fit.
       if (p.rows >= p.plain) [p.cut, p.body] = [false, true];
       else if (p.cut) p.body = p.rows - p.head >= 7;
