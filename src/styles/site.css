@@ -569,13 +569,14 @@ html:not(.js) .js-only,
    between that edge and the double rule. */
 @media (max-width: 46rem) {
   .sheet-site {
-    --sheet-pad: 1rem;
+    --sheet-pad: 0.875rem;
   }
+  /* Narrow margins on both sides: 0.5rem of window around the sheet, so the text starts 1.375rem in. */
   .sheet {
-    width: calc(100% - var(--gutter));
+    width: calc(100% - 1rem);
   }
   .sheet-page {
-    margin-inline: 0.25rem;
+    margin-inline: 0;
     padding-top: 0;
   }
   .sheet-mast {
