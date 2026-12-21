@@ -17,6 +17,12 @@
 html {
   scroll-padding-top: 1.75rem;
 }
+/* No double-tap zoom on touch screens; pinch zoom still works. Set on every element, because
+ * touch-action is not inherited and scroll containers (code blocks, the reading sheet) would
+ * otherwise fall back to auto. Elements that set their own value, like .paper-viewport, win. */
+* {
+  touch-action: manipulation;
+}
 body {
   margin: 0;
   font-size: 1rem;
