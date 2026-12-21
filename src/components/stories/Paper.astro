@@ -420,9 +420,27 @@ import FoxMark from '../layout/FoxMark.astro';
       display: none;
     }
   }
+  /* Phones: the lower bar of the other pages, from the sheet's top edge down to the double rule. */
   @media (max-width: 46rem) and (min-height: 30rem) {
     html:has(#stories[data-view='paper']) {
       --sheet-inset: calc(var(--gutter) * 0.5 + 1.25rem);
+    }
+    html:has(#stories[data-view='paper']) .mast {
+      top: var(--paper-top, 0.5rem);
+    }
+    html:has(#stories[data-view='paper']) .topbar,
+    html:has(#stories[data-view='paper']) .paper-mast {
+      height: var(--mast-h);
+    }
+    html:has(#stories[data-view='paper']) .paper-page {
+      padding-top: 0;
+    }
+    .paper-mast-name {
+      font-size: 1rem;
+    }
+    .paper-mast-name svg {
+      width: 1.5rem;
+      height: 1.5rem;
     }
   }
 

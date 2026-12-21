@@ -254,6 +254,23 @@ html:not(.js) .js-only,
     display: none;
   }
 }
+/* Phones: a lower bar with smaller buttons and icons, still a comfortable tap. */
+@media (max-width: 46rem) {
+  :root {
+    --mast-h: 3.25rem;
+  }
+  .mast .icon,
+  .mast .header-controls button {
+    height: 2.375rem;
+    width: 2.375rem;
+    min-width: 2.375rem;
+  }
+  .mast .icon svg,
+  .mast .header-controls button svg {
+    width: 1rem;
+    height: 1rem;
+  }
+}
 @media (min-width: 33rem) and (max-width: 46rem) {
   .topbar {
     height: 4.25rem;
@@ -276,13 +293,13 @@ html:not(.js) .js-only,
 }
 @media (width < 33rem) {
   .mast {
-    --menu-height: 3.75rem;
+    --menu-height: 3.25rem;
   }
   .mast[data-open] {
     margin-bottom: var(--menu-height);
   }
   .topbar {
-    height: 4rem;
+    height: var(--mast-h);
     gap: 0.25rem;
   }
   .menu {
@@ -305,12 +322,12 @@ html:not(.js) .js-only,
   }
 
   .brand {
-    font-size: 1.125rem;
+    font-size: 1rem;
     gap: 0.25rem;
   }
   .brand svg {
-    width: 2rem;
-    height: 2rem;
+    width: 1.5rem;
+    height: 1.5rem;
   }
   .header-controls,
   .tools {
@@ -548,6 +565,8 @@ html:not(.js) .js-only,
     display: none;
   }
 }
+/* Phones: a lower masthead that starts at the sheet's top edge, so the name and buttons sit halfway
+   between that edge and the double rule. */
 @media (max-width: 46rem) {
   .sheet-site {
     --sheet-pad: 1rem;
@@ -557,14 +576,18 @@ html:not(.js) .js-only,
   }
   .sheet-page {
     margin-inline: 0.25rem;
+    padding-top: 0;
+  }
+  .sheet-mast {
+    height: var(--mast-h);
   }
   .sheet-mast .paper-mast-name {
     gap: 0.375rem;
-    font-size: 1.125rem;
+    font-size: 1rem;
   }
   .sheet-mast .paper-mast-name svg {
-    width: 1.75rem;
-    height: 1.75rem;
+    width: 1.5rem;
+    height: 1.5rem;
   }
 }
 /* The narrowest windows fold the links into the menu, which opens under the masthead. */
@@ -575,7 +598,7 @@ html:not(.js) .js-only,
     top: calc(100% + 3px);
     left: calc(var(--sheet-pad) * -1);
     right: calc(var(--sheet-pad) * -1);
-    height: 3.75rem;
+    height: var(--menu-height);
     justify-content: space-evenly;
     gap: 0;
     background: var(--surface);
